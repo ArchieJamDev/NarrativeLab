@@ -35,7 +35,12 @@ const defDir = path.join(src, 'jamovi');
 const jsSrc = path.join(defDir, 'js');
 const jsBuild = path.join(out, 'js');
 fse.removeSync(out);
-fse.copySync(jsSrc, jsBuild);   // as jmc does: jamovi/js, with its node_modules, goes to build/js
+// as jmc does: jamovi/js, if the module has it, goes to build/js
+// ES: como hace jmc: jamovi/js, si el módulo la tiene, va a build/js
+if (fs.existsSync(jsSrc))
+    fse.copySync(jsSrc, jsBuild);
+else
+    fse.mkdirpSync(jsBuild);
 fse.mkdirpSync(path.join(out, 'ui'));
 fse.mkdirpSync(path.join(out, 'R'));
 
