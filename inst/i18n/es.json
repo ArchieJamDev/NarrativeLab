@@ -8,6 +8,9 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "%1$d of the %2$d libraries do not work on this computer: %3$s.": [
+                "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
+            ],
             "%d document(s) have fewer than 10 words: any rate computed from them is unstable.": [
                 "%d documento(s) tienen menos de 10 palabras: cualquier tasa calculada con ellos es inestable."
             ],
@@ -26,14 +29,26 @@
             "Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic.": [
                 "Los artículos, las preposiciones y los pronombres se quedan en el corpus. Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
             ],
+            "Checks that every library of the module loads and calculates on this computer, with invented texts. It does not use the data set.": [
+                "Comprueba que cada librería del módulo carga y calcula en este equipo, con textos inventados. No usa los datos."
+            ],
+            "Checks that the libraries of the module work on this computer. Each one makes a small calculation with a known answer, on invented texts; your data are not used.": [
+                "Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo pequeño, con respuesta conocida, sobre textos inventados; no se usan sus datos."
+            ],
             "Choose a column with the texts to begin.": [
                 "Elija una columna con los textos para empezar."
+            ],
+            "Constructs guided by seed words": [
+                "Constructos guiados por palabras semilla"
             ],
             "Corpus": [
                 "Corpus"
             ],
             "Describe": [
                 "Describir"
+            ],
+            "Development": [
+                "Desarrollo"
             ],
             "Distinct words": [
                 "Palabras distintas"
@@ -52,6 +67,9 @@
             ],
             "Documents is the number of texts analysed; Without text counts the empty ones, which are left out of every calculation.": [
                 "Documentos es el número de textos analizados; Sin texto cuenta los vacíos, que quedan fuera de todos los cálculos."
+            ],
+            "Does not work": [
+                "No funciona"
             ],
             "English": [
                 "Inglés"
@@ -74,6 +92,9 @@
             "How to read the corpus tables": [
                 "Cómo leer las tablas del corpus"
             ],
+            "Installation Check": [
+                "Comprobación de la instalación"
+            ],
             "Key findings": [
                 "Hallazgos clave"
             ],
@@ -85,6 +106,18 @@
             ],
             "Leave out stop words": [
                 "Omitir palabras vacías"
+            ],
+            "Lexical diversity and words that tell groups apart": [
+                "Diversidad léxica y palabras que distinguen grupos"
+            ],
+            "Libraries": [
+                "Librerías"
+            ],
+            "Library": [
+                "Librería"
+            ],
+            "Lists of stop words": [
+                "Listas de palabras vacías"
             ],
             "Maximum": [
                 "Máximo"
@@ -101,11 +134,17 @@
             "Narrative Lab": [
                 "Narrative Lab"
             ],
+            "NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s.": [
+                "NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s."
+            ],
             "NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s.": [
                 "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
             ],
             "NarrativeLab turns texts (open answers, interviews, narratives) into measurable variables and relates them to the rest of the data. In development: this version prepares the corpus from a text column, describes its size and saves the number of words of each document in the data set. It uses no pretrained model, downloads nothing, and no text leaves the computer.": [
                 "NarrativeLab convierte textos (respuestas abiertas, entrevistas, narraciones) en variables medibles y los relaciona con el resto de los datos. En desarrollo: esta versión prepara el corpus a partir de una columna de texto, describe su tamaño y guarda en los datos el número de palabras de cada documento. No usa modelos preentrenados, no descarga nada y ningún texto sale del equipo."
+            ],
+            "Networks of words": [
+                "Redes de palabras"
             ],
             "Never leave out": [
                 "No omitir nunca"
@@ -128,11 +167,17 @@
             "Participant ID (Optional)": [
                 "ID del participante (opcional)"
             ],
+            "Plots": [
+                "Gráficos"
+            ],
             "Prepares the corpus from a text column, one document per row or per participant, describes its size and the length of the documents, and saves the number of words of each document in the data set.": [
                 "Prepara el corpus a partir de una columna de texto, con un documento por fila o por participante, describe su tamaño y la longitud de los documentos, y guarda en los datos el número de palabras de cada documento."
             ],
             "Prepares the texts and describes the size of the corpus. Development version: the analyses of the texts are not available yet.": [
                 "Prepara los textos y describe el tamaño del corpus. Versión en desarrollo: los análisis de los textos aún no están disponibles."
+            ],
+            "Reinert's lexical worlds": [
+                "Mundos léxicos de Reinert"
             ],
             "Report Content": [
                 "Contenido del informe"
@@ -140,20 +185,38 @@
             "Reproducibility record": [
                 "Registro de reproducibilidad"
             ],
+            "Result": [
+                "Resultado"
+            ],
             "Save to the Data Set": [
                 "Guardar en los datos"
             ],
             "SD": [
                 "DE"
             ],
+            "Seconds": [
+                "Segundos"
+            ],
+            "Send this report, with the notes of the table, to the authors of the module.": [
+                "Envíe este informe, con las notas de la tabla, a los autores del módulo."
+            ],
             "Spanish": [
                 "Español"
+            ],
+            "Splitting texts into words": [
+                "División de los textos en palabras"
             ],
             "Stop words: %d words on the list are left out.": [
                 "Palabras vacías: se omiten las %d palabras de la lista."
             ],
             "Stop words: all kept.": [
                 "Palabras vacías: se conservan todas."
+            ],
+            "Test plot": [
+                "Gráfico de prueba"
+            ],
+            "Test Plot": [
+                "Gráfico de prueba"
             ],
             "Text": [
                 "Texto"
@@ -164,6 +227,9 @@
             "Text Preparation": [
                 "Preparación de los textos"
             ],
+            "The %d libraries load and give the expected result.": [
+                "Las %d librerías cargan y dan el resultado esperado."
+            ],
             "The code below makes the same calculations. It names your columns but holds none of the texts.": [
                 "El código siguiente hace los mismos cálculos. Nombra sus columnas, pero no contiene ninguno de los textos."
             ],
@@ -172,6 +238,12 @@
             ],
             "The corpus has %1$d document(s) and %2$d words, %3$d of them distinct.": [
                 "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son distintas."
+            ],
+            "The library runs, but its result is not the expected one.": [
+                "La librería se ejecuta, pero su resultado no es el esperado."
+            ],
+            "The library stopped with this message: %s": [
+                "La librería se detuvo con este mensaje: %s"
             ],
             "The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words.": [
                 "Las filas con el mismo identificador se unen, en el orden de los datos, en un solo documento. Compruebe que la columna contiene solo lo que dijo el participante: las preguntas del entrevistador contarían como palabras suyas."
@@ -184,6 +256,15 @@
             ],
             "Tokens made only of digits (ages, dates, amounts) do not count as words.": [
                 "Los elementos formados solo por cifras (edades, fechas, cantidades) no cuentan como palabras."
+            ],
+            "Topics and variables": [
+                "Temas y variables"
+            ],
+            "Version": [
+                "Versión"
+            ],
+            "What the module uses it for": [
+                "Para qué la usa el módulo"
             ],
             "What this analysis does": [
                 "Qué hace este análisis"
@@ -208,6 +289,12 @@
             ],
             "Words per document shows whether the documents are of similar length. When they are not, raw frequencies favour the long ones: compare rates instead.": [
                 "Palabras por documento muestra si los documentos tienen longitudes parecidas. Cuando no es así, las frecuencias brutas favorecen a los largos: compare tasas."
+            ],
+            "Words that appear in the same text": [
+                "Palabras que aparecen en el mismo texto"
+            ],
+            "Works": [
+                "Funciona"
             ]
         }
     }

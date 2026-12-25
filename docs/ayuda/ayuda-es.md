@@ -40,3 +40,18 @@ Las mayúsculas, la puntuación, los símbolos y las direcciones web nunca cuent
 **Número de palabras** añade una columna que pueden usar los demás análisis de jamovi. Si un
 participante tiene varias filas, el valor va en la primera y las demás quedan vacías, para que la
 persona cuente una sola vez.
+
+## Comprobación de la instalación
+
+Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo
+pequeño, con respuesta conocida, sobre textos inventados en español y en inglés. No usa sus datos.
+Pertenece a las versiones de desarrollo y no estará en la versión 1.0.0.
+
+- **Librerías:** una fila por librería, con su versión y su resultado. **Funciona** significa que
+  la librería cargó y dio la respuesta esperada. Si no, la fila se conserva y una nota dice qué
+  ocurrió. **Segundos** es el tiempo del primer cálculo, que incluye cargar la librería.
+- **Palabras que aparecen en el mismo texto:** un gráfico de prueba. Debe mostrar las tildes y los
+  colores de la paleta elegida en jamovi, también al exportarlo.
+- **Registro de reproducibilidad:** versiones del módulo y de R.
+
+Si una librería no funciona, envíe ese informe a los autores del módulo.

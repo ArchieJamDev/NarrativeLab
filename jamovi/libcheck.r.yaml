@@ -1,0 +1,84 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name:  libcheck
+title: Installation Check
+jrs:   '1.1'
+
+items:
+    - name: intro
+      title: What this analysis does
+      type: Text
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row per library, added in .init(): the table never changes its shape.
+    # ES: Una fila por librería, añadida en .init(): la tabla nunca cambia de forma.
+    - name: libraries
+      title: Libraries
+      type: Table
+      rows: 0
+      refs:
+        - quanteda_pkg
+        - stm_pkg
+        - seededlda_pkg
+        - rainette_pkg
+        - igraph_pkg
+        - ggplot2_pkg
+      clearWith: []
+      columns:
+        - name: library
+          title: Library
+          type: text
+        - name: version
+          title: Version
+          type: text
+        - name: purpose
+          title: What the module uses it for
+          type: text
+        - name: status
+          title: Result
+          type: text
+        - name: seconds
+          title: Seconds
+          type: number
+
+    - name: plot
+      title: Words that appear in the same text
+      type: Image
+      width: 560
+      height: 400
+      renderFun: .plotNetwork
+      visible: (showPlot)
+      clearWith:
+        - language
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+...

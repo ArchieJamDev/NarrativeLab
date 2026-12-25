@@ -31,8 +31,13 @@
 # The library holds only the module and what jamovi brings, never the packages of
 # the machine that builds: a dependency left out of the .jmo fails here.
 #
+# It then runs the Installation Check of the module as jamovi would and draws its plot, so
+# that a library that loads but does not calculate fails here too.
+#
 # ES: La biblioteca tiene solo el módulo y lo que trae jamovi, nunca los paquetes de la
-# máquina que compila: una dependencia que falte en el .jmo falla aquí.
+# máquina que compila: una dependencia que falte en el .jmo falla aquí. Después ejecuta la
+# Comprobación de la instalación del módulo y dibuja su gráfico, para que una librería que
+# carga pero no calcula también falle aquí.
 # -----------------------------------------------------------------------------
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -56,3 +61,22 @@ if (length(failed) > 0) {
     cat(sprintf("::error title=Packages that do not load in jamovi::%s\n", paste(failed, collapse = ", ")))
     quit(status = 1)
 }
+
+analysis <- NarrativeLab:::libcheckClass$new(options = NarrativeLab:::libcheckOptions$new(), data = data.frame())
+analysis$init()
+analysis$run()
+table <- analysis$results$libraries$asDF
+print(table, right = FALSE)
+cat(analysis$results$keySummary$content, "\n", analysis$results$reproducibility$content, "\n")
+if (any(table$status != "Works")) {
+    print(analysis$results$libraries)
+    cat(sprintf("::error title=Libraries that do not calculate in jamovi::%s\n",
+                paste(table$library[table$status != "Works"], collapse = ", ")))
+    quit(status = 1)
+}
+image <- tempfile(fileext = ".png")
+grDevices::png(image, width = 560, height = 400)
+print(NarrativeLab:::.nl_network_plot(analysis$results$plot$state, NarrativeLab:::.nl_global_palette(2, NULL)))
+invisible(grDevices::dev.off())
+stopifnot(file.size(image) > 5000)
+cat("The test plot was drawn.\n")

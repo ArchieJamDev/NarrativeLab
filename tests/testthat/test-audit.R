@@ -1,0 +1,434 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+# This file is part of NarrativeLab; see the GNU General Public License v3.0 or
+# later in the LICENSE file.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# One group of tests for each thing jamovi's reviewers asked of the other modules of
+# the suite (the table of the plan). They read every analysis of the module, so a new
+# analysis is covered from its first day. A failure means that a change brought back
+# something jamovi already rejected.
+#
+# ES: Un grupo de pruebas por cada cosa que los revisores de jamovi pidieron a los demás
+# módulos de la suite (la tabla del plan). Leen todos los análisis del módulo, así que un
+# análisis nuevo queda cubierto desde el primer día. Un fallo significa que un cambio trajo
+# de vuelta algo que jamovi ya rechazó.
+#
+# A new analysis only has to be added to example_options().
+# ES: Un análisis nuevo solo tiene que añadirse a example_options().
+# -----------------------------------------------------------------------------
+
+`%||%` <- function(a, b) if (is.null(a)) b else a
+repo_file <- function(...) testthat::test_path("..", "..", ...)
+read_text <- function(...) readLines(repo_file(...), encoding = "UTF-8", warn = FALSE)
+read_yaml <- function(...) yaml::yaml.load(paste(read_text(...), collapse = "\n"))
+analyses <- function() sub("\\.a\\.yaml$", "", list.files(repo_file("jamovi"), pattern = "\\.a\\.yaml$"))
+# The code written by hand, without comments. The compiler writes *.h.R and 00jmv.R.
+# ES: El código escrito a mano, sin comentarios. *.h.R y 00jmv.R los escribe el compilador.
+r_code <- function(pattern = "\\.R$") {
+    files <- list.files(repo_file("R"), pattern = pattern)
+    files <- files[!grepl("\\.h\\.R$|^00jmv\\.R$", files)]
+    stats::setNames(lapply(files, function(f) grep("^\\s*#", read_text("R", f), value = TRUE, invert = TRUE)), files)
+}
+# Every node of a yaml tree that has the given field.
+# ES: Todos los nodos de un árbol yaml que tienen el campo indicado.
+nodes_with <- function(x, field) {
+    if (!is.list(x))
+        return(list())
+    c(if (!is.null(names(x)) && !is.null(x[[field]])) list(x),
+      unlist(lapply(unname(x), nodes_with, field), recursive = FALSE))
+}
+results_of <- function(name) nodes_with(read_yaml("jamovi", paste0(name, ".r.yaml"))$items, "type")
+results_of_type <- function(name, type) Filter(function(it) identical(it$type, type), results_of(name))
+
+secret <- "xilofonista"      # a word that only a participant says / solo la dice un participante
+example_data <- data.frame(
+    id = c("A", "B", "A", "C", "D"),
+    story = c("Mi madre trabajaba en el mercado.", paste("Yo era", secret, "en la ciudad."),
+              "Despu\u00e9s nos mudamos.", "", "No quise volver a la escuela, ten\u00eda miedo."),
+    stringsAsFactors = FALSE)
+# Options with which each analysis shows everything it can show.
+# ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
+example_options <- function(name) switch(name,
+    textdesc = list(text = "story", docId = "id", showChoicesGuide = TRUE, showGuides = TRUE),
+    libcheck = list(),
+    stop("Add the analysis ", name, " to example_options() in test-audit.R"))
+build <- function(name, options = example_options(name), data = example_data) {
+    ns <- asNamespace("NarrativeLab")
+    # Without variables jamovi sends an empty data set (readDataset() of the analysis).
+    # ES: Sin variables, jamovi envía unos datos vacíos (readDataset() del análisis).
+    if (!any(unlist(options) %in% names(data)))
+        data <- data.frame()
+    ns[[paste0(name, "Class")]]$new(options = do.call(ns[[paste0(name, "Options")]]$new, options), data = data)
+}
+run_all <- function(name, ...) {
+    a <- build(name, ...)
+    a$init()
+    a$run()
+    a
+}
+# Every result of an analysis, the nested ones included.
+# ES: Todos los resultados de un análisis, también los anidados.
+elements <- function(group) unlist(lapply(unname(group$items), function(it)
+    if (inherits(it, c("Group", "Array"))) c(list(it), elements(it)) else list(it)), recursive = FALSE)
+
+# -----------------------------------------------------------------------------
+# Files and downloads (ItemSemanticLab 1.0.5 and 1.3.0)
+# ES: Archivos y descargas
+# -----------------------------------------------------------------------------
+
+test_that("nothing is downloaded and no file is chosen by the user", {
+    for (name in analyses()) {
+        types <- vapply(read_yaml("jamovi", paste0(name, ".a.yaml"))$options, `[[`, "", "type")
+        expect_false("File" %in% types, info = name)
+    }
+    code <- unlist(r_code(), use.names = FALSE)
+    expect_length(grep("download\\.file|install\\.packages|\\burl\\(|\\bcurl|httr|socketConnection", code), 0)
+})
+
+test_that("no single file of the module is heavy", {
+    files <- list.files(c(repo_file("inst"), repo_file("data"), repo_file("jamovi")), recursive = TRUE, full.names = TRUE)
+    expect_equal(files[file.size(files) > 5e6], character())
+})
+
+# -----------------------------------------------------------------------------
+# Language (EGAnetLab 1.0.0 and 1.0.1, MokkenLab 1.0.1)
+# ES: Idioma
+# -----------------------------------------------------------------------------
+
+catalogue <- function() {
+    po <- read_text("jamovi", "i18n", "es.po")
+    unquote <- function(x) gsub("\\\\\"", "\"", gsub("\\\\n", "\n", sub("^[^\"]*\"(.*)\"$", "\\1", x)))
+    field <- function(name) {
+        starts <- grep(paste0("^", name, " "), po)
+        vapply(starts, function(i) {
+            last <- i
+            while (last < length(po) && startsWith(po[last + 1], "\"")) last <- last + 1
+            paste(unquote(po[i:last]), collapse = "")
+        }, "")
+    }
+    data.frame(id = field("msgid"), text = field("msgstr"))[-1, ]
+}
+
+test_that("the installed catalogue is the one of es.po, complete and without repetitions", {
+    po <- catalogue()
+    expect_false(any(duplicated(po$id)))
+    expect_equal(po$id[!nzchar(po$text)], character())
+    installed <- jsonlite::fromJSON(repo_file("inst", "i18n", "es.json"), simplifyVector = FALSE)$locale_data$messages
+    installed <- installed[nzchar(names(installed))]
+    expect_setequal(names(installed), po$id)
+    expect_equal(unname(vapply(installed[po$id], `[[`, "", 1)), po$text)
+})
+
+test_that("the texts are whole sentences, without HTML and never assembled before they are translated", {
+    po <- catalogue()
+    expect_equal(grep("^[;,:.)] ?", po$id, value = TRUE), character())
+    expect_equal(grep("</?[a-zA-Z][^>]*>", c(po$id, po$text), value = TRUE), character())
+    expect_length(grep("\\.\\((paste|sprintf|c)\\w*\\(", unlist(r_code())), 0)
+})
+
+test_that("the report follows the language of jamovi, with no option of its own", {
+    for (name in analyses()) {
+        titles <- vapply(read_yaml("jamovi", paste0(name, ".a.yaml"))$options, function(o) o$title %||% "", "")
+        expect_equal(grep("report language|language of the report", titles, value = TRUE, ignore.case = TRUE),
+                     character(), info = name)
+    }
+})
+
+# -----------------------------------------------------------------------------
+# Plots (MokkenLab 1.0.0, FiabilityLab 1.5.0)
+# ES: Gráficos
+# -----------------------------------------------------------------------------
+
+test_that("every plot uses the theme of jamovi and draws only from its state", {
+    for (name in analyses()) {
+        class <- asNamespace("NarrativeLab")[[paste0(name, "Class")]]
+        for (image in results_of_type(name, "Image")) {
+            info <- paste(name, image$name)
+            render <- class$private_methods[[image$renderFun]]
+            expect_true(is.function(render), info = info)
+            expect_true(all(c("image", "ggtheme", "theme") %in% names(formals(render))), info = info)
+            code <- paste(deparse(body(render)), collapse = "\n")
+            expect_match(code, "ggtheme", info = info)
+            expect_match(code, "image$state", fixed = TRUE, info = info)
+            expect_false(grepl("self$data", code, fixed = TRUE), info = info)
+        }
+        options <- vapply(read_yaml("jamovi", paste0(name, ".a.yaml"))$options, `[[`, "", "name")
+        expect_equal(grep("palette|plotStyle|plotTheme", options, value = TRUE, ignore.case = TRUE), character(), info = name)
+    }
+})
+
+test_that("every plot is drawn again from its saved state when it is exported", {
+    theme <- list(palette = "jmv", color = c("#333333", "#333333"), fill = c("#FFFFFF", "#9F9F9F"))
+    devices <- list(png = function(f) grDevices::png(f, 560, 400), pdf = function(f) grDevices::cairo_pdf(f),
+                    svg = function(f) grDevices::svg(f))
+    for (name in analyses()) {
+        done <- run_all(name)
+        for (image in results_of_type(name, "Image")) {
+            # A new analysis that never ran, with the state read back from the file.
+            # ES: Un análisis nuevo que nunca se ejecutó, con el estado leído del archivo.
+            state <- unserialize(serialize(done$results[[image$name]]$state, NULL))
+            expect_false(is.null(state), info = image$name)
+            fresh <- build(name)$.__enclos_env__$private
+            plot <- fresh[[image$renderFun]](list(state = state), ggplot2::theme_classic(), theme)
+            for (device in names(devices)) {
+                file <- withr::local_tempfile(fileext = paste0(".", device))
+                devices[[device]](file)
+                if (inherits(plot, "ggplot")) print(plot)
+                grDevices::dev.off()
+                expect_gt(file.size(file), 3000, label = paste(name, image$name, device))
+            }
+        }
+    }
+})
+
+# -----------------------------------------------------------------------------
+# Tables (EGAnetLab 1.0.1 and 1.0.2, MokkenLab 1.0.1 and 1.0.2)
+# ES: Tablas
+# -----------------------------------------------------------------------------
+
+test_that("numbers go in numeric columns", {
+    for (name in analyses()) {
+        done <- run_all(name)
+        for (table in results_of_type(name, "Table")) {
+            values <- done$results[[table$name]]$asDF
+            for (column in table$columns) {
+                info <- paste(name, table$name, column$name)
+                expect_true(column$type %in% c("integer", "number", "text"), info = info)
+                cells <- values[[column$name]]
+                if (column$type == "text")
+                    expect_false(all(grepl("^-?[0-9]+([.,][0-9]+)?$", cells)), info = info)
+                else
+                    expect_true(is.numeric(cells), info = info)
+            }
+        }
+    }
+})
+
+test_that("the rows are laid out before the calculation, with the header of the data only", {
+    for (name in analyses()) {
+        before <- build(name, data = example_data[0, ])
+        before$init()
+        after <- run_all(name)
+        for (table in results_of_type(name, "Table"))
+            expect_equal(before$results[[table$name]]$rowCount, after$results[[table$name]]$rowCount,
+                         info = paste(name, table$name))
+    }
+})
+
+# -----------------------------------------------------------------------------
+# What does not apply (PLSsemLab 1.2.0, AssumptionsLab 1.8.1 and 1.8.2)
+# ES: Lo que no aplica
+# -----------------------------------------------------------------------------
+
+test_that("visibility is declared in .r.yaml, and R only hides", {
+    expect_length(grep("setVisible\\((TRUE|\\))", unlist(r_code())), 0)
+    for (name in analyses())
+        for (it in results_of(name))
+            expect_false(identical(it$visible, FALSE), info = paste(name, it$name))
+})
+
+# -----------------------------------------------------------------------------
+# Errors (FiabilityLab 1.5.0, MokkenLab 1.0.0 and 1.0.4, AssumptionsLab 1.8.1)
+# ES: Errores
+# -----------------------------------------------------------------------------
+
+test_that("without variables every analysis waits, without an error", {
+    for (name in analyses())
+        expect_no_error(run_all(name, options = list(), data = data.frame()))
+})
+
+test_that("an analysis stops with reject(), and no message names a function of R", {
+    for (name in names(r_code("\\.b\\.R$")))
+        expect_equal(grep("(^|[^.\\w])stop\\(", r_code("\\.b\\.R$")[[name]], value = TRUE, perl = TRUE), character(), info = name)
+    expect_equal(grep("[a-zA-Z_.]{2,}\\(\\)|::", catalogue()$id, value = TRUE), character())
+})
+
+test_that("the packages of Imports are used directly, without asking whether they are installed", {
+    code <- unlist(r_code(), use.names = FALSE)
+    calls <- unlist(regmatches(code, gregexpr("(?<=requireNamespace\\([\"'])[A-Za-z0-9.]+", code, perl = TRUE)))
+    # jmvcore is the idiom of the class definition.
+    # ES: jmvcore es la fórmula de la definición de la clase.
+    expect_true(all(calls == "jmvcore"))
+})
+
+# -----------------------------------------------------------------------------
+# Long calculations (MokkenLab 1.0.1, EGAnetLab 1.0.7)
+# ES: Cálculos largos
+# -----------------------------------------------------------------------------
+
+test_that("the signal with which jamovi restarts an analysis is never caught", {
+    restart <- structure(class = c("error", "condition"), list(message = "restart", call = NULL, code = "restart"))
+    expect_error(NarrativeLab:::.nl_keep_restart(restart), "restart")
+    expect_no_error(NarrativeLab:::.nl_keep_restart(simpleError("ordinary failure")))
+    # In the code of the analyses every handler of errors lets the signal through, except
+    # the one-line ones that only read a version.
+    # ES: En el código de los análisis todo manejador de errores deja pasar la señal, salvo
+    # los de una línea que solo leen una versión.
+    for (name in names(r_code("\\.b\\.R$"))) {
+        code <- r_code("\\.b\\.R$")[[name]]
+        for (i in grep("error = function", code)) {
+            near <- paste(code[i:min(i + 1, length(code))], collapse = " ")
+            expect_true(grepl(".nl_keep_restart", near, fixed = TRUE) || grepl("packageVersion", near, fixed = TRUE),
+                        info = paste(name, code[i]))
+        }
+    }
+})
+
+test_that("a restart stops the analysis in the middle", {
+    a <- build("libcheck")
+    a$init()
+    calls <- 0
+    checks <- lapply(NarrativeLab:::.nl_library_checks(), function(f) function() {
+        calls <<- calls + 1
+        stop(structure(class = c("error", "condition"), list(message = "restart", call = NULL, code = "restart")))
+    })
+    testthat::local_mocked_bindings(.nl_library_checks = function() checks, .package = "NarrativeLab")
+    expect_error(a$run(), "restart")
+    expect_equal(calls, 1)
+})
+
+test_that("no analysis changes the random numbers of the session, and seeds have one way in", {
+    for (name in analyses()) {
+        set.seed(20)
+        before <- .Random.seed
+        run_all(name)
+        expect_identical(.Random.seed, before, info = name)
+    }
+    code <- unlist(r_code(), use.names = FALSE)
+    expect_length(grep("set\\.seed\\(", code), 1)      # the one of .nl_with_seed()
+})
+
+# -----------------------------------------------------------------------------
+# Case numbers (AssumptionsLab 1.8.1 and 1.8.2)
+# ES: Números de caso
+# -----------------------------------------------------------------------------
+
+test_that("every saved column is aligned with the rows of the data set", {
+    for (name in analyses()) {
+        code <- r_code("\\.b\\.R$")[[paste0(name, ".b.R")]]
+        outputs <- results_of_type(name, "Output")
+        if (length(outputs) == 0)
+            next
+        expect_gte(length(grep("setRowNums(rownames(self$data))", code, fixed = TRUE)), 1)
+        expect_length(grep("seq_len\\(nrow\\(self\\$data", code), 0)
+    }
+})
+
+# -----------------------------------------------------------------------------
+# Help and guides (ItemSemanticLab 1.0.5, AssumptionsLab 1.8.0)
+# ES: Ayuda y guías
+# -----------------------------------------------------------------------------
+
+test_that("the report is native: no HTML, and the long help is in the help panel, in both languages", {
+    help_es <- paste(read_text("docs", "ayuda", "ayuda-es.md"), collapse = "\n")
+    for (name in analyses()) {
+        expect_length(results_of_type(name, "Html"), 0)
+        expect_true(file.exists(repo_file("jamovi", "docs", paste0(name, ".md"))), info = name)
+        title <- read_yaml("jamovi", paste0(name, ".a.yaml"))$title
+        po <- catalogue()
+        expect_match(help_es, paste("##", po$text[po$id == title]), fixed = TRUE, info = name)
+    }
+})
+
+test_that("the guides are off when an analysis is opened", {
+    for (name in analyses())
+        for (option in read_yaml("jamovi", paste0(name, ".a.yaml"))$options)
+            if (grepl("Guide", option$name))
+                expect_false(option$default, info = paste(name, option$name))
+})
+
+# -----------------------------------------------------------------------------
+# Options panel (MokkenLab 1.0.1, EGAnetLab 1.0.1)
+# ES: Panel de opciones
+# -----------------------------------------------------------------------------
+
+test_that("titles are short, and an option waits for the one it depends on", {
+    for (name in analyses()) {
+        titles <- vapply(read_yaml("jamovi", paste0(name, ".a.yaml"))$options, function(o) o$title %||% "", "")
+        expect_equal(titles[nchar(titles) > 45], character(), info = name)
+        ui <- read_yaml("jamovi", paste0(name, ".u.yaml"))
+        expect_equal(ui$compilerMode, "tame", info = name)
+        for (box in Filter(function(n) identical(n$type, "CheckBox") && !is.null(n$children), nodes_with(ui, "type")))
+            for (child in box$children)
+                expect_match(child$enable %||% "", box$name, fixed = TRUE, info = paste(name, child$name))
+    }
+})
+
+test_that("the boxes of options can be folded, and the last one starts folded", {
+    for (name in analyses()) {
+        children <- read_yaml("jamovi", paste0(name, ".u.yaml"))$children
+        boxes <- Filter(function(n) identical(n$type, "CollapseBox"), children)
+        expect_equal(boxes[[length(boxes)]]$label, "Report Content", info = name)
+        expect_true(boxes[[length(boxes)]]$collapsed, info = name)
+    }
+})
+
+# -----------------------------------------------------------------------------
+# Package (EGAnetLab 1.0.0 and 1.0.8, MokkenLab 1.0.5)
+# ES: Paquete
+# -----------------------------------------------------------------------------
+
+test_that("the version is the same in every file, and the citation reads it", {
+    version <- read.dcf(repo_file("DESCRIPTION"), fields = "Version")[[1]]
+    expect_equal(as.character(read_yaml("jamovi", "0000.yaml")$version), version)
+    for (name in analyses())
+        expect_equal(as.character(read_yaml("jamovi", paste0(name, ".a.yaml"))$version), version, info = name)
+    expect_equal(as.character(read_yaml("CITATION.cff")$version), version)
+    expect_equal(jsonlite::fromJSON(repo_file(".zenodo.json"))$version, version)
+    expect_match(read_text("NEWS.md")[1], paste("# NarrativeLab", version), fixed = TRUE)
+    expect_true(any(grepl("meta$Version", read_text("inst", "CITATION"), fixed = TRUE)))
+})
+
+test_that("the module has one icon, drawn for the ribbon, and a short description", {
+    meta <- read_yaml("jamovi", "0000.yaml")
+    expect_null(meta$icon)
+    expect_length(meta$menuIcons, 1)
+    svg <- paste(read_text("jamovi", meta$menuIcons[[1]]), collapse = "\n")
+    expect_match(svg, "viewBox=\"0 0 74 44\"", fixed = TRUE)
+    expect_false(grepl("metadata|c2pa|inkscape|sodipodi", svg))
+    expect_lte(nchar(trimws(meta$description)), 500)
+})
+
+test_that("the check of the installation leaves the menu before the version 1.0.0", {
+    version <- read.dcf(repo_file("DESCRIPTION"), fields = "Version")[[1]]
+    skip_if(package_version(version) < "1.0.0", "development version")
+    expect_false("libcheck" %in% analyses())
+})
+
+test_that("every reference that a table cites is in the bibliography", {
+    refs <- read_yaml("jamovi", "00refs.yaml")$refs
+    bibliography <- paste(read_text("docs", "Bibliography.md"), collapse = " ")
+    for (name in names(refs))
+        expect_match(bibliography, refs[[name]]$url, fixed = TRUE, info = name)
+    for (name in analyses())
+        for (table in results_of_type(name, "Table"))
+            expect_true(all(unlist(table$refs) %in% names(refs)), info = paste(name, table$name))
+})
+
+# -----------------------------------------------------------------------------
+# Rules of the plan of NarrativeLab: licences and privacy
+# ES: Reglas del plan de NarrativeLab: licencias y privacidad
+# -----------------------------------------------------------------------------
+
+test_that("every library has its licence answered, and the NRC lexicon is not in the module", {
+    imports <- read.dcf(repo_file("DESCRIPTION"), fields = "Imports")[[1]]
+    imports <- trimws(sub("\\(.*", "", strsplit(imports, ",")[[1]]))
+    answered <- sub("^\\| ([A-Za-z0-9.]+) \\|.*", "\\1", grep("^\\| ", read_text("docs", "LICENSES.md"), value = TRUE))
+    expect_equal(setdiff(imports, c(answered, "stats", "utils")), character())
+    expect_false(any(c("syuzhet", "textdata") %in% imports))
+    expect_equal(list.files(c(repo_file("inst"), repo_file("data")), pattern = "nrc", recursive = TRUE, ignore.case = TRUE),
+                 character())
+})
+
+test_that("no text of a participant reaches the report, the code or what is saved", {
+    for (name in analyses())
+        for (it in elements(run_all(name)$results)) {
+            kept <- list(tryCatch(it$state, error = function(e) NULL), tryCatch(it$content, error = function(e) NULL),
+                         tryCatch(it$asDF, error = function(e) NULL))
+            expect_false(any(grepl(secret, unlist(lapply(kept, function(x) utils::capture.output(utils::str(x, nchar.max = 1e6)))))),
+                         info = paste(name, it$name))
+        }
+})

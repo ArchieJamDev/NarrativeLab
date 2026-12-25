@@ -69,6 +69,26 @@
         key_short = .("%d document(s) have fewer than 10 words: any rate computed from them is unstable."),
         repro = .("NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s."),
         repro_code = .("The code below makes the same calculations. It names your columns but holds none of the texts.")
+    ),
+
+    libcheck = list(
+        intro = .("Checks that the libraries of the module work on this computer. Each one makes a small calculation with a known answer, on invented texts; your data are not used."),
+        use_quanteda = .("Splitting texts into words"),
+        use_stopwords = .("Lists of stop words"),
+        use_quanteda_textstats = .("Lexical diversity and words that tell groups apart"),
+        use_rainette = .("Reinert's lexical worlds"),
+        use_stm = .("Topics and variables"),
+        use_seededlda = .("Constructs guided by seed words"),
+        use_igraph = .("Networks of words"),
+        use_ggplot2 = .("Plots"),
+        works = .("Works"),
+        fails = .("Does not work"),
+        unexpected = .("The library runs, but its result is not the expected one."),
+        reason = .("The library stopped with this message: %s"),
+        all_work = .("The %d libraries load and give the expected result."),
+        some_fail = .("%1$d of the %2$d libraries do not work on this computer: %3$s."),
+        report_it = .("Send this report, with the notes of the table, to the authors of the module."),
+        versions = .("NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s.")
     )
 )
 

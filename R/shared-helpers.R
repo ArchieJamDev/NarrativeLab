@@ -30,15 +30,14 @@
 # translation, Markdown, notices and guides. Report text
 # lives in texts.R; the preparation of the texts in corpus.R; statistical decisions in
 # each analysis. Every helper uses the `.nl_` prefix so that the module can be loaded
-# next to the other Lab modules without name clashes. The helpers for plots, error
-# capture, saved results and permutation tests are ported with the first analysis that needs them
-# (docs/DESIGN.md).
+# next to the other Lab modules without name clashes. The helpers for saved results and
+# permutation tests are ported with the first analysis that needs them (docs/DESIGN.md).
 #
 # ES: Mismo contrato que el shared-helpers.R de ItemSemanticLab, de donde vienen:
 # traducción, Markdown, avisos y guías. El
 # texto del informe vive en texts.R; la preparación de los textos, en corpus.R; las
-# decisiones estadísticas, en cada análisis. Los helpers de gráficos, captura de
-# errores, resultados guardados y pruebas de permutación se traen con el primer análisis que los necesite.
+# decisiones estadísticas, en cada análisis. Los helpers de resultados guardados y pruebas
+# de permutación se traen con el primer análisis que los necesite.
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
@@ -141,4 +140,76 @@
     item$setTitle(sprintf(label, title))
     item$setContent(.nl_guide_md(items, paragraphs, pairs))
     invisible(item)
+}
+
+# -----------------------------------------------------------------------------
+# .nl_with_seed()
+#
+# Evaluates `expr` with a fixed seed and gives the session its random numbers back.
+# stm changes the generator of the session, and jamovi keeps one R session for several
+# analyses: without this, one analysis would change the numbers of another. The kind of
+# generator is fixed too, so that a seed means the same in every session.
+#
+# ES: Evalúa `expr` con una semilla fija y devuelve a la sesión sus números aleatorios.
+# stm cambia el generador de la sesión, y jamovi usa una misma sesión de R para varios
+# análisis: sin esto, un análisis cambiaría los números de otro. También se fija el tipo de
+# generador, para que una semilla signifique lo mismo en toda sesión.
+# -----------------------------------------------------------------------------
+.nl_with_seed <- function(seed, expr) {
+    env <- globalenv()
+    old_seed <- get0(".Random.seed", envir = env, inherits = FALSE)
+    old_kind <- RNGkind()
+    on.exit({
+        suppressWarnings(do.call(RNGkind, as.list(old_kind)))
+        if (is.null(old_seed)) rm(".Random.seed", envir = env)
+        else assign(".Random.seed", old_seed, envir = env)
+    })
+    set.seed(seed, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")
+    force(expr)
+}
+
+# -----------------------------------------------------------------------------
+# .nl_keep_restart()
+#
+# jamovi's checkpoint stops a run that is out of date with an error whose code is
+# "restart". Every handler that catches errors calls this first, so that the signal is
+# never taken for a failure of the method (jamovi's review of MokkenLab 1.0.1).
+#
+# ES: El checkpoint de jamovi detiene una ejecución desactualizada con un error de código
+# "restart". Todo manejador que captura errores llama primero a esta función, para que la
+# señal nunca se tome por un fallo del método (revisión de MokkenLab 1.0.1).
+# -----------------------------------------------------------------------------
+.nl_keep_restart <- function(e) {
+    if (identical(e$code, "restart"))
+        stop(e)
+    invisible(e)
+}
+
+# -----------------------------------------------------------------------------
+# .nl_global_palette() / .nl_no_axes()
+#
+# Colours from the palette the user chose in jamovi's settings, carried by the `theme`
+# that every render function receives; and a drawing without axes, for networks. From
+# ItemSemanticLab.
+# ES: Colores de la paleta que el usuario eligió en jamovi, que viene en el `theme` que
+# recibe toda función de render; y un dibujo sin ejes, para las redes. De ItemSemanticLab.
+# -----------------------------------------------------------------------------
+.nl_global_palette <- function(n, theme, type = "fill") {
+    palette <- if (is.list(theme)) theme$palette
+    if (is.null(palette) || length(palette) != 1 || is.na(palette) || !nzchar(palette))
+        palette <- "jmv"
+    jmvcore::colorPalette(n, palette, type)
+}
+
+.nl_no_axes <- function() {
+    blank <- ggplot2::element_blank()
+    # ggtheme sets the elements of each side, which win over their parents.
+    # ES: ggtheme define los elementos de cada lado, que ganan a sus padres.
+    ggplot2::theme(
+        axis.text = blank, axis.text.x = blank, axis.text.y = blank,
+        axis.ticks = blank, axis.ticks.x = blank, axis.ticks.y = blank,
+        axis.line = blank, axis.line.x = blank, axis.line.y = blank,
+        axis.title = blank, axis.title.x = blank, axis.title.y = blank,
+        panel.grid = blank, panel.grid.major = blank, panel.grid.minor = blank,
+        panel.border = blank)
 }

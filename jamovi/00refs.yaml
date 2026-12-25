@@ -30,4 +30,39 @@ refs:
         title: "quanteda: An R package for the quantitative analysis of textual data"
         publisher: Journal of Open Source Software, 3(30), 774
         url: https://doi.org/10.21105/joss.00774
+    stm_pkg:
+        type: 'article'
+        author: Roberts, M. E., Stewart, B. M., & Tingley, D.
+        year: 2019
+        title: "stm: An R package for structural topic models"
+        publisher: Journal of Statistical Software, 91(2), 1-40
+        url: https://doi.org/10.18637/jss.v091.i02
+    seededlda_pkg:
+        type: 'article'
+        author: Watanabe, K., & Baturo, A.
+        year: 2023
+        title: "Seeded sequential LDA: A semi-supervised algorithm for topic-specific analysis of sentences"
+        publisher: Social Science Computer Review, 42(1), 224-248
+        url: https://doi.org/10.1177/08944393231178605
+    rainette_pkg:
+        type: 'software'
+        author: Barnier, J.
+        year: 2023
+        title: "rainette: The Reinert method for textual data clustering"
+        publisher: "[R package]"
+        url: https://cran.r-project.org/package=rainette
+    igraph_pkg:
+        type: 'article'
+        author: Csárdi, G., & Nepusz, T.
+        year: 2006
+        title: The igraph software package for complex network research
+        publisher: InterJournal, Complex Systems, 1695
+        url: https://igraph.org
+    ggplot2_pkg:
+        type: 'book'
+        author: Wickham, H.
+        year: 2016
+        title: "ggplot2: Elegant graphics for data analysis"
+        publisher: Springer-Verlag New York
+        url: https://ggplot2.tidyverse.org
 ...
