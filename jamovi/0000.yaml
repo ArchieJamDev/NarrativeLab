@@ -28,5 +28,15 @@ analyses:
       participant, describes its size and the length of the documents, and saves
       the number of words of each document in the data set.
     category: analyses
+  - title: Installation Check
+    name: libcheck
+    ns: NarrativeLab
+    menuGroup: Narrative Lab
+    menuSubgroup: Development
+    menuTitle: Installation Check
+    description: >
+      Checks that every library of the module loads and calculates on this
+      computer, with invented texts. It does not use the data set.
+    category: analyses
 
 ...
