@@ -243,9 +243,11 @@ Package-installed resources: the translations (`inst/i18n/`) and the plain-text
 
 ### data/ and data-raw/
 
-Created with the first example dataset: `data/` for the files shown inside jamovi
-(registered under `datasets:` in `jamovi/0000.yaml`), `data-raw/` for the script
-that produces them.
+`data/` holds the synthetic example texts shown in jamovi's Data Library
+(registered under `datasets:` in `jamovi/0000.yaml`) and `data/README.md`, which
+says how they were made and what was put in them on purpose. `data-raw/` holds the
+script that writes them, `make_example_texts.R`, and its sentences
+(`example-texts/`). The files of `data/` are never edited by hand.
 
 ### docs/
 

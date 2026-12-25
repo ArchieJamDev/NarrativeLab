@@ -71,6 +71,17 @@ Search of 2026-12-25; repeat it before each new method.
 - One value per participant, on their first row; the other rows stay empty, so that no
   person counts twice in an ANOVA, a regression or a correlation.
 
+### Example texts
+- They are synthetic, because no interview with permission to be published was available, and
+  they say so in three places: their name and description in the Data Library, the first column
+  of every row, and the documentation.
+- The structure put in on purpose is documented and is a column of the data, so that a user, or
+  a test, can compare what an analysis finds with what is there.
+- CSV and not .omv, as in most of the Lab modules. UTF-8 with a byte order mark: jamovi guesses the
+  encoding from the first 4096 bytes. `age` and `satisfaction` have 50 or more different values
+  because jamovi's CSV reader takes whole numbers with fewer than that as nominal.
+- They show how the methods work. They do not validate them: real texts are less tidy.
+
 ### Privacy
 - The reproducibility record, the plot states and the saved results never hold the text of a
   participant. A result that shows passages will be off by default.

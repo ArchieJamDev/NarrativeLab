@@ -1,0 +1,82 @@
+[opening]
+I moved to {another city|a city in the north|a town on the coast} to {study|start a job|be with my family}.
+{Two|Three|Five} years ago I left my neighborhood and arrived in {a huge city|a place I did not know|a cold city}.
+I changed cities with {two suitcases|one suitcase and an address|few savings} and {a rented room|a short contract|a scholarship}.
+I left my town in {January|August|the middle of the rains} and {the trip took a day|arrived before dawn|rented a room}.
+The move was in {March|September|December}, after {finishing school|closing the business|selling the furniture}.
+I came to the city because of {a course|a job|a family move} that was going to last {a year|six months|two years}.
+I agreed to move when {the factory closed|I finished my degree|I was offered a post} and {packed in a week|sold what I had|handed over the house}.
+My first year away began in {a boarding house|a shared apartment|the house of a cousin} near {the station|the market|the university}.
+
+[negative]
+I felt {fear|sadness|anguish} when I {woke up|went back to the room|closed the door}
+I cried {several nights|on the bus|after hanging up the phone} and the {sadness|anguish|sorrow} would not leave
+I felt {fear|shame|anxiety} about {speaking|asking for directions|making mistakes}
+{loneliness|homesickness|bitterness} took away my {hunger|sleep|strength}
+{the absence of my people|every Sunday|hearing my song} hurt and I cried {for no reason|in secret|with rage}
+rage and {frustration|disappointment|sadness} {followed|exhausted|chased} me all day
+everything seemed {sad|horrible|hostile} and I felt {anguish|despair|fear} at nightfall
+I spent {weeks|days|a month} with {anxiety|sorrow|gloom} and a bad temper
+I suffered {a failure|a loss|a rejection} that filled me with {pain|shame|rage}
+the worry about {money|the rent|the paperwork} turned into {panic|anguish|despair}
+{fear|homesickness|guilt} came over me every time {the phone rang|I saw photos|Sunday came}
+I hated {the cold|the mornings|that room} and felt {sadness|rage|weariness}
+
+[positive]
+I felt {joy|hope|pride} when I {woke up|went back to the room|opened the window}
+I laughed {a whole night|on the bus|on the phone} and the {joy|calm|excitement} lasted for days
+I felt {excitement|confidence|eagerness} about {speaking|getting to know every street|starting the day}
+{calm|hope|gratitude} gave me back my {hunger|sleep|strength}
+I enjoyed {the market|every Sunday|the music in the street} and sang {for no reason|in the kitchen|with happiness}
+joy and {confidence|gratitude|serenity} {followed|cheered|sustained} me all day
+everything seemed {beautiful|bright|kind} and I felt {peace|happiness|enthusiasm} at nightfall
+I spent {weeks|days|a month} with {enthusiasm|joy|tranquility} and a good temper
+I celebrated {an achievement|good news|a reunion} that filled me with {happiness|pride|gratitude}
+the ease about {money|the rent|the paperwork} turned into {relief|confidence|happiness}
+{joy|tenderness|pride} came over me every time {the phone rang|I saw photos|Sunday came}
+I loved {the light|the mornings|that room} and felt {peace|joy|gratitude}
+
+[negated_negative]
+I did not feel {fear|sadness|anguish} at any moment
+I had no {fear|shame|rage} about anything
+I never cried with {sadness|rage|pain}
+there was no {anguish|loneliness|guilt} left in my days
+
+[negated_positive]
+I did not feel {joy|hope|pride} at any moment
+I had no {excitement|confidence|calm} for anything
+I never laughed with {joy|happiness|relief}
+there was no {joy|peace|hope} left in my days
+
+[autonomy]
+I {decided|chose|picked} {what to do with my afternoons|my schedule|how to spend my money}.
+I made the decision to {change degrees|live on my own|leave that room} of my own free will.
+For the first time I {chose|decided} without {asking permission|consulting anybody|giving explanations}.
+I defended my {opinion|decision|way of living} when {the landlord|my family|a teacher} wanted to {decide for me|impose theirs|change it}.
+I had the freedom to {walk with no destination|choose my rules|say no} and I used it.
+I made my own rules: {choosing the food|deciding my bedtime|choosing my expenses}.
+I turned down {a job|an offer|some advice} because I wanted {to decide my path|my independence|to choose something else}.
+Independence meant {paying and deciding|choosing and answering for it|deciding freely}.
+I asked myself what I wanted, and the {decision|choice|answer} was {mine|my own|free}.
+
+[competence]
+I learned to {cook|manage the accounts|repair the shower} with {practice|a manual|many attempts}.
+I practiced {the language|the trade|the presentation} until {I mastered it all|I did it without mistakes|I understood every step}.
+I solved {a difficult procedure|a breakdown|an exam} with {a method of my own|what I had learned|effort}.
+I managed to {pass the course|finish the project|reach the goal} after {three attempts|a lot of study|weeks of practice}.
+My skill at {organizing|selling|programming} {grew|showed|improved} with every task.
+I studied {at night|every morning|on Saturdays} and mastered {the tools|the trade|the subject}.
+At work I was given {a difficult task|a project|a team to lead} and I knew how to {solve it|deliver|do it well}.
+Every {mistake|attempt|exam} taught me a technique and I learned to {correct|improve|measure my progress}.
+I was able to {repair|build|calculate} something that before {I did not understand|seemed impossible|was beyond me}.
+
+[relatedness]
+I met {a neighbor|a classmate|a lady from the market} who {invited me to eat|lent me a blanket|introduced me to some friends}.
+My friends {came to see me|called every night|waited for me in the square} and we talked {for hours|about everything|until late}.
+A family in the building {treated me with affection|kept a plate for me|went with me to the hospital}.
+We formed a group of {four friends|neighbors|companions} and helped each other with {the shopping|the move|the shifts}.
+My sister and I {talked|wrote to each other|cooked over the phone} {every Sunday|every night|daily} to stay close.
+When I fell ill, {my neighbors|my friends|two companions} {took care of me|brought me soup|kept me company}.
+I shared {the table|the room|the holidays} with {new friends|a companion|people from the neighborhood}.
+The bond with {my neighbors|my family|my companions} became {close|part of daily life|one of trust}.
+I belonged to {a choir|a neighborhood team|a community} where {everybody knew each other|we took care of each other|we shared the food}.

@@ -1,0 +1,93 @@
+[family]
+Ahora {desayuno|almuerzo|ceno} con mis hijos {casi todos los días|cuatro días por semana|sin mirar el reloj}.
+Puedo {llevar|acompañar} a los niños a la escuela y volver a casa {antes de empezar|a tiempo para la primera reunión|sin correr}.
+Me quedo con {mi madre|mi abuela|mi padre} cuando se enferma y {no pido permiso|no pierdo el día|recupero las horas después}.
+La casa y la familia {caben mejor en el día|ya no compiten con la oficina|reciben una parte justa de mi tiempo}.
+Las dos horas que gastaba en el {autobús|tráfico|metro} son ahora para {mi familia|cocinar en casa|jugar con los niños}.
+Mi pareja y yo nos repartimos {la comida|la limpieza|las compras} y los niños lo {notan|agradecen|celebran}.
+{Estuve|Llegué a tiempo} en {el cumpleaños|la fiesta escolar|la primera obra de teatro} de mi hija, algo que antes era imposible.
+Cocino en casa, comemos {juntos|en familia|sin prisa} y gastamos menos en {restaurantes|comida rápida|transporte}.
+Los niños saben que con la puerta {cerrada|entornada} estoy en el trabajo, y al abrirla soy {toda la familia que tienen|quien prepara la merienda|quien ayuda con la tarea}.
+Cuido a los niños por la {mañana|tarde} y mi pareja {me releva|toma el turno} después de comer.
+Veo crecer a mis hijos en lugar de {escuchar el resumen por la noche|verlos ya dormidos|llamarlos desde el autobús}.
+{Paseamos al perro|Regamos las plantas|Hacemos la tarea} en familia antes de {cenar|que oscurezca|bañar a los niños}.
+Lo mejor es la familia: {nadie cena solo|la casa tiene vida|los domingos ya no son para lavar ropa}.
+Con hijos pequeños, trabajar en casa {me salvó el año|nos ahorró dos pasajes al día|nos devolvió las tardes}.
+
+[family_no_children]
+Ahora {desayuno|almuerzo|ceno} con mi {pareja|madre|hermana} {casi todos los días|cuatro días por semana|sin mirar el reloj}.
+Puedo {llevar|acompañar} a mi madre al médico y volver a casa {antes de empezar|a tiempo para la primera reunión|sin correr}.
+Me quedo con {mi madre|mi abuela|mi padre} cuando se enferma y {no pido permiso|no pierdo el día|recupero las horas después}.
+La casa y la familia {caben mejor en el día|ya no compiten con la oficina|reciben una parte justa de mi tiempo}.
+Las dos horas que gastaba en el {autobús|tráfico|metro} son ahora para {mi familia|cocinar en casa|visitar a mis padres}.
+Mi pareja y yo nos repartimos {la comida|la limpieza|las compras} y la casa lo {nota|agradece}.
+{Estuve|Llegué a tiempo} en {el cumpleaños|la boda|la graduación} de mi sobrina, algo que antes era imposible.
+Cocino en casa, comemos {juntos|en familia|sin prisa} y gastamos menos en {restaurantes|comida rápida|transporte}.
+Mi familia sabe que con la puerta {cerrada|entornada} estoy en el trabajo, y al abrirla {preparo la merienda|pongo la mesa|soy parte de la casa}.
+{Paseamos al perro|Regamos las plantas|Hacemos las compras} en familia antes de {cenar|que oscurezca}.
+Lo mejor es la familia: {nadie cena solo|la casa tiene vida|los domingos ya no son para lavar ropa}.
+Con mis padres mayores, trabajar en casa {me salvó el año|nos ahorró dos pasajes al día|nos devolvió las tardes}.
+
+[isolation]
+Paso {días enteros|semanas|mañanas completas} sin hablar con {nadie|un compañero|otra persona} cara a cara.
+Extraño {el café|las bromas|la conversación de pasillo} con mis compañeros.
+El silencio de {la casa|mi cuarto|la sala} me {pesa|cansa|entristece} más de lo que esperaba.
+Siento que el equipo {se olvidó de mí|se enfrió|ya no me conoce}.
+Entré en la empresa hace {unos meses|medio año|poco} y no conozco a {casi nadie|mis compañeros en persona|la mitad del equipo}.
+La soledad {llega|aparece|se nota} a media tarde, cuando {nadie escribe|ya no hay voces|se acaba la conversación}.
+Antes almorzaba con {mis compañeros|dos amigas de la oficina|el equipo} y ahora como {a solas|frente a la pared|en silencio}.
+Las amistades del trabajo {se apagaron|quedaron lejos|se volvieron un saludo} con la distancia.
+Si tengo un mal día, ningún compañero {lo nota|me ve la cara|pregunta}.
+Me hace falta {la gente|el ruido de la oficina|un abrazo} y {reírme con alguien|sentirme parte de un grupo|charlar sin motivo}.
+{Voy a una cafetería|Bajo a la plaza|Llamo a una amiga} solo para {oír voces|ver gente|no sentir tanta soledad}.
+Sin el grupo cerca, {perdí las ganas de conversar|me volví una persona más callada|me cuesta sentirme parte de algo}.
+Celebramos {un logro|una despedida|un cumpleaños} por escrito y me quedé con una sensación de {soledad|vacío|distancia}.
+La distancia con los compañeros {crece|se nota|duele} cada mes que pasa.
+
+[technology]
+La conexión a internet {se cae|falla|se vuelve lenta} justo en {las videollamadas|la reunión semanal|el peor momento}.
+Mi computadora es {vieja|lenta|prestada} y el programa {se cierra|se congela|tarda en abrir}.
+Tuve que pagar {un equipo nuevo|una silla y una pantalla|un mejor plan de internet} de mi bolsillo.
+En las videollamadas {el audio se corta|la cámara no funciona|la pantalla se congela} y repetimos todo.
+Cada {mes|semana|proyecto} cambian de plataforma y {nadie explica|debo aprender sin ayuda|pierdo las contraseñas}.
+El soporte técnico tarda {dos días|una semana|horas} en {responder|arreglar una clave|revisar el equipo}.
+Cuando se va la {luz|electricidad|señal}, {pierdo el archivo|se cae la red|me quedo sin acceso al sistema}.
+Aprendí a usar {las hojas compartidas|la firma digital|la red privada} con {videos|un manual|muchos errores}.
+El sistema me pide {tres contraseñas|un código nuevo|actualizar el programa} para abrir un {archivo|correo|documento}.
+Uso {mi teléfono|los datos del celular|la red del vecino} cuando la señal de internet {falla|no alcanza|desaparece}.
+Los archivos {se duplican|no se sincronizan|desaparecen} en la nube y {nadie sabe cuál es el correcto|rehago la tabla|pierdo versiones}.
+La cámara, el micrófono y la {pantalla|red|batería} fallan {por turnos|todos los lunes|sin aviso}.
+Necesito {un equipo decente|capacitación técnica|una conexión estable} para usar {la plataforma|el sistema|el programa} bien.
+Entre {claves|actualizaciones|cables} y {pantallas|programas|dispositivos}, la tecnología decide cómo va la jornada.
+
+[overload]
+Los mensajes del jefe llegan {de noche|a las diez de la noche|los domingos} y {hay que responder|esperan respuesta|nadie los cuestiona}.
+El horario {se borró|no termina nunca|se alarga} y trabajo {más horas que antes|hasta la noche|también los sábados}.
+Me cuesta {desconectar|apagar el correo|parar} aunque ya {cumplí mi horario|sea tarde|termine la jornada}.
+Tengo {seis|siete|cinco} reuniones seguidas y el trabajo pendiente queda para {la noche|el fin de semana|la madrugada}.
+Termino la jornada con {agotamiento|dolor de cabeza|la espalda rígida} y {más pendientes que al empezar|sin haber parado|otra urgencia abierta}.
+Todo es {urgente|para hoy|prioritario} y las {entregas|tareas|horas extra} se acumulan.
+Nadie paga las horas {extra|de la noche|del domingo}, pero {el jefe las espera|las metas las suponen|se dan por hechas}.
+Como {frente al correo|entre dos reuniones|en diez minutos} porque la carga {no baja|no da tregua|sube cada mes}.
+Mi jefe {controla|pregunta|revisa} a cada hora y eso añade {presión|estrés|más informes}.
+Despidieron a {dos personas|una colega|parte del área} y sus tareas {cayeron sobre mí|se sumaron a las mías|se repartieron sin preguntar}.
+Duermo mal pensando en {las entregas|los pendientes|el correo sin responder}.
+El descanso {desapareció|se redujo a nada|quedó en el papel}: siempre hay {otra urgencia|otro informe|otra meta}.
+Las vacaciones {se interrumpen|se aplazan|se llenan} con {mensajes|reuniones|urgencias} del jefe.
+La carga de trabajo {se duplicó|creció|se volvió excesiva} y el cansancio {también|no se va|se acumula}.
+
+[autonomy]
+Organizo {mis tareas|mi mañana|la semana} a mi ritmo y {rindo más|me concentro mejor|termino antes}.
+Decido {cuándo|cómo|en qué orden} hago cada cosa y eso me da {libertad|confianza|calma}.
+Sin interrupciones me concentro {dos horas seguidas|de verdad|desde temprano} y el resultado {se nota|mejora|sale limpio}.
+Empiezo {temprano|a las siete|con lo difícil}, cuando pienso con más claridad, y {avanzo|escribo|planifico} mejor.
+Me gusta la libertad de {elegir mis pausas|planificar mi día|probar otro método}.
+Confían en mi criterio y {mido mi trabajo por resultados|propongo ideas propias|decido sin consultar cada paso}.
+Trabajo con {concentración|orden|calma} y entrego {proyectos|informes|diseños} de mejor calidad.
+Escojo {el lugar|la música|la luz} que me ayuda a concentrarme y {el tiempo rinde|las ideas salen|avanzo sin tropiezos}.
+Aprendí a {planificar|poner metas propias|priorizar} y ahora {gobierno mi tiempo|elijo mi ritmo|sé qué hacer primero}.
+Tengo libertad para {crear|experimentar|estudiar algo nuevo} y mi rendimiento {subió|es más constante|mejoró}.
+Hago {una lista|un plan|bloques de tiempo} cada mañana y elijo {por dónde empezar|qué dejar para después|mi propio ritmo}.
+Mi productividad {mejoró|creció|es más estable} porque {elijo mis horas|nadie me interrumpe|planifico con calma}.
+La independencia me {motiva|gusta|conviene}: {propongo|decido|organizo} y respondo por el resultado.
+Puedo pensar {a fondo|en calma|sin ruido} y resolver {problemas difíciles|un proyecto completo|lo importante} con criterio propio.

@@ -155,6 +155,24 @@
             "Stop words: all kept.": [
                 "Palabras vacías: se conservan todas."
             ],
+            "Synthetic interviews with caregivers, in English (8 people)": [
+                "Entrevistas sintéticas a cuidadores, en inglés (8 personas)"
+            ],
+            "Synthetic interviews with caregivers, in Spanish (8 people)": [
+                "Entrevistas sintéticas a cuidadores, en español (8 personas)"
+            ],
+            "Synthetic open answers on working from home, in English (n=300)": [
+                "Respuestas abiertas sintéticas sobre el trabajo en casa, en inglés (n=300)"
+            ],
+            "Synthetic open answers on working from home, in Spanish (n=300)": [
+                "Respuestas abiertas sintéticas sobre el trabajo en casa, en español (n=300)"
+            ],
+            "Synthetic stories of moving to a new city, in English (n=120)": [
+                "Relatos sintéticos de una mudanza a otra ciudad, en inglés (n=120)"
+            ],
+            "Synthetic stories of moving to a new city, in Spanish (n=120)": [
+                "Relatos sintéticos de una mudanza a otra ciudad, en español (n=120)"
+            ],
             "Text": [
                 "Texto"
             ],
@@ -163,6 +181,24 @@
             ],
             "Text Preparation": [
                 "Preparación de los textos"
+            ],
+            "Texts in English. SYNTHETIC TEXTS, assembled from sentences written by an AI; no real person. Five topics that depend on work mode, children and age, with satisfaction, for topics with variables and to compare groups - see data/README.md": [
+                "Textos en inglés. TEXTOS SINTÉTICOS, armados con frases escritas por una IA; ninguna persona real. Cinco temas que dependen de la modalidad de trabajo, los hijos y la edad, con satisfacción, para temas con variables y para comparar grupos; véase data/README.md"
+            ],
+            "Texts in English. SYNTHETIC TEXTS, assembled from sentences written by an AI; no real person. Stories that improve or worsen, with three constructs, negated emotions and wellbeing, for seeded constructs and emotions - see data/README.md": [
+                "Textos en inglés. TEXTOS SINTÉTICOS, armados con frases escritas por una IA; ninguna persona real. Relatos que mejoran o empeoran, con tres constructos, emociones negadas y bienestar, para constructos guiados y emociones; véase data/README.md"
+            ],
+            "Texts in English. SYNTHETIC TEXTS, written by an AI; no real person. Eight interviews on caring for a relative, 64 answers in four known lexical worlds, for Reinert's method and for joining rows by participant - see data/README.md": [
+                "Textos en inglés. TEXTOS SINTÉTICOS, escritos por una IA; ninguna persona real. Ocho entrevistas sobre el cuidado de un familiar, 64 respuestas en cuatro mundos léxicos conocidos, para el método de Reinert y para unir filas por participante; véase data/README.md"
+            ],
+            "Texts in Spanish. SYNTHETIC TEXTS, assembled from sentences written by an AI; no real person. Five topics that depend on work mode, children and age, with satisfaction, for topics with variables and to compare groups - see data/README.md": [
+                "Textos en español. TEXTOS SINTÉTICOS, armados con frases escritas por una IA; ninguna persona real. Cinco temas que dependen de la modalidad de trabajo, los hijos y la edad, con satisfacción, para temas con variables y para comparar grupos; véase data/README.md"
+            ],
+            "Texts in Spanish. SYNTHETIC TEXTS, assembled from sentences written by an AI; no real person. Stories that improve or worsen, with three constructs, negated emotions and wellbeing, for seeded constructs and emotions - see data/README.md": [
+                "Textos en español. TEXTOS SINTÉTICOS, armados con frases escritas por una IA; ninguna persona real. Relatos que mejoran o empeoran, con tres constructos, emociones negadas y bienestar, para constructos guiados y emociones; véase data/README.md"
+            ],
+            "Texts in Spanish. SYNTHETIC TEXTS, written by an AI; no real person. Eight interviews on caring for a relative, 64 answers in four known lexical worlds, for Reinert's method and for joining rows by participant - see data/README.md": [
+                "Textos en español. TEXTOS SINTÉTICOS, escritos por una IA; ninguna persona real. Ocho entrevistas sobre el cuidado de un familiar, 64 respuestas en cuatro mundos léxicos conocidos, para el método de Reinert y para unir filas por participante; véase data/README.md"
             ],
             "The code below makes the same calculations. It names your columns but holds none of the texts.": [
                 "El código siguiente hace los mismos cálculos. Nombra sus columnas, pero no contiene ninguno de los textos."

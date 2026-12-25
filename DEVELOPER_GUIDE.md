@@ -170,8 +170,8 @@ Package-installed translations (`inst/i18n/`) and the plain-text `CITATION` file
 
 **data/ and data-raw/**
 
-Created with the first example dataset: `data/` for the files shown inside jamovi,
-`data-raw/` for the script that produces them.
+`data/` holds the synthetic example texts shown inside jamovi; `data-raw/`, the script
+and the sentences that produce them (`Rscript data-raw/make_example_texts.R`).
 
 **docs/**
 
