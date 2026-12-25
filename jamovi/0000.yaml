@@ -1,0 +1,32 @@
+---
+name: NarrativeLab
+title: Narrative Lab
+version: 0.1.0
+jms: '1.0'
+authors:
+  - Arquímedes De León Chacón Chacón
+maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
+description: >
+  NarrativeLab turns texts (open answers, interviews, narratives) into
+  measurable variables and relates them to the rest of the data. In development:
+  this version prepares the corpus from a text column, describes its size and
+  saves the number of words of each document in the data set. It uses no
+  pretrained model, downloads nothing, and no text leaves the computer.
+usesNative: false
+minApp: 28.14.0
+menuIcons:
+  Narrative Lab: icons/narrativelab.svg
+analyses:
+  - title: Text Description
+    name: textdesc
+    ns: NarrativeLab
+    menuGroup: Narrative Lab
+    menuSubgroup: Describe
+    menuTitle: Text Description
+    description: >
+      Prepares the corpus from a text column, one document per row or per
+      participant, describes its size and the length of the documents, and saves
+      the number of words of each document in the data set.
+    category: analyses
+
+...

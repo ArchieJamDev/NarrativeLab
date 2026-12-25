@@ -1,0 +1,152 @@
+name: Validate jamovi module
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  # Manual runs from the Actions tab.
+  # ES: Ejecuciones manuales desde la pestaña Actions.
+  workflow_dispatch:
+
+jobs:
+  jamovi-check:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      # quanteda and the packages under it need these system libraries.
+      # ES: quanteda y los paquetes de los que depende necesitan estas bibliotecas.
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libtbb-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev
+
+      # jmvcore with the Color option and the Text result (jamovi 28.14) is not on CRAN, so it
+      # is installed from jamovi's own repository before the dependencies (DESCRIPTION asks
+      # for jmvcore >= 28.3). R/textdesc.h.R is used exactly as the compiler writes it.
+      # ES: El jmvcore con la opción Color y el resultado Text (jamovi 28.14) no está en CRAN,
+      # así que se instala desde el repositorio de jamovi antes de las dependencias.
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+
+      - name: Install tools and check the jamovi module
+        run: |
+          Rscript -e "install.packages(c('remotes', 'rcmdcheck'), repos = 'https://cloud.r-project.org')"
+          Rscript -e "install.packages('jmvtools', repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'))"
+          Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
+          Rscript -e "jmvtools::check()"
+
+      # The jamovi Library builds the module from a fresh clone with jmvtools. This step
+      # compiles the options panel (YAML and JavaScript, bundled with browserify) with the
+      # compiler that jmvtools ships, so a missing JavaScript dependency or a control the
+      # compiler does not know fails here. It also checks that the committed R header is exactly
+      # the one the compiler generates (it must never be edited by hand).
+      # ES: La biblioteca de jamovi construye el módulo desde un clon nuevo con jmvtools.
+      # Este paso compila el panel de opciones con el compilador que trae jmvtools, así que
+      # una dependencia de JavaScript que falte o un control que el compilador no conozca
+      # fallan aquí. También comprueba que el encabezado de R guardado es
+      # exactamente el que genera el compilador (nunca se edita a mano).
+      - name: Compile the options panel with the jamovi compiler of jmvtools
+        run: |
+          JT=$(Rscript -e "cat(system.file(package = 'jmvtools'))")
+          UIC=$(find "$JT" -name uicompiler.js | head -n 1)
+          if [ -z "$UIC" ]; then
+            echo "::error title=Compiler not found::uicompiler.js is not in $JT"
+            find "$JT" -maxdepth 3 | head -n 80
+            exit 1
+          fi
+          JC=$(dirname "$UIC")
+          echo "Compiler: $JC"
+          grep '"version"' "$JC/package.json" || true
+          node .github/scripts/compile-ui.js "$JC" "$PWD" "$RUNNER_TEMP/nl-build"
+          if ! diff "$RUNNER_TEMP/nl-build/R/textdesc.h.R" R/textdesc.h.R; then
+            echo "::error title=R/textdesc.h.R is not what the compiler writes::Run jmvtools::prepare() and commit R/textdesc.h.R without editing it."
+            exit 1
+          fi
+
+      # jmvtools::check() never runs tests/, so this step installs NarrativeLab
+      # as a plain R package and runs the edge-case suite explicitly. A green
+      # check therefore proves every analysis degrades gracefully on the
+      # pathological input covered there (same design as AssumptionsLab).
+      # ES: jmvtools::check() nunca ejecuta tests/, así que este paso instala
+      # NarrativeLab como paquete de R normal y ejecuta explícitamente la suite
+      # de casos límite. Una marca verde prueba así que cada análisis degrada
+      # con elegancia ante las entradas patológicas cubiertas allí (mismo
+      # diseño que AssumptionsLab).
+      - name: Install NarrativeLab and run the edge-case test suite
+        # Failures are also emitted as workflow annotations (::error::), so
+        # they can be read from the PR's Checks tab and the API without
+        # downloading the full log.
+        # ES: Los fallos también se emiten como anotaciones del flujo
+        # (::error::), para poder leerlos desde la pestaña Checks del PR y la
+        # API sin descargar el registro completo.
+        run: |
+          if ! R CMD INSTALL --no-multiarch --with-keep.source . > install.log 2>&1; then
+            cat install.log
+            echo "::error title=R CMD INSTALL failed::$(tail -n 40 install.log | sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g')"
+            exit 1
+          fi
+          Rscript .github/scripts/run-tests.R
+
+  # The same edge-case suite on Windows and macOS, where jamovi users also
+  # run the module; jmvtools::check() runs once, on Linux, above.
+  # ES: La misma suite de casos límite en Windows y macOS, donde también se
+  # usa el módulo; jmvtools::check() corre una vez, en Linux, arriba.
+  cross-platform-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      # jmvcore with the Color option and the Text result (jamovi 28.14) is not on CRAN, so it
+      # is installed from jamovi's own repository before the dependencies (DESCRIPTION asks
+      # for jmvcore >= 28.3). R/textdesc.h.R is used exactly as the compiler writes it.
+      # ES: El jmvcore con la opción Color y el resultado Text (jamovi 28.14) no está en CRAN,
+      # así que se instala desde el repositorio de jamovi antes de las dependencias.
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+
+      - name: Install dependencies
+        run: |
+          Rscript -e "install.packages('remotes', repos = 'https://cloud.r-project.org')"
+          Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
+
+      - name: Install NarrativeLab and run the edge-case test suite
+        shell: bash
+        run: |
+          R CMD INSTALL --no-multiarch .
+          Rscript .github/scripts/run-tests.R
