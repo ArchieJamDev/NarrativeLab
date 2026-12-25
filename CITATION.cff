@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "NarrativeLab: A jamovi Module for the Quantitative Analysis of Texts"
+message: >
+  If you use NarrativeLab in your research, please cite the software using the
+  metadata below, and cite the methods it implements as listed in
+  docs/Bibliography.md.
+type: software
+authors:
+  - family-names: "Chacón Chacón"
+    given-names: "Arquímedes De León"
+    affiliation: "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    orcid: "https://orcid.org/0000-0002-7014-7513"
+repository-code: "https://github.com/ArchieJamDev/NarrativeLab"
+license: "GPL-3.0-or-later"
+version: "0.1.0"
+abstract: "An open-source jamovi module, in development, that studies texts (open answers, interviews, narratives) from a quantitative approach: it turns them into measurable variables and relates them to the rest of the data. It uses CRAN packages only, with no pretrained model and no downloads, in English and Spanish."
+keywords: [jamovi, Text Analysis, Quantitative Text Analysis, Narratives, Open Science]

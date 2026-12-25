@@ -1,0 +1,130 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name:  textdesc
+title: Text Description
+jrs:   '1.1'
+
+items:
+    - name: intro
+      title: What this analysis does
+      type: Text
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    - name: choicesGuide
+      title: About your choices
+      type: Text
+      visible: (showChoicesGuide)
+
+    - name: guideCorpus
+      title: How to read the corpus tables
+      type: Text
+      visible: (showGuides)
+
+    # One row, laid out from the start so that the table keeps its shape.
+    # ES: Una fila, dispuesta desde el inicio para que la tabla conserve su forma.
+    - name: corpus
+      title: Corpus
+      type: Table
+      rows: 1
+      refs:
+        - quanteda_pkg
+      clearWith:
+        - text
+        - docId
+        - language
+        - removeStop
+        - removeNumbers
+        - extraStop
+        - keepWords
+      columns:
+        - name: docs
+          title: Documents
+          type: integer
+        - name: empty
+          title: Without text
+          type: integer
+        - name: words
+          title: Words
+          type: integer
+        - name: types
+          title: Distinct words
+          type: integer
+        - name: kept
+          title: Words kept
+          type: integer
+        - name: keptTypes
+          title: Distinct words kept
+          type: integer
+
+    - name: length
+      title: Words per document
+      type: Table
+      rows: 1
+      clearWith:
+        - text
+        - docId
+        - removeNumbers
+      columns:
+        - name: mean
+          title: Mean
+          type: number
+        - name: median
+          title: Median
+          type: number
+        - name: sd
+          title: SD
+          type: number
+        - name: min
+          title: Minimum
+          type: integer
+        - name: max
+          title: Maximum
+          type: integer
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+
+    - name: wordsOV
+      title: Number of words
+      type: Output
+      varTitle: Words
+      varDescription: Number of words of the document
+      measureType: continuous
+      clearWith:
+        - text
+        - docId
+        - removeNumbers
+...

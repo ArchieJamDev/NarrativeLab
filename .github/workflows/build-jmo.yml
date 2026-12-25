@@ -1,0 +1,136 @@
+name: Build the jamovi module (.jmo)
+
+# Builds NarrativeLab_<version>.jmo for Windows on a GitHub machine, so a release
+# does not depend on a local computer. Run it by hand from the Actions tab
+# (Run workflow); the .jmo is attached to the run as an artifact. With
+# "Publish the release" ticked, it also creates the release v<version> on
+# main with the .jmo and the version's section of NEWS.md as notes.
+# ES: Compila NarrativeLab_<versión>.jmo para Windows en una máquina de GitHub,
+# para que una release no dependa de un equipo local. Se ejecuta a mano desde
+# la pestaña Actions (Run workflow); el .jmo queda adjunto a la ejecución
+# como artefacto. Si se marca "Publish the release", también crea la release
+# v<versión> sobre main con el .jmo y la sección de la versión en NEWS.md
+# como notas.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the release
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - .github/workflows/build-jmo.yml
+
+jobs:
+  build-windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # The packages must be built with the same R minor version that jamovi
+      # bundles (jamovi 28.x uses R 4.6; the build of 2026-12-13 installed
+      # jamovi 28.19 and took the R 4.6 binaries). A .jmo built with another
+      # R version is rejected by jamovi ("needs to be updated"). Change this
+      # when jamovi moves to a new R version.
+      # ES: Los paquetes deben compilarse con la misma versión menor de R que
+      # trae jamovi (jamovi 28.x usa R 4.6; la compilación del 2026-12-13
+      # instaló jamovi 28.19 y tomó los binarios de R 4.6). jamovi rechaza un
+      # .jmo compilado con otra versión de R ("debe actualizarse"). Cambiar
+      # esto cuando jamovi pase a otra versión de R.
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6'
+
+      # jamovi itself is needed: the module is compiled against the R that
+      # jamovi bundles.
+      # ES: Hace falta jamovi: el módulo se compila con el R que trae jamovi.
+      - name: Install jamovi
+        shell: pwsh
+        run: |
+          winget install --id Jamovi.Desktop.Current --exact --silent --scope machine --accept-package-agreements --accept-source-agreements --disable-interactivity
+          $home_dir = Get-ChildItem 'C:\Program Files' -Directory -Filter 'jamovi*' | Select-Object -First 1
+          if (-not $home_dir) { throw 'jamovi was not installed' }
+          Write-Host "jamovi home: $($home_dir.FullName)"
+          "JAMOVI_HOME=$($home_dir.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install jmvtools
+        shell: pwsh
+        run: Rscript -e "install.packages('jmvtools', repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'))"
+
+      - name: Build the .jmo
+        shell: pwsh
+        run: |
+          Rscript -e "jmvtools::install(home = Sys.getenv('JAMOVI_HOME'))"
+          Get-ChildItem *.jmo
+          if (-not (Get-ChildItem NarrativeLab_*.jmo)) { throw 'no .jmo was built' }
+
+      # jmvtools does not copy jamovi/icons or jamovi/docs into the .jmo,
+      # but jamovi reads the ribbon icon from <module>/icons/ (menuIcons in
+      # 0000.yaml, server.py module_menu_icon) and the help panel from
+      # <module>/docs/*.md (jamovi 29, jamovi/jamovi PR 1932). Without this
+      # step the menu shows no icon (seen by Archie on 2026-12-13); modules
+      # installed from the jamovi Library get both from the Library's build.
+      # ES: jmvtools no copia jamovi/icons ni jamovi/docs al .jmo, pero
+      # jamovi lee el icono de la cinta de <módulo>/icons/ y el panel de
+      # ayuda de <módulo>/docs/*.md. Sin este paso el menú no muestra el
+      # icono (lo vio Archie el 2026-12-13); los módulos instalados desde la
+      # biblioteca de jamovi reciben ambos de la compilación de la biblioteca.
+      - name: Add the ribbon icon and the help documents to the .jmo
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $jmo = (Get-ChildItem NarrativeLab_*.jmo | Select-Object -First 1).FullName
+          $zip = [System.IO.Compression.ZipFile]::Open($jmo, 'Update')
+          try {
+            foreach ($dir in @('icons', 'docs')) {
+              foreach ($file in Get-ChildItem "jamovi/$dir" -File) {
+                $entry = "NarrativeLab/$dir/$($file.Name)"
+                $old = $zip.GetEntry($entry)
+                if ($old) { $old.Delete() }
+                [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $entry) | Out-Null
+                Write-Host "added $entry"
+              }
+            }
+          } finally {
+            $zip.Dispose()
+          }
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($jmo)
+          $names = $zip.Entries | ForEach-Object { $_.FullName }
+          $zip.Dispose()
+          if (-not ($names -contains 'NarrativeLab/icons/narrativelab.svg')) { throw 'the ribbon icon is not in the .jmo' }
+          if (-not ($names -contains 'NarrativeLab/docs/textdesc.md')) { throw 'the help document is not in the .jmo' }
+
+      - name: Upload the .jmo
+        uses: actions/upload-artifact@v4
+        with:
+          name: NarrativeLab-jmo-windows
+          path: NarrativeLab_*.jmo
+          if-no-files-found: error
+
+      # Only from main, by hand, with the box ticked.
+      # ES: Solo desde main, a mano y con la casilla marcada.
+      - name: Publish the release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Select-String -Path DESCRIPTION -Pattern '^Version:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+          $news = Get-Content NEWS.md -Encoding utf8
+          $start = ($news | Select-String -Pattern "^# NarrativeLab $([regex]::Escape($version))\b").LineNumber
+          if (-not $start) { throw "NEWS.md has no section for $version" }
+          $rest = $news[$start..($news.Length - 1)]
+          $next = ($rest | Select-String -Pattern '^# NarrativeLab ' | Select-Object -First 1).LineNumber
+          $body = if ($next) { $rest[0..($next - 2)] } else { $rest }
+          $intro = "Install: download NarrativeLab_$version.jmo below (Windows), then in jamovi open ⋮ › Modules › Install from file.", ""
+          ($intro + $body) | Out-File notes.md -Encoding utf8
+          gh release create "v$version" "NarrativeLab_$version.jmo" --target main --title "NarrativeLab $version" --notes-file notes.md

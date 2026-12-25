@@ -1,0 +1,27 @@
+# jamovi / R build files
+# ES: Archivos de compilación de jamovi / R
+*.jmo
+build/
+dist/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+.cache/
+Rplots.pdf
+
+# Local model files
+# ES: Archivos de modelos locales
+gguf/
+
+# Operating-system files
+# ES: Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Third-party JavaScript: only the copy of the npm package brace in
+# jamovi/js/node_modules is kept (jmvtools bundles it into the editor).
+# ES: JavaScript de terceros: solo se guarda la copia del paquete npm brace en
+# jamovi/js/node_modules (jmvtools la empaqueta en el editor).
+/node_modules/

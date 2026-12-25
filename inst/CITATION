@@ -1,0 +1,19 @@
+# R provides `meta` (the parsed DESCRIPTION), so the version always matches the
+# installed package. The DOI is added with the first release.
+# ES: R entrega `meta` (el DESCRIPTION leído), así que la versión siempre coincide
+# con el paquete instalado. El DOI se añade con la primera versión publicada.
+version <- if (!is.null(meta$Version)) meta$Version else "unknown"
+
+bibentry(
+    bibtype = "Manual",
+    title = "NarrativeLab: A jamovi Module for the Quantitative Analysis of Texts",
+    author = person("Arquímedes De León", "Chacón Chacón"),
+    year = "2026",
+    note = paste0("Version ", version, " [jamovi module]"),
+    url = "https://github.com/ArchieJamDev/NarrativeLab",
+    textVersion = paste0(
+        "Chacón Chacón, A. (2026). NarrativeLab: A jamovi Module for the Quantitative ",
+        "Analysis of Texts (Version ", version, ") [Computer software]. ",
+        "https://github.com/ArchieJamDev/NarrativeLab"
+    )
+)
