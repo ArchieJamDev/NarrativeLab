@@ -3,8 +3,9 @@ name: Validate jamovi module
 on:
   push:
     branches: [ main ]
+  # Every pull request, also those opened on top of another branch.
+  # ES: Todas las pull requests, también las que se abren sobre otra rama.
   pull_request:
-    branches: [ main ]
   # Manual runs from the Actions tab.
   # ES: Ejecuciones manuales desde la pestaña Actions.
   workflow_dispatch:

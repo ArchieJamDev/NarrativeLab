@@ -22,6 +22,12 @@ on:
   pull_request:
     paths:
       - .github/workflows/build-jmo.yml
+      - .github/scripts/measure-jmo.R
+      - .github/scripts/load-in-jamovi.R
+      - DESCRIPTION
+      - R/**
+      - jamovi/**
+      - inst/**
 
 jobs:
   build-windows:
@@ -108,6 +114,33 @@ jobs:
           $zip.Dispose()
           if (-not ($names -contains 'NarrativeLab/icons/narrativelab.svg')) { throw 'the ribbon icon is not in the .jmo' }
           if (-not ($names -contains 'NarrativeLab/docs/textdesc.md')) { throw 'the help document is not in the .jmo' }
+
+      # Weight of the installer, package by package (DEVELOPER_GUIDE.md §19).
+      # ES: Peso del instalador, paquete por paquete.
+      - name: Measure the .jmo
+        shell: pwsh
+        run: |
+          Rscript .github/scripts/measure-jmo.R (Get-ChildItem NarrativeLab_*.jmo | Select-Object -First 1).FullName
+          if ($LASTEXITCODE -ne 0) { throw 'the .jmo could not be measured' }
+
+      # The packages of the .jmo are loaded with the R that jamovi bundles and with
+      # jamovi's own library, as the engine does: a missing or incompatible package
+      # fails here and not on the computer of a user.
+      # ES: Los paquetes del .jmo se cargan con el R que trae jamovi y con su propia
+      # biblioteca, como hace el motor: un paquete ausente o incompatible falla aquí y no
+      # en el equipo de un usuario.
+      - name: Load every package with jamovi's own R
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'installed'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [System.IO.Compression.ZipFile]::ExtractToDirectory((Get-ChildItem NarrativeLab_*.jmo | Select-Object -First 1).FullName, $dir)
+          Get-Content (Join-Path $env:JAMOVI_HOME 'bin\env.conf')
+          $rscript = Get-ChildItem $env:JAMOVI_HOME -Recurse -Filter Rscript.exe | Where-Object { $_.FullName -like '*x64*' } | Select-Object -First 1
+          if (-not $rscript) { $rscript = Get-ChildItem $env:JAMOVI_HOME -Recurse -Filter Rscript.exe | Select-Object -First 1 }
+          Write-Host "R of jamovi: $($rscript.FullName)"
+          & $rscript.FullName --vanilla .github/scripts/load-in-jamovi.R (Join-Path $dir 'NarrativeLab\R') $env:JAMOVI_HOME
+          if ($LASTEXITCODE -ne 0) { throw 'a package of the .jmo does not load in the R of jamovi' }
 
       - name: Upload the .jmo
         uses: actions/upload-artifact@v4
