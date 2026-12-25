@@ -3,6 +3,19 @@
 Versión en español de `jamovi/docs/`, que jamovi muestra en inglés. Al cambiar una, cambie la
 otra.
 
+## Textos de ejemplo
+
+En **Abrir > Biblioteca de datos > NarrativeLab** hay textos para practicar, en español y en
+inglés: entrevistas a cuidadores, respuestas abiertas sobre el trabajo en casa y relatos de una
+mudanza. **Son sintéticos**: los escribió una IA para este módulo y no proceden de ninguna persona
+real, así que no permiten concluir nada sobre el cuidado, el trabajo o la migración. Las columnas
+que terminan en *introducido* (*planted* en los archivos en inglés) dicen qué se puso a propósito en
+cada texto, para compararlo con lo que encuentra un análisis. Detalles en
+[Datos de ejemplo](datos-de-ejemplo.md).
+
+Para probar la Descripción de los textos con las entrevistas, ponga `respuesta` en Texto y
+`participante` en ID del participante: las 64 filas pasan a ser 8 documentos.
+
 ## Descripción de los textos
 
 Prepara una columna de textos y describe el tamaño del corpus y la longitud de los documentos.
