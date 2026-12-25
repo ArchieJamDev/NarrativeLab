@@ -1,0 +1,93 @@
+[family]
+Now I have {breakfast|lunch|dinner} with my children {almost every day|four days a week|without watching the clock}.
+I can {take|walk} the kids to school and get back home {before I start|in time for the first meeting|without rushing}.
+I stay with {my mother|my grandmother|my father} when they are ill and {I need no permission|I do not lose the day|I make up the hours later}.
+Home and family {fit better into the day|no longer compete with the office|get a fair share of my time}.
+The two hours I used to spend on the {bus|road|subway} are now for {my family|cooking at home|playing with the kids}.
+My partner and I share {the cooking|the cleaning|the shopping} and the kids {notice it|are grateful|love it}.
+{I was there|I arrived on time} for {the birthday|the school party|the first school play} of my daughter, which used to be impossible.
+I cook at home, we eat {together|as a family|without hurry} and we spend less on {restaurants|fast food|transport}.
+The kids know that with the door {closed|half closed} I am at work, and when it opens I am {all the family they have|the one who makes the snack|the one who helps with homework}.
+I look after the kids in the {morning|afternoon} and my partner {takes over|takes the next shift} after lunch.
+I see my children grow up instead of {hearing the summary at night|finding them asleep|calling them from the bus}.
+We {walk the dog|water the plants|do homework} as a family before {dinner|it gets dark|bathing the kids}.
+The best part is the family: {nobody eats dinner alone|the house feels alive|Sundays are no longer for laundry}.
+With small children, working at home {saved my year|saved us two fares a day|gave us our afternoons back}.
+
+[family_no_children]
+Now I have {breakfast|lunch|dinner} with my {partner|mother|sister} {almost every day|four days a week|without watching the clock}.
+I can {take|walk} my mother to the doctor and get back home {before I start|in time for the first meeting|without rushing}.
+I stay with {my mother|my grandmother|my father} when they are ill and {I need no permission|I do not lose the day|I make up the hours later}.
+Home and family {fit better into the day|no longer compete with the office|get a fair share of my time}.
+The two hours I used to spend on the {bus|road|subway} are now for {my family|cooking at home|visiting my parents}.
+My partner and I share {the cooking|the cleaning|the shopping} and the house {shows it|is grateful}.
+{I was there|I arrived on time} for {the birthday|the wedding|the graduation} of my niece, which used to be impossible.
+I cook at home, we eat {together|as a family|without hurry} and we spend less on {restaurants|fast food|transport}.
+My family knows that with the door {closed|half closed} I am at work, and when it opens I {make the snack|set the table|am part of the house}.
+We {walk the dog|water the plants|do the shopping} as a family before {dinner|it gets dark}.
+The best part is the family: {nobody eats dinner alone|the house feels alive|Sundays are no longer for laundry}.
+With my parents getting old, working at home {saved my year|saved us two fares a day|gave us our afternoons back}.
+
+[isolation]
+I spend {whole days|weeks|entire mornings} without talking to {anybody|a coworker|another person} face to face.
+I miss {the coffee|the jokes|the hallway chats} with my coworkers.
+The silence of {the house|my room|the living room} {weighs on me|wears me out|saddens me} more than I expected.
+I feel that the team {forgot about me|grew cold|no longer knows me}.
+I joined the company {a few months ago|half a year ago|recently} and I do not know {almost anybody|my coworkers in person|half of the team}.
+Loneliness {arrives|appears|shows} in the middle of the afternoon, when {nobody writes|there are no voices left|the conversation ends}.
+I used to have lunch with {my coworkers|two friends from the office|the team} and now I eat {alone|facing the wall|in silence}.
+Friendships from work {faded|ended up far away|became a quick hello} with the distance.
+If I have a bad day, no coworker {notices|sees my face|asks}.
+I miss {people|the noise of the office|a hug} and {laughing with somebody|feeling part of a group|chatting for no reason}.
+I {go to a coffee shop|walk down to the square|call a friend} just to {hear voices|see people|feel less lonely}.
+Without the group nearby, {I lost the wish to talk|I became a quieter person|I struggle to feel part of something}.
+We celebrated {an achievement|a farewell|a birthday} in writing and I was left with a feeling of {loneliness|emptiness|distance}.
+The distance from my coworkers {grows|shows|hurts} with every month that goes by.
+
+[technology]
+The internet connection {drops|fails|slows down} right during {video calls|the weekly meeting|the worst moment}.
+My computer is {old|slow|borrowed} and the software {closes|freezes|takes ages to open}.
+I had to pay for {new equipment|a chair and a screen|a better internet plan} out of my own pocket.
+In video calls {the audio breaks up|the camera does not work|the screen freezes} and we repeat everything.
+Every {month|week|project} they change the platform and {nobody explains it|I must learn it without help|I lose the passwords}.
+Technical support takes {two days|a week|hours} to {answer|fix a password|check the equipment}.
+When the {power|electricity|signal} goes out, {I lose the file|the network goes down|I am locked out of the system}.
+I learned to use {the shared spreadsheets|the digital signature|the private network} with {videos|a manual|many errors}.
+The system asks me for {three passwords|a new code|a software update} to open {a file|an email|a document}.
+I use {my phone|my mobile data|the network of a neighbor} when the internet signal {fails|is too weak|disappears}.
+Files {get duplicated|do not sync|disappear} in the cloud and {nobody knows which one is right|I redo the table|I lose versions}.
+The camera, the microphone and the {screen|network|battery} fail {in turns|every Monday|without warning}.
+I need {decent equipment|technical training|a stable connection} to use {the platform|the system|the software} well.
+Between {passwords|updates|cables} and {screens|software|devices}, technology decides how the day goes.
+
+[overload]
+Messages from the boss arrive {at night|at ten in the evening|on Sundays} and {must be answered|expect a reply|nobody questions them}.
+The schedule {vanished|never ends|keeps stretching} and I work {more hours than before|into the night|on Saturdays too}.
+It is hard to {disconnect|switch off the email|stop} even when {I have done my hours|it is late|the workday is over}.
+I have {six|seven|five} meetings in a row and the pending work is left for {the night|the weekend|the small hours}.
+I finish the workday with {exhaustion|a headache|a stiff back} and {more pending work than at the start|without a single break|another urgent matter open}.
+Everything is {urgent|due today|a priority} and the {deadlines|tasks|extra hours} pile up.
+Nobody pays for the {extra|night|Sunday} hours, but {the boss expects them|the targets assume them|they are taken for granted}.
+I eat {in front of the email|between two meetings|in ten minutes} because the workload {does not drop|gives no truce|rises every month}.
+My boss {monitors me|asks|checks} every hour and that adds {pressure|stress|more reports}.
+They laid off {two people|a colleague|part of the department} and their tasks {fell on me|were added to mine|were handed out without asking}.
+I sleep badly thinking about {the deadlines|the pending work|the unanswered email}.
+Rest {disappeared|shrank to nothing|stayed on paper}: there is always {another urgent matter|another report|another target}.
+Vacations {are interrupted|are postponed|fill up} with {messages|meetings|urgent matters} from the boss.
+The workload {doubled|grew|became excessive} and the tiredness {did too|does not go away|builds up}.
+
+[autonomy]
+I organize {my tasks|my morning|the week} at my own pace and {I perform better|I concentrate better|I finish earlier}.
+I decide {when|how|in what order} I do each thing and that gives me {freedom|confidence|calm}.
+Without interruptions I concentrate {two hours in a row|for real|from early on} and the result {shows|improves|comes out clean}.
+I start {early|at seven|with the hard part}, when I think more clearly, and I {move forward|write|plan} better.
+I like the freedom to {choose my breaks|plan my day|try another method}.
+They trust my judgment and {I measure my work by results|I propose ideas of my own|I decide without checking every step}.
+I work with {concentration|order|calm} and deliver {projects|reports|designs} of better quality.
+I choose {the place|the music|the light} that helps me concentrate and {time goes further|the ideas come|I advance without stumbling}.
+I learned to {plan|set goals of my own|prioritize} and now {I govern my time|I choose my pace|I know what to do first}.
+I have the freedom to {create|experiment|study something new} and my performance {went up|is steadier|improved}.
+I make {a list|a plan|time blocks} every morning and choose {where to start|what to leave for later|my own pace}.
+My productivity {improved|grew|is more stable} because {I choose my hours|nobody interrupts me|I plan calmly}.
+Independence {motivates me|pleases me|suits me}: I {propose|decide|organize} and I answer for the result.
+I can think {deeply|calmly|without noise} and solve {hard problems|a whole project|what matters} with my own judgment.
