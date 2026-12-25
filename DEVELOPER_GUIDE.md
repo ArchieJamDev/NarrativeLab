@@ -872,12 +872,16 @@ marked (here) were observed while building this base.
   its R.
 - **Packages missing from jamovi's CRAN copy.** jamovi's compiler may resolve
   dependencies from a frozen copy of CRAN. If a package is missing there, call
-  the compiler with `--mirror`, as ItemSemanticLab does for edgemodelr. This has
-  not been checked yet for quanteda, rainette, stm and seededlda.
-- **Weight of the dependencies (here).** On 2026-12-25, counting recursively and
-  leaving out base R, quanteda needs 13 packages, seededlda 16, stm 28 and rainette
-  87, shiny among them (96 for the four together; jamovi already ships some).
-  Measure the .jmo before adding rainette to DESCRIPTION.
+  the compiler with `--mirror`, as ItemSemanticLab does for edgemodelr. For
+  jamovi 28.21 (R 4.6) that copy is the Posit snapshot of 2026-05-11, and it has
+  quanteda 4.4, quanteda.textstats 0.97.2, rainette 0.3.3, stm 1.3.8 and seededlda
+  1.4.3, all with Windows binaries, so `--mirror` is not needed for them.
+- **Weight of the dependencies (here).** Packages that a .jmo has to carry, each
+  one included, because R and the dependencies of jmv do not already bring them:
+  quanteda 5, seededlda 7, quanteda.textstats 8, stm 12 and rainette 22, shiny
+  among them (30 for all of them together). The figure for quanteda matches the
+  .jmo built on 2026-12-25; the others are computed from the snapshot above.
+  Measure the .jmo when rainette goes into DESCRIPTION.
 - **Tables are filled in `.run()`.** `.init()` receives header-only data.
 - **`compilerMode: tame`** in every hand-written `.u.yaml`.
 - **Ribbon icon and help in the .jmo.** jmvtools does not copy `jamovi/icons/`
@@ -893,9 +897,10 @@ marked (here) were observed while building this base.
 Reglas observadas en los módulos Lab anteriores: los archivos generados no se
 editan a mano; `jmvtools::prepare()` necesita jamovi instalado o
 `--assume-app-version`; el .jmo se compila con la versión de R de jamovi; un
-paquete ausente de la copia de CRAN de jamovi se resuelve con `--mirror` (aún sin
-comprobar para quanteda, rainette, stm y seededlda); rainette arrastra 87
-paquetes, shiny incluido, así que se mide el .jmo antes de añadirla; el icono y
+paquete ausente de la copia de CRAN de jamovi se resuelve con `--mirror` (no hace falta
+para quanteda, quanteda.textstats, rainette, stm ni seededlda: están en la copia
+del 2026-05-11 que usa jamovi 28.21); rainette añade al .jmo unos 22 paquetes,
+shiny incluido, así que se mide el .jmo al añadirla; el icono y
 la ayuda se añaden al .jmo después de compilar; y hay que reiniciar jamovi tras
 instalar una versión nueva.
 

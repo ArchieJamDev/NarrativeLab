@@ -40,9 +40,9 @@ data of the study.
 
 - The plan by phases, with the methods of steps 2 and 4 and what step 1 adds to the size of
   the corpus.
-- Whether rainette fits in the .jmo: it brings 87 packages, shiny among them
-  (DEVELOPER_GUIDE.md §19). To be measured before it goes into DESCRIPTION.
-- Whether jamovi's own copy of CRAN has the packages.
+- The size of the .jmo with rainette: it adds about 22 packages, shiny among them
+  (DEVELOPER_GUIDE.md §19). To be measured when it goes into DESCRIPTION. jamovi's
+  own copy of CRAN has all the packages chosen.
 
 ## What already exists in jamovi
 
@@ -130,8 +130,8 @@ jamovi. Solo paquetes de CRAN, sin Python ni modelos preentrenados en esta versi
 español e inglés. La enseñanza y los gráficos forman parte de cada análisis.
 
 **Pendiente.** El plan por fases, los métodos de comparar grupos y de medir categorías, lo que añade el paso de
-describir, el peso de rainette en el .jmo (arrastra 87 paquetes) y si los paquetes están en la
-copia de CRAN de jamovi.
+describir y el peso de rainette en el .jmo (añade unos 22 paquetes). La copia de CRAN de jamovi
+ya tiene todos los paquetes elegidos.
 
 **Unidad.** Un documento es una fila o, con el ID del participante, todas sus filas unidas.
 Cada columna guardada lleva un valor por persona, en su primera fila.
