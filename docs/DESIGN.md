@@ -1,0 +1,144 @@
+# NarrativeLab: design decisions
+
+This document records what the module does, why, what is decided and what is not. The
+architecture is in [`ARCHITECTURE.md`](../ARCHITECTURE.md), the rules of the code in
+[`CODE_STYLE.md`](../CODE_STYLE.md), and the changes in [`NEWS.md`](../NEWS.md).
+
+## Purpose
+
+To study texts as a research strategy from a quantitative approach: turn open answers,
+interviews and narratives into measurable variables, and relate them to the rest of the
+data of the study.
+
+## The path of the module
+
+| Step | Question | State |
+| --- | --- | --- |
+| Corpus | What is a document, what is a word, what is left out? | Built |
+| 1. Describe | How large is the corpus, and what does it hold? | Size and length built; the rest pending |
+| 2. Compare groups | Which words tell the groups apart, and by how much? | Method pending |
+| 3. Structure | Which lexical worlds or topics organise the texts? | Methods decided |
+| 4. Measure categories | How much of a construct does each participant express? | Method pending |
+| 5. Relate | Do the scores go with the other variables? | Saved columns built |
+
+### Decided (2026-12-25)
+
+- **Structure has three methods**, each for a different situation:
+  - *Reinert's descending hierarchical classification* (rainette): a few long
+    interviews.
+  - *Structural topic model* (stm): many texts, with variables of the participants.
+  - *Seeded topics* (seededlda): constructs that the researcher defines with words.
+- **quanteda is the internal engine**, not an analysis by itself.
+- **Nothing that already exists in jamovi is repeated.** Before a method is added, the
+  jamovi library and the modules on GitHub are checked, and the result is written here.
+- CRAN packages only, without Python and without pretrained models in this version.
+- Texts in Spanish and in English.
+- Teaching is central, and so are the graphics: they are part of each analysis, not an
+  addition at the end.
+
+### Pending
+
+- The plan by phases, with the methods of steps 2 and 4 and what step 1 adds to the size of
+  the corpus.
+- Whether rainette fits in the .jmo: it brings 87 packages, shiny among them
+  (DEVELOPER_GUIDE.md §19). To be measured before it goes into DESCRIPTION.
+- Whether jamovi's own copy of CRAN has the packages.
+
+## What already exists in jamovi
+
+| Module | What it offers | Consequence |
+| --- | --- | --- |
+| [jmvrainette](https://github.com/hgisaac/jmvrainette) | Reinert's method with rainette; on GitHub, not in the jamovi library | NarrativeLab offers Reinert too and cites it. It cannot be called the first in jamovi |
+| [wowordcount](https://github.com/gdc0000/wowordcount) | Counts the words of a dictionary of the user | A simple dictionary count alone would repeat it |
+| [Jamovi-TM](https://github.com/ps0101/Jamovi-TM) | Text mining with tm, word cloud | A word cloud alone would repeat it |
+
+Search of 2026-12-25; repeat it before each new method.
+
+## Decisions
+
+### Texts and documents
+- The texts are a column of the data set, not a box to type in: the variables of the
+  participants are in the same rows.
+- A document is a row or, with *Participant ID*, all the rows of a participant joined in
+  the order of the data. A row without an identifier stays as a document of its own, with a
+  notice.
+- The number of words, the distinct words and the length count every word; stop words are
+  left out only of what is counted afterwards.
+- The stop words are the Snowball list of the language. It holds pronouns and negations, which
+  a study of narratives may need, so there is a box to keep words and another to add them.
+
+### Saved columns
+- One value per participant, on their first row; the other rows stay empty, so that no
+  person counts twice in an ANOVA, a regression or a correlation.
+
+### Privacy
+- The reproducibility record, the plot states and the saved results never hold the text of a
+  participant. A result that shows passages will be off by default.
+
+### Interface
+- Every analysis opens with the same options (Text, Participant ID, Text Preparation) and
+  ends with *Save to the Data Set* and *Report Content*.
+- A slow method starts with a button; light counts run at once.
+
+## The common structure of the Lab modules
+
+Reviewed on 2026-12-25 in AssumptionsLab, DataQualityLab, EGAnetLab, FiabilityLab,
+ItemSemanticLab, MokkenLab, PLSsemLab and ThurstoneLab.
+
+- **Documents:** README, ARCHITECTURE, CODE_STYLE, DEVELOPER_GUIDE, CONTRIBUTING, NEWS,
+  CITATION.cff, .zenodo.json, inst/CITATION and a master document or bibliography in `docs/`.
+- **Code:** one `.b.R` per analysis, `R/shared-helpers.R` with a two-letter prefix per module
+  (`.al_`, `.dq_`, `.el_`, `.fl_`, `.is_`, `.mk_`, `.pl_`, `.tl_`; here `.nl_`), and, except in
+  FiabilityLab, report text in `R/texts*.R`.
+- **Language:** sources in English, Spanish in `jamovi/i18n/es.po`, comments in both.
+- **Report:** key findings, choices explained, guides, interpretation and reproducibility
+  record, in a *Report Content* box.
+- **Image:** icon of 74 x 44 for the ribbon, light and dark logos, blue `#6B9DE8`, amber
+  `#E6AC40`, grey `#9F9F9F`.
+- **Checks:** `jamovi-check.yml` in all of them.
+
+## What comes from ItemSemanticLab
+
+| Part of ItemSemanticLab 1.10.0 | Here | Why |
+| --- | --- | --- |
+| Governance documents | Adapted | Common rules kept; the domain sections rewritten |
+| Translation, Markdown, notices, guides (`shared-helpers.R`) | Reused | They do not depend on the subject |
+| Cleaning of texts (`.is_clean_text()`) | Adapted | It cleaned one editor text; now a whole column |
+| Report Content box, saved analysis record, help panel | Adapted | The record names the columns and never copies the texts |
+| Check workflow, UI compiler script, icon script | Adapted | Without the model steps |
+| Plots, permutation tests, saved results (`.is_memo()`) | Later | Ported with the first analysis that needs them |
+| Text editor in the panel (`items-editor.js`, brace) | Later | Useful for the seed words of each construct |
+| GGUF models, edgemodelr, NLI, `models.csv` | Removed | The module has no pretrained model |
+| Factor model, DIF, semantic factor analysis, SJT, definitions | Removed | They belong to scale items |
+| Validation scripts, example data, screenshots | Removed | They describe the other module |
+
+The .jmo build for Windows comes from DataQualityLab, because ItemSemanticLab has none, and the
+saved columns follow MokkenLab.
+
+---
+
+# Resumen en español
+
+**Propósito.** Estudiar textos como estrategia de investigación desde lo cuantitativo:
+convertir respuestas abiertas, entrevistas y narraciones en variables medibles y
+relacionarlas con el resto de los datos.
+
+**Decidido.** El paso de estructura tiene tres métodos: Reinert (rainette) para pocas
+entrevistas largas, stm para muchos textos con variables y seededlda para constructos que
+define el investigador. quanteda es el motor interno. No se repite nada que ya exista en
+jamovi. Solo paquetes de CRAN, sin Python ni modelos preentrenados en esta versión. Textos en
+español e inglés. La enseñanza y los gráficos forman parte de cada análisis.
+
+**Pendiente.** El plan por fases, los métodos de comparar grupos y de medir categorías, lo que añade el paso de
+describir, el peso de rainette en el .jmo (arrastra 87 paquetes) y si los paquetes están en la
+copia de CRAN de jamovi.
+
+**Unidad.** Un documento es una fila o, con el ID del participante, todas sus filas unidas.
+Cada columna guardada lleva un valor por persona, en su primera fila.
+
+**Privacidad.** El código R, los gráficos y los resultados guardados nunca contienen el texto
+de un participante.
+
+**De ItemSemanticLab** se reutilizan la traducción, los avisos, las guías y las reglas de los
+documentos; se adaptan la limpieza de textos, el informe y los flujos de trabajo; y se retiran
+los modelos, el NLI y toda la parte de ítems de escala.

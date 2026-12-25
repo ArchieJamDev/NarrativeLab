@@ -1,0 +1,142 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name: textdesc
+title: Text Description
+menuGroup: Narrative Lab
+menuSubgroup: Describe
+menuTitle: Text Description
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >
+      Prepares the corpus from a text column, one document per row or per
+      participant, describes its size and the length of the documents, and
+      saves the number of words of each document in the data set.
+
+options:
+    - name: data
+      type: Data
+
+    # The corpus: the same three options, with the same names, open every analysis
+    # of the module (docs/DESIGN.md), so that the user prepares the texts once and
+    # the same way everywhere.
+    # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
+    # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
+    # siempre de la misma manera.
+    - name: text
+      title: Text
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    # Optional: the rows of one participant (the turns of an interview, several
+    # open answers) are joined, in the order of the data, into one document.
+    # ES: Opcional: las filas de un participante se unen, en el orden de los datos,
+    # en un solo documento.
+    - name: docId
+      title: Participant ID
+      type: Variable
+      default: null
+      suggested:
+        - id
+        - nominal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # The language of the texts, independent of the language of jamovi: it only
+    # chooses the list of stop words.
+    # ES: El idioma de los textos, independiente del idioma de jamovi: solo elige la
+    # lista de palabras vacías.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    - name: removeStop
+      title: Leave out stop words
+      type: Bool
+      default: true
+
+    - name: removeNumbers
+      title: Leave out numbers
+      type: Bool
+      default: true
+
+    # Words to add to, or to keep from, the list of stop words, separated by commas
+    # or spaces.
+    # ES: Palabras que se añaden a la lista de palabras vacías o que se conservan,
+    # separadas por comas o espacios.
+    - name: extraStop
+      title: Also leave out
+      type: String
+      default: ""
+
+    - name: keepWords
+      title: Never leave out
+      type: String
+      default: ""
+
+    # Report content, the same box as in the other Lab modules.
+    # ES: Contenido del informe, la misma caja que en los demás módulos Lab.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showChoicesGuide
+      title: About your choices
+      type: Bool
+      default: false
+
+    - name: showGuides
+      title: How to read each table
+      type: Bool
+      default: false
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+
+    # Saved columns: the way from the texts to the rest of jamovi (ANOVA,
+    # regression, correlations).
+    # ES: Columnas guardadas: el paso de los textos al resto de jamovi.
+    - name: wordsOV
+      title: Number of words
+      type: Output
+...

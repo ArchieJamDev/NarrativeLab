@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+refs:
+    quanteda_pkg:
+        type: 'article'
+        author: Benoit, K., Watanabe, K., Wang, H., Nulty, P., Obeng, A., Müller, S., & Matsuo, A.
+        year: 2018
+        title: "quanteda: An R package for the quantitative analysis of textual data"
+        publisher: Journal of Open Source Software, 3(30), 774
+        url: https://doi.org/10.21105/joss.00774
+...

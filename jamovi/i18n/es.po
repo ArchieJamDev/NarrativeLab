@@ -1,0 +1,396 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-07-26 12:08:06+01000\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Language: es\n"
+
+#: R/texts.R
+msgid ""
+"%d document(s) have fewer than 10 words: any rate computed from them is "
+"unstable."
+msgstr ""
+"%d documento(s) tienen menos de 10 palabras: cualquier tasa calculada con "
+"ellos es inestable."
+
+#: R/texts.R
+msgid "%d document(s) have no text and are left out."
+msgstr "%d documento(s) no tienen texto y quedan fuera."
+
+#: R/texts.R
+msgid ""
+"%d row(s) with text have no participant ID. Each one is kept as a separate "
+"document; fill in the ID if they belong to a participant."
+msgstr ""
+"%d fila(s) con texto no tienen identificador de participante. Cada una se "
+"conserva como un documento aparte; complete el identificador si pertenecen"
+" a un participante."
+
+#: textdesc/options/showChoicesGuide.title
+#: textdesc/results/choicesGuide.title
+msgid "About your choices"
+msgstr "Acerca de sus elecciones"
+
+#: textdesc/options/extraStop.title
+msgid "Also leave out"
+msgstr "Omitir también"
+
+#: R/texts.R
+msgid ""
+"Articles, prepositions and pronouns stay in the corpus. They are usually the "
+"most frequent words, and they say more about the style than about the topic."
+msgstr ""
+"Los artículos, las preposiciones y los pronombres se quedan en el corpus. "
+"Suelen ser las palabras más frecuentes y dicen más del estilo que del "
+"tema."
+
+#: R/texts.R
+msgid "Choose a column with the texts to begin."
+msgstr "Elija una columna con los textos para empezar."
+
+#: textdesc/results/corpus.title
+msgid "Corpus"
+msgstr "Corpus"
+
+#: package/analyses/textdesc.menuSubgroup
+#: textdesc/options.menuSubgroup
+msgid "Describe"
+msgstr "Describir"
+
+#: textdesc/results/corpus.columns.title
+msgid "Distinct words"
+msgstr "Palabras distintas"
+
+#: textdesc/results/corpus.columns.title
+msgid "Distinct words kept"
+msgstr "Palabras distintas conservadas"
+
+#: R/texts.R
+msgid "Document: one per participant (%s)."
+msgstr "Documento: uno por participante (%s)."
+
+#: R/texts.R
+msgid "Document: one per row."
+msgstr "Documento: uno por fila."
+
+#: textdesc/results/corpus.columns.title
+msgid "Documents"
+msgstr "Documentos"
+
+#: R/texts.R
+msgid ""
+"Documents is the number of texts analysed; Without text counts the empty "
+"ones, which are left out of every calculation."
+msgstr ""
+"Documentos es el número de textos analizados; Sin texto cuenta los vacíos,"
+" que quedan fuera de todos los cálculos."
+
+#: textdesc/options/language/en.title
+msgid "English"
+msgstr "Inglés"
+
+#: textdesc/results/reproducibilityCode.title
+msgid "Equivalent R code"
+msgstr "Código R equivalente"
+
+#: R/texts.R
+msgid ""
+"Every row of the data is one document. If a participant has several rows "
+"(the turns of an interview, several open answers), put their identifier in "
+"Participant ID so that the rows are joined into one document."
+msgstr ""
+"Cada fila de los datos es un documento. Si un participante tiene varias "
+"filas (los turnos de una entrevista, varias respuestas abiertas), ponga su"
+" identificador en ID del participante para que las filas se unan en un "
+"solo documento."
+
+#: R/texts.R
+msgid ""
+"Every word of the corpus is on the list of stop words, so no word is kept. "
+"Write the words you need in 'Never leave out', or untick 'Leave out stop "
+"words'."
+msgstr ""
+"Todas las palabras del corpus están en la lista de palabras vacías, así "
+"que no se conserva ninguna. Escriba las que necesite en «No omitir nunca» "
+"o desmarque «Omitir palabras vacías»."
+
+#: R/texts.R
+msgid "Guide: %s"
+msgstr "Guía: %s"
+
+#: textdesc/options/showGuides.title
+msgid "How to read each table"
+msgstr "Cómo leer cada tabla"
+
+#: R/texts.R
+#: textdesc/results/guideCorpus.title
+msgid "How to read the corpus tables"
+msgstr "Cómo leer las tablas del corpus"
+
+#: textdesc/options/showKeySummary.title
+#: textdesc/results/keySummary.title
+msgid "Key findings"
+msgstr "Hallazgos clave"
+
+#: textdesc/options/language.title
+msgid "Language of the texts"
+msgstr "Idioma de los textos"
+
+#: textdesc/options/removeNumbers.title
+msgid "Leave out numbers"
+msgstr "Omitir números"
+
+#: textdesc/options/removeStop.title
+msgid "Leave out stop words"
+msgstr "Omitir palabras vacías"
+
+#: textdesc/results/length.columns.title
+msgid "Maximum"
+msgstr "Máximo"
+
+#: textdesc/results/length.columns.title
+msgid "Mean"
+msgstr "Media"
+
+#: textdesc/results/length.columns.title
+msgid "Median"
+msgstr "Mediana"
+
+#: textdesc/results/length.columns.title
+msgid "Minimum"
+msgstr "Mínimo"
+
+#: package.title
+#: package/analyses/textdesc.menuGroup
+#: textdesc/options.menuGroup
+msgid "Narrative Lab"
+msgstr "Narrative Lab"
+
+#: R/texts.R
+msgid "NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s."
+msgstr "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
+
+#: package.description
+msgid ""
+"NarrativeLab turns texts (open answers, interviews, narratives) into "
+"measurable variables and relates them to the rest of the data. In "
+"development: this version prepares the corpus from a text column, describes "
+"its size and saves the number of words of each document in the data set. It "
+"uses no pretrained model, downloads nothing, and no text leaves the computer."
+msgstr ""
+"NarrativeLab convierte textos (respuestas abiertas, entrevistas, "
+"narraciones) en variables medibles y los relaciona con el resto de los "
+"datos. En desarrollo: esta versión prepara el corpus a partir de una "
+"columna de texto, describe su tamaño y guarda en los datos el número de "
+"palabras de cada documento. No usa modelos preentrenados, no descarga nada"
+" y ningún texto sale del equipo."
+
+#: textdesc/options/keepWords.title
+msgid "Never leave out"
+msgstr "No omitir nunca"
+
+#: R/texts.R
+msgid ""
+"No words are left after splitting the texts of the column %s: they hold only "
+"numbers, symbols or punctuation. Choose another column, or untick 'Leave out "
+"numbers'."
+msgstr ""
+"No queda ninguna palabra al dividir los textos de la columna %s: solo "
+"contienen números, símbolos o puntuación. Elija otra columna o desmarque "
+"«Omitir números»."
+
+#: textdesc/options/wordsOV.title
+#: textdesc/results/wordsOV.title
+msgid "Number of words"
+msgstr "Número de palabras"
+
+#: R/texts.R
+msgid "Numbers: kept."
+msgstr "Números: se conservan."
+
+#: R/texts.R
+msgid "Numbers: left out."
+msgstr "Números: se omiten."
+
+#: textdesc/options/docId.title
+msgid "Participant ID"
+msgstr "ID del participante"
+
+#: textdesc/ui[0][1].label
+msgid "Participant ID (Optional)"
+msgstr "ID del participante (opcional)"
+
+#: package/analyses/textdesc.description
+#: textdesc/options.description.main
+msgid ""
+"Prepares the corpus from a text column, one document per row or per "
+"participant, describes its size and the length of the documents, and saves "
+"the number of words of each document in the data set."
+msgstr ""
+"Prepara el corpus a partir de una columna de texto, con un documento por "
+"fila o por participante, describe su tamaño y la longitud de los "
+"documentos, y guarda en los datos el número de palabras de cada documento."
+
+#: R/texts.R
+msgid ""
+"Prepares the texts and describes the size of the corpus. Development "
+"version: the analyses of the texts are not available yet."
+msgstr ""
+"Prepara los textos y describe el tamaño del corpus. Versión en desarrollo:"
+" los análisis de los textos aún no están disponibles."
+
+#: textdesc/ui[3].label
+msgid "Report Content"
+msgstr "Contenido del informe"
+
+#: textdesc/options/showRepro.title
+#: textdesc/results/reproducibility.title
+msgid "Reproducibility record"
+msgstr "Registro de reproducibilidad"
+
+#: textdesc/ui[2].label
+msgid "Save to the Data Set"
+msgstr "Guardar en los datos"
+
+#: textdesc/results/length.columns.title
+msgid "SD"
+msgstr "DE"
+
+#: textdesc/options/language/es.title
+msgid "Spanish"
+msgstr "Español"
+
+#: R/texts.R
+msgid "Stop words: %d words on the list are left out."
+msgstr "Palabras vacías: se omiten las %d palabras de la lista."
+
+#: R/texts.R
+msgid "Stop words: all kept."
+msgstr "Palabras vacías: se conservan todas."
+
+#: textdesc/options/text.title
+#: textdesc/ui[0][0].label
+msgid "Text"
+msgstr "Texto"
+
+#: package/analyses/textdesc.title
+#: package/analyses/textdesc.menuTitle
+#: textdesc/options.title
+#: textdesc/options.menuTitle
+#: textdesc/ui.title
+#: textdesc/results.title
+msgid "Text Description"
+msgstr "Descripción de los textos"
+
+#: textdesc/ui[1].label
+msgid "Text Preparation"
+msgstr "Preparación de los textos"
+
+#: R/texts.R
+msgid ""
+"The code below makes the same calculations. It names your columns but holds "
+"none of the texts."
+msgstr ""
+"El código siguiente hace los mismos cálculos. Nombra sus columnas, pero no"
+" contiene ninguno de los textos."
+
+#: R/texts.R
+msgid ""
+"The column %s has no text to analyse. Choose a column that holds the answers "
+"or the transcripts, one text per cell."
+msgstr ""
+"La columna %s no tiene texto que analizar. Elija una columna con las "
+"respuestas o las transcripciones, un texto por celda."
+
+#: R/texts.R
+msgid "The corpus has %1$d document(s) and %2$d words, %3$d of them distinct."
+msgstr ""
+"El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son "
+"distintas."
+
+#: R/texts.R
+msgid ""
+"The rows with the same identifier are joined, in the order of the data, into "
+"one document. Check that the column holds only what the participant said: "
+"the questions of the interviewer would count as their words."
+msgstr ""
+"Las filas con el mismo identificador se unen, en el orden de los datos, en"
+" un solo documento. Compruebe que la columna contiene solo lo que dijo el "
+"participante: las preguntas del entrevistador contarían como palabras "
+"suyas."
+
+#: R/texts.R
+msgid ""
+"They are the Snowball list of the language, with your changes. The list "
+"holds pronouns and negations (I, me, not), which may be what a study of "
+"narratives looks at: write them in 'Never leave out' to keep them. The "
+"number of words, the distinct words and the length of the documents always "
+"count every word."
+msgstr ""
+"Son la lista Snowball del idioma, con sus cambios. La lista incluye "
+"pronombres y negaciones (yo, me, no), que pueden ser justo lo que mira un "
+"estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. "
+"El número de palabras, las palabras distintas y la longitud de los "
+"documentos cuentan siempre todas las palabras."
+
+#: R/texts.R
+msgid "Tokens made only of digits (ages, dates, amounts) count as words."
+msgstr ""
+"Los elementos formados solo por cifras (edades, fechas, cantidades) "
+"cuentan como palabras."
+
+#: R/texts.R
+msgid "Tokens made only of digits (ages, dates, amounts) do not count as words."
+msgstr ""
+"Los elementos formados solo por cifras (edades, fechas, cantidades) no "
+"cuentan como palabras."
+
+#: textdesc/results/intro.title
+msgid "What this analysis does"
+msgstr "Qué hace este análisis"
+
+#: textdesc/results/corpus.columns.title
+msgid "Without text"
+msgstr "Sin texto"
+
+#: textdesc/results/corpus.columns.title
+msgid "Words"
+msgstr "Palabras"
+
+#: R/texts.R
+msgid ""
+"Words counts every word, repeated or not; Distinct words counts each one "
+"once. Distinct words grows with the length of the texts, so it does not "
+"compare the vocabulary of texts of different length."
+msgstr ""
+"Palabras cuenta todas, repetidas o no; Palabras distintas cuenta cada una "
+"una sola vez. Las palabras distintas crecen con la longitud de los textos,"
+" así que no sirven para comparar el vocabulario de textos de distinta "
+"longitud."
+
+#: textdesc/results/corpus.columns.title
+msgid "Words kept"
+msgstr "Palabras conservadas"
+
+#: R/texts.R
+msgid ""
+"Words kept is what remains without the stop words. No value is right or "
+"wrong: it depends on the language and on the kind of text."
+msgstr ""
+"Palabras conservadas es lo que queda sin las palabras vacías. Ningún valor"
+" es correcto o incorrecto: depende del idioma y del tipo de texto."
+
+#: textdesc/results/length.title
+msgid "Words per document"
+msgstr "Palabras por documento"
+
+#: R/texts.R
+msgid ""
+"Words per document shows whether the documents are of similar length. When "
+"they are not, raw frequencies favour the long ones: compare rates instead."
+msgstr ""
+"Palabras por documento muestra si los documentos tienen longitudes "
+"parecidas. Cuando no es así, las frecuencias brutas favorecen a los "
+"largos: compare tasas."

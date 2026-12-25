@@ -1,0 +1,214 @@
+{
+    "code": "es",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es",
+                "plural_forms": "nplurals=2; plural=(n!=1);"
+            },
+            "%d document(s) have fewer than 10 words: any rate computed from them is unstable.": [
+                "%d documento(s) tienen menos de 10 palabras: cualquier tasa calculada con ellos es inestable."
+            ],
+            "%d document(s) have no text and are left out.": [
+                "%d documento(s) no tienen texto y quedan fuera."
+            ],
+            "%d row(s) with text have no participant ID. Each one is kept as a separate document; fill in the ID if they belong to a participant.": [
+                "%d fila(s) con texto no tienen identificador de participante. Cada una se conserva como un documento aparte; complete el identificador si pertenecen a un participante."
+            ],
+            "About your choices": [
+                "Acerca de sus elecciones"
+            ],
+            "Also leave out": [
+                "Omitir también"
+            ],
+            "Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic.": [
+                "Los artículos, las preposiciones y los pronombres se quedan en el corpus. Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
+            ],
+            "Choose a column with the texts to begin.": [
+                "Elija una columna con los textos para empezar."
+            ],
+            "Corpus": [
+                "Corpus"
+            ],
+            "Describe": [
+                "Describir"
+            ],
+            "Distinct words": [
+                "Palabras distintas"
+            ],
+            "Distinct words kept": [
+                "Palabras distintas conservadas"
+            ],
+            "Document: one per participant (%s).": [
+                "Documento: uno por participante (%s)."
+            ],
+            "Document: one per row.": [
+                "Documento: uno por fila."
+            ],
+            "Documents": [
+                "Documentos"
+            ],
+            "Documents is the number of texts analysed; Without text counts the empty ones, which are left out of every calculation.": [
+                "Documentos es el número de textos analizados; Sin texto cuenta los vacíos, que quedan fuera de todos los cálculos."
+            ],
+            "English": [
+                "Inglés"
+            ],
+            "Equivalent R code": [
+                "Código R equivalente"
+            ],
+            "Every row of the data is one document. If a participant has several rows (the turns of an interview, several open answers), put their identifier in Participant ID so that the rows are joined into one document.": [
+                "Cada fila de los datos es un documento. Si un participante tiene varias filas (los turnos de una entrevista, varias respuestas abiertas), ponga su identificador en ID del participante para que las filas se unan en un solo documento."
+            ],
+            "Every word of the corpus is on the list of stop words, so no word is kept. Write the words you need in 'Never leave out', or untick 'Leave out stop words'.": [
+                "Todas las palabras del corpus están en la lista de palabras vacías, así que no se conserva ninguna. Escriba las que necesite en «No omitir nunca» o desmarque «Omitir palabras vacías»."
+            ],
+            "Guide: %s": [
+                "Guía: %s"
+            ],
+            "How to read each table": [
+                "Cómo leer cada tabla"
+            ],
+            "How to read the corpus tables": [
+                "Cómo leer las tablas del corpus"
+            ],
+            "Key findings": [
+                "Hallazgos clave"
+            ],
+            "Language of the texts": [
+                "Idioma de los textos"
+            ],
+            "Leave out numbers": [
+                "Omitir números"
+            ],
+            "Leave out stop words": [
+                "Omitir palabras vacías"
+            ],
+            "Maximum": [
+                "Máximo"
+            ],
+            "Mean": [
+                "Media"
+            ],
+            "Median": [
+                "Mediana"
+            ],
+            "Minimum": [
+                "Mínimo"
+            ],
+            "Narrative Lab": [
+                "Narrative Lab"
+            ],
+            "NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s.": [
+                "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
+            ],
+            "NarrativeLab turns texts (open answers, interviews, narratives) into measurable variables and relates them to the rest of the data. In development: this version prepares the corpus from a text column, describes its size and saves the number of words of each document in the data set. It uses no pretrained model, downloads nothing, and no text leaves the computer.": [
+                "NarrativeLab convierte textos (respuestas abiertas, entrevistas, narraciones) en variables medibles y los relaciona con el resto de los datos. En desarrollo: esta versión prepara el corpus a partir de una columna de texto, describe su tamaño y guarda en los datos el número de palabras de cada documento. No usa modelos preentrenados, no descarga nada y ningún texto sale del equipo."
+            ],
+            "Never leave out": [
+                "No omitir nunca"
+            ],
+            "No words are left after splitting the texts of the column %s: they hold only numbers, symbols or punctuation. Choose another column, or untick 'Leave out numbers'.": [
+                "No queda ninguna palabra al dividir los textos de la columna %s: solo contienen números, símbolos o puntuación. Elija otra columna o desmarque «Omitir números»."
+            ],
+            "Number of words": [
+                "Número de palabras"
+            ],
+            "Numbers: kept.": [
+                "Números: se conservan."
+            ],
+            "Numbers: left out.": [
+                "Números: se omiten."
+            ],
+            "Participant ID": [
+                "ID del participante"
+            ],
+            "Participant ID (Optional)": [
+                "ID del participante (opcional)"
+            ],
+            "Prepares the corpus from a text column, one document per row or per participant, describes its size and the length of the documents, and saves the number of words of each document in the data set.": [
+                "Prepara el corpus a partir de una columna de texto, con un documento por fila o por participante, describe su tamaño y la longitud de los documentos, y guarda en los datos el número de palabras de cada documento."
+            ],
+            "Prepares the texts and describes the size of the corpus. Development version: the analyses of the texts are not available yet.": [
+                "Prepara los textos y describe el tamaño del corpus. Versión en desarrollo: los análisis de los textos aún no están disponibles."
+            ],
+            "Report Content": [
+                "Contenido del informe"
+            ],
+            "Reproducibility record": [
+                "Registro de reproducibilidad"
+            ],
+            "Save to the Data Set": [
+                "Guardar en los datos"
+            ],
+            "SD": [
+                "DE"
+            ],
+            "Spanish": [
+                "Español"
+            ],
+            "Stop words: %d words on the list are left out.": [
+                "Palabras vacías: se omiten las %d palabras de la lista."
+            ],
+            "Stop words: all kept.": [
+                "Palabras vacías: se conservan todas."
+            ],
+            "Text": [
+                "Texto"
+            ],
+            "Text Description": [
+                "Descripción de los textos"
+            ],
+            "Text Preparation": [
+                "Preparación de los textos"
+            ],
+            "The code below makes the same calculations. It names your columns but holds none of the texts.": [
+                "El código siguiente hace los mismos cálculos. Nombra sus columnas, pero no contiene ninguno de los textos."
+            ],
+            "The column %s has no text to analyse. Choose a column that holds the answers or the transcripts, one text per cell.": [
+                "La columna %s no tiene texto que analizar. Elija una columna con las respuestas o las transcripciones, un texto por celda."
+            ],
+            "The corpus has %1$d document(s) and %2$d words, %3$d of them distinct.": [
+                "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son distintas."
+            ],
+            "The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words.": [
+                "Las filas con el mismo identificador se unen, en el orden de los datos, en un solo documento. Compruebe que la columna contiene solo lo que dijo el participante: las preguntas del entrevistador contarían como palabras suyas."
+            ],
+            "They are the Snowball list of the language, with your changes. The list holds pronouns and negations (I, me, not), which may be what a study of narratives looks at: write them in 'Never leave out' to keep them. The number of words, the distinct words and the length of the documents always count every word.": [
+                "Son la lista Snowball del idioma, con sus cambios. La lista incluye pronombres y negaciones (yo, me, no), que pueden ser justo lo que mira un estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. El número de palabras, las palabras distintas y la longitud de los documentos cuentan siempre todas las palabras."
+            ],
+            "Tokens made only of digits (ages, dates, amounts) count as words.": [
+                "Los elementos formados solo por cifras (edades, fechas, cantidades) cuentan como palabras."
+            ],
+            "Tokens made only of digits (ages, dates, amounts) do not count as words.": [
+                "Los elementos formados solo por cifras (edades, fechas, cantidades) no cuentan como palabras."
+            ],
+            "What this analysis does": [
+                "Qué hace este análisis"
+            ],
+            "Without text": [
+                "Sin texto"
+            ],
+            "Words": [
+                "Palabras"
+            ],
+            "Words counts every word, repeated or not; Distinct words counts each one once. Distinct words grows with the length of the texts, so it does not compare the vocabulary of texts of different length.": [
+                "Palabras cuenta todas, repetidas o no; Palabras distintas cuenta cada una una sola vez. Las palabras distintas crecen con la longitud de los textos, así que no sirven para comparar el vocabulario de textos de distinta longitud."
+            ],
+            "Words kept": [
+                "Palabras conservadas"
+            ],
+            "Words kept is what remains without the stop words. No value is right or wrong: it depends on the language and on the kind of text.": [
+                "Palabras conservadas es lo que queda sin las palabras vacías. Ningún valor es correcto o incorrecto: depende del idioma y del tipo de texto."
+            ],
+            "Words per document": [
+                "Palabras por documento"
+            ],
+            "Words per document shows whether the documents are of similar length. When they are not, raw frequencies favour the long ones: compare rates instead.": [
+                "Palabras por documento muestra si los documentos tienen longitudes parecidas. Cuando no es así, las frecuencias brutas favorecen a los largos: compare tasas."
+            ]
+        }
+    }
+}
