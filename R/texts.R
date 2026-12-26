@@ -43,6 +43,7 @@
         wrong_language = .("Check the language in 'Text Preparation': the stop words of the other language are %1$.0f%% of what was said, and the ones of the chosen language %2$.0f%%."),
         no_words = .("No words are left after splitting the texts of the column %s: they hold only numbers, symbols or punctuation. Choose another column, or untick 'Leave out numbers'."),
         no_id = .("%d row(s) with text have no participant ID. Each one is kept as a separate document; fill in the ID if they belong to a participant."),
+        no_id_all = .("Each of the %d rows with text counts as a different person, because there is no participant ID. If someone has several rows, add their ID: without it, p and the intervals look surer than they are."),
         none_kept = .("Every word of the corpus is on the list of stop words, so no word is kept. Write the words you need in 'Never leave out', or untick 'Leave out stop words'."),
         read_as_interviewer = .("Interviewer"),
         read_as_participant = .("Participant"),
@@ -181,6 +182,7 @@
         note_keyness = .("G² (log-likelihood ratio) and χ² (chi-square): the usual keyness, how unequal the use is if every word were independent."),
         note_passages = .("Up to five for each group, one for each of its clearest words and of different people when possible. Check that nobody can be recognised before sharing them."),
         no_interval = .("Without an interval: one side never says the word, and half a use stands for the zero."),
+        order = .("Up to %d words per group: first the ones that differ because the group says them more, then the ones it says less, then the rest."),
         no_words = .("No word is used at least %1$d times by at least %2$d people."),
         key_size = .("%1$d people are compared, in %2$d groups or moments: %3$s."),
         key_none = .("None of the %d words compared differs after the correction. It does not show that they talk alike: with few people only large differences are seen."),
@@ -213,6 +215,8 @@
         class_percent = .("Class %1$d (%2$.0f%%)"),
         main_class = .("Main class"),
         main_long = .("Class with most segments of the text; empty if two are tied"),
+        main_tie = .("Without a main class: two classes are tied."),
+        fragments_note = .("A slash marks where the turn changes. Check that nobody can be recognised before sharing them."),
         share_long = .("Percentage of the segments of the text that are of the class"),
         percent_of_text = .("% of the segments of the text"),
         mean_percent = .("Mean % of each one"),
@@ -423,7 +427,9 @@
         portrait_none = .("None of the words compared is clearly said more here."),
         portrait_less = .("On the other hand, it says these less than the rest: %s."),
         reach = .("At least one of the first %1$d is said by %2$d of its %3$d people, and by %4$d of the %5$d on the other side."),
+        reach_none = .("At least one of the first %1$d is said by %2$d of its %3$d people, and by none of the %4$d on the other side."),
         reach_rest = .("At least one of the first %1$d is said by %2$d of its %3$d people, and by %4$d of the %5$d of the rest."),
+        reach_rest_none = .("At least one of the first %1$d is said by %2$d of its %3$d people, and by none of the %4$d of the rest."),
         reach_most = .("Together they reach most of its people, although each word belongs to a part of them: it is a vocabulary of this side."),
         reach_part = .("They reach a good part of its people, but not all: speak of a tendency and not of how everyone talks."),
         reach_few = .("They reach a minority: what differs is what some of its people tell, and not how they talk in general."),
@@ -443,7 +449,7 @@
         distance_many = .("Half of that distance is shared among %1$d words, first of all %2$s: they differ in many things and not in one subject."),
         distance_differ = .("Of those %2$d, %1$d also differ one by one; the others weigh because they are frequent."),
         distance_all_differ = .("The %d also differ one by one."),
-        least_alike_words = .("Between the least alike, %1$s and %2$s:"),
+        least_alike_words = .("Take the least alike, %1$s and %2$s."),
         own_change = .("Comparing each person with themselves, %1$s changes most between the two moments (similarity %2$.2f) and %3$s changes least (%4$.2f); the middle person has %5$.2f. With short interviews it is low in everyone, so look at the order and not at the value."),
         pairs_all = .("The %d pairs are all less alike than chance gives: each group has its own way of talking."),
         pairs_chance = .("With %1$d pairs, about %2$.1f would pass by chance alone."),
@@ -458,8 +464,9 @@
         effect_often = .("The filled points are further to the right: the words that differ are used more than the rest, %1$.1f per 1000 in the middle against %2$.1f. With these people they are the easiest to see."),
         effect_rare = .("The filled points are further to the left: the words that differ are used less than the rest, %1$.1f per 1000 in the middle against %2$.1f. What sets the sides apart are particular words, and not the most frequent ones."),
         effect_same = .("The words that differ are about as frequent as the rest: %1$.1f per 1000 in the middle against %2$.1f."),
-        effect_far = .("%1$d points are far from the centre, four times or more, and do not differ: %2$s. They have about %3$.0f uses each, too few to tell a difference from chance."),
+        effect_far = .("%1$d points are far from the centre, four times or more, and do not differ; they are %4$d words: %2$s. They have about %3$.0f uses each, too few to tell a difference from chance."),
         effect_near = .("Of the %1$d most used words, %2$d stay near the centre: %3$s."),
+        effect_near_one = .("Of the %1$d most used words, only one stays near the centre: %2$s."),
         map_cells = .("The strongest cell joins %1$s and %2$s (%3$.2f), the most alike, and the palest, %4$s and %5$s (%6$.2f)."),
         map_rows = .("From the most apart to the closest to the others, with their mean similarity: %s."),
         bars_group = .("%1$s: %2$s"),
@@ -480,6 +487,8 @@
         docs_none_away = .("No document is far from the others."),
         docs_groups = .("The median is higher in %1$s (%2$s) than in %3$s (%4$s)."),
         docs_overlap = .("%1$d of the %2$d documents of %3$s are above the median of %4$s; if the groups were alike it would be about half."),
+        docs_overlap_one = .("Only one of the %1$d documents of %2$s is above the median of %3$s; if the groups were alike it would be about half."),
+        docs_overlap_none = .("None of the %1$d documents of %2$s is above the median of %3$s; if the groups were alike it would be about half."),
         docs_few = .("%1$s has only %2$d documents, so one of them can move its median."),
         lines_count = .("%1$s, from %2$s to %3$s: %4$d lines go up and %5$d down, of %6$d."),
         lines_same_way = .("They all go the same way."),
@@ -866,5 +875,13 @@
     if (is.null(lang$texts))
         lang$texts <- .nl_text_table(lang$tr)
     value <- lang$texts[[section]][[key]]
-    if (is.null(value)) paste0("[missing text: ", section, ".", key, "]") else value
+    if (is.null(value)) paste0("[missing text: ", section, ".", key, "]") else .nl_hold_percent(value)
 }
+
+# "35 %" stays on one line: a hard space joins the number to its sign.
+# ES: "35 %" no se parte entre dos líneas: un espacio duro une el número a su signo.
+.nl_hold_percent <- function(x) gsub("(?<=[0-9sfd]) %(?![0-9a-z$.])", "\u00a0%", x, perl = TRUE)
+
+# "64 document(s)" is written "64 documents"; with 1 the (s) stays, as the verb would not fit.
+# ES: "64 documento(s)" se escribe "64 documentos"; con 1 se queda (s), porque el verbo no encajaría.
+.nl_plural <- function(x) gsub("\\b((?!1 )[0-9]+ \\p{L}+)\\(s\\)", "\\1s", x, perl = TRUE)

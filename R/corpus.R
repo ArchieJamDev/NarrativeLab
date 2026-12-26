@@ -88,6 +88,15 @@
 # frase nunca pasa de un turno al siguiente.
 .nl_turn <- "\u00b6"
 
+# What a participant said, to be read in a table: no turn mark at the ends, and an ellipsis when it stops halfway.
+# ES: Lo que dijo un participante, para leerlo en una tabla: sin marca de turno en los extremos y con puntos
+# suspensivos si se corta a media frase.
+.nl_said <- function(text) {
+    text <- gsub(paste0("^[\\s", .nl_turn, "]+|[\\s", .nl_turn, "]+$"), "", text, perl = TRUE)
+    text <- sub("\\s*[,;:]$", "\u2026", text, perl = TRUE)
+    gsub(.nl_turn, "/", text, fixed = TRUE)
+}
+
 # -----------------------------------------------------------------------------
 # .nl_documents()
 #

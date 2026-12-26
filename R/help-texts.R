@@ -310,7 +310,10 @@
     txt <- function(key) .nl_help(lang, section, key)
     .nl_write(results$intro, .nl_guide_md(paragraphs = c(txt("intro"), txt("intro_when"), .nl_help(lang, "corpus", "two_kinds"))))
     for (name in names(guides))
-        .nl_set_guide(results[[name]], txt(guides[[name]][1]), label = .nl_help(lang, "corpus", "guide"),
+        # A guide without texts is about something that was not asked for.
+        # ES: Una guía sin textos trata de algo que no se pidió.
+        if (is.null(guides[[name]])) results[[name]]$setVisible(FALSE)
+        else .nl_set_guide(results[[name]], txt(guides[[name]][1]), label = .nl_help(lang, "corpus", "guide"),
                       items = vapply(guides[[name]][-1], txt, "", USE.NAMES = FALSE))
 }
 
@@ -354,7 +357,7 @@
 .nl_context_choices <- function(o, corpus, lang) {
     txt <- function(key) .nl_help(lang, "context", key)
     c(.nl_corpus_choices(o, corpus, lang), list(c(sprintf(txt("h_window"), o$window), txt("window"))),
-      if (isTRUE(o$showPassages)) list(c(txt("h_passages"), txt("passages"))))
+      if (isTRUE(o$showPassages) && length(.nl_search_terms(o$search)) > 0) list(c(txt("h_passages"), txt("passages"))))
 }
 
 # `corpus_options` are the ones of the comparison, which sets the document by itself.

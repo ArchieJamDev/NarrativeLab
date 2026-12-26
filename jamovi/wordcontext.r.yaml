@@ -300,6 +300,7 @@ items:
         - name: between
           title: Bridge (0 to 1)
           type: number
+          format: zto
 
     - name: togetherReading
       title: Interpretation of the words that go together

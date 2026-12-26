@@ -228,7 +228,7 @@ test_that("the classes are not formed again when another result is shown", {
 test_that("short texts, accents, emojis and more classes than the texts give do not stop it", {
     d <- data.frame(text = c(paste("qu\u00e9 bueno \U0001F600 ma\u00f1ana", rep(c("casa sopa agua", "banco pago deuda"), 30)), "", NA))
     a <- analyse(source = "column", text = "text", minWords = 1, minMembers = 3, classes = 8, data = d)
-    expect_match(a$results$classTable$notes[["empty"]]$note, "2 document(s)", fixed = TRUE)
+    expect_match(a$results$classTable$notes[["empty"]]$note, "2 documents", fixed = TRUE)
     expect_lte(a$results$classTable$rowCount, 8)
     expect_error(analyse(source = "column", text = "text", data = data.frame(text = c("casa", "pan"))), "cannot be divided")
     expect_error(analyse(source = "column", text = "text", method = "double", data = data.frame(text = c("casa", "pan"))), "no classes in common")

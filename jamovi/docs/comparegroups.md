@@ -23,7 +23,7 @@ makes a "difference" between groups. In our simulations, without any difference,
 100 words different. Here whole people are shuffled between the groups or, for moments, the interviews of each
 person. In the same simulations the share was 5 of 100 or less. G² and chi-square can be shown, without p.
 
-## Words That Differ
+## Words Compared
 
 - **Per 1000 words** and **People who use it**, in each group. A word of few people is not how a group talks.
 - **Log-ratio:** the size of the difference. 0 is the same use, 1 is twice as much, 2 is four times and -1 is half.

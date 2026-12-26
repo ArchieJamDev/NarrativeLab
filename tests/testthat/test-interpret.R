@@ -177,6 +177,16 @@ test_that("the whole is read together with the words", {
     expect_match(out, "'a' is the most apart from the others (0.60) and 'c' the closest to them (0.80)", fixed = TRUE)
 })
 
+test_that("the sentences are written well: plural, y or e, and a percentage on one line", {
+    expect_equal(ns$.nl_plural(c("64 document(s) have", "1 person(s) have", "21 documento(s)")), c("64 documents have", "1 person(s) have", "21 documentos"))
+    spanish <- function(key, ...) sprintf("%1$s y %2$s", ...)
+    expect_equal(ns$.nl_and(spanish, c("examen", "m\u00e9dico", "informe")), "examen, m\u00e9dico e informe")
+    expect_equal(ns$.nl_and(spanish, c("agua", "hielo")), "agua y hielo")
+    expect_equal(ns$.nl_and(spanish, c("agua", "\u00abhija\u00bb")), "agua e \u00abhija\u00bb")
+    expect_equal(ns$.nl_hold_percent("el %1$.0f %% de %2$s %3$s"), "el %1$.0f\u00a0%% de %2$s %3$s")
+    expect_equal(ns$.nl_said("\u00b6 Primero \u00b6 despu\u00e9s,"), "Primero / despu\u00e9s\u2026")
+})
+
 test_that("each plot is read with what it shows", {
     out <- text(ns$.nl_read_ratio_plot(say, lang, compared(lower = c(1, -3, NA), upper = c(3, 1, NA)), c("x", "y")))
     expect_match(out, "3 words, and 3 of them differ (filled points). 2 lean towards 'x' and 1 towards 'y'. The farthest from the centre is 'tres'", fixed = TRUE)
@@ -193,7 +203,7 @@ test_that("each plot is read with what it shows", {
     values <- data.frame(name = paste0("D", 1:8), value = c(10, 11, 12, 13, 14, 15, 16, 60), group = factor(rep(c("a", "b"), each = 4)))
     out <- text(ns$.nl_read_documents_plot(say, lang, "Words", "%.0f", values))
     expect_match(out, "These are far from the others: D8 (60)", fixed = TRUE)
-    expect_match(out, "0 of the 4 documents of 'a' are above the median of 'b'", fixed = TRUE)
+    expect_match(out, "None of the 4 documents of 'a' is above the median of 'b'", fixed = TRUE)
     lines <- data.frame(person = rep(c("P1", "P2", "P3", "P4"), 2), place = rep(1:2, each = 4), value = c(1, 2, 3, 4, 2, 3, 4, 9))
     out <- text(ns$.nl_read_change_plot(say, "Words", "%.0f", lines, c("before", "after")))
     expect_match(out, "4 lines go up and 0 down, of 4. They all go the same way", fixed = TRUE)

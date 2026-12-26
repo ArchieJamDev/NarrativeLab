@@ -105,7 +105,7 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             }
             .nl_set_text(res$start, prompt)
             .nl_show_guides(res, lang, "context", list(
-                guideSearch = c("guide_search_title", "guide_targets", "guide_place", "guide_strength", "guide_near_people", "guide_search_example",
+                guideSearch = if (length(terms) > 0) c("guide_search_title", "guide_targets", "guide_place", "guide_strength", "guide_near_people", "guide_search_example",
                                 "guide_search_matter", if (isTRUE(o$showPassages)) "guide_passages", "guide_search_report"),
                 guideTogether = c("guide_together_title", if (isTRUE(o$showColloc)) c("guide_colloc", "guide_z"),
                                   "guide_network", "guide_central", "guide_mistake", "guide_together_report")))

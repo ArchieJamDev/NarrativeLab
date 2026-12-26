@@ -137,7 +137,8 @@
     sets <- utils::head(x$bundles, 3)
     c(say("portrait_words", .nl_enumerate(x$more$term, lang, 8L)),
       if (x$looked > 1) c(
-          say(if (!is.null(x$less)) "reach_rest" else "reach", x$looked, x$reach, x$people, x$reach_others, x$others),
+          if (x$reach_others == 0) say(if (!is.null(x$less)) "reach_rest_none" else "reach_none", x$looked, x$reach, x$people, x$others)
+          else say(if (!is.null(x$less)) "reach_rest" else "reach", x$looked, x$reach, x$people, x$reach_others, x$others),
           say(if (share >= 0.75) "reach_most" else if (share >= 0.4) "reach_part" else "reach_few")),
       if (length(sets) > 0) say("together", paste(vapply(sets, function(set)
           say("together_set", .nl_and(say, utils::head(set$terms, 6)), set$people), ""), collapse = "; "))
@@ -294,8 +295,9 @@
     c(if (any(filled) && any(!filled))
           say(if (middle[1] > 1.25 * middle[2]) "effect_often" else if (middle[1] < 0.8 * middle[2]) "effect_rare" else "effect_same", middle[1], middle[2]),
       if (length(far) > 0) say("effect_far", length(far), .nl_enumerate(unique(words$term[far[order(-abs(words$ratio[far]))]]), lang, 5L),
-                               stats::median((words$a + words$b)[far])),
-      if (length(near) > 0) say("effect_near", nrow(often), length(near), .nl_and(say, near)))
+                               stats::median((words$a + words$b)[far]), length(unique(words$term[far]))),
+      if (length(near) == 1) say("effect_near_one", nrow(often), near)
+      else if (length(near) > 1) say("effect_near", nrow(often), length(near), .nl_and(say, near)))
 }
 
 .nl_read_similarity_plot <- function(say, found) {

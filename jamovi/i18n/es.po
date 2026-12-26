@@ -24,8 +24,8 @@ msgid ""
 "'%1$s' is also of other topics (only %2$.0f%% of its use is of this one), so "
 "do not name the topic by it."
 msgstr ""
-"«%1$s» también es de otros temas (solo el %2$.0f%% de su uso es de este); no "
-"le dé nombre por ella."
+"«%1$s» también es de otros temas (solo el %2$.0f %% de su uso es de este); "
+"no le dé nombre por ella."
 
 #: R/texts.R
 msgid "'%1$s' is in %2$.0f%% of its segments and in %3$.0f%% of the others."
@@ -239,7 +239,7 @@ msgid ""
 "(%3$.0f%%)."
 msgstr ""
 "%1$d de las %2$d personas le dedican al menos una parte igual de lo que "
-"dicen (%3$.0f%%)."
+"dicen (%3$.0f %%)."
 
 #: R/texts.R
 msgid ""
@@ -262,7 +262,7 @@ msgid ""
 "%1$d of the %2$d segments (%3$.0f%%) have no class, more than half: these "
 "classes speak of the smaller part of what was said."
 msgstr ""
-"%1$d de los %2$d segmentos (%3$.0f%%) no tienen clase, más de la mitad: "
+"%1$d de los %2$d segmentos (%3$.0f %%) no tienen clase, más de la mitad: "
 "estas clases hablan de la parte menor de lo que se dijo."
 
 #: R/texts.R
@@ -270,7 +270,7 @@ msgid ""
 "%1$d of the %2$d segments (%3$.0f%%) have no class: the two classifications "
 "agree on almost everything."
 msgstr ""
-"%1$d de los %2$d segmentos (%3$.0f%%) no tienen clase: las dos "
+"%1$d de los %2$d segmentos (%3$.0f %%) no tienen clase: las dos "
 "clasificaciones coinciden en casi todo."
 
 #: R/texts.R
@@ -278,7 +278,7 @@ msgid ""
 "%1$d of the %2$d segments (%3$.0f%%) have no class. The classes describe the "
 "rest of what was said, not all of it."
 msgstr ""
-"%1$d de los %2$d segmentos (%3$.0f%%) no tienen clase. Las clases describen "
+"%1$d de los %2$d segmentos (%3$.0f %%) no tienen clase. Las clases describen "
 "el resto de lo que se dijo, no todo."
 
 #: R/texts.R
@@ -376,13 +376,13 @@ msgstr "Se comparan %1$d personas, en %2$d grupos o momentos: %3$s."
 
 #: R/texts.R
 msgid ""
-"%1$d points are far from the centre, four times or more, and do not differ: "
-"%2$s. They have about %3$.0f uses each, too few to tell a difference from "
-"chance."
+"%1$d points are far from the centre, four times or more, and do not differ; "
+"they are %4$d words: %2$s. They have about %3$.0f uses each, too few to tell "
+"a difference from chance."
 msgstr ""
-"%1$d puntos están lejos del centro, cuatro veces o más, y no difieren: %2$s. "
-"Tienen unos %3$.0f usos cada uno, demasiado pocos para distinguir una "
-"diferencia del azar."
+"%1$d puntos están lejos del centro, cuatro veces o más, y no difieren; son "
+"de %4$d palabras: %2$s. Tienen unos %3$.0f usos cada una, demasiado pocos "
+"para distinguir una diferencia del azar."
 
 #: R/texts.R
 msgid ""
@@ -400,7 +400,7 @@ msgstr "Se usaron %1$d repartos al azar (semilla %2$d)."
 
 #: R/texts.R
 msgid "%1$d segments (%2$.0f%%) had no class."
-msgstr "%1$d segmentos (%2$.0f%%) quedaron sin clase."
+msgstr "%1$d segmentos (%2$.0f %%) quedaron sin clase."
 
 #: R/texts.R
 msgid "%1$d texts of %2$d people, in %3$d constructs."
@@ -582,24 +582,24 @@ msgid ""
 "%1$s is the most concentrated: %3$.0f%% of what is said there is of class "
 "%2$d (%4$s)."
 msgstr ""
-"%1$s es el texto más concentrado: el %3$.0f%% de lo que se dice en él es de "
+"%1$s es el texto más concentrado: el %3$.0f %% de lo que se dice en él es de "
 "la clase %2$d (%4$s)."
 
 #: R/texts.R
 msgid "%1$s is the most mixed: its largest class, %3$d, has only %2$.0f%%."
-msgstr "%1$s es el más repartido: su clase mayor, la %3$d, solo tiene el %2$.0f%%."
+msgstr "%1$s es el más repartido: su clase mayor, la %3$d, solo tiene el %2$.0f %%."
 
 #: R/texts.R
 msgid "%1$s is what changes least, between %2$.0f%% and %3$.0f%%."
-msgstr "%1$s es lo que menos cambia, entre el %2$.0f%% y el %3$.0f%%."
+msgstr "%1$s es lo que menos cambia, entre el %2$.0f %% y el %3$.0f %%."
 
 #: R/texts.R
 msgid ""
 "%1$s is what changes most from one bar to another: from %2$.0f%% in %3$s to "
 "%4$.0f%% in %5$s."
 msgstr ""
-"%1$s es lo que más cambia de una barra a otra: del %2$.0f%% en %3$s al "
-"%4$.0f%% en %5$s."
+"%1$s es lo que más cambia de una barra a otra: del %2$.0f %% en %3$s al "
+"%4$.0f %% en %5$s."
 
 #: R/texts.R
 msgid "%1$s is what takes most room in %2$d of the %3$d bars, more than any other."
@@ -618,7 +618,7 @@ msgid ""
 "%1$s says %2$.0f%% of it: it may be this person's way of speaking and not a "
 "subject they share."
 msgstr ""
-"El %2$.0f%% de la clase es de %1$s: puede ser la manera de hablar de esa "
+"El %2$.0f %% de la clase es de %1$s: puede ser la manera de hablar de esa "
 "persona y no un asunto compartido."
 
 #: R/texts.R
@@ -655,7 +655,7 @@ msgstr "%1$s es lo que más ocupa en las %2$d barras."
 
 #: R/texts.R
 msgid "%1$s takes most room, %2$.0f%% of the whole."
-msgstr "%1$s es lo que más ocupa, el %2$.0f%% del total."
+msgstr "%1$s es lo que más ocupa, el %2$.0f %% del total."
 
 #: R/texts.R
 msgid ""
@@ -1045,6 +1045,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"A slash marks where the turn changes. Check that nobody can be recognised "
+"before sharing them."
+msgstr ""
+"Una barra (/) marca un cambio de turno. Compruebe que no se reconoce a nadie "
+"antes de compartirlos."
+
+#: R/texts.R
+msgid ""
 "A structural topic model (stm %2$s; Roberts et al., 2019) of %1$d topics was "
 "fitted, with the spectral start and the words used in at least %3$d texts."
 msgstr ""
@@ -1164,7 +1172,7 @@ msgid ""
 "Almost everything is in one class: class %1$d has %2$.0f%% of the segments, "
 "so the texts were not separated into ways of speaking."
 msgstr ""
-"Casi todo está en una clase: la clase %1$d tiene el %2$.0f%% de los "
+"Casi todo está en una clase: la clase %1$d tiene el %2$.0f %% de los "
 "segmentos, así que los textos no se separaron en maneras de hablar."
 
 #: comparegroups/options/extraStop.title
@@ -1293,6 +1301,22 @@ msgstr ""
 "de las %5$d del otro lado."
 
 #: R/texts.R
+msgid ""
+"At least one of the first %1$d is said by %2$d of its %3$d people, and by "
+"none of the %4$d of the rest."
+msgstr ""
+"Al menos una de las %1$d primeras la dicen %2$d de sus %3$d personas, y "
+"ninguna de las %4$d del resto."
+
+#: R/texts.R
+msgid ""
+"At least one of the first %1$d is said by %2$d of its %3$d people, and by "
+"none of the %4$d on the other side."
+msgstr ""
+"Al menos una de las %1$d primeras la dicen %2$d de sus %3$d personas, y "
+"ninguna de las %4$d del otro lado."
+
+#: R/texts.R
 msgid "Bar by bar"
 msgstr "Barra por barra"
 
@@ -1340,10 +1364,6 @@ msgid ""
 msgstr ""
 "Empiece por %1$s: busque en su lista palabras que digan lo mismo que el "
 "constructo, añádalas como semillas y vuelva a ejecutar."
-
-#: R/texts.R
-msgid "Between the least alike, %1$s and %2$s:"
-msgstr "Entre los menos parecidos, %1$s y %2$s:"
 
 #: wordcontext/results/central.columns.title
 msgid "Bridge (0 to 1)"
@@ -1411,15 +1431,15 @@ msgstr "Clase"
 
 #: R/texts.R
 msgid "class %1$d (%2$.0f%%: %3$s)"
-msgstr "clase %1$d (%2$.0f%%: %3$s)"
+msgstr "clase %1$d (%2$.0f %%: %3$s)"
 
 #: R/texts.R
 msgid "Class %1$d (%2$.0f%%)"
-msgstr "Clase %1$d (%2$.0f%%)"
+msgstr "Clase %1$d (%2$.0f %%)"
 
 #: R/texts.R
 msgid "Class %1$d (%2$.0f%%): %3$s."
-msgstr "Clase %1$d (%2$.0f%%): %3$s."
+msgstr "Clase %1$d (%2$.0f %%): %3$s."
 
 #: R/texts.R
 msgid "class %1$d (%2$s)"
@@ -1431,7 +1451,7 @@ msgid ""
 "of what each one says against %6$.0f%% (corrected p %7$s)."
 msgstr ""
 "La clase %1$d (%2$s) ocupa más sitio en %3$s que en %5$s: de media, el "
-"%4$.0f%% de lo que dice cada uno frente al %6$.0f%% (p corregida %7$s)."
+"%4$.0f %% de lo que dice cada uno frente al %6$.0f %% (p corregida %7$s)."
 
 #: R/texts.R
 msgid "class %1$d (p %2$s)"
@@ -1954,6 +1974,16 @@ msgstr ""
 "persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen "
 "los documentos como independientes."
 
+#: R/texts.R
+msgid ""
+"Each of the %d rows with text counts as a different person, because there is "
+"no participant ID. If someone has several rows, add their ID: without it, p "
+"and the intervals look surer than they are."
+msgstr ""
+"Cada una de las %d filas con texto cuenta como una persona distinta, porque "
+"no hay ID del participante. Si alguien tiene varias filas, añada su ID: sin "
+"él, p y los intervalos parecen más seguros de lo que son."
+
 #: R/help-texts.R
 msgid ""
 "Each person counts once, however many texts they have. p says how often a "
@@ -2042,7 +2072,7 @@ msgid ""
 "takes %.0f%%."
 msgstr ""
 "Cada texto tiende a hablar de una sola cosa: en el del medio, su tema "
-"principal ocupa el %.0f%%."
+"principal ocupa el %.0f %%."
 
 #: R/texts.R
 msgid ""
@@ -2597,7 +2627,7 @@ msgstr "en %1$s = %2$s que en %3$s"
 
 #: R/texts.R
 msgid "in %1$s, %2$s (%3$.0f%%)"
-msgstr "en %1$s, %2$s (%3$.0f%%)"
+msgstr "en %1$s, %2$s (%3$.0f %%)"
 
 #: R/texts.R
 msgid "in %1$s, class %2$d (%3$.0f%%)"
@@ -3241,7 +3271,7 @@ msgstr ""
 
 #: R/texts.R
 msgid "It takes %1$.0f%% of what is said, and its most used words are %2$s."
-msgstr "Ocupa el %1$.0f%% de lo dicho, y sus palabras más usadas son %2$s."
+msgstr "Ocupa el %1$.0f %% de lo dicho, y sus palabras más usadas son %2$s."
 
 #: R/texts.R
 msgid "It takes %1$.0f%% of what is said."
@@ -3712,7 +3742,7 @@ msgid ""
 "enough for the ratio to fall below 0.72. Higher, more varied."
 msgstr ""
 "MTLD es cuántas palabras seguidas, de media, dice una persona antes de "
-"repetir tanto que la proporción baje de 0,72. Cuanto mayor, más variado."
+"repetir tanto que la proporción baje de 0.72. Cuanto mayor, más variado."
 
 #: constructs/ui[3][0][0].label
 msgid "Name, and its words separated by commas (decid* finds any ending)"
@@ -3834,7 +3864,7 @@ msgid ""
 "%7$s)."
 msgstr ""
 "Ninguna clase ocupa claramente más sitio en un lado. La que más se acerca es "
-"la clase %1$d (%2$s): %4$.0f%% en %3$s frente a %6$.0f%% en %5$s (p "
+"la clase %1$d (%2$s): %4$.0f %% en %3$s frente a %6$.0f %% en %5$s (p "
 "corregida %7$s)."
 
 #: R/texts.R
@@ -4021,6 +4051,14 @@ msgid "None of the %1$d differences tested was clear (lowest corrected p: %2$s).
 msgstr "Ninguna de las %1$d diferencias probadas fue clara (menor p corregida: %2$s)."
 
 #: R/texts.R
+msgid ""
+"None of the %1$d documents of %2$s is above the median of %3$s; if the "
+"groups were alike it would be about half."
+msgstr ""
+"Ninguno de los %1$d documentos de %2$s está por encima de la mediana de "
+"%3$s; si los grupos fueran iguales sería cerca de la mitad."
+
+#: R/texts.R
 msgid "None of the %1$d words compared differed (lowest corrected p: %2$s)."
 msgstr ""
 "No difirió ninguna de las %1$d palabras comparadas (p corregida más baja: "
@@ -4195,6 +4233,10 @@ msgid "Of the %1$d most used words, %2$d stay near the centre: %3$s."
 msgstr "De las %1$d palabras más usadas, %2$d quedan cerca del centro: %3$s."
 
 #: R/texts.R
+msgid "Of the %1$d most used words, only one stays near the centre: %2$s."
+msgstr "De las %1$d palabras más usadas, solo una queda cerca del centro: %2$s."
+
+#: R/texts.R
 msgid ""
 "Of the %1$d of the table, %2$d are said by at least half of the people: "
 "%3$s. They are common expressions, and not one person's way of speaking."
@@ -4293,6 +4335,14 @@ msgid "Only %1$d are used at least %2$d times."
 msgstr "Solo %1$d se usan al menos %2$d veces."
 
 #: R/texts.R
+msgid ""
+"Only one of the %1$d documents of %2$s is above the median of %3$s; if the "
+"groups were alike it would be about half."
+msgstr ""
+"Solo uno de los %1$d documentos de %2$s está por encima de la mediana de "
+"%3$s; si los grupos fueran iguales sería cerca de la mitad."
+
+#: R/texts.R
 msgid "Only one person says these near them: %s. The association is of that person."
 msgstr ""
 "Solo una persona dice estas cerca de ellas: %s. La asociación es de esa "
@@ -4382,7 +4432,7 @@ msgstr ""
 "La p sale de %1$d repartos al azar (semilla %2$d); entre personas se barajan "
 "personas completas y queda en su sitio lo que explican las demás variables "
 "(Freedman y Lane, 1983). Se usó la corrección de Holm, y los intervalos del "
-"%3$s%% usan errores HC3, que no suponen varianzas iguales."
+"%3$s %% usan errores HC3, que no suponen varianzas iguales."
 
 #: R/help-texts.R
 msgid ""
@@ -4554,7 +4604,7 @@ msgid ""
 "say (%.0f%%)."
 msgstr ""
 "Personas que hablan de él: el tema ocupa al menos una parte igual de lo que "
-"dicen (%.0f%%)."
+"dicen (%.0f %%)."
 
 #: comparegroups/results/words.columns.superTitle
 msgid "People who use it"
@@ -5200,6 +5250,10 @@ msgstr ""
 "Tome %s como hipótesis: si compara solo esas palabras con otras personas, la "
 "corrección pesará mucho menos."
 
+#: R/texts.R
+msgid "Take the least alike, %1$s and %2$s."
+msgstr "Se miran los menos parecidos, %1$s y %2$s."
+
 #: constructs/options/sequential.title
 msgid "Take the previous segment into account"
 msgstr "Tener en cuenta el segmento anterior"
@@ -5391,7 +5445,7 @@ msgid ""
 "(%6$.0f%%)."
 msgstr ""
 "Los %1$d textos hablan de %2$d temas. El que más ocupa es el tema %3$d "
-"(%4$.0f%% de lo dicho) y el que menos, el tema %5$d (%6$.0f%%)."
+"(%4$.0f %% de lo dicho) y el que menos, el tema %5$d (%6$.0f %%)."
 
 #: R/texts.R
 msgid ""
@@ -5559,7 +5613,7 @@ msgid ""
 "%1$d, %3$.0f%% of them stay in the same class."
 msgstr ""
 "Las clases son estables: al unir los segmentos hasta %2$d palabras en vez de "
-"%1$d, el %3$.0f%% sigue en la misma clase."
+"%1$d, el %3$.0f %% sigue en la misma clase."
 
 #: R/texts.R
 msgid ""
@@ -5568,7 +5622,7 @@ msgid ""
 "build on them yet: try fewer classes or the double classification."
 msgstr ""
 "Las clases dependen mucho de la longitud de los segmentos: al unirlos hasta "
-"%2$d palabras en vez de %1$d, solo el %3$.0f%% sigue en la misma clase. No "
+"%2$d palabras en vez de %1$d, solo el %3$.0f %% sigue en la misma clase. No "
 "construya aún nada sobre ellas: pruebe con menos clases o con la "
 "clasificación doble."
 
@@ -5579,7 +5633,7 @@ msgid ""
 "classification keeps only what does not depend on it."
 msgstr ""
 "Las clases dependen en parte de la longitud de los segmentos: al unirlos "
-"hasta %2$d palabras en vez de %1$d, el %3$.0f%% sigue en la misma clase. La "
+"hasta %2$d palabras en vez de %1$d, el %3$.0f %% sigue en la misma clase. La "
 "clasificación doble se queda solo con lo que no depende de ella."
 
 #: R/texts.R
@@ -5974,7 +6028,7 @@ msgid ""
 "The longest bar is the one of '%1$s', in %2$s: it takes %3$.1f%% of what is "
 "said there."
 msgstr ""
-"La barra más larga es la de «%1$s», en %2$s: ocupa el %3$.1f%% de lo que se "
+"La barra más larga es la de «%1$s», en %2$s: ocupa el %3$.1f %% de lo que se "
 "dice ahí."
 
 #: R/texts.R
@@ -6135,7 +6189,7 @@ msgid ""
 "The one who says most of it, %1$s, has %2$.0f%%, so it does not belong to "
 "one person."
 msgstr ""
-"Quien más dice de él, %1$s, tiene el %2$.0f%%, así que no es de una sola "
+"Quien más dice de él, %1$s, tiene el %2$.0f %%, así que no es de una sola "
 "persona."
 
 #: R/help-texts.R
@@ -6564,7 +6618,7 @@ msgid ""
 "The shortest bars are found in %1$s: its first word takes %2$.1f%%, and what "
 "it says is shared among many words."
 msgstr ""
-"Las barras más cortas las tiene %1$s: su primera palabra ocupa el %2$.1f%%, "
+"Las barras más cortas las tiene %1$s: su primera palabra ocupa el %2$.1f %%, "
 "y lo que dice se reparte entre muchas."
 
 #: R/texts.R
@@ -6681,7 +6735,7 @@ msgid ""
 "main one takes %.0f%%."
 msgstr ""
 "Los textos tienen un tema principal y algo de otros: en el del medio, el "
-"principal ocupa el %.0f%%."
+"principal ocupa el %.0f %%."
 
 #: R/texts.R
 msgid ""
@@ -6689,7 +6743,7 @@ msgid ""
 "%.0f%%, so do not sort people by their main topic; use the part of each one."
 msgstr ""
 "Los textos mezclan varios temas: en el del medio, el principal solo ocupa el "
-"%.0f%%; no clasifique a las personas por su tema principal, use la parte de "
+"%.0f %%; no clasifique a las personas por su tema principal, use la parte de "
 "cada uno."
 
 #: R/texts.R
@@ -7494,11 +7548,11 @@ msgstr "Tema"
 
 #: R/texts.R
 msgid "topic %1$d (%2$.0f%%: %3$s)"
-msgstr "tema %1$d (%2$.0f%%: %3$s)"
+msgstr "tema %1$d (%2$.0f %%: %3$s)"
 
 #: R/texts.R
 msgid "Topic %1$d (%2$.0f%%): %3$s."
-msgstr "Tema %1$d (%2$.0f%%): %3$s."
+msgstr "Tema %1$d (%2$.0f %%): %3$s."
 
 #: R/texts.R
 msgid "topic %1$d (%2$s)"
@@ -7608,6 +7662,14 @@ msgid ""
 "Up to %1$d classes were asked for, without dividing the ones with fewer than "
 "%2$d segments."
 msgstr "Se pidieron hasta %1$d clases, sin dividir las de menos de %2$d segmentos."
+
+#: R/texts.R
+msgid ""
+"Up to %d words per group: first the ones that differ because the group says "
+"them more, then the ones it says less, then the rest."
+msgstr ""
+"Hasta %d palabras por grupo: primero las que difieren porque el grupo las "
+"dice más, después las que dice menos y al final el resto."
 
 #: R/texts.R
 msgid ""
@@ -8333,6 +8395,10 @@ msgstr ""
 msgid "Without a correction, about %.0f words would look different by chance."
 msgstr "Sin corrección, unas %.0f palabras parecerían distintas por azar."
 
+#: R/texts.R
+msgid "Without a main class: two classes are tied."
+msgstr "Sin clase principal: hay dos clases empatadas."
+
 #: comparegroups/results/words.columns.superTitle
 #: lexicalworlds/results/words.columns.superTitle
 msgid "Without a test"
@@ -8411,6 +8477,14 @@ msgstr "Palabras a cada lado"
 #: R/texts.R
 msgid "Words before repeating (MTLD)"
 msgstr "Palabras antes de repetirse (MTLD)"
+
+#: comparegroups/ui[4].label
+msgid "Words Compared"
+msgstr "Palabras comparadas"
+
+#: comparegroups/results/words.title
+msgid "Words compared"
+msgstr "Palabras comparadas"
 
 #: R/help-texts.R
 msgid "Words compared: used at least %1$d times and by %2$d people."
@@ -8520,14 +8594,6 @@ msgstr "Palabras por ventana (MATTR)"
 #: libcheck/results/plot.title
 msgid "Words that appear in the same text"
 msgstr "Palabras que aparecen en el mismo texto"
-
-#: comparegroups/ui[4].label
-msgid "Words That Differ"
-msgstr "Palabras que difieren"
-
-#: comparegroups/results/words.title
-msgid "Words that differ"
-msgstr "Palabras que difieren"
 
 #: R/texts.R
 msgid "Words that each group says more than the rest: %s."

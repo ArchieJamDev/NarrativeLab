@@ -318,14 +318,19 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
                 res$words$setNote("none", sprintf(txt("no_words"), o$minCount, o$minPeople))
                 return(c(size, sprintf(txt("no_words"), o$minCount, o$minPeople)))
             }
-            words <- words[order(match(words$contrast, levels), words$adjusted, words$p, -abs(words$ratio), words$term), ]
+            two <- length(levels) == 2
+            # With several groups, what a group says less is what the others say more: it goes after its own words.
+            # ES: Con varios grupos, lo que uno dice menos es lo que otros dicen más: va después de sus palabras propias.
+            place <- if (two) numeric(nrow(words)) else ifelse(words$adjusted > 0.05, 2, words$ratio < 0)
+            words <- words[order(match(words$contrast, levels), place, words$adjusted, words$p, -abs(words$ratio), words$term), ]
             shown <- words[stats::ave(seq_len(nrow(words)), words$contrast, FUN = seq_along) <= o$topWords, ]
             table <- shown
             if (private$.lastFirst(levels(corpus$level)))
                 table[c("rate_a", "rate_b", "people_a", "people_b")] <- shown[c("rate_b", "rate_a", "people_b", "people_a")]
             .nl_fill_rows(res$words, table)
-            two <- length(levels) == 2
             sides <- private$.sides(levels)
+            if (!two)
+                res$words$setNote("order", sprintf(txt("order"), o$topWords))
             res$words$setNote("sign", if (two) sprintf(txt("sign_two"), sides[1], sides[2]) else txt("sign_rest"))
             res$words$setNote("test", sprintf(txt(paste0(if (private$.within()) "test_moments" else "test_groups",
                                                          if (found$exact) "_exact" else "")), found$arrangements - !found$exact))

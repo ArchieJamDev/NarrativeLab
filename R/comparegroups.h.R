@@ -460,7 +460,7 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$add(jmvcore::Table$new(
                 options=options,
                 name="words",
-                title="Words that differ",
+                title="Words compared",
                 rows=0,
                 visible="(showWords)",
                 refs=list(

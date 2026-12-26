@@ -731,7 +731,8 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     list(
                         `name`="between", 
                         `title`="Bridge (0 to 1)", 
-                        `type`="number"))))
+                        `type`="number", 
+                        `format`="zto"))))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="togetherReading",

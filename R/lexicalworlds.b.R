@@ -218,7 +218,7 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             if (missing > 0)
                 res$classTable$setNote("left", sprintf(txt("left_out"), missing, length(found$group)))
             if (corpus$docs$empty > 0)
-                res$classTable$setNote("empty", sprintf(.nl_text(lang, "compare", "empty"), corpus$docs$empty))
+                res$classTable$setNote("empty", .nl_plural(sprintf(.nl_text(lang, "compare", "empty"), corpus$docs$empty)))
             place <- stats::ave(found$words$class, found$words$class, FUN = seq_along)
             shown <- found$words[place <= o$topWords, ]
             .nl_fill_rows(res$words, shown)
@@ -235,7 +235,8 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
                 typical <- .nl_class_fragments(found$counts, found$group, found$people, found$words, o$topFragments)
                 .nl_fill_rows(res$fragments, data.frame(
                     class = typical$class, person = corpus$names[found$segments$doc[typical$segment]],
-                    fragment = gsub(.nl_turn, "/", found$segments$text[typical$segment], fixed = TRUE), stringsAsFactors = FALSE))
+                    fragment = .nl_said(found$segments$text[typical$segment]), stringsAsFactors = FALSE))
+                res$fragments$setNote("said", txt("fragments_note"))
             }
             c(sprintf(txt("key_size"), length(corpus$words), length(found$group), found$k),
               vapply(which(nzchar(private$.firstWords(found))), function(class) sprintf(
@@ -261,6 +262,8 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             for (class in setdiff(seq_len(o$classes), seq_len(found$k)))
                 res$people$getColumn(paste0("class_", class))$setVisible(FALSE)
             .nl_fill_rows(res$people, utils::head(values, o$topPeople))
+            if (anyNA(values$main[!is.na(found$shares[, 1])]))
+                res$people$setNote("tie", txt("main_tie"))
             if (n > o$topPeople)
                 res$people$setNote("some", sprintf(txt("some_people"), o$topPeople, n))
             if (isTRUE(o$plotPeople)) {

@@ -74,7 +74,8 @@ test_that("a corpus made only of stop words gives a notice and a zero", {
     a <- run(data.frame(story = c("yo no", "de la")), text = "story")
     expect_equal(row1(a$results$corpus)$kept, 0)
     notices <- Filter(function(x) inherits(x, "Notice"), a$results$items)
-    expect_equal(length(notices), 1)
+    expect_equal(length(notices), 2)
+    expect_match(paste(vapply(notices, function(x) x$content, ""), collapse = " "), "Each of the 2 rows with text counts as a different person", fixed = TRUE)
 })
 
 test_that("one document has no standard deviation and does not fail", {

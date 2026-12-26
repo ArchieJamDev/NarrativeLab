@@ -190,8 +190,11 @@
                               mapping = ggplot2::aes(xend = .data$xend, yend = .data$yend, linewidth = .data$weight)) +
         ggplot2::geom_point(ggplot2::aes(size = .data$count, fill = factor(.data$community)), shape = 21,
                             colour = theme$color[1]) +
-        ggplot2::geom_text(ggplot2::aes(label = .data$term, vjust = -0.8 - 1.2 * sqrt(.data$count / max(.data$count))),
-                           size = 3.9, colour = theme$color[1]) +
+        # A pale ground behind each name, so that a line that crosses it does not strike it out.
+        # ES: Un fondo claro tras cada nombre, para que una línea que lo cruce no lo tache.
+        ggplot2::geom_label(ggplot2::aes(label = .data$term, vjust = -0.45 - 0.9 * sqrt(.data$count / max(.data$count))),
+                            size = 3.9, colour = theme$color[1], fill = "#FFFFFFC0", border.colour = NA,
+                            label.padding = ggplot2::unit(0.08, "lines")) +
         ggplot2::scale_linewidth(range = c(0.3, 2.2)) + ggplot2::scale_size_area(max_size = 9) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.1)) +
         ggplot2::scale_y_continuous(expand = ggplot2::expansion(c(0.08, 0.18))) + ggtheme + .nl_no_axes() +

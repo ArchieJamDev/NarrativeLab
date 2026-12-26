@@ -56,7 +56,7 @@ items:
     # Laid out with the rows asked for; shortened when fewer words are compared.
     # ES: Dispuesta con las filas pedidas; se acorta si se comparan menos palabras.
     - name: words
-      title: Words that differ
+      title: Words compared
       type: Table
       rows: 0
       visible: (showWords)
