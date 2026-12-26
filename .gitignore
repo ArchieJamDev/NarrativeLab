@@ -11,6 +11,11 @@ dist/
 .cache/
 Rplots.pdf
 
+# Files that testthat leaves after a failure
+# ES: Archivos que deja testthat tras un fallo
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds
+
 # Local model files
 # ES: Archivos de modelos locales
 gguf/

@@ -107,12 +107,14 @@
     },
 
     # The same seed gives the same topics, and the random numbers of the session do not
-    # change.
+    # change. The spectral start is the one that recovers the themes with every seed; the
+    # LDA start missed them with 3 of 4 seeds on these short texts.
     # ES: La misma semilla da los mismos temas y los números aleatorios de la sesión no
-    # cambian.
+    # cambian. El inicio espectral recupera los temas con toda semilla; el inicio LDA falló
+    # con 3 de 4 semillas en estos textos cortos.
     stm = function() {
         corpus <- .nl_check_corpus("es")
-        fit <- function() .nl_with_seed(1, stm::stm(corpus$dfm, K = 2, init.type = "LDA", max.em.its = 20,
+        fit <- function() .nl_with_seed(1, stm::stm(corpus$dfm, K = 2, init.type = "Spectral", max.em.its = 20,
                                                     seed = 1, verbose = FALSE))$theta
         before <- get0(".Random.seed", envir = globalenv(), inherits = FALSE)
         theta <- fit()
@@ -120,9 +122,13 @@
             identical(before, get0(".Random.seed", envir = globalenv(), inherits = FALSE))
     },
 
+    # Four seed words per construct: with two, the constructs came out exchanged with 2 of 40
+    # random seeds; with four, with none.
+    # ES: Cuatro palabras semilla por constructo: con dos, los constructos salieron
+    # intercambiados con 2 de 40 semillas aleatorias; con cuatro, con ninguna.
     seededlda = function() {
         corpus <- .nl_check_corpus("es")
-        seeds <- quanteda::dictionary(list(school = corpus$words[[1]][1:2], health = corpus$words[[2]][1:2]))
+        seeds <- quanteda::dictionary(list(school = corpus$words[[1]][1:4], health = corpus$words[[2]][1:4]))
         fit <- .nl_with_seed(1, seededlda::textmodel_seededlda(corpus$dfm, seeds, max_iter = 200))
         identical(as.character(seededlda::topics(fit)), c("school", "health")[corpus$theme])
     },

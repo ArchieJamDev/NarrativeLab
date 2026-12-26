@@ -243,9 +243,11 @@ Package-installed resources: the translations (`inst/i18n/`) and the plain-text
 
 ### data/ and data-raw/
 
-Created with the first example dataset: `data/` for the files shown inside jamovi
-(registered under `datasets:` in `jamovi/0000.yaml`), `data-raw/` for the script
-that produces them.
+`data/` holds the synthetic example texts shown in jamovi's Data Library
+(registered under `datasets:` in `jamovi/0000.yaml`) and `data/README.md`, which
+says how they were made and what was put in them on purpose. `data-raw/` holds the
+script that writes them, `make_example_texts.R`, and its sentences
+(`example-texts/`). The files of `data/` are never edited by hand.
 
 ### docs/
 
@@ -541,19 +543,20 @@ Toda interpretación debe responder
 
 # 10. Graphical Architecture
 
-The module has no plot yet. The rules are those of the suite and hold from the
-first one: every plot is built with ggplot on `+ ggtheme`, follows jamovi's
+The only plot so far is the test network of the Installation Check. The rules are
+those of the suite and `test-audit.R` checks them on every analysis: every plot is built with ggplot on `+ ggtheme`, follows jamovi's
 Theme/Palette, takes its series colours from `jmvcore::colorPalette()` and
 reads only `image$state`, which holds what is drawn (words, frequencies,
 coordinates) and never a text of a participant. There is no module palette
-option. The helpers for this (`.is_global_palette()`, `.is_caption()`,
-`.is_no_axes()`) are ported from ItemSemanticLab with the first plot.
+option. `.nl_global_palette()` and `.nl_no_axes()`, in `R/shared-helpers.R`, come
+from ItemSemanticLab.
 
 -------------------------------------------------------------------------------
 
 # Arquitectura gráfica
 
-El módulo aún no tiene gráficos. Rigen las reglas de la suite desde el primero:
+El único gráfico por ahora es la red de prueba de la Comprobación de la
+instalación. Rigen las reglas de la suite, que `test-audit.R` comprueba en cada análisis:
 ggplot sobre `+ ggtheme`, colores de la paleta de jamovi y solo lo dibujado en
 `image$state`, nunca un texto de un participante.
 
