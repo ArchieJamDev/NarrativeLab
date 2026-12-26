@@ -365,14 +365,22 @@
     d <- state$words
     d$place <- factor(seq_len(nrow(d)), rev(seq_len(nrow(d))))
     d$panel <- factor(state$names[d$class], state$names)
-    ggplot2::ggplot(d, ggplot2::aes(x = .data$percent, y = .data$place)) +
-        ggplot2::geom_col(ggplot2::aes(fill = .data$panel), width = 0.7, colour = theme$color[1], linewidth = 0.3) +
+    # The seed words of a construct are filled bars, and the ones that the model added, pale ones.
+    # ES: Las palabras semilla de un constructo son barras llenas, y las que añadió el modelo, barras claras.
+    seeds <- !is.null(d$kind)
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$percent, y = .data$place)) +
+        (if (seeds) ggplot2::geom_col(ggplot2::aes(fill = .data$panel, alpha = .data$kind), width = 0.7, colour = theme$color[1], linewidth = 0.3)
+         else ggplot2::geom_col(ggplot2::aes(fill = .data$panel), width = 0.7, colour = theme$color[1], linewidth = 0.3)) +
         ggplot2::scale_y_discrete(labels = stats::setNames(.nl_short(d$term, 20), seq_len(nrow(d)))) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(c(0, 0.05))) +
         ggplot2::facet_wrap(ggplot2::vars(.data$panel), scales = "free_y", ncol = 2) +
-        ggplot2::labs(x = state$label, y = NULL) + ggtheme + .nl_grid("x") +
+        ggplot2::labs(x = state$label, y = NULL, alpha = NULL) + ggtheme + .nl_grid("x") +
         ggplot2::scale_fill_manual(values = .nl_global_palette(length(state$names), theme)) + ggplot2::guides(fill = "none") +
         ggplot2::theme(axis.title.x = ggplot2::element_text(size = 13))
+    if (seeds)
+        p <- p + ggplot2::scale_alpha_manual(values = c(1, 0.25), drop = FALSE) + ggplot2::theme(legend.position = "bottom") +
+            ggplot2::guides(alpha = ggplot2::guide_legend(override.aes = list(fill = theme$color[1])))
+    p
 }
 
 # -----------------------------------------------------------------------------
@@ -429,4 +437,27 @@
         ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = 1, scales = "free_x") +
         ggplot2::theme(legend.position = "bottom", axis.title.x = ggplot2::element_text(size = 13))
     p
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_within()
+# How much of each construct there is at the start, in the middle and at the end of the texts, as the mean of the people. The interval
+# of the change is in the table: here only the way of each line is read.
+# ES: Cuánto hay de cada constructo al principio, en la mitad y al final de los textos, como media de las personas. El intervalo del
+# cambio está en la tabla: aquí solo se lee el recorrido de cada línea.
+# -----------------------------------------------------------------------------
+.nl_plot_within <- function(state, ggtheme, theme) {
+    k <- nrow(state$means)
+    d <- data.frame(third = rep(1:3, each = k), value = c(state$means), kind = factor(rep(state$names, 3), state$names))
+    ends <- d[d$third == 3, ]
+    ends$value <- .nl_apart(ends$value, 0.055 * max(d$value))
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$third, y = .data$value, group = .data$kind)) +
+        ggplot2::geom_line(colour = "grey45", linewidth = 0.7) +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$kind), shape = 21, size = 4, colour = theme$color[1]) +
+        ggplot2::geom_text(data = ends, ggplot2::aes(x = 3.08, label = .nl_short(as.character(.data$kind), 22)), hjust = 0, size = 4.4, colour = theme$color[1]) +
+        ggplot2::scale_x_continuous(breaks = 1:3, labels = state$thirds, limits = c(0.9, 4.05)) +
+        ggplot2::scale_y_continuous(limits = c(0, NA), expand = ggplot2::expansion(c(0, 0.08))) +
+        ggplot2::labs(x = NULL, y = state$label) + ggtheme + .nl_grid("y") +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(k, theme)) + ggplot2::guides(fill = "none") +
+        ggplot2::theme(axis.title.y = ggplot2::element_text(size = 13))
 }

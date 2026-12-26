@@ -227,7 +227,7 @@ Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.nl_*()`) duplicated identically across two or more analysis files —
 translation, Markdown, notices and guides. `R/corpus.R` prepares the texts,
 `R/measures.R`, `R/frequencies.R`, `R/context.R` and `R/compare.R` calculate and `R/plots.R`
-draws, all without jmvcore; `R/interpret.R`, `R/interpret-compare.R`, `R/interpret-plots.R` and `R/interpret-close.R` (conclusion and method) put the results into words, with `R/portrait.R` for what the words of a side say together. A new duplicate belongs there,
+draws, all without jmvcore; `R/interpret.R`, `R/interpret-compare.R`, `R/interpret-plots.R` and `R/interpret-close.R` (conclusion and method) put the results into words, with `R/portrait.R` for what the words of a side say together. `R/effects.R` tests by people what goes with a score, and `R/scores-output.R` holds what Topics and Variables and Guided Constructs share in jamovi (moments, differences, saved columns). A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
@@ -720,8 +720,9 @@ What is decided, what is pending and why live in `docs/DESIGN.md`.
 | 1. Describe | Text Description (`textdesc`), Words in Context (`wordcontext`) | quanteda, quanteda.textstats, igraph | built |
 | 2. Compare groups | Compare Groups (`comparegroups`) | own calculation (`R/compare.R`) | built |
 | 3. Structure | Lexical Worlds (`lexicalworlds`) | rainette (`R/reinert.R`) | built |
-| 3. Structure | structural topic model, seeded topics | stm, seededlda | methods decided |
-| 4. Measure categories | not fixed | not fixed | pending |
+| 3. Structure | Topics and Variables (`topics`) | stm (`R/topics.R`), test by people (`R/effects.R`) | built |
+| 4. Measure | Guided Constructs (`constructs`) | seededlda (`R/constructs.R`), test by people (`R/effects.R`) | built |
+| 4. Measure | emotions and categories | not fixed | pending |
 | 5. Relate to the data | saved columns in every analysis | jmvcore `Output` | mechanism built |
 
 quanteda is the internal engine, never an analysis by itself. A new analysis

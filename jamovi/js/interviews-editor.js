@@ -39,6 +39,21 @@ const ace = require('brace');
 require('brace/mode/text');
 const examples = require('./example-interviews');
 
+// Seed words for the example interviews: only Guided Constructs has a place for them.
+// ES: Palabras semilla para las entrevistas de ejemplo: solo Constructos guiados tiene dónde ponerlas.
+const exampleConstructs = {
+    es: [
+        { name: 'Rutina de cuidado', words: 'cama, baño, pastilla*, desayun*, lavo, ropa, silla' },
+        { name: 'Sistema de salud', words: 'médic*, hospital, cita*, receta*, seguro, enfermera*, exámenes' },
+        { name: 'Carga emocional', words: 'tristeza, culpa, miedo, rabia, angustia, soledad, llor*' }
+    ],
+    en: [
+        { name: 'Care routine', words: 'bed, bath*, pill*, breakfast, wash*, clothes, chair' },
+        { name: 'Health system', words: 'doctor*, hospital, appointment*, prescription*, insurance, nurse*, test*' },
+        { name: 'Emotional burden', words: 'sad*, guilt*, fear*, anger, anguish, lonel*, cry*, cried' }
+    ]
+};
+
 const LIMIT = 900 * 1024;      // bytes; the rest of the message needs some room
 const PAUSE = 2000;            // milliseconds without typing before the text is written
 
@@ -270,7 +285,12 @@ const events = {
         let state = this.state;
         if (state === undefined || ui.insertExample.value() !== true || state.editor.getValue().trim() !== '')
             return;
-        fill(state, examples[ui.language.value()] || examples.es);
+        let language = ui.language.value();
+        fill(state, examples[language] || examples.es);
+        // The words of the user are never replaced.
+        // ES: Las palabras del usuario nunca se sustituyen.
+        if (ui.constructs !== undefined && (ui.constructs.value() || []).every((one) => !one || !(one.words || '').trim()))
+            ui.constructs.setValue(exampleConstructs[language] || exampleConstructs.es);
     }),
 
     onCopyInterviews: safely('onCopyInterviews', function(ui) {

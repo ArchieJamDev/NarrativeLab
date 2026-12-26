@@ -160,6 +160,20 @@ test_that("the relations put in the answers come out: children and family, remot
     expect_equal(nrow(rows), 15)
 })
 
+test_that("the main topic and the part of each one are saved in the rows of the data set", {
+    opts <- ns$topicsOptions$new(source = "column", text = "respuesta", repeats = 0, shuffles = 199)
+    for (name in c("..mainOV", "..sharesOV"))
+        opts$.__enclos_env__$private[[name]]$value <- list(value = TRUE, synced = FALSE)
+    a <- ns$topicsClass$new(options = opts, data = data)
+    a$init()
+    a$run()
+    main <- a$results$mainOV$.__enclos_env__$private$.values[[1]]
+    shares <- do.call(cbind, a$results$sharesOV$.__enclos_env__$private$.values)
+    expect_equal(dim(shares), c(300, 5))
+    expect_equal(which(is.na(main)), which(data$respuesta %in% c(NA, "")))
+    expect_equal(as.numeric(main), as.numeric(ns$.nl_main_class(shares)))
+})
+
 test_that("showing one more result does not form the topics again, and the saved state holds no words", {
     first <- analysis(group = "hijos", shuffles = 199, repeats = 2)
     state <- first$results$topicTable$state

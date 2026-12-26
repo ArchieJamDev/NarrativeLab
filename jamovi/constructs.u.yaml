@@ -1,0 +1,325 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+title: Guided Constructs
+name: constructs
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  loaded: ./interviews-editor::loaded
+  update: ./interviews-editor::update
+children:
+  - type: LayoutBox
+    margin: large
+    stretchFactor: 1
+    children:
+      - type: ComboBox
+        name: source
+        events:
+          change: ./interviews-editor::onSourceChanged
+  - type: Label
+    label: 'Interviews (### and a code open each person; E: asks, P: answers)'
+    stretchFactor: 1
+    children:
+      - type: CustomControl
+        name: interviewsEditor
+        stretchFactor: 1
+        events:
+          creating: ./interviews-editor::creating
+      - type: LayoutBox
+        style: inline
+        children:
+          - type: ActionButton
+            name: insertExample
+            events:
+              change: ./interviews-editor::onInsertExample
+          - type: ActionButton
+            name: copyInterviews
+            events:
+              change: ./interviews-editor::onCopyInterviews
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    # jamovi does not take these types from the .a.yaml: without them, long texts (which
+    # it reads as ID) cannot be moved to their box.
+    # ES: jamovi no toma estos tipos del .a.yaml: sin ellos, los textos largos (que lee
+    # como ID) no se pueden pasar a su casilla.
+    permitted:
+      - factor
+      - numeric
+      - id
+    children:
+      - type: TargetLayoutBox
+        label: Text
+        children:
+          - type: VariablesListBox
+            name: text
+            maxItemCount: 1
+            isTarget: true
+            enable: (source:column)
+      - type: TargetLayoutBox
+        label: Participant ID (Optional)
+        children:
+          - type: VariablesListBox
+            name: docId
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Interview or Moment (Optional)
+        children:
+          - type: VariablesListBox
+            name: moment
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Group (Optional)
+        children:
+          - type: VariablesListBox
+            name: group
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Other Variables (Optional)
+        children:
+          - type: VariablesListBox
+            name: covs
+            isTarget: true
+            height: small
+  - type: CollapseBox
+    label: Constructs
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: 'Name, and its words separated by commas (decid* finds any ending)'
+          - type: ListBox
+            name: constructs
+            height: largest
+            stretchFactor: 1
+            addButton: Add Construct
+            template:
+              type: LayoutBox
+              margin: normal
+              stretchFactor: 1
+              children:
+                - type: TextBox
+                  name: constructName
+                  valueKey:
+                    - name
+                  label: Construct
+                  format: string
+                  stretchFactor: 1
+                - type: TextBox
+                  name: constructWords
+                  valueKey:
+                    - words
+                  label: Seed words
+                  format: string
+                  stretchFactor: 1
+          - type: CheckBox
+            name: showSeeds
+          - type: CheckBox
+            name: showWords
+          - type: CheckBox
+            name: plotWords
+          - type: TextBox
+            name: topWords
+            format: number
+          - type: CheckBox
+            name: showTexts
+            children:
+              - type: TextBox
+                name: topTexts
+                format: number
+                enable: (showTexts)
+  - type: CollapseBox
+    label: What the Constructs Go With
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: plotPeople
+          - type: CheckBox
+            name: showPeople
+            children:
+              - type: TextBox
+                name: topPeople
+                format: number
+                enable: (showPeople)
+          - type: CheckBox
+            name: showEffects
+          - type: CheckBox
+            name: plotEffects
+            enable: (showEffects)
+          - type: CheckBox
+            name: interaction
+            enable: (showEffects)
+          - type: TextBox
+            name: ciWidth
+            format: number
+            enable: (showEffects || showWithin)
+          - type: TextBox
+            name: shuffles
+            format: number
+            enable: (showEffects || showWithin)
+          - type: TextBox
+            name: seed
+            format: number
+  - type: CollapseBox
+    label: Texts Cut Into Segments
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: cut
+            children:
+              - type: TextBox
+                name: segmentSize
+                format: number
+                enable: (cut)
+          - type: CheckBox
+            name: showWithin
+            enable: (cut)
+          - type: CheckBox
+            name: sequential
+            enable: (cut)
+            children:
+              - type: TextBox
+                name: carry
+                format: number
+                enable: (cut && sequential)
+  - type: CollapseBox
+    label: How the Constructs Are Formed
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: residual
+            format: number
+          - type: TextBox
+            name: seedWeight
+            format: number
+          - type: TextBox
+            name: minSegments
+            format: number
+          - type: TextBox
+            name: repeats
+            format: number
+  - type: CollapseBox
+    label: Text Preparation
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: unit
+          - type: ComboBox
+            name: language
+          - type: CheckBox
+            name: removeNumbers
+          - type: CheckBox
+            name: removeStop
+            stretchFactor: 1
+            children:
+              - type: TextBox
+                name: extraStop
+                format: string
+                stretchFactor: 1
+                enable: (removeStop)
+              - type: TextBox
+                name: keepWords
+                format: string
+                stretchFactor: 1
+                enable: (removeStop)
+  - type: CollapseBox
+    label: Who Speaks in the Interviews
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: interviewerLabels
+            format: string
+            stretchFactor: 1
+            enable: (source:box)
+          - type: TextBox
+            name: participantLabels
+            format: string
+            stretchFactor: 1
+            enable: (source:box)
+          - type: CheckBox
+            name: dropInterviewer
+            enable: (source:box)
+          - type: CheckBox
+            name: dropNotes
+            enable: (source:box)
+  - type: CollapseBox
+    label: Save to the Data Set
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Output
+            name: sharesOV
+  - type: CollapseBox
+    label: Report Content
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showInterpretation
+          - type: CheckBox
+            name: showGuides
+          - type: CheckBox
+            name: showMethod
+          - type: CheckBox
+            name: showRepro
+...
