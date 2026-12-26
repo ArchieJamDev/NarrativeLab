@@ -138,17 +138,31 @@
     paste(body, collapse = "\n\n")
 }
 
+# -----------------------------------------------------------------------------
+# .nl_write()
+# Puts the content in a Text result, with its title as a bold first line. When jamovi exports to
+# PDF or Word it leaves out the title of a Text (seen in 28.21), and the blocks would run into each
+# other without a name.
+# ES: Pone el contenido en un resultado Text, con su título como primera línea en negrita. Al exportar
+# a PDF o Word, jamovi deja fuera el título de un Text (visto en la 28.21), y los bloques quedarían
+# seguidos y sin nombre.
+# -----------------------------------------------------------------------------
+.nl_write <- function(item, content, title = item$title) {
+    force(title)    # read before it is emptied / se lee antes de vaciarlo
+    item$setTitle("")
+    item$setContent(paste(c(if (nzchar(title)) .nl_md_strong(title), content), collapse = "\n\n"))
+    invisible(item)
+}
+
 .nl_set_guide <- function(item, title, items = character(), paragraphs = character(), pairs = list(),
                           label = "Guide: %s") {
-    item$setTitle(sprintf(label, title))
-    item$setContent(.nl_guide_md(items, paragraphs, pairs))
-    invisible(item)
+    .nl_write(item, .nl_guide_md(items, paragraphs, pairs), sprintf(label, title))
 }
 
 # Writes a block of the report, or hides it when these data give it nothing to say.
 # ES: Escribe un bloque del informe, o lo oculta si estos datos no le dan nada que decir.
 .nl_set_text <- function(item, paragraphs) {
-    if (length(paragraphs) > 0) item$setContent(.nl_guide_md(paragraphs = paragraphs))
+    if (length(paragraphs) > 0) .nl_write(item, .nl_guide_md(paragraphs = paragraphs))
     else item$setVisible(FALSE)
 }
 

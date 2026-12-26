@@ -56,7 +56,7 @@ libcheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .init = function() {
             lang <- .nl_lang(self$options)
             txt <- function(key) .nl_text(lang, "libcheck", key)
-            self$results$intro$setContent(.nl_guide_md(paragraphs = txt("intro")))
+            .nl_write(self$results$intro, .nl_guide_md(paragraphs = txt("intro")))
             table <- self$results$libraries
             for (name in names(.nl_library_checks()))
                 table$addRow(rowKey = name, values = list(
@@ -101,8 +101,8 @@ libcheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             summary <- if (all(works)) sprintf(txt("all_work"), length(works))
                        else c(sprintf(txt("some_fail"), sum(!works), length(works), paste(names(works)[!works], collapse = ", ")),
                               txt("report_it"))
-            res$keySummary$setContent(.nl_guide_md(items = summary))
-            res$reproducibility$setContent(.nl_guide_md(paragraphs = sprintf(
+            .nl_write(res$keySummary, .nl_guide_md(items = summary))
+            .nl_write(res$reproducibility, .nl_guide_md(paragraphs = sprintf(
                 txt("versions"), as.character(utils::packageVersion("NarrativeLab")),
                 as.character(utils::packageVersion("jmvcore")), R.version.string, R.version$platform)))
         },

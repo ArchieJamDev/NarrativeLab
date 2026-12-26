@@ -235,7 +235,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 docs = length(w), empty = corpus$docs$empty, words = sum(w), types = length(quanteda::types(corpus$toks)),
                 kept = sum(quanteda::ntoken(kept)), keptTypes = length(quanteda::types(kept))))
             self$results$length$setRow(rowNo = 1, values = list(
-                mean = mean(w), median = stats::median(w), sd = if (length(w) > 1) stats::sd(w) else NaN,
+                mean = mean(w), median = stats::median(w), sd = if (length(w) > 1) stats::sd(w) else "",
                 min = min(w), max = max(w)))
         },
 
@@ -290,10 +290,10 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     x <- values[[measure]][if (is.null(levels)) TRUE else group %in% g]
                     x <- x[!is.na(x)]
                     n <- length(x)
-                    table$setRow(rowKey = paste(measure, g), values = list(
-                        docs = n, mean = if (n > 0) mean(x) else NaN, median = if (n > 0) stats::median(x) else NaN,
-                        sd = if (n > 1) stats::sd(x) else NaN, min = if (n > 0) min(x) else NaN,
-                        max = if (n > 0) max(x) else NaN))
+                    table$setRow(rowKey = paste(measure, g), values = .nl_blank(list(
+                        docs = n, mean = if (n > 0) mean(x) else NA, median = if (n > 0) stats::median(x) else NA,
+                        sd = if (n > 1) stats::sd(x) else NA, min = if (n > 0) min(x) else NA,
+                        max = if (n > 0) max(x) else NA)))
                 }
             short <- c(if (any(corpus$words < o$window)) sprintf(txt("short_mattr"), sum(corpus$words < o$window), o$window),
                        if (any(corpus$words < 100)) sprintf(txt("short_mtld"), sum(corpus$words < 100)))
@@ -306,7 +306,6 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 shown <- values
                 shown$moment <- corpus$docs$moment
                 shown$person <- corpus$docs$person
-                shown[is.na(shown)] <- NaN
                 .nl_fill_rows(self$results$documents, shown)
             }
         },
@@ -435,10 +434,10 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (any(w < 10)) sprintf(txt("key_short"), sum(w < 10)),
                 if (nrow(terms) > 0) sprintf(txt("key_terms"), paste(utils::head(terms$term, 5), collapse = ", ")),
                 if (isTRUE(o$showReading) && !is.na(reading)) sprintf(txt("key_reading"), reading, level(reading)))
-            res$keySummary$setContent(.nl_guide_md(items = findings, closing = list(c(say("report"), .nl_report_corpus(
+            .nl_write(res$keySummary, .nl_guide_md(items = findings, closing = list(c(say("report"), .nl_report_corpus(
                 say, corpus$measures, corpus$people, o$window, o$language, level, isTRUE(o$showVocab), isTRUE(o$showReading))))))
             .nl_show_choices(res, lang, .nl_textdesc_choices(o, corpus, lang))
-            res$reproducibility$setContent(.nl_versions(o, lang))
+            .nl_write(res$reproducibility, .nl_versions(o, lang))
             res$reproducibilityCode$setContent(private$.code())
         },
 

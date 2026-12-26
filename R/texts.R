@@ -152,6 +152,7 @@
         choose_group = .("Move the column that separates the people (for example, treatment and control) to Group. To compare the interviews of the same people, choose it in Compare."),
         choose_id = .("Move the column with the codes of the people (P01, P02...) to Participant ID, so that each interview finds its group in the data."),
         choose_moment = .("To compare the interviews of the same people, move their codes to Participant ID and the column that says which interview each row is to Interview or Moment."),
+        empty = .("%d document(s) have no text and are left out."),
         need_two_groups = .("There is nothing to compare: at least two groups with two people each, with text, are needed. Check the column in Group and the codes in Participant ID."),
         need_two_moments = .("There is nothing to compare: at least two people with the same two interviews are needed. Write which one each interview is, as in ### P01 | before and ### P01 | after."),
         no_group = .("%d person(s) have no group and are left out."),

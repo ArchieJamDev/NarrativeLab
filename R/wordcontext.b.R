@@ -172,6 +172,8 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 .nl_set_text(res$searchReading, .nl_read_search(
                     .nl_say(lang), lang, terms, hits, corpus$people, .nl_person_names(corpus, corpus$names),
                     lengths(unclass(corpus$padded)), near))
+            if (corpus$docs$empty > 0)
+                res$targets$setNote("empty", sprintf(.nl_text(lang, "compare", "empty"), corpus$docs$empty))
             c(sprintf(txt("key_found"), nrow(hits), length(unique(hits$doc)), length(corpus$words)),
               if (nrow(near) > 0) sprintf(txt("key_near"), paste(utils::head(near$term, 5), collapse = ", ")))
         },
@@ -232,9 +234,9 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
         .fillReport = function(lang, corpus, findings) {
             o <- self$options
-            self$results$keySummary$setContent(.nl_guide_md(items = findings))
+            .nl_write(self$results$keySummary, .nl_guide_md(items = findings))
             .nl_show_choices(self$results, lang, .nl_context_choices(o, corpus, lang))
-            self$results$reproducibility$setContent(.nl_versions(o, lang))
+            .nl_write(self$results$reproducibility, .nl_versions(o, lang))
             self$results$reproducibilityCode$setContent(private$.code())
         },
 

@@ -146,7 +146,7 @@ items:
       title: Size of the differences
       type: Image
       width: 640
-      height: 520
+      height: 720
       renderFun: .plotRatio
       visible: (plotRatio)
       clearWith:

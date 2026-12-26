@@ -79,7 +79,7 @@ test_that("a corpus made only of stop words gives a notice and a zero", {
 
 test_that("one document has no standard deviation and does not fail", {
     a <- run(stories[1, ], text = "story")
-    expect_true(is.nan(row1(a$results$length)$sd))
+    expect_equal(a$results$length$getCell(rowNo = 1, col = "sd")$value, "")
 })
 
 test_that("nothing is computed until a column is chosen", {

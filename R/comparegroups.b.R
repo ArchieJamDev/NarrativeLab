@@ -102,13 +102,26 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             corpus <- .nl_prepare_corpus(private$.corpusOptions(), self$data, lang, private$.readBox(lang), private$.within())
             corpus <- private$.chooseDocuments(lang, corpus)
             private$.layOut(lang, levels(corpus$level))
-            private$.fillGroups(corpus)
+            private$.fillGroups(lang, corpus)
             private$.checkpoint()
             terms <- .nl_ngrams(corpus$padded, o$ngram, corpus$stop_words)
             corpus$counts <- quanteda::dfm(terms, tolower = FALSE)[corpus$keep, ]
-            found <- .nl_compare(corpus$counts, corpus$words, corpus$people, corpus$level, private$.within(), o$minCount,
-                                 o$minPeople, o$adjust, o$ciWidth / 100, o$shuffles, o$seed,
-                                 checkpoint = function() private$.checkpoint())
+            # Kept with the table: showing one more plot does not shuffle everything again.
+            # What is saved names each word by its place, so that the file does not hold words that the table does not show.
+            # ES: Se guarda con la tabla: mostrar un gráfico más no vuelve a barajar todo. Lo guardado nombra cada
+            # palabra por su lugar, para que el archivo no lleve palabras que la tabla no muestra.
+            names <- quanteda::featnames(corpus$counts)
+            found <- self$results$words$state
+            if (!is.null(found)) {
+                found$words$term <- names[found$words$term]
+            } else {
+                found <- .nl_compare(corpus$counts, corpus$words, corpus$people, corpus$level, private$.within(), o$minCount,
+                                     o$minPeople, o$adjust, o$ciWidth / 100, o$shuffles, o$seed,
+                                     checkpoint = function() private$.checkpoint())
+                kept <- found
+                kept$words$term <- match(found$words$term, names)
+                self$results$words$setState(kept)
+            }
             findings <- private$.fillWords(lang, corpus, found)
             private$.checkpoint()
             findings <- c(findings, private$.fillSimilarity(lang, corpus, found$words))
@@ -176,6 +189,8 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             res <- self$results
             two <- length(levels) == 2
             sides <- if (two) private$.sides(levels) else c(txt("in_it"), txt("in_rest"))
+            if (private$.lastFirst(levels))
+                sides <- rev(sides)
             for (name in c("rate", "people")) {
                 res$words$getColumn(paste0(name, "_a"))$setTitle(sides[1])
                 res$words$getColumn(paste0(name, "_b"))$setTitle(sides[2])
@@ -185,6 +200,7 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             res$words$getColumn("upper")$setSuperTitle(sprintf(txt("interval"), format(self$options$ciWidth)))
             if (length(levels) < 3)
                 res$similarityPlot$setVisible(FALSE)
+            private$.sizePlots(levels)
             for (table in list(res$groups, res$words, res$similarity))
                 table$deleteRows()
             .nl_lay_rows(res$groups, length(levels))
@@ -197,6 +213,20 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
         # ES: Los dos lados, primero el que favorece una diferencia positiva: el primer grupo o,
         # entre momentos, el último, para que positivo sea un aumento.
         .sides = function(levels) if (private$.within()) rev(levels) else levels,
+
+        # In the table the moments go in their order, although the difference is counted from the last one.
+        # ES: En la tabla los momentos van en su orden, aunque la diferencia se cuente desde el último.
+        .lastFirst = function(levels) private$.within() && length(levels) == 2,
+
+        # Room for the names of every panel, two panels in a row.
+        # ES: Sitio para los nombres de todos los paneles, dos paneles por fila.
+        .sizePlots = function(levels) {
+            two <- length(levels) == 2
+            rows <- if (two) 1 else ceiling(length(levels) / 2)
+            names <- max(6, min(if (two) 25 else 10, self$options$topWords))
+            self$results$ratioPlot$setSize(640, 100 + rows * (40 + 23 * names))
+            self$results$effectPlot$setSize(640, if (two) 460 else 100 + rows * 260)
+        },
 
         # ---------------------------------------------------------------------
         # The documents that can be compared: with a group, in a group of two people or more
@@ -249,7 +279,9 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             corpus
         },
 
-        .fillGroups = function(corpus) {
+        .fillGroups = function(lang, corpus) {
+            if (corpus$docs$empty > 0)
+                self$results$groups$setNote("empty", sprintf(.nl_text(lang, "compare", "empty"), corpus$docs$empty))
             of <- function(f) as.numeric(tapply(corpus$words, corpus$level, f))
             .nl_fill_rows(self$results$groups, data.frame(
                 group = levels(corpus$level), people = as.integer(table(corpus$level)), words = as.integer(of(sum)),
@@ -278,8 +310,8 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             words <- words[order(match(words$contrast, levels), words$adjusted, words$p, -abs(words$ratio), words$term), ]
             shown <- words[stats::ave(seq_len(nrow(words)), words$contrast, FUN = seq_along) <= o$topWords, ]
             table <- shown
-            for (name in c("ratio", "lower", "upper"))
-                table[[name]][is.na(table[[name]])] <- NaN
+            if (private$.lastFirst(levels(corpus$level)))
+                table[c("rate_a", "rate_b", "people_a", "people_b")] <- shown[c("rate_b", "rate_a", "people_b", "people_a")]
             .nl_fill_rows(res$words, table)
             two <- length(levels) == 2
             sides <- private$.sides(levels)
@@ -373,7 +405,11 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
                 self$results$similarityReading$setVisible(FALSE)
                 return(NULL)
             }
-            found <- .nl_similarity(corpus$counts, corpus$people, corpus$level, private$.within(), min(o$shuffles, 999), o$seed)
+            found <- self$results$similarity$state
+            if (is.null(found)) {
+                found <- .nl_similarity(corpus$counts, corpus$people, corpus$level, private$.within(), min(o$shuffles, 999), o$seed)
+                self$results$similarity$setState(found)
+            }
             if (anyNA(found$cosine)) {
                 self$results$similarity$setVisible(FALSE)
                 self$results$similarityPlot$setVisible(FALSE)
@@ -405,11 +441,11 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             o <- self$options
             say <- .nl_say(lang)
             words <- found$words
-            self$results$keySummary$setContent(.nl_guide_md(items = findings, closing = if (nrow(words) > 0) list(
+            .nl_write(self$results$keySummary, .nl_guide_md(items = findings, closing = if (nrow(words) > 0) list(
                 c(say("report"), .nl_report_compare(say, words, nlevels(corpus$level) == 2, table(corpus$level), private$.within(),
                                                     length(unique(corpus$people)), o$adjust, o$ciWidth)))))
             .nl_show_choices(self$results, lang, .nl_compare_choices(o, private$.corpusOptions(), corpus, found$exact, lang))
-            self$results$reproducibility$setContent(.nl_versions(o, lang))
+            .nl_write(self$results$reproducibility, .nl_versions(o, lang))
             self$results$reproducibilityCode$setContent(private$.code())
         },
 

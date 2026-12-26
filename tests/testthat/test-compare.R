@@ -255,3 +255,52 @@ test_that("the equivalent R code gives the table", {
     expect_equal(table$p, found$p[match(table$term, found$term)])
     expect_equal(table$ratio, found$ratio[match(table$term, found$term)])
 })
+
+# -----------------------------------------------------------------------------
+# What the test of 0.3.0 in jamovi 28.21 showed
+# ES: Lo que mostró la prueba de la 0.3.0 en jamovi 28.21
+# -----------------------------------------------------------------------------
+
+people_with <- function(k, per = 4) data.frame(
+    side = factor(rep(letters[seq_len(k)], each = per)),
+    text = paste(rep(c("mar", "sol", "luz", "pan", "sal", "voz")[seq_len(k)], each = per), "casa grande", rep(c("hoy", "ayer"), length.out = k * per)),
+    stringsAsFactors = FALSE)
+compare_with <- function(data, ..., before = identity) {
+    ns <- asNamespace("NarrativeLab")
+    a <- ns$comparegroupsClass$new(options = ns$comparegroupsOptions$new(source = "column", text = "text", minCount = 1, minPeople = 1,
+                                                                         shuffles = 199, ...), data = data)
+    a$init()
+    before(a)
+    a$run()
+    a
+}
+
+test_that("the plots grow with the number of groups", {
+    height <- function(k) compare_with(people_with(k), group = "side", plotEffect = TRUE)$results
+    expect_gt(height(5)$ratioPlot$height, height(3)$ratioPlot$height)
+    expect_gt(height(5)$effectPlot$height, height(2)$effectPlot$height)
+})
+
+test_that("what is already in the table is not shuffled again when another result is shown", {
+    data <- people_with(3)
+    first <- compare_with(data, group = "side")
+    testthat::local_mocked_bindings(.nl_compare = function(...) stop("shuffled again"),
+                                    .nl_similarity = function(...) stop("shuffled again"), .package = "NarrativeLab")
+    again <- compare_with(data, group = "side", plotSimilarity = TRUE, before = function(a)
+        for (name in c("words", "similarity"))
+            a$results[[name]]$setState(first$results[[name]]$state))
+    expect_equal(again$results$words$asDF, first$results$words$asDF)
+    expect_false(is.null(again$results$similarityPlot$state))
+})
+
+test_that("the texts left out are said, and the moments go in their order", {
+    data <- rbind(people_with(2), data.frame(side = "a", text = ""))
+    a <- compare_with(data, group = "side")
+    expect_match(a$results$groups$notes[["empty"]]$note, "1 document(s) have no text", fixed = TRUE)
+    data <- data.frame(id = rep(1:4, each = 2), when = factor(rep(1:2, 4)), text = c("mar casa", "sol casa"))
+    a <- compare_with(data, compare = "moments", docId = "id", moment = "when")
+    expect_equal(a$results$words$getColumn("rate_a")$title, "1")
+    row <- a$results$words$asDF[a$results$words$asDF$term == "sol", ]
+    expect_equal(c(row$rate_a, row$rate_b), c(0, 500))
+    expect_gt(row$ratio, 0)    # positive is still an increase
+})
