@@ -71,9 +71,9 @@ msgid ""
 "Until then the rows are joined as if the unit were the person."
 msgstr ""
 "Un documento es una entrevista solo si los datos dicen cuál es cada fila: "
-"pase esa columna a Entrevista o momento, con el participante en "
-"ID del participante. Mientras tanto, las filas se unen como si "
-"la unidad fuera la persona."
+"pase esa columna a Entrevista o momento, con el participante en ID del "
+"participante. Mientras tanto, las filas se unen como si la unidad fuera la "
+"persona."
 
 #: textdesc/options/unit/person.title
 msgid "A person (their interviews together)"
@@ -203,8 +203,8 @@ msgid ""
 "to see change between moments. Interviews of one person resemble each other, "
 "so tests that take the documents as independent do not apply."
 msgstr ""
-"Cada entrevista es un documento, también cuando una persona tiene varias. "
-"Es la unidad para ver cambios entre momentos. Las entrevistas de una misma "
+"Cada entrevista es un documento, también cuando una persona tiene varias. Es "
+"la unidad para ver cambios entre momentos. Las entrevistas de una misma "
 "persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen "
 "los documentos como independientes."
 
@@ -299,8 +299,7 @@ msgstr "Entrevistas"
 
 #: textdesc/ui[1].label
 msgid "Interviews (### and a code open each person; E: asks, P: answers)"
-msgstr ""
-"Entrevistas (### y un código abren cada persona; E: pregunta, P: responde)"
+msgstr "Entrevistas (### y un código abren cada persona; E: pregunta, P: responde)"
 
 #: textdesc/options/source/box.title
 msgid "Interviews pasted in the box"
@@ -495,17 +494,16 @@ msgid ""
 "Only what the participant said is counted. The questions repeat the same "
 "words in every interview and would hide those of the participants."
 msgstr ""
-"Solo se cuenta lo que dijo el participante. Las preguntas repiten las "
-"mismas palabras en todas las entrevistas y taparían las de los "
-"participantes."
+"Solo se cuenta lo que dijo el participante. Las preguntas repiten las mismas "
+"palabras en todas las entrevistas y taparían las de los participantes."
 
 #: textdesc/options/participantLabels.default
 msgid ""
 "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, "
 "Respondent, Respuesta, Answer"
 msgstr ""
-"P, R, A, Entrevistado, Entrevistada, Participante, Participant, "
-"Interviewee, Respondent, Respuesta, Answer"
+"P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, "
+"Respondent, Respuesta, Answer"
 
 #: R/texts.R
 #: textdesc/results/interviews.columns.superTitle
@@ -526,13 +524,17 @@ msgid ""
 "interviews' to see how they are written. If your texts are answers in a "
 "column, change 'Where the texts are'."
 msgstr ""
-"Pegue sus entrevistas en la caja para empezar, o pulse «Insertar "
-"entrevistas de ejemplo» para ver cómo se escriben. Si sus textos son "
-"respuestas en una columna, cambie «Dónde están los textos»."
+"Pegue sus entrevistas en la caja para empezar, o pulse «Insertar entrevistas "
+"de ejemplo» para ver cómo se escriben. Si sus textos son respuestas en una "
+"columna, cambie «Dónde están los textos»."
 
 #: textdesc/results/interviews.columns.title
 msgid "Person"
 msgstr "Persona"
+
+#: textdesc/results/interviews.columns.title
+msgid "Phase"
+msgstr "Fase"
 
 #: R/texts.R
 msgid "Plots"
@@ -655,8 +657,7 @@ msgstr "Texto"
 
 #: R/texts.R
 msgid "Text before the first ### belongs to no one and is left out: line(s) %s."
-msgstr ""
-"El texto anterior al primer ### no es de nadie y se excluye: línea(s) %s."
+msgstr "El texto anterior al primer ### no es de nadie y se excluye: línea(s) %s."
 
 #: R/texts.R
 msgid ""
@@ -770,9 +771,8 @@ msgid ""
 "The code below makes the same calculations. It holds none of the interviews: "
 "save the content of the box as interviews.txt to run it."
 msgstr ""
-"El código de abajo hace los mismos cálculos. No contiene ninguna "
-"entrevista: para ejecutarlo, guarde el contenido de la caja como "
-"interviews.txt."
+"El código de abajo hace los mismos cálculos. No contiene ninguna entrevista: "
+"para ejecutarlo, guarde el contenido de la caja como interviews.txt."
 
 #: R/texts.R
 msgid ""
@@ -849,9 +849,7 @@ msgstr ""
 
 #: R/texts.R
 msgid "These labels are in both lists and are read as the interviewer: %s."
-msgstr ""
-"Estas etiquetas están en las dos listas y se leen como del entrevistador: "
-"%s."
+msgstr "Estas etiquetas están en las dos listas y se leen como del entrevistador: %s."
 
 #: R/texts.R
 msgid ""
@@ -1021,6 +1019,6 @@ msgid ""
 "delete the copy. If they are different interviews of one person, name each "
 "one: ### P01 | 1 and ### P01 | 2."
 msgstr ""
-"Aparece más de una vez: %s. Los textos se unieron; si uno se pegó dos "
-"veces, borre la copia. Si son entrevistas distintas de una misma persona, "
-"dé nombre a cada una: ### P01 | 1 y ### P01 | 2."
+"Aparece más de una vez: %s. Los textos se unieron; si uno se pegó dos veces, "
+"borre la copia. Si son entrevistas distintas de una misma persona, dé nombre "
+"a cada una: ### P01 | 1 y ### P01 | 2."

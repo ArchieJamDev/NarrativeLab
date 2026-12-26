@@ -17,7 +17,9 @@
 #   E: ...
 #
 # "##" or more opens an interview and gives the code of the person; after "|", which
-# interview of that person it is (a number, "before", "after"), when there are several. A label at the start of a line says
+# interview of that person it is (a number, "before", "after"), when there are several. A third
+# part, "### P01 | 8 | B", is the phase of a single-case design: it is kept and shown, and no
+# analysis uses it yet. A label at the start of a line says
 # who speaks; the user writes the labels of each side, because "P:" is the participant in
 # some transcripts and the question (pregunta) in others. A line without a label goes on
 # with the turn above it. Nothing is dropped in silence: every line that cannot be given
@@ -26,7 +28,9 @@
 # This file does not depend on jmvcore: like corpus.R, it is tested on its own.
 #
 # ES: «##» o más abre una entrevista y da el código de la persona; tras «|», cuál de sus
-# entrevistas es (un número, «antes», «después»), cuando hay varias. Una etiqueta al inicio de la línea dice
+# entrevistas es (un número, «antes», «después»), cuando hay varias. Una tercera parte,
+# «### P01 | 8 | B», es la fase de un diseño de caso único: se conserva y se muestra, y ningún
+# análisis la usa todavía. Una etiqueta al inicio de la línea dice
 # quién habla; el usuario escribe las etiquetas de cada parte, porque «P:» es el participante
 # en unas transcripciones y la pregunta en otras. Una línea sin etiqueta continúa el turno
 # anterior. Nada se descarta en silencio: toda línea que no se puede asignar a alguien se
@@ -87,7 +91,7 @@
 #   transcriber wrote in [square brackets]; unnamed - template of the code of a person
 #   without one.
 # Output: list with
-#   interviews  one row per interview: code, moment ("" without one), turns of each side,
+#   interviews  one row per interview: code, moment and phase ("" without one), turns of each side,
 #               and the text of the participant (said), of the interviewer (asked) and of
 #               both in their order (all);
 #   speakers    one row per label found: label, role, turns;
@@ -119,15 +123,18 @@
     # mismo código y momento otra vez puede ser un pegado doble: se une y se avisa.
     is_head <- grepl("^#{2,}", lines)
     head <- trimws(gsub("^#+|[#:]+$|[*\uE000]", " ", trimws(lines[is_head])))
-    code <- .nl_clean_text(sub("\\|.*$", "", head))
-    moment <- .nl_clean_text(ifelse(grepl("|", head, fixed = TRUE), sub("^[^|]*\\|", "", head), ""))
+    parts <- strsplit(paste0(head, "|||"), "|", fixed = TRUE)
+    part <- function(k) .nl_clean_text(vapply(parts, `[`, "", k))
+    code <- part(1)
+    moment <- part(2)
+    phase <- part(3)
     nameless <- !nzchar(code)
     code[nameless] <- sprintf(unnamed, which(nameless))
     interview <- cumsum(is_head)
     no_head <- !any(is_head)
     if (no_head) {
         code <- sprintf(unnamed, 1L)
-        moment <- ""
+        moment <- phase <- ""
         interview <- rep(1L, length(lines))
     }
     # One spelling per person and per moment: the first one.
@@ -141,6 +148,7 @@
     interview[inside] <- match(key, unique(key))[interview[inside]]
     code <- code[!again]
     moment <- moment[!again]
+    phase <- phase[!again]
 
     # Labels: "E:", "E.-", "**E:**", "- E:", "E (00:12):", "E<tab>", or alone on their line.
     # ES: Etiquetas: con dos puntos, con punto y raya, en negrita, con guion, con el tiempo,
@@ -211,7 +219,7 @@
     turns <- function(who) tabulate(interview[turn_start & speaker %in% who], n)
     said <- of("participant")
     interviews <- data.frame(
-        code = code, moment = moment, asked_turns = turns("interviewer"),
+        code = code, moment = moment, phase = phase, asked_turns = turns("interviewer"),
         said_turns = ifelse(has_labels, turns("participant"), as.integer(nzchar(said))),
         said = said, asked = of("interviewer"), all = of(c("participant", "interviewer")),
         stringsAsFactors = FALSE)
@@ -282,7 +290,12 @@
                                    paste(code, norm(interviews$moment), sep = "|"))])
         columns <- ""
     } else {
+        # In the order of the box or, when they are numbers, in theirs: 2 goes before 10.
+        # ES: En el orden de la caja o, si son números, en el suyo: el 2 va antes que el 10.
         columns <- unique(interviews$moment)
+        numbers <- suppressWarnings(as.numeric(sub(",", ".", columns, fixed = TRUE)))
+        if (!anyNA(numbers))
+            columns <- columns[order(numbers)]
         rows <- lapply(columns, function(m) {
             here <- interviews$moment == m
             docs$of[here][match(row, code[here])]

@@ -38,7 +38,8 @@ P: ...
 - **Personas:** una línea con `###` y un código abre cada persona. Use códigos, no nombres.
 - **Varias entrevistas de una persona:** repita el código y diga cuál es tras una barra: `### P01 | 1` y
   `### P01 | 2`, o `### P01 | antes` y `### P01 | después`. La misma línea dos veces se une, con un aviso,
-  porque puede ser un pegado doble.
+  porque puede ser un pegado doble. Una tercera parte, `### P01 | 8 | B`, anota la fase de un diseño de
+  caso único; se muestra en la tabla y todavía no se usa.
 - **Turnos:** una etiqueta y dos puntos al inicio de la línea. Una línea sin etiqueta continúa el turno
   anterior. También se leen etiquetas en negrita, tiempos y tablas de Word.
 - **Etiquetas:** *E*, *Entrevistador* o *Pregunta* preguntan; *P*, *R*, *Participante* o *Respuesta* responden.

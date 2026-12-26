@@ -68,6 +68,9 @@ items:
         - name: moment
           title: Interview
           type: text
+        - name: phase
+          title: Phase
+          type: text
         - name: askedTurns
           title: Turns
           superTitle: Interviewer

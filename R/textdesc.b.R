@@ -129,8 +129,10 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             box <- private$.readBox(lang)
             for (i in seq_len(nrow(box$interviews)))
                 self$results$interviews$addRow(i, values = list(
-                    person = box$interviews$code[i], moment = box$interviews$moment[i]))
-            self$results$interviews$getColumn("moment")$setVisible(any(nzchar(box$interviews$moment)))
+                    person = box$interviews$code[i], moment = box$interviews$moment[i],
+                    phase = box$interviews$phase[i]))
+            for (name in c("moment", "phase"))
+                self$results$interviews$getColumn(name)$setVisible(any(nzchar(box$interviews[[name]])))
             for (i in seq_len(nrow(box$speakers)))
                 self$results$speakers$addRow(i, values = list(
                     label = box$speakers$label[i],

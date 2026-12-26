@@ -54,6 +54,15 @@ test_that("a document is a person or an interview, and knows whose it is", {
     expect_match(paste(documents(box, drop_interviewer = FALSE)$text, collapse = " "), "usted")
 })
 
+test_that("the phase of a session is kept, and numbered interviews go in their order", {
+    box <- parse_box("### P01 | 10 | B", "P: uno", "### P01 | 2 | A", "P: dos tres", "### P01 | 1", "P: cuatro")
+    expect_equal(box$interviews$moment, c("10", "2", "1"))
+    expect_equal(box$interviews$phase, c("B", "A", ""))
+    link <- NarrativeLab:::.nl_link(box$interviews, documents(box, unit = "interview"), "P01")
+    expect_equal(link$columns, c("1", "2", "10"))
+    expect_equal(link$rows, list(3L, 2L, 1L))
+})
+
 test_that("the ways in which transcripts write a label are read", {
     for (line in c("P: hola mundo", "P : hola mundo", "p: hola mundo", "P1: hola mundo", "P 2: hola mundo",
                    "P.- hola mundo", "P\thola mundo", "**P:** hola mundo", "**P**: hola mundo", "- P: hola mundo",

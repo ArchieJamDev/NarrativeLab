@@ -76,7 +76,8 @@ Search of 2026-12-25; repeat it before each new method.
   the panel, because researchers have transcripts and not a column. The open answers of a survey are
   a column. The code of each person links the box with the data.
 - **Marks:** `###` and a code open a person; `### P01 | 2` or `### P01 | after`, another interview of the same
-  person; `E:` and `P:` say who speaks. Two things were adjusted for real transcripts. The labels are
+  person; `### P01 | 8 | B`, the phase of a session, kept for the single-case analysis of phase 5;
+  `E:` and `P:` say who speaks. Two things were adjusted for real transcripts. The labels are
   two lists that the user can change, because *P:* is the participant in some and the question
   (*pregunta*) in others, and the tables show who was taken for whom. And a single `#` does not open a
   person, because an answer can start with a hashtag; it gives a notice.
