@@ -80,13 +80,13 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             prompt <- NULL
             res <- self$results
             hide <- function(names) for (name in names) res[[name]]$setVisible(FALSE)
-            searched <- c("targets", "dispersionPlot", "passages", "neighbours", "searchReading")
+            searched <- c("targets", "dispersionPlot", "dispersionPlotReading", "passages", "neighbours", "searchReading")
             ready <- .nl_has_texts(o)
             terms <- .nl_search_terms(o$search)
             if (!ready) {
                 prompt <- .nl_text(lang, "corpus", if (o$source == "box") "choose_box" else "choose")
                 hide(c("guideSearch", "guideTogether", "keySummary", "choicesGuide", "togetherReading",
-                       "collocations", "networkPlot", "central", "reproducibility", "reproducibilityCode"))
+                       "collocations", "networkPlot", "networkPlotReading", "central", "conclusion", "method", "reproducibility", "reproducibilityCode"))
             } else {
                 .nl_lay_rows(res$collocations, o$topColloc)
                 .nl_lay_rows(res$central, o$netSize)
@@ -105,7 +105,7 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             }
             .nl_set_text(res$start, prompt)
             .nl_show_guides(res, lang, "context", list(
-                guideSearch = c("guide_search_title", "guide_targets", "guide_place", "guide_strength", "guide_near_people",
+                guideSearch = c("guide_search_title", "guide_targets", "guide_place", "guide_strength", "guide_near_people", "guide_search_example",
                                 "guide_search_matter", if (isTRUE(o$showPassages)) "guide_passages", "guide_search_report"),
                 guideTogether = c("guide_together_title", if (isTRUE(o$showColloc)) c("guide_colloc", "guide_z"),
                                   "guide_network", "guide_central", "guide_mistake", "guide_together_report")))
@@ -148,12 +148,16 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                     docs = length(unique(mine$doc)), people = length(unique(corpus$people[mine$doc]))))
             }
             if (nrow(hits) == 0) {
-                for (name in c("dispersionPlot", "passages", "neighbours", "searchReading"))
+                for (name in c("dispersionPlot", "dispersionPlotReading", "passages", "neighbours", "searchReading"))
                     res[[name]]$setVisible(FALSE)
                 return(txt("key_not_found"))
             }
-            if (isTRUE(o$plotDispersion))
+            if (isTRUE(o$plotDispersion)) {
                 res$dispersionPlot$setState(private$.dispersion(txt, corpus, hits))
+                if (isTRUE(o$showInterpretation))
+                    .nl_set_text(res$dispersionPlotReading, .nl_read_dispersion_plot(
+                        .nl_say(lang), lang, hits, corpus$names, lengths(unclass(corpus$padded))))
+            }
             if (isTRUE(o$showPassages)) {
                 found <- .nl_passages(corpus$docs$text, terms, o$window, o$topPassages)
                 found$doc <- corpus$names[found$doc]
@@ -174,9 +178,15 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                     lengths(unclass(corpus$padded)), near))
             if (corpus$docs$empty > 0)
                 res$targets$setNote("empty", sprintf(.nl_text(lang, "compare", "empty"), corpus$docs$empty))
+            private$.found$hits <- hits
+            private$.found$near <- near
             c(sprintf(txt("key_found"), nrow(hits), length(unique(hits$doc)), length(corpus$words)),
               if (nrow(near) > 0) sprintf(txt("key_near"), paste(utils::head(near$term, 5), collapse = ", ")))
         },
+
+        # What was found, for the conclusion.
+        # ES: Lo que se encontró, para la conclusión.
+        .found = list(),
 
         # With many documents, the ones that use the words most.
         # ES: Si hay muchos documentos, los que más usan las palabras.
@@ -200,22 +210,24 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             res <- self$results
             txt <- function(key) .nl_text(lang, "context", key)
             findings <- found <- NULL
-            interpret <- function(net = NULL) if (isTRUE(o$showInterpretation))
-                .nl_set_text(res$togetherReading, .nl_read_together(
-                    .nl_say(lang), lang, found, net, length(unique(corpus$people)), o$window, o$minLink))
             if (isTRUE(o$showColloc)) {
                 found <- .nl_collocations(corpus$padded, corpus$stop_words, corpus$people, o$collocSize, o$minColloc, o$topColloc)
                 .nl_fill_rows(res$collocations, found)
+                if (nrow(found) > 0)
+                    res$collocations$setNote("lambda", txt("lambda_note"))
                 res$collocations$setNote("z", if (nrow(found) == 0) sprintf(txt("no_colloc"), o$minColloc) else txt("z_note"))
                 if (nrow(found) > 0)
                     findings <- sprintf(txt("key_together"), paste(utils::head(found$term, 3), collapse = ", "))
             }
-            if (!isTRUE(o$plotNetwork) && !isTRUE(o$showCentral)) {
-                interpret()
+            if (isTRUE(o$showInterpretation))
+                .nl_set_text(res$togetherReading, .nl_read_together(.nl_say(lang), lang, found, length(unique(corpus$people))))
+            private$.found$pairs <- found
+            if (!isTRUE(o$plotNetwork) && !isTRUE(o$showCentral))
                 return(findings)
-            }
             net <- .nl_word_network(corpus$padded, corpus$stop_words, o$window, o$netSize, o$minLink)
-            interpret(net)
+            private$.found$net <- net
+            if (isTRUE(o$showInterpretation))
+                .nl_set_text(res$networkPlotReading, .nl_read_network(.nl_say(lang), net, o$window, o$minLink))
             if (nrow(net$nodes) == 0) {
                 res$networkPlot$setVisible(FALSE)
                 res$central$setVisible(FALSE)
@@ -235,6 +247,13 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         .fillReport = function(lang, corpus, findings) {
             o <- self$options
             .nl_write(self$results$keySummary, .nl_guide_md(items = findings))
+            say <- .nl_say(lang)
+            terms <- .nl_search_terms(o$search)
+            found <- private$.found
+            .nl_close(self$results, say,
+                .nl_conclude_context(say, lang, terms, found$hits, found$near, corpus$people, found$pairs, found$net),
+                .nl_report_context(say, terms, found$hits, found$near, corpus$people, corpus$words),
+                .nl_method(say, lang, o, corpus, .nl_method_context(say, lang, o, terms, !is.null(found$net))))
             .nl_show_choices(self$results, lang, .nl_context_choices(o, corpus, lang))
             .nl_write(self$results$reproducibility, .nl_versions(o, lang))
             self$results$reproducibilityCode$setContent(private$.code())

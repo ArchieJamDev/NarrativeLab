@@ -133,6 +133,8 @@ children:
           - type: CheckBox
             name: plotEffect
           - type: CheckBox
+            name: showPassages
+          - type: CheckBox
             name: showKeyness
   - type: CollapseBox
     label: Test
@@ -231,6 +233,8 @@ children:
             name: showInterpretation
           - type: CheckBox
             name: showGuides
+          - type: CheckBox
+            name: showMethod
           - type: CheckBox
             name: showRepro
 ...

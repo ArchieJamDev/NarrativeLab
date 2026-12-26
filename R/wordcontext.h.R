@@ -43,6 +43,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             showKeySummary = TRUE,
             showInterpretation = TRUE,
             showGuides = TRUE,
+            showMethod = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -246,6 +247,10 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 "showGuides",
                 showGuides,
                 default=TRUE)
+            private$..showMethod <- jmvcore::OptionBool$new(
+                "showMethod",
+                showMethod,
+                default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -288,6 +293,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
+            self$.addOption(private$..showMethod)
             self$.addOption(private$..showRepro)
         }),
     active = list(
@@ -328,6 +334,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         showKeySummary = function() private$..showKeySummary$value,
         showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
+        showMethod = function() private$..showMethod$value,
         showRepro = function() private$..showRepro$value),
     private = list(
         ..source = NA,
@@ -367,6 +374,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ..showKeySummary = NA,
         ..showInterpretation = NA,
         ..showGuides = NA,
+        ..showMethod = NA,
         ..showRepro = NA)
 )
 
@@ -379,16 +387,20 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         keySummary = function() private$.items[["keySummary"]],
         targets = function() private$.items[["targets"]],
         dispersionPlot = function() private$.items[["dispersionPlot"]],
+        dispersionPlotReading = function() private$.items[["dispersionPlotReading"]],
         passages = function() private$.items[["passages"]],
         neighbours = function() private$.items[["neighbours"]],
         searchReading = function() private$.items[["searchReading"]],
         guideSearch = function() private$.items[["guideSearch"]],
         collocations = function() private$.items[["collocations"]],
         networkPlot = function() private$.items[["networkPlot"]],
+        networkPlotReading = function() private$.items[["networkPlotReading"]],
         central = function() private$.items[["central"]],
         togetherReading = function() private$.items[["togetherReading"]],
         guideTogether = function() private$.items[["guideTogether"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
+        conclusion = function() private$.items[["conclusion"]],
+        method = function() private$.items[["method"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
     private = list(),
@@ -478,6 +490,11 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "unit",
                     "removeNumbers",
                     "search")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="dispersionPlotReading",
+                title="What the plot of the uses shows",
+                visible="(showInterpretation && plotDispersion)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="passages",
@@ -621,11 +638,11 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `type`="integer"),
                     list(
                         `name`="lambda", 
-                        `title`="Lambda", 
+                        `title`="Strength (lambda)", 
                         `type`="number"),
                     list(
                         `name`="z", 
-                        `title`="z", 
+                        `title`="Strength / error (z)", 
                         `type`="number"))))
             self$add(jmvcore::Image$new(
                 options=options,
@@ -657,6 +674,11 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "window",
                     "netSize",
                     "minLink")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="networkPlotReading",
+                title="What the network shows",
+                visible="(showInterpretation && (plotNetwork || showCentral))"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="central",
@@ -725,6 +747,16 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 name="choicesGuide",
                 title="Your choices",
                 visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="conclusion",
+                title="Conclusion",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="method",
+                title="Method paragraph",
+                visible="(showMethod)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
@@ -801,6 +833,7 @@ wordcontextBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showKeySummary .
 #' @param showInterpretation .
 #' @param showGuides .
+#' @param showMethod .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -809,16 +842,20 @@ wordcontextBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$targets} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$dispersionPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$dispersionPlotReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$passages} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$neighbours} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$searchReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guideSearch} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$collocations} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$networkPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$networkPlotReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$central} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$togetherReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guideTogether} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$conclusion} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$method} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
@@ -869,6 +906,7 @@ wordcontext <- function(
     showKeySummary = TRUE,
     showInterpretation = TRUE,
     showGuides = TRUE,
+    showMethod = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -923,6 +961,7 @@ wordcontext <- function(
         showKeySummary = showKeySummary,
         showInterpretation = showInterpretation,
         showGuides = showGuides,
+        showMethod = showMethod,
         showRepro = showRepro)
 
     analysis <- wordcontextClass$new(

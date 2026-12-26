@@ -234,5 +234,7 @@ children:
           - type: CheckBox
             name: showGuides
           - type: CheckBox
+            name: showMethod
+          - type: CheckBox
             name: showRepro
 ...

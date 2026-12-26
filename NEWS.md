@@ -6,6 +6,14 @@ Phase 3, Structure: the ways of speaking.
   classification, tree of the classes with their words, typical fragments (only when asked for), how much each person speaks in each
   class, and a comparison of groups or interviews that shuffles whole people. The main class and the part of each class
   can be saved in the data set. It warns when almost everything falls into one class, with the likely cause.
+* **Deeper interpretations, in every analysis.** *Compare Groups* now says what the words of each side tell together and how many people
+  they reach, which differences are firm, small or of a few people, what the sides share, which words set them apart and what
+  the design allows concluding. The helps explain how to weigh a difference, with an example of reading. *Lexical Worlds* follows the same pattern.
+* **Each plot has its own interpretation** under it, written with what can be seen in it with your data.
+* **Conclusion and Method paragraph** at the end of every analysis. *For your report* moves there from the key findings.
+* **No abbreviation without its meaning:** TTR, MATTR, MTLD, entropy, SD, INFLESZ, lambda, z, G² and χ² have a name in the table and a note that explains them.
+* The values of each document are two tables, vocabulary and readability, so that no column is cut; the measures have the same decimals.
+* New option in *Compare Groups*: passages with the words of each group, off by default.
 * The option for the fixed text is now called *Helps*.
 * **Corrected after the test of 0.3.0 and 0.3.1 in jamovi 28.21:** the plots of *Compare Groups* grow with the number of
   groups, so that the words no longer overlap; a value that does not exist is an empty cell and not NaN; every text

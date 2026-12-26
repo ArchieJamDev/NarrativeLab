@@ -30,7 +30,7 @@ person even without a name.
 ## Words That Go Together
 
 Two or three words that are said one after the other more often than chance would give. **Lambda** is the
-strength and **z** takes the number of uses into account; the table is ordered by z. It is not a
+strength (lambda) and **z** takes the number of uses into account; the table is ordered by z. It is not a
 test of significance, because the words of one person are not independent. A group of words said by one
 person is a habit of that person.
 
@@ -51,6 +51,11 @@ A community is a group of words to read, not a theme already found.
 
 - **Interpretation of your results:** under each block, a text written with your data. It says what was found and in
   how many people, what it means here, how far it can be trusted and what to look at next.
+- **What each plot shows:** under each plot, a text written with what can be seen in it with your data.
+- **Conclusion**, at the end: what was found as a whole and how far it goes with these people. It includes **For your
+  report**: sentences with your numbers, to adapt.
+- **Method paragraph:** a paragraph for the Method section, written from what the analysis did: texts and people, what was
+  left out, preparation, measures or tests, and versions.
 - **Helps:** what the analysis is for, how to read each table, what to report and your choices. These texts
   never change with the data; untick the option for a short report.
 

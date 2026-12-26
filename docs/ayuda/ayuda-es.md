@@ -109,9 +109,9 @@ Las mayúsculas, la puntuación, los símbolos y las direcciones web nunca cuent
 
 #### Vocabulario y legibilidad
 
-- **Palabras distintas / palabras (TTR)** baja cuando el texto crece: no la compare entre textos de distinta
+- **Proporción de palabras distintas (TTR**, del inglés *type-token ratio***)** baja cuando el texto crece: no la compare entre textos de distinta
   longitud.
-- **MATTR** es la media de esa proporción en ventanas con el mismo número de palabras (50 si no lo cambia).
+- **Diversidad en ventanas iguales (MATTR**, promedio móvil de la TTR**)** es la media de esa proporción en ventanas con el mismo número de palabras (50 si no lo cambia).
   Los textos más cortos que la ventana no tienen valor.
 - **MTLD** es cuántas palabras se dicen, en promedio, antes de que el vocabulario se repita bastante.
   Necesita al menos 100 palabras.
@@ -126,7 +126,11 @@ Las mayúsculas, la puntuación, los símbolos y las direcciones web nunca cuent
 
 - **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
   cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
-- **Para su informe**, en Hallazgos clave: frases con sus números, para adaptarlas.
+- **Qué muestra cada gráfico:** debajo de cada gráfico, un texto escrito con lo que se ve en él con sus datos.
+- **Conclusión**, al final: qué se encontró en conjunto y hasta dónde llega con estas personas. Incluye **Para su
+  informe**: frases con sus números, para adaptarlas.
+- **Párrafo de método:** un párrafo para la sección de Método, escrito con lo que hizo el análisis: textos y personas, lo
+  que se dejó fuera, preparación, medidas o pruebas y versiones.
 - **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 - **Registro de reproducibilidad:** versiones y código R equivalente. El código nombra sus
@@ -188,6 +192,11 @@ Una comunidad es un grupo de palabras para leer, no un tema ya encontrado.
 
 - **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
   cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
+- **Qué muestra cada gráfico:** debajo de cada gráfico, un texto escrito con lo que se ve en él con sus datos.
+- **Conclusión**, al final: qué se encontró en conjunto y hasta dónde llega con estas personas. Incluye **Para su
+  informe**: frases con sus números, para adaptarlas.
+- **Párrafo de método:** un párrafo para la sección de Método, escrito con lo que hizo el análisis: textos y personas, lo
+  que se dejó fuera, preparación, medidas o pruebas y versiones.
 - **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 
@@ -243,7 +252,11 @@ indica que los grupos hablan de otra manera.
 
 - **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
   cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
-- **Para su informe**, en Hallazgos clave: frases con sus números, para adaptarlas.
+- **Qué muestra cada gráfico:** debajo de cada gráfico, un texto escrito con lo que se ve en él con sus datos.
+- **Conclusión**, al final: qué se encontró en conjunto y hasta dónde llega con estas personas. Incluye **Para su
+  informe**: frases con sus números, para adaptarlas.
+- **Párrafo de método:** un párrafo para la sección de Método, escrito con lo que hizo el análisis: textos y personas, lo
+  que se dejó fuera, preparación, medidas o pruebas y versiones.
 - **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 

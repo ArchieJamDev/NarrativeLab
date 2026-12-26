@@ -45,6 +45,7 @@ lexicalworldsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             showKeySummary = TRUE,
             showInterpretation = TRUE,
             showGuides = TRUE,
+            showMethod = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -266,6 +267,10 @@ lexicalworldsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 "showGuides",
                 showGuides,
                 default=TRUE)
+            private$..showMethod <- jmvcore::OptionBool$new(
+                "showMethod",
+                showMethod,
+                default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -314,6 +319,7 @@ lexicalworldsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
+            self$.addOption(private$..showMethod)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..mainOV)
             self$.addOption(private$..sharesOV)
@@ -358,6 +364,7 @@ lexicalworldsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         showKeySummary = function() private$..showKeySummary$value,
         showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
+        showMethod = function() private$..showMethod$value,
         showRepro = function() private$..showRepro$value,
         mainOV = function() private$..mainOV$value,
         sharesOV = function() private$..sharesOV$value),
@@ -401,6 +408,7 @@ lexicalworldsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         ..showKeySummary = NA,
         ..showInterpretation = NA,
         ..showGuides = NA,
+        ..showMethod = NA,
         ..showRepro = NA,
         ..mainOV = NA,
         ..sharesOV = NA)
@@ -415,16 +423,20 @@ lexicalworldsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         keySummary = function() private$.items[["keySummary"]],
         classTable = function() private$.items[["classTable"]],
         treePlot = function() private$.items[["treePlot"]],
+        treePlotReading = function() private$.items[["treePlotReading"]],
         words = function() private$.items[["words"]],
         fragments = function() private$.items[["fragments"]],
         classReading = function() private$.items[["classReading"]],
         guideClasses = function() private$.items[["guideClasses"]],
         people = function() private$.items[["people"]],
         peoplePlot = function() private$.items[["peoplePlot"]],
+        peoplePlotReading = function() private$.items[["peoplePlotReading"]],
         groups = function() private$.items[["groups"]],
         peopleReading = function() private$.items[["peopleReading"]],
         guidePeople = function() private$.items[["guidePeople"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
+        conclusion = function() private$.items[["conclusion"]],
+        method = function() private$.items[["method"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]],
         mainOV = function() private$.items[["mainOV"]],
@@ -535,6 +547,11 @@ lexicalworldsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "minMembers",
                     "minSegments",
                     "topWords")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="treePlotReading",
+                title="What the tree shows",
+                visible="(showInterpretation && plotTree)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="words",
@@ -718,6 +735,11 @@ lexicalworldsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "minSegments",
                     "group",
                     "topPeople")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="peoplePlotReading",
+                title="What the plot of the people shows",
+                visible="(showInterpretation && plotPeople)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
@@ -780,6 +802,16 @@ lexicalworldsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 name="choicesGuide",
                 title="Your choices",
                 visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="conclusion",
+                title="Conclusion",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="method",
+                title="Method paragraph",
+                visible="(showMethod)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
@@ -921,6 +953,7 @@ lexicalworldsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showKeySummary .
 #' @param showInterpretation .
 #' @param showGuides .
+#' @param showMethod .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -929,16 +962,20 @@ lexicalworldsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$classTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$treePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$treePlotReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$words} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fragments} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$classReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guideClasses} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$people} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$peoplePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$peoplePlotReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$peopleReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guidePeople} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$conclusion} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$method} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$mainOV} \tab \tab \tab \tab \tab an output \cr
@@ -993,6 +1030,7 @@ lexicalworlds <- function(
     showKeySummary = TRUE,
     showInterpretation = TRUE,
     showGuides = TRUE,
+    showMethod = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -1052,6 +1090,7 @@ lexicalworlds <- function(
         showKeySummary = showKeySummary,
         showInterpretation = showInterpretation,
         showGuides = showGuides,
+        showMethod = showMethod,
         showRepro = showRepro)
 
     analysis <- lexicalworldsClass$new(

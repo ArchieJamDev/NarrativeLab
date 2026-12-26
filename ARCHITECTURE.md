@@ -227,7 +227,7 @@ Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.nl_*()`) duplicated identically across two or more analysis files —
 translation, Markdown, notices and guides. `R/corpus.R` prepares the texts,
 `R/measures.R`, `R/frequencies.R`, `R/context.R` and `R/compare.R` calculate and `R/plots.R`
-draws, all without jmvcore; `R/interpret.R` puts the results into words. A new duplicate belongs there,
+draws, all without jmvcore; `R/interpret.R`, `R/interpret-compare.R`, `R/interpret-plots.R` and `R/interpret-close.R` (conclusion and method) put the results into words, with `R/portrait.R` for what the words of a side say together. A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
@@ -573,8 +573,8 @@ analysis, in two kinds of text that never mix:
   changes with the data. One option, *Helps*, shows or hides all of it. It
   appears as native `Text` results titled "Guide: ...", after the results it explains. When
   jamovi has a help panel, this file moves there and the option goes.
-- **Dynamic text** (`R/texts.R`, section `read`, written by `R/interpret.R`): the
-  interpretations and the sentences for a report. Each sentence carries a value of the data or is only
+- **Dynamic text** (`R/texts.R`, section `read`, written by the `R/interpret*.R` files): the
+  interpretations of each block and each plot, the conclusion, the sentences for a report and the Method paragraph. Each sentence carries a value of the data or is only
   written when the data call for it. Four questions: what was found and in whom, what it means
   here, how far it can be trusted, what to do next.
 

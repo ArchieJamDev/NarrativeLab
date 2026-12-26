@@ -175,6 +175,11 @@ items:
         - seed
         - topWords
 
+    - name: ratioPlotReading
+      title: What the plot of the differences shows
+      type: Text
+      visible: (showInterpretation && plotRatio)
+
     - name: effectPlot
       title: Difference and frequency
       type: Image
@@ -206,6 +211,60 @@ items:
         - ciWidth
         - shuffles
         - seed
+
+    - name: effectPlotReading
+      title: What difference and frequency show
+      type: Text
+      visible: (showInterpretation && plotEffect)
+
+    # Off by default: it shows what the participants said.
+    # ES: Desactivada por defecto: muestra lo que dijeron los participantes.
+    - name: passages
+      title: Passages with the words of each group
+      type: Table
+      rows: 0
+      visible: (showPassages)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - ngram
+        - minCount
+        - minPeople
+        - adjust
+        - ciWidth
+        - shuffles
+        - seed
+      columns:
+        - name: group
+          title: Group
+          type: text
+          combineBelow: true
+        - name: doc
+          title: Document
+          type: text
+        - name: before
+          title: Before
+          type: text
+        - name: term
+          title: Word
+          type: text
+        - name: after
+          title: After
+          type: text
 
     - name: wordsReading
       title: Interpretation of the differences
@@ -286,6 +345,11 @@ items:
         - keepWords
         - ngram
 
+    - name: similarityPlotReading
+      title: What the map of similarity shows
+      type: Text
+      visible: (showInterpretation && plotSimilarity)
+
     - name: similarityReading
       title: Interpretation of the similarity
       type: Text
@@ -300,6 +364,18 @@ items:
       title: Your choices
       type: Text
       visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
 
     - name: reproducibility
       title: Reproducibility record

@@ -96,9 +96,10 @@ test_that("the words looked for: who says them, where, and what goes with them",
 
 test_that("the network: its communities, the word that joins them and its separate pieces", {
     nodes <- data.frame(term = c("a", "b", "c", "d", "e", "f"), count = 6:1, between = c(0, 0.5, 0.4, 0, 0, 0), community = c(1, 1, 2, 2, 3, 3))
-    links <- data.frame(from = c(1, 2, 3, 5), to = c(2, 3, 4, 6), weight = 3)
-    read <- function(nodes, links) text(ns$.nl_read_together(say, lang, NULL, list(nodes = nodes, links = links), 5, 5, 2))
+    links <- data.frame(from = c(1, 2, 3, 5), to = c(2, 3, 4, 6), weight = c(3, 9, 3, 3))
+    read <- function(nodes, links) text(ns$.nl_read_network(say, list(nodes = nodes, links = links), 5, 2))
     out <- read(nodes, links)
+    expect_match(out, "The thickest line joins 'b' and 'c', near each other 9 times", fixed = TRUE)
     expect_match(out, "The 6 words of the network fall into 3 communities", fixed = TRUE)
     expect_match(out, "Community 2 (2 words): c, d.", fixed = TRUE)
     expect_match(out, "'b' joins words of 2 communities", fixed = TRUE)
@@ -113,31 +114,49 @@ compared <- function(...) {
     utils::modifyList(base, list(...))
 }
 size <- data.frame(contrast = "x", a = 10, b = 10)
+# What .nl_portraits() gives for these words.
+# ES: Lo que da .nl_portraits() con estas palabras.
+sides_of <- function(words, less = NULL) {
+    differ <- words[words$adjusted <= 0.05, ]
+    one <- function(name, more, reach, others) list(name = name, people = 10L, others = 10L, more = more, less = less, reach = reach,
+                                                    reach_others = others, looked = min(10L, nrow(more)), bundles = list())
+    list(one("x", differ[differ$ratio > 0, ], 9L, 2L), one("y", differ[differ$ratio < 0, ], 6L, 2L))
+}
+read_words <- function(words, sides = c("x", "y"), ...) text(ns$.nl_read_words(say, lang, words, sides, size, "bh", sides_of(words), ...))
 
 test_that("the words that differ are told from the side that says them more", {
-    out <- text(ns$.nl_read_words(say, lang, compared(), c("x", "y"), size, "bh"))
+    out <- read_words(compared())
+    expect_match(out, "3 of the 3 words compared differ (100%): 2 are said more in 'x' and 1 more in 'y'", fixed = TRUE)
     expect_match(out, "'uno' is said 4.0 times more in 'x' than in 'y': 4.0 against 1.0 per 1000 words, by 8 of 10 people against 2 of 10", fixed = TRUE)
     expect_match(out, "a difference from 2.0 to 8.0 times", fixed = TRUE)
     expect_match(out, "'dos' is said 4.0 times more in 'y' than in 'x': 4.0 against 1.0 per 1000 words, by 6 of 10 people against 2 of 10", fixed = TRUE)
     expect_match(out, "'tres' is only said in 'x', not in 'y': 3.0 per 1000 words, by 3 of 10 people", fixed = TRUE)
-    expect_match(out, "one side never uses them: tres.", fixed = TRUE)
-    expect_match(out, "fewer than half of the people of the side that says them more use them: tres.", fixed = TRUE)
-    expect_no_match(out, "has none of its own|closest|G\u00b2")
+    expect_match(out, "cannot be said of 1 of them, because one side never uses them: tres.", fixed = TRUE)
+    expect_match(out, "The firmest are uno, dos", fixed = TRUE)
+    expect_match(out, "Fewer than 5 people say 1 of them (tres)", fixed = TRUE)
+    expect_match(out, "is said by 9 of its 10 people, and by 2 of the 10 on the other side. Together they reach most", fixed = TRUE)
+    expect_no_match(out, "closest|G\u00b2")
     # With more than two groups, each one against the rest.
     # ES: Con más de dos grupos, cada uno frente al resto.
-    expect_match(text(ns$.nl_read_words(say, lang, compared()[1, ], NULL, size, "bh")), "more in 'x' than in the rest", fixed = TRUE)
+    many <- text(ns$.nl_read_words(say, lang, compared()[1, ], NULL, size, "bh", sides_of(compared()[1, ], less = compared()[2, ])))
+    expect_match(many, "more in 'x' than in the rest", fixed = TRUE)
+    expect_match(many, "it says these less than the rest: dos.", fixed = TRUE)
     all_x <- compared(ratio = c(2, 2, 3), lower = c(1, 1, NA), upper = c(3, 3, NA))
-    expect_match(text(ns$.nl_read_words(say, lang, all_x, c("x", "y"), size, "bh")), "more in 'x': 'y' has none", fixed = TRUE)
+    expect_match(read_words(all_x), "None of the words compared is clearly said more here", fixed = TRUE)
 })
 
 test_that("when no word differs, it says which came closest and what could go unseen", {
     none <- compared(adjusted = c(0.4, 0.2, 0.9), p = c(0.04, 0.02, 0.5), g2 = c(20, 1, 1))
-    out <- text(ns$.nl_read_words(say, lang, none, c("x", "y"), size, "bh"))
+    out <- read_words(none)
     expect_match(out, "with a corrected p of .200: 'dos'", fixed = TRUE)
     expect_match(out, "2 of the 3 comparisons have p \u2264 .05, and about 0 would", fixed = TRUE)
     expect_match(out, "at least 2.0 times above or below", fixed = TRUE)
     expect_match(out, "would also mark 1 words that the test by people does not support. For example, 'uno': 25 uses by 10 people", fixed = TRUE)
-    wide <- text(ns$.nl_read_words(say, lang, compared(adjusted = 0.5, lower = -1, upper = 3)[1, ], c("x", "y"), size, "bh"))
+    expect_match(out, "Take 'dos', 'uno' and 'tres' as hypotheses", fixed = TRUE)
+    expect_match(out, "Of none of the 3 words", fixed = TRUE)
+    expect_match(read_words(none, alike = c("uno", "dos")), "Of these 2, among the 3 words", fixed = TRUE)
+    expect_match(read_words(none, lengths = c(x = 300, y = 100)), "'x' speaks much more than 'y': 300 words against 100", fixed = TRUE)
+    wide <- read_words(compared(adjusted = 0.5, lower = -1, upper = 3)[1, ])
     expect_match(wide, "from 2.0 times less to 8.0 times more", fixed = TRUE)
 })
 
@@ -145,21 +164,66 @@ test_that("the whole is read together with the words", {
     found <- function(p, n = 1) data.frame(one = c("a", "a", "b")[1:n], two = c("b", "c", "c")[1:n], cosine = c(0.5, 0.7, 0.9)[1:n],
                                            shuffled = 0.8, p = p)
     read <- function(...) keys(ns$.nl_read_similarity, lang, ...)
-    expect_in(c("less_alike", "both_levels"), read(found(0.01), "casa"))
+    expect_in(c("less_alike", "both_levels", "distance_few"), read(found(0.01), "casa", "casa"))
     expect_in(c("less_alike", "spread_difference"), read(found(0.01), character()))
     expect_in(c("as_alike", "few_words"), read(found(0.4), "casa"))
     expect_in(c("as_alike", "no_level"), read(found(0.4), character()))
+    expect_match(text(ns$.nl_read_similarity(say, lang, found(0.01), "casa")), "it is 0.50, where chance gives 0.20: 2.5 times", fixed = TRUE)
+    own <- data.frame(person = c("P1", "P2", "P3"), cosine = c(0.3, 0.1, 0.6))
+    expect_match(text(ns$.nl_read_similarity(say, lang, found(0.4), character(), own = own)), "P2 changes most.*0.10.*P3 changes least \\(0.60\\)")
     out <- text(ns$.nl_read_similarity(say, lang, found(c(0.01, 0.2, 0.3), 3), character()))
     expect_match(out, "1 of the 3 pairs are less alike than chance gives: 'a' with 'b'", fixed = TRUE)
     expect_match(out, "The least alike are 'a' and 'b' (0.50), and the most alike, 'b' and 'c' (0.90)", fixed = TRUE)
+    expect_match(out, "'a' is the most apart from the others (0.60) and 'c' the closest to them (0.80)", fixed = TRUE)
+})
+
+test_that("each plot is read with what it shows", {
+    out <- text(ns$.nl_read_ratio_plot(say, lang, compared(lower = c(1, -3, NA), upper = c(3, 1, NA)), c("x", "y")))
+    expect_match(out, "3 words, and 3 of them differ (filled points). 2 lean towards 'x' and 1 towards 'y'. The farthest from the centre is 'tres'", fixed = TRUE)
+    expect_match(out, "1 of the 2 bars cross the centre", fixed = TRUE)
+    expect_match(out, "1 points have no bar, because one side never says the word: tres.", fixed = TRUE)
+    terms <- data.frame(term = c("a", "b", "c", "d"), rate = c(12, 10, 4, 3), rate_1 = c(12, 10, 4, 1), rate_2 = c(11, 9, 5, 5))
+    out <- text(ns$.nl_read_terms_plot(say, lang, terms))
+    expect_match(out, "from 'a' (12.0 per 1000 words) to 'd' (3.0): the first one is 4.0 times", fixed = TRUE)
+    expect_match(out, "after a and b: from there the bars fall from 10.0 to 4.0", fixed = TRUE)
+    expect_match(text(ns$.nl_read_terms_plot(say, lang, transform(terms, rate = c(12, 11, 10, 9)))), "There is no step", fixed = TRUE)
+    out <- text(ns$.nl_read_terms_plot(say, lang, terms, c("g", "h")))
+    expect_match(out, "'g': a, b and c; 'h': a, b and c", fixed = TRUE)
+    expect_match(out, "3 of the 4 words have bars of similar length in all the groups, without one being twice another; in the other 1", fixed = TRUE)
+    values <- data.frame(name = paste0("D", 1:8), value = c(10, 11, 12, 13, 14, 15, 16, 60), group = factor(rep(c("a", "b"), each = 4)))
+    out <- text(ns$.nl_read_documents_plot(say, lang, "Words", "%.0f", values))
+    expect_match(out, "These are far from the others: D8 (60)", fixed = TRUE)
+    expect_match(out, "0 of the 4 documents of 'a' are above the median of 'b'", fixed = TRUE)
+    lines <- data.frame(person = rep(c("P1", "P2", "P3", "P4"), 2), place = rep(1:2, each = 4), value = c(1, 2, 3, 4, 2, 3, 4, 9))
+    out <- text(ns$.nl_read_change_plot(say, "Words", "%.0f", lines, c("before", "after")))
+    expect_match(out, "4 lines go up and 0 down, of 4. They all go the same way", fixed = TRUE)
+    expect_match(out, "changes most is P4, from 4 to 9", fixed = TRUE)
+    hits <- data.frame(term = 1, doc = c(1, 1, 1, 1, 2, 2, 2, 2), from = c(10, 12, 14, 16, 5, 30, 60, 95))
+    out <- text(ns$.nl_read_dispersion_plot(say, lang, hits, c("A", "B", "C"), c(100, 100, 100)))
+    expect_match(out, "1 of the 3 documents have no mark: C.", fixed = TRUE)
+    expect_match(out, "the marks are together: A (between 10% and 16% of the text)", fixed = TRUE)
+    expect_match(out, "goes through the text from one part to another: B", fixed = TRUE)
+})
+
+test_that("the conclusion says what was found and how far it goes", {
+    conclude <- function(words, similarity, ...) text(ns$.nl_conclude_compare(say, lang, words, sides_of(words), TRUE, similarity, ...))
+    apart <- data.frame(p = 0.01)
+    out <- conclude(compared(), apart, FALSE, "bh")
+    expect_match(out, "'x' and 'y' talk in different ways: 3 of the 3 words", fixed = TRUE)
+    expect_match(out, "'x': uno, tres; 'y': dos", fixed = TRUE)
+    expect_match(out, "the group need not be the reason", fixed = TRUE)
+    expect_match(conclude(compared(), apart, TRUE, "bh"), "without a control group", fixed = TRUE)
+    expect_match(conclude(compared(), NULL, FALSE, "bh"), "'x' and 'y' differ in 3 of the 3", fixed = TRUE)
+    out <- conclude(compared(adjusted = 0.5), NULL, FALSE, "bh")
+    expect_match(out, "no difference can be stated between 'x' and 'y': none of the 3", fixed = TRUE)
+    expect_match(out, "with 10 people in the smallest side", fixed = TRUE)
 })
 
 test_that("the sentences for a report give the numbers of the table", {
-    sizes <- table(factor(rep(c("x", "y"), c(10, 9))))
-    out <- ns$.nl_report_compare(say, compared(), TRUE, sizes, FALSE, 19, "bh", 95)
-    expect_match(out, "The rates of 3 words were compared between 'x' (n = 10) and 'y' (n = 9)", fixed = TRUE)
-    expect_match(out, "3 differed: 'tres' (log-ratio = 3.00, p = .010); 'uno' (log-ratio = 2.00, 95% CI [1.00, 3.00], p = .010)", fixed = TRUE)
-    expect_match(ns$.nl_report_compare(say, compared(adjusted = 0.3), TRUE, sizes, TRUE, 10, "max", 95), "in 10 people.*Westfall-Young.*None differed \\(lowest p: \\.300\\)")
+    out <- ns$.nl_report_compare(say, compared(), TRUE, 95, data.frame(cosine = 0.5, shuffled = 0.8, p = 0.01))
+    expect_match(out, "3 of 3 words differed: 'tres' (log-ratio = 3.00, p = .010); 'uno' (log-ratio = 2.00, 95% CI [1.00, 3.00], p = .010)", fixed = TRUE)
+    expect_match(out, "was 0.50, against a median of 0.80 with the people shuffled (p = .010)", fixed = TRUE)
+    expect_match(ns$.nl_report_compare(say, compared(adjusted = 0.3), TRUE, 95), "None of the 3 words compared differed (lowest corrected p: .300)", fixed = TRUE)
 })
 
 test_that("the interpretations change with the data: no sentence without a value is in all of them", {

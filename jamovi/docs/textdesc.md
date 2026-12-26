@@ -96,15 +96,16 @@ Capitals, punctuation, symbols and web addresses never count.
 
 ### Vocabulary and Readability
 
-- **Distinct words / words (TTR)** falls as a text grows: do not compare it between texts of different length.
-- **MATTR** is the mean of that ratio in windows of the same number of words (50 unless you change it). Texts
+- **Share of distinct words (TTR**, type-token ratio**)** falls as a text grows: do not compare it between texts of different length.
+- **Diversity in equal windows (MATTR**, moving-average type-token ratio**)** is the mean of that ratio in windows of the same number of words (50 unless you change it). Texts
   shorter than the window have no value.
-- **MTLD** is how many words are said, on average, before the vocabulary repeats enough. It needs at least
+- **Words before repeating (MTLD**, measure of textual lexical diversity**)** is how many words are said, on average, before the vocabulary repeats enough. It needs at least
   100 words.
-- **Entropy** is higher when the use is spread over many words. It also grows with the length.
-- **Readability** is Szigriszt-Pazos' formula with the INFLESZ scale in Spanish, and Flesch's reading ease in
+- **Spread of the use (entropy**, in bits**)** is higher when the use is spread over many words. It also grows with the length.
+- **Readability** is Szigriszt-Pazos' formula in Spanish, read with INFLESZ, a scale made for texts in Spanish, and Flesch's reading ease in
   English. Higher is easier. The full stops of a transcript are of whoever transcribed: compare only texts
   transcribed in the same way.
+- The notes under each table say what every abbreviation means, also with the helps hidden.
 - **Table of each document**, **Plot of the documents** and **Plot of the change between interviews** show the values
   one by one. The last one needs *An interview* in **A document is**, and draws a line for each person.
 
@@ -112,7 +113,11 @@ Capitals, punctuation, symbols and web addresses never count.
 
 - **Interpretation of your results:** under each block, a text written with your data. It says what was found and in
   how many people, what it means here, how far it can be trusted and what to look at next.
-- **For your report**, in Key findings: sentences with your numbers, to adapt.
+- **What each plot shows:** under each plot, a text written with what can be seen in it with your data.
+- **Conclusion**, at the end: what was found as a whole and how far it goes with these people. It includes **For your
+  report**: sentences with your numbers, to adapt.
+- **Method paragraph:** a paragraph for the Method section, written from what the analysis did: texts and people, what was
+  left out, preparation, measures or tests, and versions.
 - **Helps:** what the analysis is for, how to read each table, what to report and your choices. These texts
   never change with the data; untick the option for a short report.
 - **Reproducibility record:** versions and the equivalent R code. The code names your columns

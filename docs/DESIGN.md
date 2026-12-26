@@ -111,6 +111,19 @@ data of the study.
   fixed paragraphs with the ones of the data; here it does not.
 - **The helps are on by default**, as in AssumptionsLab, until the panel exists.
 
+**Rule for every analysis of the module, built or to come** (asked for by the author, 2026-12-26):
+
+1. The option is called *Helps*, without parentheses, and its box, *Report Content* («Contenido del reporte»).
+2. The interpretation goes to the depth of Compare Groups: named paragraphs with what was found, what each side or class
+   says and in how many people, how far it can be trusted, what is shared and what to do next.
+3. Every abbreviation or symbol of a table has a name in the table and a note that explains it, also with the helps hidden.
+4. Every plot has its own interpretation under it (`<plot>Reading`), with what can be seen in it with these data.
+5. The report closes with a conclusion, which includes *For your report*, and a Method paragraph written from what the run did, as in
+   ItemSemanticLab. Key findings, at the start, holds neither of them.
+6. The columns of a table fit in the results panel, and each column has the same decimals.
+
+`test-audit.R` checks 1, 4 and 5 in every analysis.
+
 ### Pending
 
 - Lemma tables: build them from the original files when the option enters the panel.
@@ -262,6 +275,12 @@ Dinámico es lo que se escribe con los datos: `R/interpret.R`, un bloque debajo 
 profundidad es la de AssumptionsLab (resultado, por qué importa, cautela y decisión), pero allí la
 interpretación mezcla párrafos fijos con los del dato, y aquí no. Las ayudas están encendidas por defecto, como en
 AssumptionsLab, hasta que exista el panel.
+
+**Norma para todos los análisis del módulo, hechos o por hacer** (pedida por el autor, 2026-12-26): la opción se llama
+«Ayudas», sin paréntesis, y su caja, «Contenido del reporte»; la interpretación llega a la profundidad de Comparar grupos; cada
+sigla o símbolo de una tabla tiene un nombre en ella y una nota que lo explica, también con las ayudas ocultas; cada gráfico
+lleva debajo su propia interpretación; el informe cierra con una conclusión, que incluye «Para su informe», y un párrafo de
+método escrito con lo que hizo la ejecución; y las tablas caben en el panel, con los mismos decimales en cada columna.
 
 **Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel.
 

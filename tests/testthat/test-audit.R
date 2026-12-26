@@ -348,6 +348,16 @@ test_that("the rows are laid out before the calculation, with the header of the 
 # ES: Lo que no aplica
 # -----------------------------------------------------------------------------
 
+test_that("every plot has its interpretation, and every analysis closes with a conclusion and its method", {
+    for (name in setdiff(analyses(), "libcheck")) {
+        names <- vapply(results_of(name), `[[`, "", "name")
+        plots <- vapply(results_of_type(name, "Image"), `[[`, "", "name")
+        expect_true(all(paste0(plots, "Reading") %in% names), info = name)
+        expect_true(all(c("conclusion", "method") %in% names), info = name)
+        expect_gt(match("conclusion", names), max(match(plots, names)))
+    }
+})
+
 test_that("visibility is declared in .r.yaml, and R only hides", {
     expect_length(grep("setVisible\\((TRUE|\\))", unlist(r_code())), 0)
     for (name in analyses())
@@ -625,9 +635,9 @@ test_that("no text of a participant reaches the report, the code or what is save
         for (it in elements(run_all(name, options)$results)) {
             kept <- list(tryCatch(it$state, error = function(e) NULL), tryCatch(it$content, error = function(e) NULL),
                          tryCatch(it$asDF, error = function(e) NULL))
-            # An interpretation names words of the tables, one by one, and never what was said with them.
-            # ES: Una interpretación nombra palabras de las tablas, una a una, y nunca lo que se dijo con ellas.
-            found <- if (grepl("Reading$", it$name)) paste("era", secret) else secret
+            # An interpretation or a conclusion names words of the tables, one by one, and never what was said with them.
+            # ES: Una interpretación o una conclusión nombra palabras de las tablas, una a una, y nunca lo que se dijo con ellas.
+            found <- if (grepl("Reading$|^conclusion$", it$name)) paste("era", secret) else secret
             expect_false(any(grepl(found, unlist(lapply(kept, function(x) utils::capture.output(utils::str(x, nchar.max = 1e6)))))),
                          info = paste(name, it$name))
         }
