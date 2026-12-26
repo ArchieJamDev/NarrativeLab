@@ -7,9 +7,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
+#: jamovi/js/interviews-editor.js:76
+msgid "{size} KB of {limit} KB"
+msgstr "{size} KB de {limit} KB"
+
+#: R/texts.R
+msgid ""
+"%1$d interviews come from %2$d people. Interviews of one person are not "
+"independent: do not compare them as if they were different people."
+msgstr ""
+"%1$d entrevistas son de %2$d personas. Las entrevistas de una misma persona "
+"no son independientes: no las compare como si fueran de personas distintas."
+
 #: R/texts.R
 msgid "%1$d of the %2$d libraries do not work on this computer: %3$s."
 msgstr "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
+
+#: R/texts.R
+msgid "%1$s and %2$d more"
+msgstr "%1$s y %2$d más"
 
 #: R/texts.R
 msgid ""
@@ -25,6 +41,14 @@ msgstr "%d documento(s) no tienen texto y quedan fuera."
 
 #: R/texts.R
 msgid ""
+"%d interview(s) have no code after ### and are named by their position. "
+"Write the code to link them with the data."
+msgstr ""
+"%d entrevista(s) no tienen código después de ### y se nombran por su "
+"posición. Escriba el código para unirlas con los datos."
+
+#: R/texts.R
+msgid ""
 "%d row(s) with text have no participant ID. Each one is kept as a separate "
 "document; fill in the ID if they belong to a participant."
 msgstr ""
@@ -32,14 +56,49 @@ msgstr ""
 "conserva como un documento aparte; complete el identificador si pertenecen a "
 "un participante."
 
+#: textdesc/options/source/column.title
+msgid "A column of the data set"
+msgstr "Una columna de los datos"
+
+#: textdesc/options/unit.title
+msgid "A document is"
+msgstr "Un documento es"
+
+#: R/texts.R
+msgid ""
+"A document is an interview only if the data say which one each row is: move "
+"that column to Interview or Moment, with the participant in Participant ID. "
+"Until then the rows are joined as if the unit were the person."
+msgstr ""
+"Un documento es una entrevista solo si los datos dicen cuál es cada fila: "
+"pase esa columna a Entrevista o momento, con el participante en "
+"ID del participante. Mientras tanto, las filas se unen como si "
+"la unidad fuera la persona."
+
+#: textdesc/options/unit/person.title
+msgid "A person (their interviews together)"
+msgstr "Una persona (sus entrevistas juntas)"
+
 #: textdesc/options/showChoicesGuide.title
 #: textdesc/results/choicesGuide.title
 msgid "About your choices"
 msgstr "Acerca de sus elecciones"
 
+#: R/texts.R
+msgid ""
+"All the interviews of a person are joined into one document. It is the unit "
+"to compare people or to relate the texts with their other variables."
+msgstr ""
+"Todas las entrevistas de una persona se unen en un documento. Es la unidad "
+"para comparar personas o relacionar los textos con sus otras variables."
+
 #: textdesc/options/extraStop.title
 msgid "Also leave out"
 msgstr "Omitir también"
+
+#: textdesc/options/unit/interview.title
+msgid "An interview"
+msgstr "Una entrevista"
 
 #: R/texts.R
 msgid ""
@@ -99,8 +158,16 @@ msgid "Distinct words kept"
 msgstr "Palabras distintas conservadas"
 
 #: R/texts.R
+msgid "Document: one per interview."
+msgstr "Documento: uno por entrevista."
+
+#: R/texts.R
 msgid "Document: one per participant (%s)."
 msgstr "Documento: uno por participante (%s)."
+
+#: R/texts.R
+msgid "Document: one per person."
+msgstr "Documento: uno por persona."
 
 #: R/texts.R
 msgid "Document: one per row."
@@ -121,6 +188,25 @@ msgstr ""
 #: R/texts.R
 msgid "Does not work"
 msgstr "No funciona"
+
+#: textdesc/options/interviewerLabels.default
+msgid ""
+"E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, "
+"Moderator, Pregunta, Question"
+msgstr ""
+"E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, "
+"Moderator, Pregunta, Question"
+
+#: R/texts.R
+msgid ""
+"Each interview is a document, also when a person has several. It is the unit "
+"to see change between moments. Interviews of one person resemble each other, "
+"so tests that take the documents as independent do not apply."
+msgstr ""
+"Cada entrevista es un documento, también cuando una persona tiene varias. "
+"Es la unidad para ver cambios entre momentos. Las entrevistas de una misma "
+"persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen "
+"los documentos como independientes."
 
 #: libcheck/options/language/en.title
 #: textdesc/options/language/en.title
@@ -165,6 +251,10 @@ msgstr "Cómo leer cada tabla"
 msgid "How to read the corpus tables"
 msgstr "Cómo leer las tablas del corpus"
 
+#: textdesc/options/insertExample.title
+msgid "Insert example interviews"
+msgstr "Insertar entrevistas de ejemplo"
+
 #: package/analyses/libcheck.title
 #: package/analyses/libcheck.menuTitle
 #: libcheck/options.title
@@ -174,6 +264,62 @@ msgstr "Cómo leer las tablas del corpus"
 msgid "Installation Check"
 msgstr "Comprobación de la instalación"
 
+#: textdesc/results/interviews.columns.title
+msgid "Interview"
+msgstr "Entrevista"
+
+#: R/texts.R
+msgid "Interview %d"
+msgstr "Entrevista %d"
+
+#: textdesc/options/moment.title
+msgid "Interview or Moment"
+msgstr "Entrevista o momento"
+
+#: textdesc/ui[2][2].label
+msgid "Interview or Moment (Optional)"
+msgstr "Entrevista o momento (opcional)"
+
+#: R/texts.R
+#: textdesc/results/interviews.columns.superTitle
+msgid "Interviewer"
+msgstr "Entrevistador"
+
+#: R/texts.R
+msgid "Interviewer: counted."
+msgstr "Entrevistador: se cuenta."
+
+#: R/texts.R
+msgid "Interviewer: left out."
+msgstr "Entrevistador: se excluye."
+
+#: textdesc/options/transcripts.title
+msgid "Interviews"
+msgstr "Entrevistas"
+
+#: textdesc/ui[1].label
+msgid "Interviews (### and a code open each person; E: asks, P: answers)"
+msgstr ""
+"Entrevistas (### y un código abren cada persona; E: pregunta, P: responde)"
+
+#: textdesc/options/source/box.title
+msgid "Interviews pasted in the box"
+msgstr "Entrevistas pegadas en la caja"
+
+#: textdesc/results/interviews.title
+msgid "Interviews recognised"
+msgstr "Entrevistas reconocidas"
+
+#: R/texts.R
+msgid ""
+"Interviews recognised shows what was read in the box. Check that no one is "
+"missing and that the turns match your transcript; Labels found shows who was "
+"taken as interviewer and as participant."
+msgstr ""
+"Entrevistas reconocidas muestra lo que se leyó en la caja. Compruebe que no "
+"falta nadie y que los turnos coinciden con su transcripción; Etiquetas "
+"encontradas muestra a quién se tomó como entrevistador y como participante."
+
 #: libcheck/options/showKeySummary.title
 #: libcheck/results/keySummary.title
 #: textdesc/options/showKeySummary.title
@@ -181,10 +327,30 @@ msgstr "Comprobación de la instalación"
 msgid "Key findings"
 msgstr "Hallazgos clave"
 
+#: textdesc/results/speakers.columns.title
+msgid "Label"
+msgstr "Etiqueta"
+
+#: textdesc/results/speakers.title
+msgid "Labels found"
+msgstr "Etiquetas encontradas"
+
+#: textdesc/options/interviewerLabels.title
+msgid "Labels of the interviewer"
+msgstr "Etiquetas del entrevistador"
+
+#: textdesc/options/participantLabels.title
+msgid "Labels of the participant"
+msgstr "Etiquetas del participante"
+
 #: libcheck/options/language.title
 #: textdesc/options/language.title
 msgid "Language of the texts"
 msgstr "Idioma de los textos"
+
+#: textdesc/options/dropNotes.title
+msgid "Leave out notes in square brackets"
+msgstr "Omitir las notas entre corchetes"
 
 #: textdesc/options/removeNumbers.title
 msgid "Leave out numbers"
@@ -193,6 +359,10 @@ msgstr "Omitir números"
 #: textdesc/options/removeStop.title
 msgid "Leave out stop words"
 msgstr "Omitir palabras vacías"
+
+#: textdesc/options/dropInterviewer.title
+msgid "Leave out the interviewer"
+msgstr "Omitir al entrevistador"
 
 #: R/texts.R
 msgid "Lexical diversity and words that tell groups apart"
@@ -263,6 +433,26 @@ msgstr "No omitir nunca"
 
 #: R/texts.R
 msgid ""
+"No line starts with ###, so the whole box is read as one interview. Write "
+"### and a code before each person."
+msgstr ""
+"Ninguna línea empieza con ###, así que toda la caja se lee como una sola "
+"entrevista. Escriba ### y un código antes de cada persona."
+
+#: R/texts.R
+msgid "no mark"
+msgstr "sin marca"
+
+#: R/texts.R
+msgid ""
+"No words are left after splitting the interviews: they hold only numbers, "
+"symbols or punctuation. Check the box, or untick 'Leave out numbers'."
+msgstr ""
+"No quedan palabras al dividir las entrevistas: solo contienen números, "
+"símbolos o puntuación. Revise la caja o desmarque «Omitir números»."
+
+#: R/texts.R
+msgid ""
 "No words are left after splitting the texts of the column %s: they hold only "
 "numbers, symbols or punctuation. Choose another column, or untick 'Leave out "
 "numbers'."
@@ -271,10 +461,26 @@ msgstr ""
 "contienen números, símbolos o puntuación. Elija otra columna o desmarque "
 "«Omitir números»."
 
+#: R/texts.R
+msgid ""
+"No words of the participant were found in: %s. Check the labels in 'Who "
+"Speaks in the Interviews'."
+msgstr ""
+"No se encontraron palabras del participante en: %s. Revise las etiquetas en "
+"«Quién habla en las entrevistas»."
+
+#: R/texts.R
+msgid "Notes in square brackets: left out."
+msgstr "Notas entre corchetes: se excluyen."
+
 #: textdesc/options/wordsOV.title
 #: textdesc/results/wordsOV.title
 msgid "Number of words"
 msgstr "Número de palabras"
+
+#: R/texts.R
+msgid "Number of words of the document"
+msgstr "Número de palabras del documento"
 
 #: R/texts.R
 msgid "Numbers: kept."
@@ -284,13 +490,49 @@ msgstr "Números: se conservan."
 msgid "Numbers: left out."
 msgstr "Números: se omiten."
 
+#: R/texts.R
+msgid ""
+"Only what the participant said is counted. The questions repeat the same "
+"words in every interview and would hide those of the participants."
+msgstr ""
+"Solo se cuenta lo que dijo el participante. Las preguntas repiten las "
+"mismas palabras en todas las entrevistas y taparían las de los "
+"participantes."
+
+#: textdesc/options/participantLabels.default
+msgid ""
+"P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, "
+"Respondent, Respuesta, Answer"
+msgstr ""
+"P, R, A, Entrevistado, Entrevistada, Participante, Participant, "
+"Interviewee, Respondent, Respuesta, Answer"
+
+#: R/texts.R
+#: textdesc/results/interviews.columns.superTitle
+msgid "Participant"
+msgstr "Participante"
+
 #: textdesc/options/docId.title
 msgid "Participant ID"
 msgstr "ID del participante"
 
-#: textdesc/ui[0][1].label
+#: textdesc/ui[2][1].label
 msgid "Participant ID (Optional)"
 msgstr "ID del participante (opcional)"
+
+#: R/texts.R
+msgid ""
+"Paste your interviews in the box to begin, or press 'Insert example "
+"interviews' to see how they are written. If your texts are answers in a "
+"column, change 'Where the texts are'."
+msgstr ""
+"Pegue sus entrevistas en la caja para empezar, o pulse «Insertar "
+"entrevistas de ejemplo» para ver cómo se escriben. Si sus textos son "
+"respuestas en una columna, cambie «Dónde están los textos»."
+
+#: textdesc/results/interviews.columns.title
+msgid "Person"
+msgstr "Persona"
 
 #: R/texts.R
 msgid "Plots"
@@ -299,13 +541,15 @@ msgstr "Gráficos"
 #: package/analyses/textdesc.description
 #: textdesc/options.description.main
 msgid ""
-"Prepares the corpus from a text column, one document per row or per "
-"participant, describes its size and the length of the documents, and saves "
-"the number of words of each document in the data set."
+"Prepares the corpus from interviews pasted in a box or from a text column, "
+"one document per person, interview or row, describes its size and the length "
+"of the documents, and saves the number of words of each document in the data "
+"set."
 msgstr ""
-"Prepara el corpus a partir de una columna de texto, con un documento por "
-"fila o por participante, describe su tamaño y la longitud de los documentos, "
-"y guarda en los datos el número de palabras de cada documento."
+"Prepara el corpus a partir de entrevistas pegadas en una caja o de una "
+"columna de texto, con un documento por persona, entrevista o fila; describe "
+"su tamaño y la longitud de los documentos, y guarda en los datos el número "
+"de palabras de cada documento."
 
 #: R/texts.R
 msgid ""
@@ -315,12 +559,16 @@ msgstr ""
 "Prepara los textos y describe el tamaño del corpus. Versión en desarrollo: "
 "los análisis de los textos aún no están disponibles."
 
+#: textdesc/results/speakers.columns.title
+msgid "Read as"
+msgstr "Se lee como"
+
 #: R/texts.R
 msgid "Reinert's lexical worlds"
 msgstr "Mundos léxicos de Reinert"
 
 #: libcheck/ui[1].label
-#: textdesc/ui[3].label
+#: textdesc/ui[6].label
 msgid "Report Content"
 msgstr "Contenido del informe"
 
@@ -335,7 +583,7 @@ msgstr "Registro de reproducibilidad"
 msgid "Result"
 msgstr "Resultado"
 
-#: textdesc/ui[2].label
+#: textdesc/ui[5].label
 msgid "Save to the Data Set"
 msgstr "Guardar en los datos"
 
@@ -401,9 +649,22 @@ msgid "Test Plot"
 msgstr "Gráfico de prueba"
 
 #: textdesc/options/text.title
-#: textdesc/ui[0][0].label
+#: textdesc/ui[2][0].label
 msgid "Text"
 msgstr "Texto"
+
+#: R/texts.R
+msgid "Text before the first ### belongs to no one and is left out: line(s) %s."
+msgstr ""
+"El texto anterior al primer ### no es de nadie y se excluye: línea(s) %s."
+
+#: R/texts.R
+msgid ""
+"Text between ### and the first label is left out, because it does not say "
+"who speaks: line(s) %s."
+msgstr ""
+"El texto entre ### y la primera etiqueta se excluye, porque no dice quién "
+"habla: línea(s) %s."
 
 #: package/analyses/textdesc.title
 #: package/analyses/textdesc.menuTitle
@@ -414,7 +675,7 @@ msgstr "Texto"
 msgid "Text Description"
 msgstr "Descripción de los textos"
 
-#: textdesc/ui[1].label
+#: textdesc/ui[3].label
 msgid "Text Preparation"
 msgstr "Preparación de los textos"
 
@@ -496,6 +757,25 @@ msgstr "Las %d librerías cargan y dan el resultado esperado."
 
 #: R/texts.R
 msgid ""
+"The box has no words of a participant. Write ### and a code before each "
+"person and a label at the start of each turn (E: asks, P: answers), and "
+"check the labels in 'Who Speaks in the Interviews'."
+msgstr ""
+"La caja no tiene palabras de ningún participante. Escriba ### y un código "
+"antes de cada persona y una etiqueta al inicio de cada turno (E: pregunta, "
+"P: responde), y revise las etiquetas en «Quién habla en las entrevistas»."
+
+#: R/texts.R
+msgid ""
+"The code below makes the same calculations. It holds none of the interviews: "
+"save the content of the box as interviews.txt to run it."
+msgstr ""
+"El código de abajo hace los mismos cálculos. No contiene ninguna "
+"entrevista: para ejecutarlo, guarde el contenido de la caja como "
+"interviews.txt."
+
+#: R/texts.R
+msgid ""
 "The code below makes the same calculations. It names your columns but holds "
 "none of the texts."
 msgstr ""
@@ -516,6 +796,14 @@ msgstr ""
 "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son "
 "distintas."
 
+#: textdesc/ui[1][2].label
+msgid ""
+"The interviews are saved inside the .omv file, and whoever receives it can "
+"read them. Use codes, not names."
+msgstr ""
+"Las entrevistas se guardan dentro del archivo .omv y quien lo reciba puede "
+"leerlas. Use códigos, no nombres."
+
 #: R/texts.R
 msgid "The library runs, but its result is not the expected one."
 msgstr "La librería se ejecuta, pero su resultado no es el esperado."
@@ -526,6 +814,14 @@ msgstr "La librería se detuvo con este mensaje: %s"
 
 #: R/texts.R
 msgid ""
+"The questions count as words of the document. The most frequent words may be "
+"those of the interview guide."
+msgstr ""
+"Las preguntas cuentan como palabras del documento. Las palabras más "
+"frecuentes pueden ser las del guion de la entrevista."
+
+#: R/texts.R
+msgid ""
 "The rows with the same identifier are joined, in the order of the data, into "
 "one document. Check that the column holds only what the participant said: "
 "the questions of the interviewer would count as their words."
@@ -533,6 +829,51 @@ msgstr ""
 "Las filas con el mismo identificador se unen, en el orden de los datos, en "
 "un solo documento. Compruebe que la columna contiene solo lo que dijo el "
 "participante: las preguntas del entrevistador contarían como palabras suyas."
+
+#: R/texts.R
+msgid ""
+"The turns read as the interviewer have more words than those of the "
+"participants. Check in 'Labels found' that the two sides are not exchanged."
+msgstr ""
+"Los turnos leídos como del entrevistador tienen más texto que los de los "
+"participantes. Compruebe en «Etiquetas encontradas» que las dos partes no "
+"estén intercambiadas."
+
+#: R/texts.R
+msgid ""
+"These codes of the interviews are in no row of Participant ID, so their "
+"values cannot be saved: %s."
+msgstr ""
+"Estos códigos de las entrevistas no están en ninguna fila de Identificador "
+"del participante, así que sus valores no se pueden guardar: %s."
+
+#: R/texts.R
+msgid "These labels are in both lists and are read as the interviewer: %s."
+msgstr ""
+"Estas etiquetas están en las dos listas y se leen como del entrevistador: "
+"%s."
+
+#: R/texts.R
+msgid ""
+"These lines start with a single # and were read as text: line(s) %s. A "
+"person opens with ###."
+msgstr ""
+"Estas líneas empiezan con un solo # y se leyeron como texto: línea(s) %s. "
+"Una persona se abre con ###."
+
+#: R/texts.R
+msgid ""
+"These lines start with what looks like a label that is in neither list, so "
+"they were read as part of the turn above: line(s) %s. Add it in 'Who Speaks "
+"in the Interviews'."
+msgstr ""
+"Estas líneas empiezan con lo que parece una etiqueta que no está en ninguna "
+"de las dos listas, así que se leyeron como parte del turno anterior: "
+"línea(s) %s. Añádala en «Quién habla en las entrevistas»."
+
+#: R/texts.R
+msgid "These participants of the data have no interview in the box: %s."
+msgstr "Estos participantes de los datos no tienen entrevista en la caja: %s."
 
 #: R/texts.R
 msgid ""
@@ -547,6 +888,22 @@ msgstr ""
 "estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. El "
 "número de palabras, las palabras distintas y la longitud de los documentos "
 "cuentan siempre todas las palabras."
+
+#: jamovi/js/interviews-editor.js:74
+msgid ""
+"This text is too long for jamovi and has not been read: {size} KB of {limit} "
+"KB. Paste fewer interviews, or use a column of the data set."
+msgstr ""
+"Este texto es demasiado largo para jamovi y no se ha leído: {size} KB de "
+"{limit} KB. Pegue menos entrevistas o use una columna de los datos."
+
+#: R/texts.R
+msgid ""
+"To save values from the interviews, move the column with the codes of the "
+"people (P01, P02...) to Participant ID."
+msgstr ""
+"Para guardar valores de las entrevistas, pase la columna con los códigos de "
+"las personas (P01, P02...) a ID del participante."
 
 #: R/texts.R
 msgid "Tokens made only of digits (ages, dates, amounts) count as words."
@@ -564,6 +921,11 @@ msgstr ""
 msgid "Topics and variables"
 msgstr "Temas y variables"
 
+#: textdesc/results/interviews.columns.title
+#: textdesc/results/speakers.columns.title
+msgid "Turns"
+msgstr "Turnos"
+
 #: libcheck/results/libraries.columns.title
 msgid "Version"
 msgstr "Versión"
@@ -572,15 +934,35 @@ msgstr "Versión"
 msgid "What the module uses it for"
 msgstr "Para qué la usa el módulo"
 
+#: R/texts.R
+msgid ""
+"What the transcriber wrote, as [laughs] or [pause], is not counted as words "
+"of anyone. If your transcripts mark speech with square brackets, untick the "
+"option."
+msgstr ""
+"Lo que escribió quien transcribe, como [risas] o [pausa], no se cuenta como "
+"palabras de nadie. Si sus transcripciones usan corchetes para lo que se "
+"dijo, desmarque la opción."
+
 #: libcheck/results/intro.title
 #: textdesc/results/intro.title
 msgid "What this analysis does"
 msgstr "Qué hace este análisis"
 
+#: textdesc/options/source.title
+msgid "Where the texts are"
+msgstr "Dónde están los textos"
+
+#: textdesc/ui[4].label
+msgid "Who Speaks in the Interviews"
+msgstr "Quién habla en las entrevistas"
+
 #: textdesc/results/corpus.columns.title
 msgid "Without text"
 msgstr "Sin texto"
 
+#: R/texts.R
+#: textdesc/results/interviews.columns.title
 #: textdesc/results/corpus.columns.title
 msgid "Words"
 msgstr "Palabras"
@@ -626,5 +1008,19 @@ msgid "Words that appear in the same text"
 msgstr "Palabras que aparecen en el mismo texto"
 
 #: R/texts.R
+msgid "Words: %s"
+msgstr "Palabras: %s"
+
+#: R/texts.R
 msgid "Works"
 msgstr "Funciona"
+
+#: R/texts.R
+msgid ""
+"Written more than once: %s. The texts were joined; if one was pasted twice, "
+"delete the copy. If they are different interviews of one person, name each "
+"one: ### P01 | 1 and ### P01 | 2."
+msgstr ""
+"Aparece más de una vez: %s. Los textos se unieron; si uno se pegó dos "
+"veces, borre la copia. Si son entrevistas distintas de una misma persona, "
+"dé nombre a cada una: ### P01 | 1 y ### P01 | 2."

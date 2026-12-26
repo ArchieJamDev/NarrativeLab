@@ -347,7 +347,7 @@ Implements
 # 6. Data Flow
 
 ```
-Text column, and optionally a participant ID, a language and the lists of
+Interviews in the box or a text column, and optionally a participant ID, a language and the lists of
 words to leave out or keep (the same options, with the same names, in every
 analysis)
 

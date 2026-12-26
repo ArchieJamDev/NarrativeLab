@@ -27,25 +27,77 @@ title: Text Description
 menuGroup: Narrative Lab
 menuSubgroup: Describe
 menuTitle: Text Description
-version: '0.1.1'
+version: '0.1.2'
 jas: '1.2'
 
 description:
     main: >
-      Prepares the corpus from a text column, one document per row or per
-      participant, describes its size and the length of the documents, and
+      Prepares the corpus from interviews pasted in a box or from a text column,
+      one document per person, interview or row, describes its size and the length of the documents, and
       saves the number of words of each document in the data set.
 
 options:
     - name: data
       type: Data
 
-    # The corpus: the same three options, with the same names, open every analysis
+    # The corpus: the same options, with the same names, open every analysis
     # of the module (docs/DESIGN.md), so that the user prepares the texts once and
     # the same way everywhere.
     # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
     # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
     # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
     - name: text
       title: Text
       type: Variable
@@ -72,6 +124,30 @@ options:
         - factor
         - numeric
         - id
+
+    # Optional: which interview of the participant the row belongs to (1, 2; before, after).
+    # ES: Opcional: a qué entrevista del participante pertenece la fila (1, 2; antes, después).
+    - name: moment
+      title: Interview or Moment
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    - name: unit
+      title: A document is
+      type: List
+      options:
+        - title: A person (their interviews together)
+          name: person
+        - title: An interview
+          name: interview
+      default: person
 
     # The language of the texts, independent of the language of jamovi: it only
     # chooses the list of stop words.

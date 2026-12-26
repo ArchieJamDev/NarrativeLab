@@ -83,12 +83,15 @@
 # -----------------------------------------------------------------------------
 # .nl_documents()
 #
-# Input: text - the text column; id - NULL or the participant column.
-# Output: list(text, row_doc, no_id). `text` has one element per document that has
+# Input: text - the text column; id - NULL or the participant column; moment - NULL or the
+#   column that says which interview of the participant the row belongs to; unit - "person"
+#   or "interview".
+# Output: list(text, row_doc, empty, no_id, person, moment, unit). `text` has one element per document that has
 #   text, named "d1", "d2"...; `row_doc` gives, for every row of the data, the
 #   position of its document in `text` (NA when the document has no text); `empty` is
 #   the number of documents without text; `no_id` the number of rows with text and no
-#   identifier.
+#   identifier. `person` and `moment` say whose each document is: two interviews of one
+#   person are not independent, and any test between documents has to know it.
 #
 # Without `id` every row is a document. With `id`, the rows with the same identifier
 # are joined in the order of the data. A row without an identifier cannot be assigned
@@ -98,16 +101,23 @@
 # ES: Sin `id`, cada fila es un documento. Con `id`, las filas con el mismo
 # identificador se unen en el orden de los datos. Una fila sin identificador no se
 # puede asignar a nadie, así que queda como documento propio y el informe dice cuántas
-# hay: nunca se descartan filas en silencio.
+# hay: nunca se descartan filas en silencio. `person` y `moment` dicen de quién es cada
+# documento: dos entrevistas de una persona no son independientes, y toda prueba entre
+# documentos tiene que saberlo.
 # -----------------------------------------------------------------------------
-.nl_documents <- function(text, id = NULL) {
+.nl_documents <- function(text, id = NULL, moment = NULL, unit = "person") {
     text <- .nl_clean_text(text)
     n <- length(text)
     key <- sprintf("row%d", seq_len(n))
+    person <- rep(NA_character_, n)
+    moment <- if (is.null(moment) || is.null(id)) rep("", n) else .nl_clean_text(moment)
     no_id <- 0L
     if (!is.null(id)) {
         known <- !is.na(id) & nzchar(trimws(as.character(id)))
-        key[known] <- paste0("id", as.character(id)[known])
+        person[known] <- trimws(as.character(id)[known])
+        key[known] <- paste0("id", person[known])
+        if (unit == "interview")
+            key[known] <- paste(key[known], tolower(moment[known]), sep = "|")
         no_id <- sum(!known & nzchar(text))
     }
     group <- match(key, unique(key))
@@ -118,7 +128,10 @@
     position[has_text] <- seq_len(sum(has_text))
     docs <- unname(joined[has_text])
     names(docs) <- sprintf("d%d", seq_along(docs))
-    list(text = docs, row_doc = position[group], empty = sum(!has_text), no_id = no_id)
+    first <- match(seq_along(joined), group)[has_text]
+    list(text = docs, row_doc = position[group], empty = sum(!has_text), no_id = no_id,
+         person = person[first], moment = if (unit == "interview") moment[first] else rep("", length(first)),
+         unit = unit)
 }
 
 # -----------------------------------------------------------------------------

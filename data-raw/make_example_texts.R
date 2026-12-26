@@ -133,6 +133,62 @@ make_interviews <- function(dir) {
 }
 
 # -----------------------------------------------------------------------------
+# The same interviews as a transcript, to paste in the box of the panel: the answers of the
+# data, with a question before each one, in two sessions per person so that they also show
+# how several interviews of one person are written. Without the questions, the box and the
+# column hold the same words.
+# ES: Las mismas entrevistas como transcripción, para la caja del panel: las respuestas de los
+# datos, con una pregunta antes de cada una y en dos sesiones por persona, para mostrar también
+# cómo se escriben varias entrevistas de una misma persona. Sin las preguntas, la caja y la
+# columna tienen las mismas palabras.
+# -----------------------------------------------------------------------------
+interview_questions <- list(
+    es = list(
+        rutina = c("\u00bfC\u00f3mo es un d\u00eda normal en su casa?", "Cu\u00e9nteme, \u00bfqu\u00e9 hace a esa hora?",
+                   "\u00bfC\u00f3mo se organiza para cuidarle?"),
+        sanidad = c("\u00bfC\u00f3mo ha sido el trato con los m\u00e9dicos y el hospital?",
+                    "\u00bfQu\u00e9 pas\u00f3 cuando pidi\u00f3 ayuda sanitaria?", "\u00bfC\u00f3mo llevan las citas y los tratamientos?"),
+        trabajo = c("\u00bfC\u00f3mo ha afectado todo esto a su trabajo?", "\u00bfY el dinero? \u00bfC\u00f3mo se arreglan?",
+                    "\u00bfPudo seguir trabajando?"),
+        sentimientos = c("\u00bfC\u00f3mo se siente usted con todo esto?", "\u00bfQu\u00e9 es lo que m\u00e1s le pesa?",
+                         "\u00bfQu\u00e9 le ha dejado esta experiencia?")),
+    en = list(
+        routine = c("What is a normal day like at home?", "Tell me, what do you do at that time?",
+                    "How do you organise the care?"),
+        "health care" = c("How has it been with the doctors and the hospital?",
+                          "What happened when you asked for medical help?", "How do you manage appointments and treatment?"),
+        work = c("How has all this affected your work?", "And money? How do you manage?", "Were you able to keep working?"),
+        feelings = c("How do you feel about all this?", "What weighs on you most?", "What has this experience left you with?")))
+
+make_transcript <- function(interviews, lang) {
+    names(interviews) <- c("origin", "person", "turn", "lives", "world", "answer")
+    asked <- c(es = "E", en = "I")[[lang]]
+    seen <- stats::ave(seq_len(nrow(interviews)), interviews$person, interviews$world, FUN = seq_along)
+    session <- ifelse(interviews$turn <= 4, 1L, 2L)
+    unlist(lapply(seq_len(nrow(interviews)), function(i) {
+        questions <- interview_questions[[lang]][[interviews$world[i]]]
+        c(if (interviews$turn[i] %in% c(1, 5)) c(if (i > 1) "", sprintf("### %s | %d", interviews$person[i], session[i])),
+          sprintf("%s: %s", asked, questions[(seen[i] - 1L) %% length(questions) + 1L]),
+          paste("P:", interviews$answer[i]))
+    }))
+}
+
+# The transcripts as the JavaScript that the panel loads; JSON strings are valid in it.
+# ES: Las transcripciones como el JavaScript que carga el panel.
+make_example_js <- function(files) {
+    text <- function(name, lang) jsonlite::toJSON(paste(make_transcript(files[[name]], lang), collapse = "\n"),
+                                                  auto_unbox = TRUE)
+    c("'use strict';", "",
+      "// Synthetic interviews, written by an AI for this module; no real person.",
+      "// Written by data-raw/make_example_texts.R: do not edit by hand.",
+      "// ES: Entrevistas sint\u00e9ticas, escritas por una IA para este m\u00f3dulo; ninguna persona real.",
+      "module.exports = {",
+      paste0("    es: ", text("narrativelab_entrevistas_es.csv", "es"), ","),
+      paste0("    en: ", text("narrativelab_interviews_en.csv", "en")),
+      "};")
+}
+
+# -----------------------------------------------------------------------------
 # Open answers: 300 people on working from home, one row per person.
 # ES: Respuestas abiertas: 300 personas sobre el trabajo desde casa, una fila por persona.
 # -----------------------------------------------------------------------------
@@ -295,4 +351,7 @@ if (sys.nframe() == 0L) {
     dir.create("data", showWarnings = FALSE)
     for (name in names(files))
         write_example(files[[name]], file.path("data", name))
+    con <- file(file.path("jamovi", "js", "example-interviews.js"), open = "wb")
+    writeLines(enc2utf8(make_example_js(files)), con, sep = "\n", useBytes = TRUE)
+    close(con)
 }

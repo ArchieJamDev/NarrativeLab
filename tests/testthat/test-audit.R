@@ -52,9 +52,15 @@ example_data <- data.frame(
 # Options with which each analysis shows everything it can show.
 # ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
 example_options <- function(name) switch(name,
-    textdesc = list(text = "story", docId = "id", showChoicesGuide = TRUE, showGuides = TRUE),
+    textdesc = list(source = "column", text = "story", docId = "id", showChoicesGuide = TRUE, showGuides = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
+# The same, for each way in which an analysis can be used: the box is another way in.
+# ES: Lo mismo, para cada forma de usar un análisis: la caja es otra entrada.
+example_cases <- function(name) c(list(example_options(name)), if (name == "textdesc") list(list(
+    source = "box", docId = "id", unit = "interview", showChoicesGuide = TRUE, showGuides = TRUE,
+    transcripts = paste("### A | antes", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
+                        paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo.", sep = "\n"))))
 build <- function(name, options = example_options(name), data = example_data) {
     ns <- asNamespace("NarrativeLab")
     # Without variables jamovi sends an empty data set (readDataset() of the analysis).
@@ -240,9 +246,11 @@ test_that("every plot is drawn again from its saved state when it is exported", 
 # -----------------------------------------------------------------------------
 
 test_that("numbers go in numeric columns", {
-    for (name in analyses()) {
-        done <- run_all(name)
+    for (name in analyses()) for (options in example_cases(name)) {
+        done <- run_all(name, options)
         for (table in results_of_type(name, "Table")) {
+            if (!done$results[[table$name]]$visible)
+                next
             values <- done$results[[table$name]]$asDF
             for (column in table$columns) {
                 info <- paste(name, table$name, column$name)
@@ -258,10 +266,10 @@ test_that("numbers go in numeric columns", {
 })
 
 test_that("the rows are laid out before the calculation, with the header of the data only", {
-    for (name in analyses()) {
-        before <- build(name, data = example_data[0, ])
+    for (name in analyses()) for (options in example_cases(name)) {
+        before <- build(name, options, data = example_data[0, ])
         before$init()
-        after <- run_all(name)
+        after <- run_all(name, options)
         for (table in results_of_type(name, "Table"))
             expect_equal(before$results[[table$name]]$rowCount, after$results[[table$name]]$rowCount,
                          info = paste(name, table$name))
@@ -474,8 +482,8 @@ test_that("every library has its licence answered, and the NRC lexicon is not in
 })
 
 test_that("no text of a participant reaches the report, the code or what is saved", {
-    for (name in analyses())
-        for (it in elements(run_all(name)$results)) {
+    for (name in analyses()) for (options in example_cases(name))
+        for (it in elements(run_all(name, options)$results)) {
             kept <- list(tryCatch(it$state, error = function(e) NULL), tryCatch(it$content, error = function(e) NULL),
                          tryCatch(it$asDF, error = function(e) NULL))
             expect_false(any(grepl(secret, unlist(lapply(kept, function(x) utils::capture.output(utils::str(x, nchar.max = 1e6)))))),

@@ -26,14 +26,14 @@
 # Text Description analysis.
 # ES: Análisis de Descripción de los textos.
 #
-# First step of the module: it takes one text column through the whole path that the
+# First step of the module: it takes the texts (a box or a column) through the whole path that the
 # other analyses will follow (corpus, tables, report text, saved columns).
 #
-# ES: Primer paso del módulo: lleva una columna de texto por todo el recorrido que
+# ES: Primer paso del módulo: lleva los textos (de una caja o una columna) por todo el recorrido que
 # seguirán los demás análisis (corpus, tablas, texto del informe, columnas guardadas).
 #
 # Workflow
-# 1. Validate the text column
+# 1. Read the texts and validate them (R/corpus-input.R)
 # 2. Prepare the corpus (R/corpus.R)
 # 3. Fill the tables
 # 4. Save the columns
@@ -55,6 +55,17 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (length(self$options$varsRequired) == 0)
                 return(data.frame())
             super$readDataset(headerOnly)
+        },
+        # jamovi's syntax mode writes the value of every option: the interviews are left out,
+        # so that copying the syntax never copies them.
+        # ES: El modo sintaxis de jamovi escribe el valor de cada opción: se quitan las
+        # entrevistas, para que copiar la sintaxis nunca las copie.
+        asSource = function() {
+            source <- super$asSource()
+            option <- self$options$option("transcripts")
+            if (!nzchar(option$value))
+                return(source)
+            sub(option$valueAsSource, "\"...\"", source, fixed = TRUE)
         }
     ),
     private = list(
@@ -63,58 +74,109 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             lang <- .nl_lang(self$options)
             txt <- function(key) .nl_text(lang, "textdesc", key)
             intro <- txt("intro")
-            if (is.null(self$options$text)) {
-                intro <- c(intro, txt("choose"))
+            box <- self$options$source == "box"
+            private$.layOutInterviews(lang)
+            if (!private$.hasTexts()) {
+                intro <- c(intro, txt(if (box) "choose_box" else "choose"))
                 # Sections with nothing to say yet: R only hides, it never shows what an
                 # option hides (docs/DESIGN.md).
                 # ES: Secciones que aún no tienen nada que decir: R solo oculta, nunca
                 # muestra lo que oculta una opción.
-                for (name in c("keySummary", "choicesGuide", "reproducibility", "reproducibilityCode"))
+                for (name in c("interviews", "speakers", "keySummary", "choicesGuide", "reproducibility", "reproducibilityCode"))
                     self$results[[name]]$setVisible(FALSE)
             }
             self$results$intro$setContent(.nl_guide_md(paragraphs = intro))
             .nl_set_guide(self$results$guideCorpus, txt("guide_title"),
-                          items = c(txt("guide_docs"), txt("guide_words"), txt("guide_kept"), txt("guide_length")),
+                          items = c(if (box) txt("guide_box"), txt("guide_docs"), txt("guide_words"), txt("guide_kept"), txt("guide_length")),
                           label = txt("guide"))
         },
 
         .run = function() {
-            column <- self$options$text
-            if (is.null(column))
+            if (!private$.hasTexts())
                 return()
             lang <- .nl_lang(self$options)
-            corpus <- private$.prepareCorpus(lang, column)
+            corpus <- private$.prepareCorpus(lang)
+            private$.fillInterviews(corpus)
             private$.fillTables(corpus)
-            private$.saveWords(corpus)
+            private$.saveWords(lang, corpus)
             .nl_insert_notices(self$results, self$options, corpus$notices)
             private$.fillReport(lang, corpus)
         },
 
+        .hasTexts = function() {
+            if (self$options$source == "box") nzchar(trimws(self$options$transcripts))
+            else !is.null(self$options$text)
+        },
+
+        # The interviews of the box, read once per run.
+        # ES: Las entrevistas de la caja, leídas una vez por ejecución.
+        .box = NULL,
+        .readBox = function(lang) {
+            if (is.null(private$.box))
+                private$.box <- .nl_read_box(self$options, lang)
+            private$.box
+        },
+
         # ---------------------------------------------------------------------
-        # The corpus of this run. A column without texts or without words stops the
-        # analysis (Category A); rows without an identifier only give a notice.
-        # ES: El corpus de esta ejecución. Una columna sin textos o sin palabras detiene
-        # el análisis (Categoría A); las filas sin identificador solo dan un aviso.
+        # The tables of the box: their rows depend only on the options, so they are laid out
+        # here and keep their shape while the analysis runs.
+        # ES: Las tablas de la caja: sus filas dependen solo de las opciones, así que se
+        # disponen aquí y conservan su forma mientras corre el análisis.
         # ---------------------------------------------------------------------
-        .prepareCorpus = function(lang, column) {
+        .layOutInterviews = function(lang) {
+            if (self$options$source != "box" || !private$.hasTexts())
+                return()
+            box <- private$.readBox(lang)
+            for (i in seq_len(nrow(box$interviews)))
+                self$results$interviews$addRow(i, values = list(
+                    person = box$interviews$code[i], moment = box$interviews$moment[i]))
+            self$results$interviews$getColumn("moment")$setVisible(any(nzchar(box$interviews$moment)))
+            for (i in seq_len(nrow(box$speakers)))
+                self$results$speakers$addRow(i, values = list(
+                    label = box$speakers$label[i],
+                    role = .nl_text(lang, "corpus", paste0("read_as_", box$speakers$role[i]))))
+            if (nrow(box$speakers) == 0)
+                self$results$speakers$setVisible(FALSE)
+        },
+
+        .fillInterviews = function(corpus) {
+            box <- corpus$input$box
+            if (is.null(box))
+                return()
+            count <- function(x) unname(quanteda::ntoken(.nl_tokens(x, self$options$removeNumbers)))
+            asked <- count(box$interviews$asked)
+            said <- count(box$interviews$said)
+            for (i in seq_len(nrow(box$interviews)))
+                self$results$interviews$setRow(rowNo = i, values = list(
+                    askedTurns = box$interviews$asked_turns[i], askedWords = asked[i],
+                    saidTurns = box$interviews$said_turns[i], saidWords = said[i]))
+            for (i in seq_len(nrow(box$speakers)))
+                self$results$speakers$setRow(rowNo = i, values = list(turns = box$speakers$turns[i]))
+        },
+
+        # ---------------------------------------------------------------------
+        # The corpus of this run. Texts that are missing or have no words stop the analysis
+        # (Category A); what can be read in more than one way only gives a notice.
+        # ES: El corpus de esta ejecución. Si no hay textos o no tienen palabras, el análisis se
+        # detiene (Categoría A); lo que se puede leer de más de un modo solo da un aviso.
+        # ---------------------------------------------------------------------
+        .prepareCorpus = function(lang) {
             txt <- function(key) .nl_text(lang, "corpus", key)
             o <- self$options
-            id <- if (is.null(o$docId)) NULL else self$data[[o$docId]]
-            docs <- .nl_documents(self$data[[column]], id)
-            if (length(docs$text) == 0)
-                jmvcore::reject(sprintf(txt("no_text"), column))
+            input <- .nl_read_corpus(o, self$data, lang, if (o$source == "box") private$.readBox(lang))
+            docs <- input$docs
             toks <- .nl_tokens(docs$text, o$removeNumbers)
             words <- unname(quanteda::ntoken(toks))
             if (sum(words) == 0)
-                jmvcore::reject(sprintf(txt("no_words"), column))
+                jmvcore::reject(if (o$source == "box") txt("box_no_words") else sprintf(txt("no_words"), o$text))
             stop_words <- if (isTRUE(o$removeStop)) .nl_stopwords(o$language, o$extraStop, o$keepWords) else character()
             kept <- .nl_drop_stop(toks, stop_words)
-            notices <- character()
-            if (docs$no_id > 0)
-                notices <- c(notices, sprintf(txt("no_id"), docs$no_id))
+            notices <- input$notices
+            if (isTRUE(self$results$wordsOV$enabled) && is.null(input$rows))
+                notices <- c(notices, txt("save_id"))
             if (sum(quanteda::ntoken(kept)) == 0)
                 notices <- c(notices, txt("none_kept"))
-            list(docs = docs, words = words, stop_words = stop_words, notices = notices,
+            list(input = input, docs = docs, words = words, stop_words = stop_words, notices = notices,
                  n_types = length(quanteda::types(toks)),
                  n_kept = sum(quanteda::ntoken(kept)), n_kept_types = length(quanteda::types(kept)))
         },
@@ -130,15 +192,24 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         },
 
         # ---------------------------------------------------------------------
-        # One column of the data set, aligned on jamovi's own row numbers.
-        # ES: Una columna de los datos, alineada con los números de fila de jamovi.
+        # The columns of the data set, aligned on jamovi's own row numbers: one, or one per
+        # interview of each person (R/corpus-input.R).
+        # ES: Las columnas de los datos, alineadas con los números de fila de jamovi: una, o una
+        # por entrevista de cada persona.
         # ---------------------------------------------------------------------
-        .saveWords = function(corpus) {
+        .saveWords = function(lang, corpus) {
             output <- self$results$wordsOV
-            if (isTRUE(output$enabled) && output$isNotFilled()) {
-                output$setRowNums(rownames(self$data))
-                output$setValues(.nl_to_rows(corpus$words, corpus$docs$row_doc))
-            }
+            input <- corpus$input
+            if (is.null(input$rows) || !isTRUE(output$enabled) || !output$isNotFilled())
+                return()
+            txt <- function(key) .nl_text(lang, "textdesc", key)
+            named <- ifelse(nzchar(input$columns), input$columns, txt("words_unmarked"))
+            titles <- if (length(named) == 1) txt("words_title") else sprintf(txt("words_title_of"), named)
+            n <- length(titles)
+            output$set(as.list(seq_len(n)), titles, rep(txt("words_desc"), n), rep("continuous", n))
+            output$setRowNums(rownames(self$data))
+            for (i in seq_len(n))
+                output$setValues(index = i, .nl_to_rows(corpus$words, input$rows[[i]]))
         },
 
         .fillReport = function(lang, corpus) {
@@ -156,7 +227,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res$reproducibility$setContent(.nl_guide_md(paragraphs = c(
                 sprintf(txt("repro"), version("NarrativeLab"), version("quanteda"), R.version.string,
                         format(Sys.Date())),
-                txt("repro_code"))))
+                txt(if (self$options$source == "box") "repro_box" else "repro_code"))))
             res$reproducibilityCode$setContent(private$.code())
         },
 
@@ -165,13 +236,20 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .choices = function(lang, corpus) {
             txt <- function(key) .nl_text(lang, "corpus", key)
             o <- self$options
-            list(
-                if (is.null(o$docId)) c(txt("h_unit_row"), txt("unit_row"))
+            Filter(Negate(is.null), list(
+                if (corpus$docs$unit == "interview") c(txt("h_interview"), txt("interview"))
+                else if (o$source == "box") c(txt("h_box_person"), txt("box_person"))
+                else if (is.null(o$docId)) c(txt("h_unit_row"), txt("unit_row"))
                 else c(sprintf(txt("h_unit_id"), o$docId), txt("unit_id")),
+                if (o$source == "box") {
+                    if (isTRUE(o$dropInterviewer)) c(txt("h_drop_asked"), txt("drop_asked"))
+                    else c(txt("h_keep_asked"), txt("keep_asked"))
+                },
+                if (o$source == "box" && isTRUE(o$dropNotes)) c(txt("h_drop_notes"), txt("drop_notes")),
                 if (isTRUE(o$removeStop)) c(sprintf(txt("h_stop"), length(corpus$stop_words)), txt("stop"))
                 else c(txt("h_nostop"), txt("nostop")),
                 if (isTRUE(o$removeNumbers)) c(txt("h_numbers"), txt("numbers"))
-                else c(txt("h_nonumbers"), txt("nonumbers")))
+                else c(txt("h_nonumbers"), txt("nonumbers"))))
         },
 
         # ---------------------------------------------------------------------
@@ -183,10 +261,20 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .code = function() {
             o <- self$options
             q <- function(x) encodeString(x, quote = "\"")
-            id <- if (is.null(o$docId)) "NULL" else sprintf("data[[%s]]", q(o$docId))
-            code <- c(
+            column <- function(x) if (is.null(x)) "NULL" else sprintf("data[[%s]]", q(x))
+            read <- if (o$source == "box") c(
+                "# interviews.txt: the content of the box, saved as UTF-8",
+                "box <- readLines(\"interviews.txt\", encoding = \"UTF-8\")",
+                sprintf("box <- NarrativeLab:::.nl_transcripts(box, %s, %s, drop_notes = %s)",
+                        q(o$interviewerLabels), q(o$participantLabels), isTRUE(o$dropNotes)),
+                sprintf("docs <- NarrativeLab:::.nl_interview_documents(box$interviews, unit = %s, drop_interviewer = %s)",
+                        q(o$unit), isTRUE(o$dropInterviewer)))
+            else c(
                 "# data: the data set, with the columns of this analysis",
-                sprintf("docs <- NarrativeLab:::.nl_documents(data[[%s]], id = %s)", q(o$text), id),
+                sprintf("docs <- NarrativeLab:::.nl_documents(data[[%s]], id = %s, moment = %s, unit = %s)",
+                        q(o$text), column(o$docId), column(o$moment), q(o$unit)))
+            code <- c(
+                read,
                 sprintf("words <- quanteda::tokens(docs$text, remove_punct = TRUE, remove_symbols = TRUE, remove_url = TRUE, remove_numbers = %s)",
                         isTRUE(o$removeNumbers)),
                 "words <- quanteda::tokens_tolower(words)",

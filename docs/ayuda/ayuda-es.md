@@ -18,7 +18,53 @@ Para probar la Descripción de los textos con las entrevistas, ponga `respuesta`
 
 ## Descripción de los textos
 
-Prepara una columna de textos y describe el tamaño del corpus y la longitud de los documentos.
+Prepara los textos, desde entrevistas pegadas en una caja o desde una columna, y describe el tamaño
+del corpus y la longitud de los documentos.
+
+### Entrevistas pegadas en la caja
+
+Para entrevistas y otras transcripciones. Cópielas de su procesador de textos y marque quién habla:
+
+```
+### P01
+E: ¿Cómo empezó a cuidar de su madre?
+P: Al principio pensé que sería algo temporal.
+
+### P02
+E: ...
+P: ...
+```
+
+- **Personas:** una línea con `###` y un código abre cada persona. Use códigos, no nombres.
+- **Varias entrevistas de una persona:** repita el código y diga cuál es tras una barra: `### P01 | 1` y
+  `### P01 | 2`, o `### P01 | antes` y `### P01 | después`. La misma línea dos veces se une, con un aviso,
+  porque puede ser un pegado doble.
+- **Turnos:** una etiqueta y dos puntos al inicio de la línea. Una línea sin etiqueta continúa el turno
+  anterior. También se leen etiquetas en negrita, tiempos y tablas de Word.
+- **Etiquetas:** *E*, *Entrevistador* o *Pregunta* preguntan; *P*, *R*, *Participante* o *Respuesta* responden.
+  Las transcripciones varían (*P:* puede ser la pregunta): escriba las suyas en **Quién habla en las
+  entrevistas**.
+- **Omitir al entrevistador** y **Omitir las notas entre corchetes**, como [risas], vienen marcadas.
+- **Insertar entrevistas de ejemplo** llena la caja vacía con unas sintéticas.
+
+Mire primero **Entrevistas reconocidas** y **Etiquetas encontradas**: muestran lo que se leyó. Las líneas
+que no son de nadie se nombran por su número, el que está a la izquierda de la caja.
+
+**Privacidad:** el texto se guarda dentro del archivo .omv y quien lo reciba puede leerlo. Cada análisis
+guarda su propia copia.
+
+**Tamaño:** la caja admite hasta 900 KB, unas 150.000 palabras. Jamovi pierde los textos más largos, así
+que no se leen, y una línea bajo la caja lo dice.
+
+**Unir con los datos:** el **ID del participante** une cada entrevista con su fila por el código. **Un
+documento es** una persona, con sus entrevistas juntas, o una entrevista. Con una fila por persona, al
+guardar hay una columna por entrevista, como necesita el ANOVA de medidas repetidas. Si los datos tienen
+una fila por entrevista, indique cuál es en **Entrevista o momento**. Las entrevistas de una misma persona
+no son independientes.
+
+### Textos en una columna
+
+Para respuestas abiertas de encuestas. Elija *Una columna de los datos* en **Dónde están los textos**.
 
 ### Datos
 

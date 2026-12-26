@@ -35,8 +35,8 @@ stories <- data.frame(
               "Yo no ten\u00eda miedo, ten\u00eda 8 a\u00f1os."),
     stringsAsFactors = FALSE)
 
-run <- function(data = stories, ...) {
-    opts <- NarrativeLab:::textdescOptions$new(...)
+run <- function(data = stories, ..., source = "column") {
+    opts <- NarrativeLab:::textdescOptions$new(..., source = source)
     a <- NarrativeLab:::textdescClass$new(options = opts, data = data)
     a$init()
     a$run()
@@ -91,14 +91,14 @@ test_that("nothing is computed until a column is chosen", {
 
 test_that("the header without rows that jamovi sends to .init() does not fail", {
     a <- NarrativeLab:::textdescClass$new(
-        options = NarrativeLab:::textdescOptions$new(text = "story", docId = "id"), data = stories[0, ])
+        options = NarrativeLab:::textdescOptions$new(source = "column", text = "story", docId = "id"), data = stories[0, ])
     expect_no_error(a$init())
 })
 
 test_that("the number of words is saved once per participant, on the rows of the data", {
     data <- stories
     rownames(data) <- c(1, 2, 4, 5, 9)      # a filter leaves gaps in the row numbers
-    opts <- NarrativeLab:::textdescOptions$new(text = "story", docId = "id")
+    opts <- NarrativeLab:::textdescOptions$new(source = "column", text = "story", docId = "id")
     # jamovi switches an Output option on from the panel, not from the R constructor.
     # ES: jamovi activa una opción Output desde el panel, no desde el constructor de R.
     opts$.__enclos_env__$private$..wordsOV$value <- list(value = TRUE, synced = FALSE)
