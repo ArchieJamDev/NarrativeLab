@@ -74,7 +74,6 @@
     libcheck = list(
         intro = .("Checks that the libraries of the module work on this computer. Each one makes a small calculation with a known answer, on invented texts; your data are not used."),
         use_quanteda = .("Splitting texts into words"),
-        use_stopwords = .("Lists of stop words"),
         use_quanteda_textstats = .("Lexical diversity and words that tell groups apart"),
         use_rainette = .("Reinert's lexical worlds"),
         use_stm = .("Topics and variables"),

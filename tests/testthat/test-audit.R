@@ -88,6 +88,11 @@ test_that("nothing is downloaded and no file is chosen by the user", {
     expect_length(grep("download\\.file|install\\.packages|\\burl\\(|\\bcurl|httr|socketConnection", code), 0)
 })
 
+test_that("no function that needs the data of its package is called: jamovi leaves those data out", {
+    code <- unlist(r_code(), use.names = FALSE)
+    expect_equal(grep("stopwords::|nsyllable|textstat_readability|::data_|\\bdata\\(", code, value = TRUE), character())
+})
+
 test_that("no single file of the module is heavy", {
     files <- list.files(c(repo_file("inst"), repo_file("data"), repo_file("jamovi")), recursive = TRUE, full.names = TRUE)
     expect_equal(files[file.size(files) > 5e6], character())

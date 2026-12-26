@@ -702,7 +702,7 @@ What is decided, what is pending and why live in `docs/DESIGN.md`.
 
 | Step | Analysis | Engine | State |
 | --- | --- | --- | --- |
-| Corpus | shared preparation (`R/corpus.R`) | quanteda, stopwords | built |
+| Corpus | shared preparation (`R/corpus.R`) | quanteda | built |
 | 1. Describe | Text Description (`textdesc`) | quanteda | size of the corpus built; the rest pending |
 | 2. Compare groups | not fixed | not fixed | pending |
 | 3. Structure | three methods: Reinert, structural topic model, seeded topics | rainette, stm, seededlda | methods decided |

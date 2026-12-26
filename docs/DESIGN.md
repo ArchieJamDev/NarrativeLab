@@ -38,7 +38,7 @@ data of the study.
 
 ### Decided in phase 0 (2026-12-25)
 
-- **All the libraries go in**, rainette included: the installer weighs 14.4 MB with them
+- **All the libraries go in**, rainette included: the installer weighs 14.6 MB with them
   (DEVELOPER_GUIDE.md §19).
 - **Licences:** [`LICENSES.md`](LICENSES.md) answers each library and each language resource. The
   lemmas will come from FreeLing (Spanish) and WordNet (English). The NRC lexicon stays out until its author
@@ -55,6 +55,8 @@ data of the study.
 
 ### Pending
 
+- Readability in phase 1 needs its own count of syllables in English too: jamovi leaves out
+  the dictionary that quanteda's formulas use (DEVELOPER_GUIDE.md §19).
 - Lemma tables: build them from the original files when the option enters the panel.
 
 ## What already exists in jamovi
@@ -153,14 +155,16 @@ define el investigador. quanteda es el motor interno. No se repite nada que ya e
 jamovi. Solo paquetes de CRAN, sin Python ni modelos preentrenados en esta versión. Textos en
 español e inglés. La enseñanza y los gráficos forman parte de cada análisis.
 
-**Decidido en la fase 0.** Entran todas las librerías, también rainette: el instalador pesa 14,4 MB.
+**Decidido en la fase 0.** Entran todas las librerías, también rainette: el instalador pesa 14,6 MB.
 Las licencias están respondidas en `LICENSES.md`: los lemas vendrán de FreeLing (español) y WordNet
 (inglés), y el diccionario NRC queda fuera hasta tener permiso. La Comprobación de la instalación
 muestra en jamovi que cada librería funciona y sale del menú antes de la 1.0.0. stm usará el inicio
 espectral, que recuperó los temas de prueba con todas las semillas. Los constructos guiados necesitan
 varias palabras semilla: con dos salieron intercambiados en 2 de 40 ejecuciones.
 
-**Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel.
+**Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel. La legibilidad
+de la fase 1 necesita un conteo propio de sílabas también en inglés, porque jamovi deja fuera el
+diccionario que usan las fórmulas de quanteda.
 
 **Unidad.** Un documento es una fila o, con el ID del participante, todas sus filas unidas.
 Cada columna guardada lleva un valor por persona, en su primera fila.

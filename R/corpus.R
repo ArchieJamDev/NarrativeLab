@@ -155,7 +155,7 @@
 }
 
 .nl_stopwords <- function(language, extra = "", keep = "") {
-    words <- union(stopwords::stopwords(language, source = "snowball"), .nl_word_list(extra))
+    words <- union(.nl_stopword_lists[[language]], .nl_word_list(extra))
     setdiff(words, .nl_word_list(keep))
 }
 

@@ -22,13 +22,12 @@ legal advice.
 | rainette | 0.3.3 | GPL (>= 3) | Yes |
 | seededlda | 1.4.3 | GPL-3 | Yes |
 | stm | 1.3.8 | MIT | Yes |
-| stopwords | 2.3 | MIT; the Snowball lists are BSD | Yes |
 
 ## Libraries that they bring with them
 
 | Licence | Packages | Answer |
 | --- | --- | --- |
-| MIT, BSD, Apache 2.0, MPL 2.0 | data.table, foreach, gridtext, iterators, RSpectra, shiny, SnowballC, sourcetools, viridis | Yes |
+| MIT, BSD, Apache 2.0, MPL 2.0 | data.table, foreach, gridtext, iterators, RSpectra, shiny, SnowballC, sourcetools, stopwords, viridis | Yes |
 | LGPL (>= 2.1) | lda | Yes |
 | GPL (>= 2), GPL-2 or GPL-3, GPL-3, GPL (>= 3) | dendextend, ggwordcloud, gridExtra, httpuv, jpeg, miniUI, nsyllable, png, progressr, proxyC, shape, xtable | Yes |
 | GPL-2 | fastmatch, glmnet, ISOcodes, slam | Yes, with the note below |
@@ -43,6 +42,7 @@ them.
 
 | Resource | Licence | Answer |
 | --- | --- | --- |
+| Stop words in Spanish and English: [Snowball](https://github.com/snowballstem/snowball/blob/master/COPYING) lists, in `R/stopword-lists.R` | BSD, 3 clauses | **Yes**, with its notice, which is in the file |
 | NRC emotion lexicon | [Free for non-commercial research and education; its page asks not to redistribute it](https://saifmohammad.com/WebPages/NRC-Emotion-Lexicon.htm) | **No**, until its author gives written permission. Until then the user brings a dictionary. syuzhet, which carries it, is not a dependency |
 | Spanish lemmas: dictionary of [FreeLing](https://github.com/TALP-UPC/FreeLing/blob/master/COPYING), from the Spanish Resource Grammar (Universitat Pompeu Fabra) | [LGPL for linguistic resources](https://github.com/TALP-UPC/FreeLing/blob/master/LICENSES/LGPLLR.license) | **Yes**. Its section 4 allows a package that contains it to be distributed under the terms we choose, if they allow modification |
 | English lemmas: exception lists and word lists of [WordNet 3.0](https://wordnet.princeton.edu/license-and-commercial-use) | WordNet licence: use, copy, modify and distribute for any purpose, keeping the notice | **Yes** |
@@ -71,6 +71,7 @@ aquí su línea. Es la lectura de los autores del módulo, no asesoría legal.
   ISOcodes y slam) declaran GPL-2 sin «o posterior», que en teoría no se combina con la versión 3.
   Vienen así con quanteda y stm, y así las distribuye CRAN; van como paquetes
   separados y sin modificar, y NarrativeLab no debe copiar su código.
+- **Palabras vacías:** listas Snowball (BSD), dentro del módulo y con su aviso.
 - **Diccionario NRC:** no se incluye hasta tener permiso escrito de su autor. Mientras tanto, el
   usuario aporta su diccionario.
 - **Lemas en español:** diccionario de FreeLing (Universitat Pompeu Fabra), con licencia LGPL para

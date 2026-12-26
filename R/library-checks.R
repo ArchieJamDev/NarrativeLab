@@ -88,9 +88,6 @@
                                       d2 = c("the", "child's", "story")))
     },
 
-    stopwords = function()
-        all(c("no", "yo") %in% .nl_stopwords("es")) && all(c("not", "i") %in% .nl_stopwords("en")),
-
     # "uno dos dos tres": 3 distinct words out of 4.
     # ES: «uno dos dos tres»: 3 palabras distintas de 4.
     quanteda.textstats = function() {
