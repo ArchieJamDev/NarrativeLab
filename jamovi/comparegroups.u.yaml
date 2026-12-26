@@ -108,7 +108,7 @@ children:
             isTarget: true
             enable: (compare:groups)
   - type: CollapseBox
-    label: Words That Differ
+    label: Words Compared
     collapsed: false
     stretchFactor: 1
     children:

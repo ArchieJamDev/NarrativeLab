@@ -13,6 +13,10 @@
 * seededlda draws random numbers, and in our tests up to 20% of the runs lost a construct. The model is fitted several times and the run most
   like the others is shown: none of the 80 chosen this way lost one (`validation/construct_runs.R`).
 * *Insert example interviews* also writes three constructs with their seed words.
+* From a review of a printed report of 0.4.0: a notice says that each row counts as a different person when no participant ID is given.
+  With several groups, the table and the plot of *Compare Groups* show the words of each group first. The names of the word network
+  are no longer crossed by its lines, the typical fragments no longer begin or end with loose marks, and plurals, percentages and
+  sentences with only one case are written well.
 
 # NarrativeLab 0.4.0
 

@@ -252,7 +252,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(o$showTexts)) {
                 typical <- .nl_topic_texts(found$share, found$people, o$topTexts)
                 typical <- typical[typical$class <= found$m, ]
-                said <- gsub(.nl_turn, "/", found$pieces$text[typical$piece], fixed = TRUE)
+                said <- .nl_said(found$pieces$text[typical$piece])
                 .nl_fill_rows(res$texts, data.frame(
                     class = found$names[typical$class], person = corpus$names[found$pieces$doc[typical$piece]], percent = typical$percent,
                     fragment = .nl_short(said, 400), stringsAsFactors = FALSE))

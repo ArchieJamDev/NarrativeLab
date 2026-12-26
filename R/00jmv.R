@@ -130,7 +130,7 @@
         `url`="https://cass.lancs.ac.uk/?p=1133"), 
     `reinert`=list(
         `type`="article", 
-        `author`="Reinert, A.", 
+        `author`="Reinert, M.", 
         `year`=1983, 
         `title`="Une m\u00E9thode de classification descendante hi\u00E9rarchique : application \u00E0 l'analyse lexicale par contexte", 
         `publisher`="Les cahiers de l'analyse des donn\u00E9es, 8(2), 187-198", 

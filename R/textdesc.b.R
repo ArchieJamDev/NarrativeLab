@@ -309,7 +309,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (measure in c("mattr", "mtld", "entropy"))
                     self$results$documents$setNote(measure, if (measure == "mattr") sprintf(txt("note_mattr"), o$window) else txt(paste0("note_", measure)))
                 for (k in seq_along(short))
-                    table$setNote(paste0("short", k), short[k])
+                    table$setNote(paste0("short", k), .nl_plural(short[k]))
             }
             if (isTRUE(o$showReading)) {
                 table$setNote("formula", txt(paste0("formula_", o$language)))

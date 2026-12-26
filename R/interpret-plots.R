@@ -67,7 +67,8 @@
         over <- values$value[values$group == low] > middle[[high]]
         overlap <- c(
             say("docs_groups", say("quoted", high), show(middle[[high]]), say("quoted", low), show(middle[[low]])),
-            say("docs_overlap", sum(over), length(over), say("quoted", low), say("quoted", high)),
+            if (sum(over) > 1) say("docs_overlap", sum(over), length(over), say("quoted", low), say("quoted", high))
+            else say(if (sum(over) == 1) "docs_overlap_one" else "docs_overlap_none", length(over), say("quoted", low), say("quoted", high)),
             if (min(size) < 5) say("docs_few", say("quoted", names(size)[which.min(size)]), as.integer(min(size))))
     }
     c(if (nrow(values) > 3) say("docs_middle", title, show(q[2]), show(q[1]), show(q[3]))

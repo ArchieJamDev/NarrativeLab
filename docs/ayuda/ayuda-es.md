@@ -224,7 +224,7 @@ distintas de 21 a 34 de cada 100 palabras. Aquí se barajan personas completas e
 las entrevistas de cada persona. En las mismas simulaciones fueron 5 de cada 100 o menos. G² y chi-cuadrado se pueden
 mostrar, sin p.
 
-### Palabras que difieren
+### Palabras comparadas
 
 - **Por 1000 palabras** y **Personas que la usan**, en cada grupo. Una palabra de pocas personas no es la manera de
   hablar de un grupo.

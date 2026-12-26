@@ -348,7 +348,17 @@
 
 # Numbers or names in a sentence: "1, 2 and 4".
 # ES: Números o nombres en una frase: «1, 2 y 4».
-.nl_and <- function(say, x) if (length(x) < 2) as.character(x) else say("and", paste(utils::head(x, -1), collapse = ", "), utils::tail(x, 1))
+.nl_and <- function(say, x) {
+    if (length(x) < 2)
+        return(as.character(x))
+    last <- utils::tail(x, 1)
+    text <- say("and", paste(utils::head(x, -1), collapse = ", "), last)
+    # In Spanish "y" becomes "e" before the sound i: "médico e informe", but "agua y hielo".
+    # ES: "y" pasa a "e" ante el sonido i: "médico e informe", pero "agua y hielo".
+    if (endsWith(text, paste(" y", last)) && grepl("^\u00ab?h?[i\u00ed](?![aeo\u00e1\u00e9\u00f3])", last, ignore.case = TRUE, perl = TRUE))
+        text <- paste0(substr(text, 1, nchar(text) - nchar(last) - 2), "e ", last)
+    text
+}
 
 # -----------------------------------------------------------------------------
 # .nl_read_class_people()

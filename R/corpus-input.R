@@ -57,6 +57,10 @@
             jmvcore::reject(sprintf(txt("no_text"), o$text))
         if (docs$no_id > 0)
             notices <- c(notices, sprintf(txt("no_id"), docs$no_id))
+        # Without an ID nothing shows that two rows are of one person, and the tests would count them as two.
+        # ES: Sin ID nada muestra que dos filas son de una persona, y las pruebas las contarían como dos.
+        if (is.null(id) && length(docs$text) > 1)
+            notices <- c(notices, sprintf(txt("no_id_all"), length(docs$text)))
         if (o$unit == "interview" && (is.null(id) || is.null(moment)))
             notices <- c(notices, txt("need_moment"))
         rows <- list(docs$row_doc)

@@ -73,7 +73,7 @@
 # nunca se escapa.
 # -----------------------------------------------------------------------------
 .nl_md_escape <- function(x) {
-    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("\\", "\\\\", .nl_plural(as.character(x)), fixed = TRUE)
     x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
     x <- gsub("<", "&lt;", x, fixed = TRUE)
     x <- gsub("\r?\n", " ", x, perl = TRUE)
