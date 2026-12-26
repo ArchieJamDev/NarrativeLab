@@ -488,3 +488,75 @@
         ggplot2::scale_fill_manual(values = .nl_global_palette(k, theme)) + ggplot2::guides(fill = "none") +
         ggplot2::theme(axis.title.y = ggplot2::element_text(size = 13))
 }
+
+# -----------------------------------------------------------------------------
+# .nl_profile_state()
+#
+# What the plot of the categories shows: each text as a point and the mean of the people of each group.
+# Input: scores - texts by categories; people; level - factor or NULL; titles; labels - axis, all (without groups), mean (what the large point is).
+# Output: list(points: class, row, value; means: class, row, value; rows, names, labels).
+# ES: Lo que muestra el gráfico de las categorías: cada texto como un punto y la media de las personas de cada grupo.
+# -----------------------------------------------------------------------------
+.nl_profile_state <- function(scores, people, level, titles, labels) {
+    if (nlevels(level) < 2) level <- factor(rep(labels$all, nrow(scores)))
+    known <- !is.na(scores[, 1]) & !is.na(level)
+    level <- droplevels(level[known])
+    scores <- scores[known, , drop = FALSE]
+    k <- ncol(scores)
+    # Each person counts once in the mean of each group.
+    # ES: Cada persona cuenta una vez en la media de cada grupo.
+    cell <- paste(as.integer(level), people[known])
+    each <- rowsum(scores, cell, reorder = FALSE) / c(table(factor(cell, unique(cell))))
+    of <- as.integer(level)[!duplicated(cell)]
+    means <- rowsum(each, factor(of, seq_len(nlevels(level)))) / tabulate(of, nlevels(level))
+    list(points = data.frame(class = rep(seq_len(k), each = nrow(scores)), row = rep(as.integer(level), k), value = c(scores)),
+         means = data.frame(class = rep(seq_len(k), each = nlevels(level)), row = rep(seq_len(nlevels(level)), k), value = c(means)),
+         sizes = tabulate(of, nlevels(level)), rows = levels(level), names = titles, labels = labels)
+}
+.nl_profile_height <- function(state) 90 + ceiling(length(state$names) / 2) * (62 + 34 * length(state$rows))
+
+# -----------------------------------------------------------------------------
+# .nl_plot_profile()
+# A panel per category: each text is a small point, and the mean of each group a large one, with its number.
+# ES: Un panel por categoría: cada texto es un punto pequeño, y la media de cada grupo, uno grande con su número.
+# -----------------------------------------------------------------------------
+.nl_plot_profile <- function(state, ggtheme, theme) {
+    panel <- function(d) { d$panel <- factor(state$names[d$class], state$names); d }
+    points <- panel(state$points)
+    means <- panel(state$means)
+    # The shift only separates the points; it is fixed, so the drawing never changes.
+    # ES: El desplazamiento solo separa los puntos; es fijo, así el dibujo no cambia.
+    points$row <- points$row + .nl_with_seed(1, stats::runif(nrow(points), -0.2, 0.2))
+    ggplot2::ggplot(points, ggplot2::aes(x = .data$value, y = .data$row)) +
+        ggplot2::geom_point(size = 1.6, alpha = max(0.18, min(0.6, 25 / nrow(state$points) * length(state$names))), colour = theme$color[1]) +
+        ggplot2::geom_point(data = means, ggplot2::aes(fill = factor(.data$row)), shape = 23, size = 4.4, colour = theme$color[1]) +
+        ggplot2::geom_text(data = means, ggplot2::aes(label = formatC(.data$value, digits = 1, format = "f")), vjust = -1.15, size = 3.9,
+                           colour = theme$color[1]) +
+        ggplot2::scale_y_continuous(breaks = seq_along(state$rows), labels = .nl_short(state$rows, 18), transform = "reverse",
+                                    expand = ggplot2::expansion(add = c(0.4, 0.55))) +
+        ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = 2, scales = "free_x") +
+        ggplot2::labs(x = state$labels$axis, y = NULL, caption = state$labels$mean) + ggtheme + .nl_grid("x") +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(length(state$rows), theme)) + ggplot2::guides(fill = "none") +
+        ggplot2::theme(axis.title.x = ggplot2::element_text(size = 13))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_trajectory()
+# A panel per category, from the first part of the texts to the last one, with a line per group.
+# ES: Un panel por categoría, de la primera parte de los textos a la última, con una línea por grupo.
+# -----------------------------------------------------------------------------
+.nl_plot_trajectory <- function(state, ggtheme, theme) {
+    d <- state$means
+    d$panel <- factor(state$names[d$class], state$names)
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$part, y = .data$value, group = .data$level)) +
+        ggplot2::geom_line(ggplot2::aes(linetype = .data$level), colour = "grey40", linewidth = 0.7) +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$level), shape = 21, size = 3.2, colour = theme$color[1]) +
+        ggplot2::scale_x_continuous(breaks = seq_len(state$parts), expand = ggplot2::expansion(0.06)) +
+        ggplot2::scale_y_continuous(expand = ggplot2::expansion(c(0.05, 0.12))) +
+        ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = 2, scales = "free_y") +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, fill = NULL, linetype = NULL) + ggtheme + .nl_grid("y") +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(nlevels(d$level), theme)) +
+        ggplot2::theme(axis.title = ggplot2::element_text(size = 13), legend.position = "bottom")
+    if (!state$by) p <- p + ggplot2::guides(fill = "none", linetype = "none")
+    p
+}

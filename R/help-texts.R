@@ -287,6 +287,40 @@
         why_sequential = .("In a conversation, what follows usually goes on with the same subject. It helps with short segments, which have few words by themselves; if the subject changes at every turn, untick it."),
         h_repeats = .("Repetitions: %d."),
         why_repeats = .("The model is made that many times more, and the run shown is the one that most resembles the others. In our tests with the example stories, single runs sometimes lost a construct and the one chosen this way did not.")
+    ),
+    emotions = list(
+        guide_categories_title = .("How to read the categories"),
+        intro = .("Counts how much each text uses the words of a dictionary that you bring: emotions, or any other set of categories. It tells apart what is denied, says how much of the text the dictionary recognises, and then how each category goes along the text and which ones go with the variables of the people or change between their interviews."),
+        intro_when = .("Use it when you know which words count for each category, or have a published dictionary with permission to use it. If you only know some of them, Guided Constructs looks for the others."),
+        guide_percent = .("The score is the uses in each 100 words. An example: 2 in 'Sadness' means that two of every 100 words said are of that category. It is divided by all the words because whoever speaks more would otherwise always have more. They are small numbers: in everyday speech, most words belong to no emotion."),
+        guide_star = .("An asterisk stands for any ending: 'sad*' finds sad, sadness and sadly. Look in the table of the words at what each one finds, because it can also find what you did not want: 'mal*' finds maleta."),
+        guide_denied = .("A word is taken as denied when 'no', 'never', 'without' or a similar one goes a few words before it, with no comma or full stop in between. It is a simple rule, and it fails with some sentences: 'I do not think that she was sad' is right by chance, and 'not that I was afraid, but' is not. Look at the passages."),
+        guide_coverage = .("How much it recognises says whether the dictionary suits these texts. There is no value that is good for all: a dictionary of emotions recognises a small part, and one of everyday subjects, much more. What matters is that it is similar in the groups you compare; if one of them speaks in another way, it will seem to feel less."),
+        guide_missing = .("The table of frequent words is for completing the dictionary: it has what these people say often and no category holds. Decide which ones to add before looking at the differences between groups, not after."),
+        guide_own = .("The program brings no dictionary, because the best known ones ask not to be redistributed. The example is short, was written for the example texts and has not been validated: use it to learn, and not to conclude."),
+        guide_mistake = .("A common mistake: saying that somebody is sad because their score in sadness is high. They may be speaking of the sadness of another person, of one that has passed, or quoting."),
+        guide_matter = .("Why it matters: the same rule is applied to all the texts, anybody can repeat it with your dictionary, and it is known exactly which words are behind each number."),
+        guide_report = .("In your report, say where the dictionary comes from and whether it is validated in this language and with people like yours, how many entries were found, how much it recognised, what was done with what is denied, and give the words of each category in an appendix."),
+        guide_people_title = .("How to read the categories and the variables"),
+        guide_row = .("In the plot each category has its panel. The small points are the texts and the diamond is the mean of the people of the row. Look at how much the clouds of points mix, and not only at the diamonds."),
+        guide_balance = .("The balance needs to know which categories are pleasant and which are not: write (+) or (-) after their name. It adds the first ones and takes away the others. Two texts with a balance of 0 can be very different: one without emotions, and another with many of both kinds."),
+        guide_points = .("The differences are in uses in each 100 words. An example: if a group uses 3 and the other 2, the difference is 1 point, which is half as much again. For a number such as age, it is how much the score moves when age goes up by one standard deviation."),
+        guide_test = .("Each person counts once, however many texts they have. p says how often a difference like this one, or larger, would appear if the variable had nothing to do with the category."),
+        guide_within = .("The way of the texts is the mean of all of them, part by part: it does not say that each story goes like that. When some improve and others get worse, the mean is flat; put the group to see a line for each one."),
+        guide_short = .("In a short text a single word weighs a lot. A category that is always 4% of the speech can give from 1 to 8 in a text of 100 words, and from 2.8 to 5.3 in one of 1000."),
+        guide_save = .("You can save the score of each category, the balance and how much was recognised, for a correlation, a regression or an ANOVA in jamovi. With one score per session, Single Case says whether one person changes from one phase to another."),
+        h_dictionary = .("Dictionary: %1$d entries in %2$d categories."),
+        why_dictionary = .("It comes from you and decides everything else: whoever reads your report needs to see its words to judge the results."),
+        h_denied_apart = .("Denied words: left out, with a negation up to %d words before."),
+        h_denied_turn = .("Denied words: on the other side of the balance, with a negation up to %d words before."),
+        why_denied = .("A wider reach finds more negations and makes more mistakes. Three words cover 'I am not very sad' without reaching the next idea."),
+        h_denied_count = .("Denied words: counted."),
+        why_denied_count = .("It measures of what subject people speak, also to deny it. To measure what they say they feel, leave them out."),
+        h_accents = .("Accents: they count."),
+        why_accents = .("In Spanish an accent can change the word. If your texts were written without care for them, ignore them."),
+        h_no_accents = .("Accents: ignored."),
+        why_no_accents = .("It finds the words of people who write without accents. As a price, it can join two words that only the accent tells apart."),
+        why_variables = .("They are tested together, with one mean per person: each difference is the one that remains with the others held still.")
     )
 )
 
@@ -408,4 +442,16 @@
       if (isTRUE(o$showEffects) && length(names) > 0)
           list(c(sprintf(.nl_help(lang, "topics", "h_variables"), .nl_enumerate(names, lang)), .nl_help(lang, "topics", "why_variables"))),
       if (isTRUE(o$showTexts)) list(c(.nl_help(lang, "topics", "h_texts"), .nl_help(lang, "topics", "why_texts"))))
+}
+
+.nl_emotions_choices <- function(o, corpus, lang, found, names) {
+    txt <- function(key) .nl_help(lang, "emotions", key)
+    c(.nl_corpus_choices(o, corpus, lang),
+      list(c(sprintf(txt("h_dictionary"), nrow(found$entries), found$k), txt("why_dictionary")),
+           if (o$negation == "count") c(txt("h_denied_count"), txt("why_denied_count"))
+           else c(sprintf(txt(paste0("h_denied_", o$negation)), o$negationWindow), txt("why_denied")),
+           if (isTRUE(o$ignoreAccents)) c(txt("h_no_accents"), txt("why_no_accents")) else c(txt("h_accents"), txt("why_accents"))),
+      if (isTRUE(o$showEffects) && length(names) > 0)
+          list(c(sprintf(.nl_help(lang, "topics", "h_variables"), .nl_enumerate(names, lang)), txt("why_variables"))),
+      if (isTRUE(o$showPassages)) list(c(.nl_help(lang, "topics", "h_texts"), .nl_help(lang, "topics", "why_texts"))))
 }

@@ -14,6 +14,8 @@ Analyses ribbon:
 - [Topics and Variables](topics.md) finds what many texts speak of, and which topics go with the variables of the people
   or with time.
 - [Guided Constructs](constructs.md) measures how much each text speaks of the constructs that you define with some seed words.
+- [Emotions and Categories](emotions.md) counts the words of your own dictionary in each text, tells apart the ones that are denied, and
+  says how the categories change along the texts.
 - [Lexical Worlds](lexicalworlds.md) finds the ways of speaking in a few long texts, with
   Reinert's method, and how much each person or group speaks in each one.
 
