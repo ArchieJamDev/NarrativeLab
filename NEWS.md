@@ -1,3 +1,13 @@
+# NarrativeLab 0.1.3 (development)
+
+Corrections after the first use of the box inside jamovi (28.21).
+
+* *Text Description*: the notice about the interviews saved in the file is shown whole; it was cut at
+  the edge of the panel. The boxes for words and labels use the width of the panel.
+* The lists of labels are shorter, so that they can be read whole. *Moderator*, *Question*,
+  *Respondent* and other whole words that can only be one side are recognised without being listed.
+* The equivalent R code has short lines: a long one was cut in the exported PDF.
+
 # NarrativeLab 0.1.2 (development)
 
 * **Interviews are pasted in a box.** *Text Description* reads transcripts with `###` and a code before each

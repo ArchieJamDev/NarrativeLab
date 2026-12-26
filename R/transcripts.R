@@ -80,8 +80,21 @@
     side <- function(x) ifelse(x %in% interviewer, "interviewer", ifelse(x %in% participant, "participant", NA))
     role <- side(label)
     role[is.na(role) & label %in% codes] <- "participant"
-    ifelse(is.na(role), side(stem), role)
+    role <- ifelse(is.na(role), side(stem), role)
+    ifelse(is.na(role), unname(.nl_known_labels[stem]), role)
 }
+
+# Whole words that can only be one side. They are read without being in the boxes, whose
+# lists must be short enough to be seen whole in the panel; what the user writes there wins.
+# ES: Palabras completas que solo pueden ser de una parte. Se leen aunque no estén en las
+# casillas, cuyas listas deben caber enteras en el panel; lo que escriba el usuario manda.
+.nl_known_labels <- c(
+    entrevistador = "interviewer", entrevistadora = "interviewer", interviewer = "interviewer",
+    moderador = "interviewer", moderadora = "interviewer", moderator = "interviewer",
+    pregunta = "interviewer", question = "interviewer",
+    entrevistado = "participant", entrevistada = "participant", interviewee = "participant",
+    participante = "participant", participant = "participant", respondent = "participant",
+    respuesta = "participant", answer = "participant")
 
 # -----------------------------------------------------------------------------
 # .nl_transcripts()

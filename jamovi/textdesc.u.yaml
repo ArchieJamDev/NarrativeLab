@@ -52,10 +52,6 @@ children:
         name: insertExample
         events:
           change: ./interviews-editor::onInsertExample
-      # What is pasted travels with the file: it is said where it is pasted.
-      # ES: Lo pegado viaja con el archivo: se dice donde se pega.
-      - type: Label
-        label: The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.
   - type: VariableSupplier
     persistentItems: false
     stretchFactor: 1
@@ -97,6 +93,7 @@ children:
     children:
       - type: LayoutBox
         margin: large
+        stretchFactor: 1
         children:
           - type: ComboBox
             name: unit
@@ -106,16 +103,17 @@ children:
             name: removeNumbers
           - type: CheckBox
             name: removeStop
+            stretchFactor: 1
             children:
               - type: TextBox
                 name: extraStop
                 format: string
-                width: large
+                stretchFactor: 1
                 enable: (removeStop)
               - type: TextBox
                 name: keepWords
                 format: string
-                width: large
+                stretchFactor: 1
                 enable: (removeStop)
   - type: CollapseBox
     label: Who Speaks in the Interviews
@@ -124,16 +122,17 @@ children:
     children:
       - type: LayoutBox
         margin: large
+        stretchFactor: 1
         children:
           - type: TextBox
             name: interviewerLabels
             format: string
-            width: large
+            stretchFactor: 1
             enable: (source:box)
           - type: TextBox
             name: participantLabels
             format: string
-            width: large
+            stretchFactor: 1
             enable: (source:box)
           - type: CheckBox
             name: dropInterviewer

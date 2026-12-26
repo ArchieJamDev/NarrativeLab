@@ -9,8 +9,8 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             source = "box",
             transcripts = "",
             insertExample = FALSE,
-            interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question",
-            participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer",
+            interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer",
+            participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante",
             dropInterviewer = TRUE,
             dropNotes = TRUE,
             text = NULL,
@@ -51,11 +51,11 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..interviewerLabels <- jmvcore::OptionString$new(
                 "interviewerLabels",
                 interviewerLabels,
-                default="E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question")
+                default="E, I, Q, Entrevistador, Entrevistadora, Interviewer")
             private$..participantLabels <- jmvcore::OptionString$new(
                 "participantLabels",
                 participantLabels,
-                default="P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer")
+                default="P, R, A, Entrevistado, Entrevistada, Participante")
             private$..dropInterviewer <- jmvcore::OptionBool$new(
                 "dropInterviewer",
                 dropInterviewer,
@@ -447,7 +447,7 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "textdesc",
-                version = c(0,1,2),
+                version = c(0,1,3),
                 options = options,
                 results = textdescResults$new(options=options),
                 data = data,
@@ -515,8 +515,8 @@ textdesc <- function(
     source = "box",
     transcripts = "",
     insertExample = FALSE,
-    interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question",
-    participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer",
+    interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer",
+    participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante",
     dropInterviewer = TRUE,
     dropNotes = TRUE,
     text = NULL,

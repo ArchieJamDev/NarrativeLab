@@ -256,3 +256,12 @@ test_that("a box as full as jamovi allows is read in seconds", {
     expect_gt(sum(nchar(text, "bytes")), 850000)
     expect_lt(system.time(parse_box(text))[["elapsed"]], 10)
 })
+
+test_that("whole words that can only be one side need not be in the boxes, and the boxes win", {
+    text <- "### P01\nModerator: How are you?\nRespondent: Tired."
+    read <- NarrativeLab:::.nl_transcripts(text, "E", "P")
+    expect_equal(read$interviews$said, "Tired.")
+    expect_equal(read$interviews$asked, "How are you?")
+    swapped <- NarrativeLab:::.nl_transcripts(text, "Respondent", "Moderator")
+    expect_equal(swapped$interviews$asked, "Tired.")
+})

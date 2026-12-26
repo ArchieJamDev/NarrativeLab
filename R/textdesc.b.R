@@ -267,17 +267,17 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             read <- if (o$source == "box") c(
                 "# interviews.txt: the content of the box, saved as UTF-8",
                 "box <- readLines(\"interviews.txt\", encoding = \"UTF-8\")",
-                sprintf("box <- NarrativeLab:::.nl_transcripts(box, %s, %s, drop_notes = %s)",
+                sprintf("box <- NarrativeLab:::.nl_transcripts(\n  box,\n  interviewer = %s,\n  participant = %s,\n  drop_notes = %s)",
                         q(o$interviewerLabels), q(o$participantLabels), isTRUE(o$dropNotes)),
-                sprintf("docs <- NarrativeLab:::.nl_interview_documents(box$interviews, unit = %s, drop_interviewer = %s)",
+                sprintf("docs <- NarrativeLab:::.nl_interview_documents(\n  box$interviews, unit = %s, drop_interviewer = %s)",
                         q(o$unit), isTRUE(o$dropInterviewer)))
             else c(
                 "# data: the data set, with the columns of this analysis",
-                sprintf("docs <- NarrativeLab:::.nl_documents(data[[%s]], id = %s, moment = %s, unit = %s)",
+                sprintf("docs <- NarrativeLab:::.nl_documents(\n  data[[%s]], id = %s, moment = %s, unit = %s)",
                         q(o$text), column(o$docId), column(o$moment), q(o$unit)))
             code <- c(
                 read,
-                sprintf("words <- quanteda::tokens(docs$text, remove_punct = TRUE, remove_symbols = TRUE, remove_url = TRUE, remove_numbers = %s)",
+                sprintf("words <- quanteda::tokens(\n  docs$text, remove_punct = TRUE, remove_symbols = TRUE,\n  remove_url = TRUE, remove_numbers = %s)",
                         isTRUE(o$removeNumbers)),
                 "words <- quanteda::tokens_tolower(words)",
                 "n_words <- quanteda::ntoken(words)")

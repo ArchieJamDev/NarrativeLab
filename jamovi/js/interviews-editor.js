@@ -164,8 +164,17 @@ const events = {
             position: 'absolute', top: '4px', left: '56px', right: '40px', color: '#767676',
             fontFamily: "Consolas, 'Courier New', monospace", fontSize: '13px', lineHeight: '1.4',
             whiteSpace: 'pre-wrap', pointerEvents: 'none', zIndex: '5' }).textContent = PLACEHOLDER;
-        add($contents, 'nl-size', { fontSize: '11px', minHeight: '16px', margin: '2px 0 6px 0' })
+        // The width of these lines never counts for the grid, and they wrap: a `Label` of jamovi
+        // is always one line, and a long one was cut at the edge of the panel.
+        // ES: El ancho de estas líneas no cuenta para la cuadrícula, y saltan de línea: un `Label`
+        // de jamovi es siempre una sola línea, y uno largo se cortaba en el borde del panel.
+        let line = { width: '0', minWidth: '100%', whiteSpace: 'normal', boxSizing: 'border-box' };
+        add($contents, 'nl-size', { ...line, fontSize: '11px', minHeight: '16px', margin: '2px 0' })
             .setAttribute('role', 'status');
+        // What is pasted travels with the file: it is said where it is pasted.
+        // ES: Lo pegado viaja con el archivo: se dice donde se pega.
+        add($contents, 'nl-privacy', { ...line, margin: '0 0 6px 0' }).textContent =
+            _('The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.');
     }),
 
     loaded: safely('loaded', function(ui) {

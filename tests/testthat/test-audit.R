@@ -415,6 +415,36 @@ test_that("titles are short, and an option waits for the one it depends on", {
     }
 })
 
+test_that("no text of the panel is cut at its edge", {
+    # A `Label` of jamovi never wraps, and a text box of a fixed width hides what does not fit.
+    # At 587 pixels, the usual width of the panel, about 70 letters fit (test of 0.1.2).
+    # ES: Un `Label` de jamovi nunca salta de línea, y una casilla de ancho fijo esconde lo que no
+    # cabe. Con 587 píxeles, el ancho habitual del panel, caben unas 70 letras.
+    po <- catalogue()
+    shown <- function(x) c(x, po$text[po$id %in% x])
+    for (name in analyses()) {
+        nodes <- nodes_with(read_yaml("jamovi", paste0(name, ".u.yaml")), "type")
+        labels <- shown(unlist(lapply(nodes, `[[`, "label")))
+        expect_equal(labels[nchar(labels) > 70], character(), info = name)
+        options <- read_yaml("jamovi", paste0(name, ".a.yaml"))$options
+        names(options) <- vapply(options, `[[`, "", "name")
+        for (box in Filter(function(n) identical(n$type, "TextBox") && identical(n$format, "string"), nodes)) {
+            expect_equal(box$stretchFactor, 1L, info = paste(name, box$name))
+            expect_lte(nchar(options[[box$name]]$default %||% ""), 52, label = paste(name, box$name))
+        }
+    }
+})
+
+test_that("the lines of the equivalent code fit in the page of an exported report", {
+    for (name in analyses()) for (options in example_cases(name)) {
+        done <- run_all(name, options)
+        for (it in results_of_type(name, "Preformatted")) {
+            lines <- strsplit(done$results[[it$name]]$content, "\n", fixed = TRUE)[[1]]
+            expect_equal(lines[nchar(lines) > 100], character(), info = name)
+        }
+    }
+})
+
 test_that("the boxes of options can be folded, and the last one starts folded", {
     for (name in analyses()) {
         children <- read_yaml("jamovi", paste0(name, ".u.yaml"))$children
