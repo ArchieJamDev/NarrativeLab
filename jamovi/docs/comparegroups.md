@@ -40,6 +40,16 @@ In the plots, a filled point is a word that differs after the correction.
 **How many people?** With fewer than 4 people per group, or 6 people with two moments, p cannot go below 0.05 and a
 notice says so. That is only the arithmetic limit: comparing many words needs more people.
 
+## What the interpretation tells
+
+- **What each side says more:** its clearest words, how many of its people say at least one of them, and which ones the
+  same people say (correlation between people of 0.2 or more), because they may be one subject.
+- **How far it can be trusted:** the firmest words are said at least twice as much even in the least favourable case, by
+  half of the people or more. The small ones and those of fewer than 5 people are named apart.
+- **What they share:** the words whose whole interval is between half and double. Not to differ is not enough.
+- **Passages with the words of each group** (off by default): up to five for each group. They are what the participants
+  said, and they are saved in the .omv file.
+
 ## Similarity Between Groups
 
 Compares all the words at once: 1 is the same words in the same proportions and 0 is none in common. It is lower in
@@ -50,7 +60,11 @@ groups talk in another way.
 
 - **Interpretation of your results:** under each block, a text written with your data. It says what was found and in
   how many people, what it means here, how far it can be trusted and what to look at next.
-- **For your report**, in Key findings: sentences with your numbers, to adapt.
+- **What each plot shows:** under each plot, a text written with what can be seen in it with your data.
+- **Conclusion**, at the end: what was found as a whole and how far it goes with these people. It includes **For your
+  report**: sentences with your numbers, to adapt.
+- **Method paragraph:** a paragraph for the Method section, written from what the analysis did: texts and people, what was
+  left out, preparation, measures or tests, and versions.
 - **Helps:** what the analysis is for, how to read each table, what to report and your choices. These texts
   never change with the data; untick the option for a short report.
 

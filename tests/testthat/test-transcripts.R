@@ -227,7 +227,7 @@ test_that("an empty box says what to do", {
 test_that("only single words of the texts reach the results, in the list of frequent words and what is said of it", {
     a <- box_analysis(c(two, "P: xilofonista", "Mar\u00eda: xilofonista", "Mar\u00eda: b", "Mar\u00eda: c", "# xilofonista"),
                       showGuides = TRUE)
-    items <- Filter(function(x) !x$name %in% c("terms", "keySummary", "termsReading"), a$results$items)
+    items <- Filter(function(x) !x$name %in% c("terms", "keySummary", "termsReading", "termsPlotReading", "conclusion"), a$results$items)
     texts <- c(vapply(items, function(x) paste(utils::capture.output(print(x)), collapse = " "), ""), a$asSource())
     expect_false(any(grepl("xilofonista|temporal", texts)))
     expect_match(a$asSource(), 'transcripts = "..."', fixed = TRUE)

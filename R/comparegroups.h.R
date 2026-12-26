@@ -36,11 +36,13 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             showKeyness = FALSE,
             plotRatio = TRUE,
             plotEffect = FALSE,
+            showPassages = FALSE,
             showSimilarity = TRUE,
             plotSimilarity = FALSE,
             showKeySummary = TRUE,
             showInterpretation = TRUE,
             showGuides = TRUE,
+            showMethod = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -219,6 +221,10 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 "plotEffect",
                 plotEffect,
                 default=FALSE)
+            private$..showPassages <- jmvcore::OptionBool$new(
+                "showPassages",
+                showPassages,
+                default=FALSE)
             private$..showSimilarity <- jmvcore::OptionBool$new(
                 "showSimilarity",
                 showSimilarity,
@@ -238,6 +244,10 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
+                default=TRUE)
+            private$..showMethod <- jmvcore::OptionBool$new(
+                "showMethod",
+                showMethod,
                 default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
@@ -274,11 +284,13 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$.addOption(private$..showKeyness)
             self$.addOption(private$..plotRatio)
             self$.addOption(private$..plotEffect)
+            self$.addOption(private$..showPassages)
             self$.addOption(private$..showSimilarity)
             self$.addOption(private$..plotSimilarity)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
+            self$.addOption(private$..showMethod)
             self$.addOption(private$..showRepro)
         }),
     active = list(
@@ -312,11 +324,13 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         showKeyness = function() private$..showKeyness$value,
         plotRatio = function() private$..plotRatio$value,
         plotEffect = function() private$..plotEffect$value,
+        showPassages = function() private$..showPassages$value,
         showSimilarity = function() private$..showSimilarity$value,
         plotSimilarity = function() private$..plotSimilarity$value,
         showKeySummary = function() private$..showKeySummary$value,
         showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
+        showMethod = function() private$..showMethod$value,
         showRepro = function() private$..showRepro$value),
     private = list(
         ..source = NA,
@@ -349,11 +363,13 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         ..showKeyness = NA,
         ..plotRatio = NA,
         ..plotEffect = NA,
+        ..showPassages = NA,
         ..showSimilarity = NA,
         ..plotSimilarity = NA,
         ..showKeySummary = NA,
         ..showInterpretation = NA,
         ..showGuides = NA,
+        ..showMethod = NA,
         ..showRepro = NA)
 )
 
@@ -367,14 +383,20 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         groups = function() private$.items[["groups"]],
         words = function() private$.items[["words"]],
         ratioPlot = function() private$.items[["ratioPlot"]],
+        ratioPlotReading = function() private$.items[["ratioPlotReading"]],
         effectPlot = function() private$.items[["effectPlot"]],
+        effectPlotReading = function() private$.items[["effectPlotReading"]],
+        passages = function() private$.items[["passages"]],
         wordsReading = function() private$.items[["wordsReading"]],
         guideWords = function() private$.items[["guideWords"]],
         similarity = function() private$.items[["similarity"]],
         similarityPlot = function() private$.items[["similarityPlot"]],
+        similarityPlotReading = function() private$.items[["similarityPlotReading"]],
         similarityReading = function() private$.items[["similarityReading"]],
         guideSimilarity = function() private$.items[["guideSimilarity"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
+        conclusion = function() private$.items[["conclusion"]],
+        method = function() private$.items[["method"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
     private = list(),
@@ -568,6 +590,11 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "shuffles",
                     "seed",
                     "topWords")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="ratioPlotReading",
+                title="What the plot of the differences shows",
+                visible="(showInterpretation && plotRatio)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="effectPlot",
@@ -600,6 +627,63 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "ciWidth",
                     "shuffles",
                     "seed")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="effectPlotReading",
+                title="What difference and frequency show",
+                visible="(showInterpretation && plotEffect)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="passages",
+                title="Passages with the words of each group",
+                rows=0,
+                visible="(showPassages)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "compare",
+                    "group",
+                    "removeNumbers",
+                    "language",
+                    "removeStop",
+                    "extraStop",
+                    "keepWords",
+                    "ngram",
+                    "minCount",
+                    "minPeople",
+                    "adjust",
+                    "ciWidth",
+                    "shuffles",
+                    "seed"),
+                columns=list(
+                    list(
+                        `name`="group", 
+                        `title`="Group", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="doc", 
+                        `title`="Document", 
+                        `type`="text"),
+                    list(
+                        `name`="before", 
+                        `title`="Before", 
+                        `type`="text"),
+                    list(
+                        `name`="term", 
+                        `title`="Word", 
+                        `type`="text"),
+                    list(
+                        `name`="after", 
+                        `title`="After", 
+                        `type`="text"))))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="wordsReading",
@@ -686,6 +770,11 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "ngram")))
             self$add(jmvcore::Text$new(
                 options=options,
+                name="similarityPlotReading",
+                title="What the map of similarity shows",
+                visible="(showInterpretation && plotSimilarity)"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="similarityReading",
                 title="Interpretation of the similarity",
                 visible="(showInterpretation)"))
@@ -699,6 +788,16 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 name="choicesGuide",
                 title="Your choices",
                 visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="conclusion",
+                title="Conclusion",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="method",
+                title="Method paragraph",
+                visible="(showMethod)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
@@ -768,11 +867,13 @@ comparegroupsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showKeyness .
 #' @param plotRatio .
 #' @param plotEffect .
+#' @param showPassages .
 #' @param showSimilarity .
 #' @param plotSimilarity .
 #' @param showKeySummary .
 #' @param showInterpretation .
 #' @param showGuides .
+#' @param showMethod .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -782,14 +883,20 @@ comparegroupsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$words} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ratioPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$ratioPlotReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$effectPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$effectPlotReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$passages} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$wordsReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guideWords} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$similarity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$similarityPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$similarityPlotReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$similarityReading} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guideSimilarity} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$conclusion} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$method} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
@@ -833,11 +940,13 @@ comparegroups <- function(
     showKeyness = FALSE,
     plotRatio = TRUE,
     plotEffect = FALSE,
+    showPassages = FALSE,
     showSimilarity = TRUE,
     plotSimilarity = FALSE,
     showKeySummary = TRUE,
     showInterpretation = TRUE,
     showGuides = TRUE,
+    showMethod = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -888,11 +997,13 @@ comparegroups <- function(
         showKeyness = showKeyness,
         plotRatio = plotRatio,
         plotEffect = plotEffect,
+        showPassages = showPassages,
         showSimilarity = showSimilarity,
         plotSimilarity = plotSimilarity,
         showKeySummary = showKeySummary,
         showInterpretation = showInterpretation,
         showGuides = showGuides,
+        showMethod = showMethod,
         showRepro = showRepro)
 
     analysis <- comparegroupsClass$new(

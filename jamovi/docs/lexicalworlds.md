@@ -50,7 +50,11 @@ The classes are the ones of the R package rainette: the equivalent code of the r
 - **Interpretation of your results:** under each block, a text written with your data: what separates the first
   division, what gathers each class and in how many people, how much the classes depend on your choices, and what to look
   at next.
-- **For your report**, in Key findings: sentences with your numbers, to adapt.
+- **What each plot shows:** under each plot, a text written with what can be seen in it with your data.
+- **Conclusion**, at the end: what was found as a whole and how far it goes with these people. It includes **For your
+  report**: sentences with your numbers, to adapt.
+- **Method paragraph:** a paragraph for the Method section, written from what the analysis did: texts and people, what was
+  left out, preparation, measures or tests, and versions.
 - **Helps:** what the analysis is for, how to read each table, what to report and your choices. These texts never change
   with the data; untick the option for a short report.
 

@@ -8,6 +8,9 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "'%1$s' (%2$d times)": [
+                "«%1$s» (%2$d veces)"
+            ],
             "'%1$s' appears %2$d times and is used by %3$d of the %4$d people.": [
                 "«%1$s» aparece %2$d veces y la usan %3$d de las %4$d personas."
             ],
@@ -15,7 +18,7 @@
                 "«%1$s» en %2$s"
             ],
             "'%1$s' is in %2$.0f%% of its segments and in %3$.0f%% of the others.": [
-                "«%1$s» está en el %2$.0f%% de sus segmentos y en el %3$.0f%% de los demás."
+                "«%1$s» está en el %2$.0f %% de sus segmentos y en el %3$.0f %% de los demás."
             ],
             "'%1$s' is only said in %2$s, not in %3$s: %4$.1f per 1000 words, by %5$d of %6$d people.": [
                 "«%1$s» solo se dice en %2$s, no en %3$s: %4$.1f por 1000 palabras, en %5$d de %6$d personas."
@@ -32,6 +35,9 @@
             "'%1$s' links more words than any other, but all of community %2$d: it is the centre of a subject and not a passage between subjects.": [
                 "«%1$s» enlaza más palabras que ninguna otra, pero todas de la comunidad %2$d: es el centro de un asunto y no un paso entre asuntos."
             ],
+            "'%1$s', %2$d times (%3$.1f per 1000 words) by %4$d people": [
+                "«%1$s», %2$d veces (%3$.1f por 1000 palabras) por %4$d personas"
+            ],
             "'%s'": [
                 "«%s»"
             ],
@@ -47,14 +53,14 @@
             "% of the segments that have it": [
                 "% de los segmentos que la tienen"
             ],
+            "%.0f%% of the segments have no class, so part of what was said is outside this picture.": [
+                "El %.0f %% de los segmentos no tiene clase, así que una parte de lo dicho queda fuera de este retrato."
+            ],
             "%1$d and %2$d": [
                 "%1$d y %2$d"
             ],
             "%1$d classes were obtained: %2$s.": [
                 "Se obtuvieron %1$d clases: %2$s."
-            ],
-            "%1$d differed: %2$s.": [
-                "Difirieron %1$d: %2$s."
             ],
             "%1$d document(s) have fewer than %2$d words and have no MATTR.": [
                 "%1$d documento(s) tienen menos de %2$d palabras y no tienen MATTR."
@@ -62,8 +68,26 @@
             "%1$d interviews come from %2$d people. Interviews of one person are not independent: do not compare them as if they were different people.": [
                 "%1$d entrevistas son de %2$d personas. Las entrevistas de una misma persona no son independientes: no las compare como si fueran de personas distintas."
             ],
+            "%1$d interviews of %2$d people were analysed; the unit was the person, with all their interviews joined.": [
+                "Se analizaron %1$d entrevistas de %2$d personas; la unidad fue la persona, con todas sus entrevistas unidas."
+            ],
+            "%1$d of %2$d words differed in at least one group: %3$s.": [
+                "%1$d de %2$d palabras difirieron en al menos un grupo: %3$s."
+            ],
+            "%1$d of %2$d words differed: %3$s.": [
+                "Difirieron %1$d de %2$d palabras: %3$s."
+            ],
+            "%1$d of the %2$d bars cross the centre: for those words not even the direction is sure.": [
+                "%1$d de las %2$d barras cruzan el centro: en esas palabras ni siquiera la dirección es segura."
+            ],
             "%1$d of the %2$d documents are shorter than the window of %3$d words and have no MATTR.": [
                 "%1$d de los %2$d documentos tienen menos palabras que la ventana de %3$d y se quedan sin MATTR."
+            ],
+            "%1$d of the %2$d documents have no mark: %3$s.": [
+                "%1$d de los %2$d documentos no tienen ninguna marca: %3$s."
+            ],
+            "%1$d of the %2$d documents of %3$s are above the median of %4$s; if the groups were alike it would be about half.": [
+                "%1$d de los %2$d documentos de %3$s están por encima de la mediana de %4$s; si los grupos fueran iguales sería cerca de la mitad."
             ],
             "%1$d of the %2$d libraries do not work on this computer: %3$s.": [
                 "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
@@ -98,8 +122,17 @@
             "%1$d of the %2$d uses are in the middle third of the documents: look at which question comes before.": [
                 "%1$d de los %2$d usos están en el tercio central de los documentos: mire qué pregunta hay antes."
             ],
+            "%1$d of the %2$d words compared differ (%3$.0f%%): %4$d are said more in %5$s and %6$d more in %7$s.": [
+                "Difieren %1$d de las %2$d palabras comparadas (%3$.0f %%): %4$d se dicen más en %5$s y %6$d más en %7$s."
+            ],
             "%1$d of the %2$d words compared differ after the correction.": [
                 "%1$d de las %2$d palabras comparadas difieren tras la corrección."
+            ],
+            "%1$d of the %2$d words compared differ in at least one group (%3$.0f%%).": [
+                "%1$d de las %2$d palabras comparadas difieren en al menos un grupo (%3$.0f %%)."
+            ],
+            "%1$d of the %2$d words have bars of similar length in all the groups, without one being twice another; in the other %3$d some group stands out.": [
+                "%1$d de las %2$d palabras tienen barras de largo parecido en todos los grupos, sin que una sea el doble de otra; en las otras %3$d destaca algún grupo."
             ],
             "%1$d of the %2$d, taken at equal steps along the corpus.": [
                 "%1$d de los %2$d, tomados a pasos iguales a lo largo del corpus."
@@ -110,20 +143,41 @@
             "%1$d people are compared, in %2$d groups or moments: %3$s.": [
                 "Se comparan %1$d personas, en %2$d grupos o momentos: %3$s."
             ],
+            "%1$d points are far from the centre, four times or more, and do not differ: %2$s. They have about %3$.0f uses each, too few to tell a difference from chance.": [
+                "%1$d puntos están lejos del centro, cuatro veces o más, y no difieren: %2$s. Tienen unos %3$.0f usos cada uno, demasiado pocos para distinguir una diferencia del azar."
+            ],
+            "%1$d points have no bar, because one side never says the word: %2$s. Their distance from the centre depends on how much the other side says it, so do not compare it with the rest.": [
+                "%1$d puntos no tienen barra, porque un lado no dice nunca la palabra: %2$s. Su distancia al centro depende de cuánto la dice el otro lado, así que no la compare con el resto."
+            ],
+            "%1$d random arrangements were used (seed %2$d).": [
+                "Se usaron %1$d repartos al azar (semilla %2$d)."
+            ],
             "%1$d segments (%2$.0f%%) had no class.": [
                 "%1$d segmentos (%2$.0f%%) quedaron sin clase."
-            ],
-            "%1$d texts of %2$d people were cut into %3$d segments of about %4$d words.": [
-                "%1$d textos de %2$d personas se cortaron en %3$d segmentos de unas %4$d palabras."
             ],
             "%1$d texts, cut into %2$d segments, fall into %3$d classes.": [
                 "%1$d textos, cortados en %2$d segmentos, se reparten en %3$d clases."
             ],
-            "%1$d words differed in at least one group: %2$s.": [
-                "%1$d palabras difirieron en al menos un grupo: %2$s."
+            "%1$d words, of the %2$d distinct ones, make half of all that was said.": [
+                "%1$d palabras, de las %2$d distintas, hacen la mitad de todo lo que se dijo."
             ],
             "%1$s (%2$.0f%%)": [
                 "%1$s (%2$.0f %%)"
+            ],
+            "%1$s (%2$.2f)": [
+                "%1$s (%2$.2f)"
+            ],
+            "%1$s (%2$d people say two or more)": [
+                "%1$s (%2$d personas dicen dos o más)"
+            ],
+            "%1$s (%2$d)": [
+                "%1$s (%2$d)"
+            ],
+            "%1$s (%2$s)": [
+                "%1$s (%2$s)"
+            ],
+            "%1$s (between %2$.0f%% and %3$.0f%% of the text)": [
+                "%1$s (entre el %2$.0f %% y el %3$.0f %% del texto)"
             ],
             "%1$s (log-ratio = %2$.2f, %3$s%% CI [%4$.2f, %5$.2f], p %6$s)": [
                 "%1$s (log-razón = %2$.2f, IC del %3$s %% [%4$.2f, %5$.2f], p %6$s)"
@@ -149,8 +203,20 @@
             "%1$s and %2$s talk less alike than chance gives: their similarity is %3$.2f and, with the people shuffled, it would be about %4$.2f (p %5$s).": [
                 "%1$s y %2$s hablan de forma menos parecida de lo que da el azar: su similitud es %3$.2f y, con las personas barajadas, sería de unos %4$.2f (p %5$s)."
             ],
+            "%1$s differ as a whole, although none of the %2$d words compared does on its own: the difference is made of many small ones.": [
+                "%1$s difieren en conjunto, aunque ninguna de las %2$d palabras comparadas lo haga por sí sola: la diferencia está hecha de muchas pequeñas."
+            ],
+            "%1$s differ in %2$d of the %3$d words compared.": [
+                "%1$s difieren en %2$d de las %3$d palabras comparadas."
+            ],
             "%1$s goes from %2$s in %3$s to %4$s in %5$s.": [
                 "%1$s: de %2$s en %3$s a %4$s en %5$s."
+            ],
+            "%1$s has only %2$d documents, so one of them can move its median.": [
+                "%1$s tiene solo %2$d documentos, así que uno puede mover su mediana."
+            ],
+            "%1$s has the most, %2$d.": [
+                "El que más tiene es %1$s, con %2$d."
             ],
             "%1$s is the most concentrated: %3$.0f%% of what is said there is of class %2$d (%4$s).": [
                 "%1$s es el texto más concentrado: el %3$.0f%% de lo que se dice en él es de la clase %2$d (%4$s)."
@@ -167,17 +233,41 @@
             "%1$s says %2$s%% of all the words; if everyone spoke the same it would be %3$s%%. What is frequent in the whole corpus leans towards that person, so read it next to People and Largest part.": [
                 "%1$s dice el %2$s %% de todas las palabras; si todos hablaran lo mismo sería el %3$s %%. Lo frecuente en el corpus entero se inclina hacia esa persona: léalo junto a Personas y Parte mayor."
             ],
+            "%1$s speaks much more than %3$s: %2$.0f words against %4$.0f in the middle person. The rates take it into account, but whoever speaks less has fewer occasions to say a word, so an absence there means less.": [
+                "%1$s habla mucho más que %3$s: %2$.0f palabras frente a %4$.0f en la persona central. Las tasas lo tienen en cuenta, pero quien habla menos tiene menos ocasiones de decir una palabra, así que una ausencia ahí significa menos."
+            ],
+            "%1$s talk alike as a whole and differ in %2$d of the %3$d words compared: the difference is in some subjects and not in the way of talking.": [
+                "%1$s hablan de forma parecida en conjunto y difieren en %2$d de las %3$d palabras comparadas: la diferencia está en algunos asuntos y no en la forma de hablar."
+            ],
+            "%1$s talk in different ways: %2$d of the %3$d words compared differ, and so does the whole of what is said.": [
+                "%1$s hablan de forma distinta: difieren %2$d de las %3$d palabras comparadas, y también el conjunto de lo que se dice."
+            ],
             "%1$s with %2$s": [
                 "%1$s con %2$s"
             ],
             "%1$s, from '%2$s' to '%3$s': it goes up in %4$d of the %5$d people with both and down in %6$d.": [
                 "%1$s, de «%2$s» a «%3$s»: sube en %4$d de las %5$d personas que tienen los dos valores y baja en %6$d."
             ],
+            "%1$s, from %2$s to %3$s: %4$d lines go up and %5$d down, of %6$d.": [
+                "%1$s, de %2$s a %3$s: suben %4$d líneas y bajan %5$d, de %6$d."
+            ],
             "%1$s, median of each group: %2$s.": [
                 "%1$s, mediana de cada grupo: %2$s."
             ],
             "%1$s: %2$s": [
                 "%1$s: %2$s"
+            ],
+            "%1$s: %2$s. With so few documents, look at each one and not at a middle value.": [
+                "%1$s: %2$s. Con tan pocos documentos, mire cada uno y no un valor central."
+            ],
+            "%1$s: the middle document has %2$s, and half of the documents are between %3$s and %4$s.": [
+                "%1$s: el documento central tiene %2$s, y la mitad de los documentos está entre %3$s y %4$s."
+            ],
+            "%2$d of the %3$d people use %1$s.": [
+                "%2$d de las %3$d personas usan %1$s."
+            ],
+            "%2$d of the %3$d people use at least one of the words you looked for: %1$s.": [
+                "%2$d de las %3$d personas usan al menos una de las palabras buscadas: %1$s."
             ],
             "%d document(s) have fewer than 10 words: any rate computed from them is unstable.": [
                 "%d documento(s) tienen menos de 10 palabras: cualquier tasa calculada con ellos es inestable."
@@ -200,6 +290,9 @@
             "%d interview(s) have no code after ### and are named by their position. Write the code to link them with the data.": [
                 "%d entrevista(s) no tienen código después de ### y se nombran por su posición. Escriba el código para unirlas con los datos."
             ],
+            "%d of its words were kept on purpose.": [
+                "Se conservaron a propósito %d de sus palabras."
+            ],
             "%d person(s) have no group and are left out.": [
                 "%d persona(s) no tienen grupo y quedan fuera."
             ],
@@ -211,6 +304,18 @@
             ],
             "%d row(s) with text have no participant ID. Each one is kept as a separate document; fill in the ID if they belong to a participant.": [
                 "%d fila(s) con texto no tienen identificador de participante. Cada una se conserva como un documento aparte; complete el identificador si pertenecen a un participante."
+            ],
+            "%d texts were analysed, each row of the data as one person.": [
+                "Se analizaron %d textos, cada fila de los datos como una persona."
+            ],
+            "%d were added to it for this study.": [
+                "Se le añadieron %d para este estudio."
+            ],
+            "%d were left out of the comparison because they had no group or moment to be compared with.": [
+                "%d quedaron fuera de la comparación por no tener grupo o momento con el que compararse."
+            ],
+            "%d without text were left out.": [
+                "Se dejaron fuera %d sin texto."
             ],
             "%d words were compared, and the correction counts all of them.": [
                 "Se compararon %d palabras, y la corrección las cuenta todas."
@@ -236,6 +341,9 @@
             "A common mistake: naming a class from its first three words. The name comes after reading its fragments, and it is yours, not the program's. Say who gave it and how.": [
                 "Un error común: dar nombre a una clase por sus tres primeras palabras. El nombre llega después de leer sus fragmentos, y es de usted, no del programa. Diga quién lo puso y cómo."
             ],
+            "A common mistake: reading 0.80 as '80% alike'. The value has no such meaning, because the most frequent words weigh much more than the others. Compare it only with the one of the people shuffled and with the other pairs of the same table.": [
+                "Un error frecuente: leer 0.80 como «80 % iguales». El valor no significa eso, porque las palabras más frecuentes pesan mucho más que las otras. Compárelo solo con el de las personas barajadas y con los otros pares de la misma tabla."
+            ],
             "A document is": [
                 "Un documento es"
             ],
@@ -254,6 +362,9 @@
             "A word of one or two segments cannot join anything. The second limit avoids classes with a handful of segments.": [
                 "Una palabra de uno o dos segmentos no puede unir nada. El segundo límite evita clases con un puñado de segmentos."
             ],
+            "A word that does not differ is not a word used the same: it may be that there are too few people to see it. To say that two sides use a word alike, its whole interval has to be close to 0, and that is what the interpretation looks at under What they share.": [
+                "Una palabra que no difiere no es una palabra que se use igual: puede que haya muy pocas personas para verlo. Para decir que dos lados usan igual una palabra, todo su intervalo tiene que estar cerca de 0, y eso es lo que mira la interpretación en Lo que comparten."
+            ],
             "About 5 of every 100 words will look different by chance. Use it only for a few words chosen before seeing the data.": [
                 "Unas 5 de cada 100 palabras parecerán distintas por azar. Úsela solo con unas pocas palabras elegidas antes de ver los datos."
             ],
@@ -263,11 +374,14 @@
             "All": [
                 "Todos"
             ],
+            "All the %d documents have a mark.": [
+                "Los %d documentos tienen alguna marca."
+            ],
             "All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables.": [
                 "Todas las entrevistas de una persona se unen en un documento. Es la unidad para comparar personas o relacionar los textos con sus otras variables."
             ],
-            "All the words that differ are said more in %1$s: %2$s has none of its own among the ones compared.": [
-                "Todas las palabras que difieren se dicen más en %1$s: %2$s no tiene ninguna propia entre las comparadas."
+            "All the possible arrangements were tried, so p is exact.": [
+                "Se probaron todos los repartos posibles, así que la p es exacta."
             ],
             "Almost everything is in one class: class %1$d has %2$.0f%% of the segments, so the texts were not separated into ways of speaking.": [
                 "Casi todo está en una clase: la clase %1$d tiene el %2$.0f%% de los segmentos, así que los textos no se separaron en maneras de hablar."
@@ -275,20 +389,47 @@
             "Also leave out": [
                 "Omitir también"
             ],
+            "Among %1$d people, the words looked for were used as follows: %2$s.": [
+                "Entre %1$d personas, las palabras buscadas se usaron así: %2$s."
+            ],
+            "An example of reading: 'tired' near 'work' 12 times when 3 would be expected (strength 2), in 9 people, supports that many link the two. The same 12 times in one person say something about that person.": [
+                "Un ejemplo de lectura: «cansada» cerca de «trabajo» 12 veces cuando se esperarían 3 (fuerza 2), en 9 personas, apoya que muchas unen las dos cosas. Las mismas 12 veces en una persona dicen algo de esa persona."
+            ],
+            "An example of reading: if 'night' is in 40% of the segments of a class and in 2% of the others, whoever speaks in that class speaks of the night. If only one of 12 people speaks in it, it is that person's story and not a shared world.": [
+                "Un ejemplo de lectura: si «noche» está en el 40 % de los segmentos de una clase y en el 2 % de los demás, quien habla en esa clase habla de la noche. Si solo habla en ella una de 12 personas, es la historia de esa persona y no un mundo compartido."
+            ],
+            "An example of reading: with a log-ratio of 2, an interval from 1 to 3 and 12 people of 20 against 3 of 20, the first group says the word four times more, between twice and eight times, and most of its people do. With the same log-ratio, an interval from -0.5 to 4.5 and 3 people, there is only a clue.": [
+                "Un ejemplo de lectura: con una log-razón de 2, un intervalo de 1 a 3 y 12 personas de 20 frente a 3 de 20, el primer grupo dice la palabra cuatro veces más, entre el doble y ocho veces, y lo hace la mayoría de sus personas. Con la misma log-razón, un intervalo de -0.5 a 4.5 y 3 personas, solo hay una pista."
+            ],
             "An interview": [
                 "Una entrevista"
             ],
             "Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic.": [
                 "Los artículos, las preposiciones y los pronombres se quedan en el corpus. Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
             ],
+            "As a whole they talk alike, and the difference is in a few words: %s.": [
+                "En conjunto hablan de forma parecida, y la diferencia está en unas pocas palabras: %s."
+            ],
             "At each step the class with most segments is divided. The number of classes is your decision: go up while you can tell the new ones apart by reading them, and stop when two say the same.": [
                 "En cada paso se divide la clase con más segmentos. El número de clases lo decide usted: suba mientras pueda distinguir las nuevas al leerlas y pare cuando dos digan lo mismo."
+            ],
+            "At least one of the first %1$d is said by %2$d of its %3$d people, and by %4$d of the %5$d of the rest.": [
+                "Al menos una de las %1$d primeras la dicen %2$d de sus %3$d personas, y %4$d de las %5$d del resto."
+            ],
+            "At least one of the first %1$d is said by %2$d of its %3$d people, and by %4$d of the %5$d on the other side.": [
+                "Al menos una de las %1$d primeras la dicen %2$d de sus %3$d personas, y %4$d de las %5$d del otro lado."
             ],
             "Before": [
                 "Antes"
             ],
+            "Before naming class %1$d, the largest one, look at '%2$s' in Words in Context. Of its words, it is the one that most people say in it (%3$d).": [
+                "Antes de poner nombre a la clase %1$d, la mayor, mire «%2$s» en Palabras en contexto. De sus palabras, es la que más personas dicen en ella (%3$d)."
+            ],
             "Before the correction, %1$d of the %2$d comparisons have p ≤ .05, and about %3$.0f would have it by chance alone.": [
                 "Antes de la corrección, %1$d de las %2$d comparaciones tienen p ≤ .05, y unas %3$.0f la tendrían solo por azar."
+            ],
+            "Between the least alike, %1$s and %2$s:": [
+                "Entre los menos parecidos, %1$s y %2$s:"
             ],
             "Bridge (0 to 1)": [
                 "Puente (0 a 1)"
@@ -311,12 +452,6 @@
             "Class": [
                 "Clase"
             ],
-            "Class %1$d (%2$.0f%% of the segments) has no words of its own: it gathers what does not resemble the rest, so do not give it a meaning.": [
-                "La clase %1$d (%2$.0f%% de los segmentos) no tiene palabras propias: reúne lo que no se parece al resto, así que no le dé un significado."
-            ],
-            "Class %1$d (%2$.0f%% of the segments) is told by these words: %3$s.": [
-                "La clase %1$d (%2$.0f%% de los segmentos) se reconoce por estas palabras: %3$s."
-            ],
             "class %1$d (%2$.0f%%: %3$s)": [
                 "clase %1$d (%2$.0f%%: %3$s)"
             ],
@@ -335,6 +470,15 @@
             "class %1$d (p %2$s)": [
                 "clase %1$d (p %2$s)"
             ],
+            "Class %1$d has only %2$d segments: a few more or fewer would change its words.": [
+                "La clase %1$d tiene solo %2$d segmentos: unos pocos más o menos cambiarían sus palabras."
+            ],
+            "Class %1$d is the largest one in %2$d of the %3$d texts with 5 segments or more.": [
+                "La clase %1$d es la mayor en %2$d de los %3$d textos con 5 segmentos o más."
+            ],
+            "Class %1$s does not take the same room in %2$s.": [
+                "La clase %1$s no ocupa el mismo sitio en %2$s."
+            ],
             "Class %d": [
                 "Clase %d"
             ],
@@ -343,6 +487,9 @@
             ],
             "Classes": [
                 "Clases"
+            ],
+            "Classes %1$d and %2$d come from the last division and hardly share their first words, so separating them makes sense.": [
+                "Las clases %1$d y %2$d salen de la última división y apenas comparten sus primeras palabras, así que tiene sentido separarlas."
             ],
             "Classes %1$d and %2$d come from the last division and still share %3$d of their first 15 words (%4$s). With one class fewer they would be together: try it, and keep the number that you can tell apart by reading.": [
                 "Las clases %1$d y %2$d salen de la última división y aún comparten %3$d de sus 15 primeras palabras (%4$s). Con una clase menos estarían juntas: pruébelo y quédese con el número que pueda distinguir al leer."
@@ -364,6 +511,9 @@
             ],
             "Classification: simple, with %d classes at most.": [
                 "Clasificación: simple, con %d clases como máximo."
+            ],
+            "Clear but small, less than double: %s. That a difference is significant does not make it important.": [
+                "Claras pero pequeñas, menos del doble: %s. Que una diferencia sea significativa no la hace importante."
             ],
             "Community": [
                 "Comunidad"
@@ -389,6 +539,12 @@
             "Compared with": [
                 "Comparado con"
             ],
+            "Comparing each person with themselves, %1$s changes most between the two moments (similarity %2$.2f) and %3$s changes least (%4$.2f); the middle person has %5$.2f. With short interviews it is low in everyone, so look at the order and not at the value.": [
+                "Al comparar a cada persona consigo misma, %1$s es quien más cambia entre los dos momentos (similitud %2$.2f) y %3$s quien menos (%4$.2f); la persona central tiene %5$.2f. Con entrevistas cortas es baja en todos, así que mire el orden y no el valor."
+            ],
+            "Conclusion": [
+                "Conclusión"
+            ],
             "Confidence interval": [
                 "Intervalo de confianza"
             ],
@@ -403,6 +559,9 @@
             ],
             "Corrected p": [
                 "p corregida"
+            ],
+            "Corrected p: takes into account all the words compared. A p of .05 or less is read as a difference.": [
+                "p corregida: tiene en cuenta todas las palabras comparadas. Una p de .05 o menos se lee como una diferencia."
             ],
             "Correction": [
                 "Corrección"
@@ -443,17 +602,23 @@
             "difficult, on Flesch's scale": [
                 "difícil, en la escala de Flesch"
             ],
+            "Distinct": [
+                "Distintas"
+            ],
             "Distinct words": [
                 "Palabras distintas"
-            ],
-            "Distinct words / words (TTR)": [
-                "Palabras distintas / palabras (TTR)"
             ],
             "Distinct words / words (TTR) falls as a text grows, because words come back. Do not compare it between texts of different length.": [
                 "Palabras distintas / palabras (TTR) baja cuando el texto crece, porque las palabras vuelven. No lo compare entre textos de distinta longitud."
             ],
             "Distinct words kept": [
                 "Palabras distintas conservadas"
+            ],
+            "Diversity (MATTR)": [
+                "Diversidad (MATTR)"
+            ],
+            "Diversity in equal windows (MATTR)": [
+                "Diversidad en ventanas iguales (MATTR)"
             ],
             "Divide a class from (segments)": [
                 "Dividir una clase desde (segmentos)"
@@ -494,6 +659,9 @@
             "E, I, Q, Entrevistador, Entrevistadora, Interviewer": [
                 "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
             ],
+            "Each group was compared with all the others together.": [
+                "Cada grupo se comparó con todos los demás juntos."
+            ],
             "Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply.": [
                 "Cada entrevista es un documento, también cuando una persona tiene varias. Es la unidad para ver cambios entre momentos. Las entrevistas de una misma persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen los documentos como independientes."
             ],
@@ -521,11 +689,11 @@
             "Entropy": [
                 "Entropía"
             ],
-            "Entropy (bits)": [
-                "Entropía (bits)"
-            ],
             "Entropy is higher when the use is spread over many words, and lower when a few take most of it. It also grows with the length of the text.": [
                 "La entropía es mayor cuando el uso se reparte entre muchas palabras y menor cuando unas pocas se llevan casi todo. También crece con la longitud del texto."
+            ],
+            "Entropy, in bits: high when the use is spread over many words, low when a few take most of it.": [
+                "Entropía, en bits: alta si el uso se reparte entre muchas palabras, baja si unas pocas acaparan casi todo."
             ],
             "Equivalent R code": [
                 "Código R equivalente"
@@ -550,6 +718,9 @@
             ],
             "Few segments have a vocabulary of their own. Look at the words of the small classes (%s): they may come from a repeated phrase or from a part that is not an interview.": [
                 "Pocos segmentos tienen un vocabulario propio. Mire las palabras de las clases pequeñas (%s): pueden venir de una frase repetida o de una parte que no es una entrevista."
+            ],
+            "Fewer than 5 people say %1$d of them (%2$s): another sample could easily not repeat them.": [
+                "Menos de 5 personas dicen %1$d de ellas (%2$s): otra muestra podría no repetirlas."
             ],
             "Finds the ways of speaking in a few long texts with Reinert's method: it cuts the texts into segments, groups the ones that use the same words, and says how much each person or group speaks in each class. The class of each person can be saved in the data set.": [
                 "Encuentra las maneras de hablar de unos pocos textos largos con el método de Reinert: corta los textos en segmentos, agrupa los que usan las mismas palabras y dice cuánto habla cada persona o grupo en cada clase. La clase de cada persona se puede guardar en los datos."
@@ -581,8 +752,14 @@
             "Fragments: shown.": [
                 "Fragmentos: se muestran."
             ],
+            "From the most apart to the closest to the others, with their mean similarity: %s.": [
+                "Del más apartado al más cercano a los demás, con su similitud media: %s."
+            ],
             "G²": [
                 "G²"
+            ],
+            "G² (log-likelihood ratio) and χ² (chi-square): the usual keyness, how unequal the use is if every word were independent.": [
+                "G² (razón de verosimilitud) y χ² (ji cuadrado): el keyness habitual, cuán desigual es el uso si cada palabra fuera independiente."
             ],
             "G² and chi-square (without a test)": [
                 "G² y chi-cuadrado (sin prueba)"
@@ -623,11 +800,20 @@
             "Guide: %s": [
                 "Guía: %s"
             ],
+            "Half of that distance comes from only %1$d words: %2$s. The difference is concentrated in a few subjects.": [
+                "La mitad de esa distancia viene de solo %1$d palabras: %2$s. La diferencia se concentra en unos pocos asuntos."
+            ],
+            "Half of that distance is shared among %1$d words, first of all %2$s: they differ in many things and not in one subject.": [
+                "La mitad de esa distancia se reparte entre %1$d palabras, ante todo %2$s: difieren en muchas cosas y no en un solo asunto."
+            ],
             "Helps": [
                 "Ayudas"
             ],
-            "How many times more cannot be said of these words, because one side never uses them: %s.": [
-                "De estas palabras no se puede decir cuántas veces más, porque un lado no las usa nunca: %s."
+            "How far it can be trusted": [
+                "Cuánto se puede confiar"
+            ],
+            "How many times more cannot be said of %1$d of them, because one side never uses them: %2$s.": [
+                "De %1$d de ellas no se puede decir cuántas veces más, porque un lado no las usa nunca: %2$s."
             ],
             "How many to show": [
                 "Cuántas mostrar"
@@ -665,14 +851,26 @@
             "How to read who speaks in each class": [
                 "Cómo leer quién habla en cada clase"
             ],
+            "in %1$s, class %2$d (%3$.0f%%)": [
+                "en %1$s, la clase %2$d (%3$.0f %%)"
+            ],
             "In a corpus, many of the distinct words appear only once. They say how varied the texts are, but no pattern can be read in them.": [
                 "En un corpus, muchas de las palabras distintas aparecen una sola vez. Dicen lo variados que son los textos, pero en ellas no se puede leer ningún patrón."
             ],
             "In a transcript, the full stops were written by whoever transcribed. Readability and Words per sentence depend on them, so compare only texts transcribed in the same way. A varied vocabulary or an easy text is not better: it is a description.": [
                 "En una transcripción, los puntos los puso quien transcribió. La legibilidad y las palabras por frase dependen de ellos, así que compare solo textos transcritos de la misma manera. Un vocabulario variado o un texto fácil no es mejor: es una descripción."
             ],
+            "In difference and frequency, the words most used are on the right. Rare words are scattered to the top and the bottom by chance alone, so being far from the centre means less on the left than on the right.": [
+                "En diferencia y frecuencia, las palabras más usadas están a la derecha. Las raras se dispersan hacia arriba y hacia abajo solo por azar, así que estar lejos del centro significa menos a la izquierda que a la derecha."
+            ],
             "In each of the %2$d texts with 5 segments or more there is something of these classes: %1$s. They are common ground, and what differs is how much room they take.": [
                 "En cada uno de los %2$d textos con 5 segmentos o más hay algo de estas clases: %1$s. Son terreno común, y lo que cambia es cuánto sitio ocupan."
+            ],
+            "In each side": [
+                "En cada lado"
+            ],
+            "In stretches of the same length, about %.0f of every 100 words are distinct.": [
+                "En tramos del mismo largo, unas %.0f de cada 100 palabras son distintas."
             ],
             "In the class": [
                 "En la clase"
@@ -683,17 +881,41 @@
             "In the group": [
                 "En el grupo"
             ],
+            "In the map, the more intense the colour, the more alike the two groups talk. Look for a whole row paler than the others: that group talks in its own way.": [
+                "En el mapa, cuanto más intenso es el color, más parecido hablan los dos grupos. Busque una fila entera más pálida que las demás: ese grupo habla a su manera."
+            ],
             "In the middle document, of every %1$d words in a row about %2$.0f are distinct (MATTR %3$.2f).": [
                 "En el documento central, de cada %1$d palabras seguidas unas %2$.0f son distintas (MATTR %3$.2f)."
             ],
             "In the network, two words are joined when they are said close to each other. Size: how much the word is used. Width: times that the two are close. Colour: community. The distance on the paper measures nothing.": [
                 "En la red, dos palabras se unen cuando se dicen cerca. Tamaño: cuánto se usa la palabra. Grosor: veces que las dos están cerca. Color: comunidad. La distancia en el papel no mide nada."
             ],
+            "In the plot of the change, each thin line is a person. If the lines go the same way, the change is of the group; if they cross, the median hides that some go up and others down.": [
+                "En el gráfico del cambio, cada línea fina es una persona. Si las líneas van en el mismo sentido, el cambio es del grupo; si se cruzan, la mediana esconde que unas suben y otras bajan."
+            ],
+            "In the plot of the differences, each point is a word: the farther from the centre, the larger the difference, and the bar is its interval. In a filled point the word differs after the correction.": [
+                "En el gráfico de las diferencias, cada punto es una palabra: cuanto más lejos del centro, mayor la diferencia, y la barra es su intervalo. En un punto relleno la palabra difiere tras la corrección."
+            ],
+            "In the plot of the documents, each point is one. Look first at how much the groups overlap, and only then at their medians: two groups can have different medians and still be mostly alike.": [
+                "En el gráfico de los documentos, cada punto es uno. Mire primero cuánto se solapan los grupos, y solo después sus medianas: dos grupos pueden tener medianas distintas y ser casi iguales."
+            ],
+            "In the plot of the words, look for a step: a bar much longer than the next one separates what everyone talks about from the rest. With groups, compare the same word from one panel to another.": [
+                "En el gráfico de las palabras, busque un escalón: una barra mucho más larga que la siguiente separa aquello de lo que se habla más del resto. Con grupos, compare la misma palabra de un panel a otro."
+            ],
+            "In the plot, each bar is a text and each colour, a class. A bar of almost one colour is someone who speaks of one thing; if a colour is in all the bars, it is common ground.": [
+                "En el gráfico, cada barra es un texto y cada color, una clase. Una barra de casi un solo color es alguien que habla de una cosa; si un color está en todas las barras, es terreno común."
+            ],
             "In the rest": [
                 "En el resto"
             ],
             "In the second classification, than": [
                 "En la segunda clasificación, de"
+            ],
+            "In these it goes through the text from one part to another: %s.": [
+                "En estos recorre el texto de una parte a otra: %s."
+            ],
+            "In these the marks are together: %s. It is spoken about in one episode, and does not go through the text.": [
+                "En estos las marcas están juntas: %s. Se habla de ello en un episodio, y no a lo largo del texto."
             ],
             "In your report, give the mean percentage of each class in each group, the number of people, the corrected p and that the test shuffles people.": [
                 "En su informe, dé el porcentaje medio de cada clase en cada grupo, el número de personas, la p corregida y que la prueba baraja personas."
@@ -704,8 +926,8 @@
             "In your report, give the number of words at each side, the times each word appears and how many people say it. Quote passages only with the consent of the participants.": [
                 "En su informe, indique cuántas palabras mira a cada lado, las veces que aparece cada palabra y cuántas personas la dicen. Cite pasajes solo con el consentimiento de los participantes."
             ],
-            "In your report, give the people of each group, the words compared, the log-ratio with its interval, the corrected p and which correction was used. Say also how many words were compared and did not differ.": [
-                "En su informe, indique las personas de cada grupo, las palabras comparadas, la log-razón con su intervalo, la p corregida y qué corrección usó. Diga también cuántas palabras se compararon y no difirieron."
+            "In your report, give the people of each group, how many words were compared, the log-ratio with its interval, the corrected p and which correction was used, and also how many did not differ. The conclusion and the Method paragraph, at the end, already bring it written with your numbers.": [
+                "En su informe, dé las personas de cada grupo, cuántas palabras se compararon, la log-razón con su intervalo, la p corregida y qué corrección se usó, y también cuántas no difirieron. La conclusión y el párrafo de método, al final, ya lo traen escrito con sus números."
             ],
             "In your report, give the rate and the number of people of each word, and say which words were left out.": [
                 "En su informe, dé la tasa y el número de personas de cada palabra, y diga qué palabras se dejaron fuera."
@@ -797,8 +1019,26 @@
             "Interviews recognised shows what was read in the box. Check that no one is missing and that the turns match your transcript; Labels found shows who was taken as interviewer and as participant.": [
                 "Entrevistas reconocidas muestra lo que se leyó en la caja. Compruebe que no falta nadie y que los turnos coinciden con su transcripción; Etiquetas encontradas muestra a quién se tomó como entrevistador y como participante."
             ],
+            "It holds %.0f%% of the segments and has no words of its own: it gathers what does not resemble the rest, so do not give it a meaning.": [
+                "Reúne el %.0f %% de los segmentos y no tiene palabras propias: junta lo que no se parece al resto, así que no le dé un significado."
+            ],
+            "It holds %1$.0f%% of the segments, and its words are %2$s.": [
+                "Reúne el %1$.0f %% de los segmentos, y sus palabras son %2$s."
+            ],
+            "It is a subject of a few: do not present it as something of the whole group.": [
+                "Es un asunto de unos pocos: no lo presente como algo de todo el grupo."
+            ],
+            "It is a subject of a part of the people: ask what sets apart those who mention it.": [
+                "Es un asunto de una parte de las personas: pregúntese qué distingue a quienes lo mencionan."
+            ],
+            "It is a subject of almost everyone.": [
+                "Es un asunto de casi todos."
+            ],
             "It is lower in short texts, also without any difference. That is why it is read next to the value with the people shuffled: only a clearly lower one means that the groups talk in another way.": [
                 "Es más baja en textos cortos, también sin ninguna diferencia. Por eso se lee junto al valor con las personas barajadas: solo uno claramente más bajo indica que los grupos hablan de otra manera."
+            ],
+            "Its clearest words are %s.": [
+                "Sus palabras más claras son %s."
             ],
             "Its uses are spread along the documents: %1$d in the first third, %2$d in the second and %3$d in the last.": [
                 "Sus usos se reparten a lo largo de los documentos: %1$d en el primer tercio, %2$d en el segundo y %3$d en el último."
@@ -821,11 +1061,11 @@
             "Labels of the participant": [
                 "Etiquetas del participante"
             ],
-            "Lambda": [
-                "Lambda"
-            ],
             "Lambda is the strength of the association, and z divides it by its error: a large z needs both strength and enough uses.": [
                 "Lambda es la fuerza de la asociación, y z la divide entre su error: una z grande necesita fuerza y también usos suficientes."
+            ],
+            "Lambda: how much more often the words go together than their use on their own explains; 0 is no association.": [
+                "Lambda: cuánto más van juntas las palabras de lo que explica su uso por separado; 0 es ninguna asociación."
             ],
             "Language of the texts": [
                 "Idioma de los textos"
@@ -857,6 +1097,9 @@
             "Lexical diversity and words that tell groups apart": [
                 "Diversidad léxica y palabras que distinguen grupos"
             ],
+            "Lexical diversity was measured with TTR, MATTR (Covington & McFall, 2010; windows of %d words), MTLD (McCarthy & Jarvis, 2010) and entropy.": [
+                "La diversidad léxica se midió con TTR, MATTR (Covington y McFall, 2010; ventanas de %d palabras), MTLD (McCarthy y Jarvis, 2010) y entropía."
+            ],
             "Lexical Worlds": [
                 "Mundos léxicos"
             ],
@@ -881,6 +1124,9 @@
             "Log-ratio: positive, more in the group than in the rest; negative, less. 1 is twice as much, 2 is four times.": [
                 "Log-razón: positiva, más en el grupo que en el resto; negativa, menos. 1 es el doble y 2, el cuádruple."
             ],
+            "Look at '%1$s' in Words in Context, in %2$s and in %3$s, to see what is said with it.": [
+                "Mire «%1$s» en Palabras en contexto, en %2$s y en %3$s, para ver qué se dice con ella."
+            ],
             "Looked for": [
                 "Buscada"
             ],
@@ -895,6 +1141,9 @@
             ],
             "MATTR": [
                 "MATTR"
+            ],
+            "MATTR (moving-average type-token ratio): the mean of that share in windows of %d words, from 0 to 1.": [
+                "MATTR (promedio móvil de la TTR): la media de la proporción de palabras distintas en ventanas de %d palabras, de 0 a 1."
             ],
             "MATTR is the mean of that ratio in windows of the same number of words, so it does compare texts of different length. From 0 to 1: higher, fewer repetitions.": [
                 "MATTR es la media de esa proporción en ventanas con el mismo número de palabras, así que sí compara textos de distinta longitud. De 0 a 1: cuanto mayor, menos repeticiones."
@@ -917,6 +1166,9 @@
             "Median": [
                 "Mediana"
             ],
+            "Method paragraph": [
+                "Párrafo de método"
+            ],
             "Minimum": [
                 "Mínimo"
             ],
@@ -932,6 +1184,9 @@
             "Most frequent words": [
                 "Palabras más frecuentes"
             ],
+            "Most of them go the same way.": [
+                "La mayoría va en el mismo sentido."
+            ],
             "Most used words to include": [
                 "Palabras más usadas que se incluyen"
             ],
@@ -946,6 +1201,9 @@
             ],
             "MTLD": [
                 "MTLD"
+            ],
+            "MTLD (measure of textual lexical diversity): how many words in a row are said, on average, before repeating many.": [
+                "MTLD (medida de la diversidad léxica del texto): cuántas palabras seguidas se dicen, de media, antes de repetir muchas."
             ],
             "MTLD is how many words in a row, on average, a person says before repeating enough for the ratio to fall below 0.72. Higher, more varied.": [
                 "MTLD es cuántas palabras seguidas, de media, dice una persona antes de repetir tanto que la proporción baje de 0,72. Cuanto mayor, más variado."
@@ -986,17 +1244,26 @@
             "Never leave out": [
                 "No omitir nunca"
             ],
-            "Next step: before naming class %1$d, the largest one, look at '%2$s' in Words in Context. Of its words, it is the one that most people say in it (%3$d).": [
-                "Siguiente paso: antes de dar nombre a la clase %1$d, la mayor, busque «%2$s» en Palabras en contexto. De sus palabras, es la que más personas dicen en ella (%3$d)."
-            ],
-            "Next step: look at '%1$s' in Words in Context, in %2$s and in %3$s, to see what is said with it.": [
-                "Siguiente paso: mire «%1$s» en Palabras en contexto, en %2$s y en %3$s, para ver qué se dice con ella."
+            "Next step": [
+                "Siguiente paso"
             ],
             "Next step: look at '%s' in Words in Context before giving it a meaning. It is the most used of those that do not depend on one person.": [
                 "Siguiente paso: mire «%s» en Palabras en contexto antes de darle un significado. Es la más usada de las que no dependen de una sola persona."
             ],
+            "Next step: read the passages of '%s'. It is the clearest of those that two people or more say.": [
+                "Siguiente paso: lea los pasajes de «%s». Es la más clara de las que dicen dos personas o más."
+            ],
             "No class takes clearly more room in one side. The one that comes closest is class %1$d (%2$s): %4$.0f%% in %3$s against %6$.0f%% in %5$s (corrected p %7$s).": [
                 "Ninguna clase ocupa claramente más sitio en un lado. La que más se acerca es la clase %1$d (%2$s): %4$.0f%% en %3$s frente a %6$.0f%% en %5$s (p corregida %7$s)."
+            ],
+            "No clear difference in class %s.": [
+                "Sin diferencia clara en la clase %s."
+            ],
+            "No document is far from the others.": [
+                "Ningún documento queda lejos de los demás."
+            ],
+            "No expression is repeated by more than one person.": [
+                "Ninguna expresión la repite más de una persona."
             ],
             "No group of words is said at least %d times.": [
                 "Ningún grupo de palabras se dice al menos %d veces."
@@ -1010,14 +1277,26 @@
             "No single word differs after the correction, but the whole does: the difference is spread over many words, each with too little to stand out.": [
                 "Ninguna palabra suelta difiere tras la corrección, pero el conjunto sí: la diferencia está repartida entre muchas palabras, cada una con demasiado poco para destacar."
             ],
+            "No stop words were left out.": [
+                "No se dejaron fuera palabras vacías."
+            ],
+            "No two of them are said by the same people often enough to suggest a subject: each one comes from different people.": [
+                "No hay dos que digan las mismas personas tantas veces como para sugerir un asunto: cada una viene de personas distintas."
+            ],
             "No word appears within %1$d words of them at least %2$d times.": [
                 "Ninguna palabra aparece a %1$d palabras o menos de ellas al menos %2$d veces."
+            ],
+            "No word goes with it in two people or more, so these texts do not show a shared meaning yet.": [
+                "Ninguna palabra la acompaña en dos personas o más, así que estos textos no muestran todavía un significado compartido."
             ],
             "No word is said near them by two people or more: nothing here speaks of the group yet.": [
                 "Ninguna palabra la dicen cerca de ellas dos personas o más: aquí nada habla todavía del grupo."
             ],
             "No word is used at least %1$d times by at least %2$d people.": [
                 "Ninguna palabra se usa al menos %1$d veces por al menos %2$d personas."
+            ],
+            "No word of the table is said by half of them: each one tells something different, and there is no common vocabulary to describe.": [
+                "Ninguna palabra de la tabla la dice la mitad: cada persona cuenta algo distinto, y no hay un vocabulario común que describir."
             ],
             "No words are left after splitting the interviews: they hold only numbers, symbols or punctuation. Check the box, or untick 'Leave out numbers'.": [
                 "No quedan palabras al dividir las entrevistas: solo contienen números, símbolos o puntuación. Revise la caja o desmarque «Omitir números»."
@@ -1034,23 +1313,38 @@
             "None": [
                 "Ninguna"
             ],
-            "None differed (lowest p: %s).": [
-                "No difirió ninguna (p más baja: %s)."
+            "None depends on one person, so they can be read as subjects that these people share.": [
+                "Ninguna depende de una sola persona, así que pueden leerse como asuntos que estas personas comparten."
+            ],
+            "None of the %1$d words compared differed (lowest corrected p: %2$s).": [
+                "No difirió ninguna de las %1$d palabras comparadas (p corregida más baja: %2$s)."
+            ],
+            "None of the %d bars crosses the centre: the direction is sure in all those words.": [
+                "Ninguna de las %d barras cruza el centro: en todas esas palabras la dirección es segura."
             ],
             "None of the %d pairs is less alike than chance gives.": [
                 "Ninguno de los %d pares se parece menos de lo que da el azar."
             ],
-            "None of the %d words compared differs after the correction. It does not show that the groups talk alike: with few people only large differences are seen.": [
-                "Ninguna de las %d palabras comparadas difiere tras la corrección. Eso no demuestra que los grupos hablen igual: con pocas personas solo se ven las diferencias grandes."
+            "None of the %d words compared differs after the correction.": [
+                "Ninguna de las %d palabras comparadas difiere tras la corrección."
+            ],
+            "None of the %d words compared differs after the correction. It does not show that they talk alike: with few people only large differences are seen.": [
+                "Ninguna de las %d palabras comparadas difiere tras la corrección. Eso no demuestra que hablen igual: con pocas personas solo se ven las diferencias grandes."
             ],
             "None of the first %1$d of the table is used by half of the people: the list gathers what each one tells, and is not a common vocabulary.": [
                 "Ninguna de las primeras %1$d de la tabla la usa la mitad de las personas: la lista reúne lo que cuenta cada una, y no es un vocabulario común."
             ],
-            "None of the words that differ is used by half of the people of its side. The one that reaches most is '%1$s', with %2$d of %3$d: each word marks a part of the group and not the whole.": [
-                "Ninguna de las palabras que difieren la usa la mitad de las personas de su lado. La que más alcanza es «%1$s», con %2$d de %3$d: cada palabra marca una parte del grupo y no el conjunto."
+            "None of the words compared is clearly said more here.": [
+                "Ninguna de las palabras comparadas se dice claramente más aquí."
+            ],
+            "None of the words that differ is used by half of the people of its side. The one that reaches most is '%1$s', with %2$d of %3$d: each word marks a part of the people and not all of them.": [
+                "Ninguna de las palabras que difieren la usa la mitad de las personas de su lado. La que más alcanza es «%1$s», con %2$d de %3$d: cada palabra marca a una parte de las personas y no a todas."
             ],
             "None of the words you looked for is in the texts. Check the accents, or use an asterisk: work*.": [
                 "Ninguna de las palabras buscadas está en los textos. Revise las tildes o use un asterisco: trabaj*."
+            ],
+            "Nor can it be said that they are equal: with %d people in the smallest side, only large differences are seen.": [
+                "Tampoco se puede decir que sean iguales: con %d personas en el lado menor, solo se ven diferencias grandes."
             ],
             "normal, on the INFLESZ scale": [
                 "normal, en la escala INFLESZ"
@@ -1076,6 +1370,18 @@
             "Numbers: left out.": [
                 "Números: se omiten."
             ],
+            "Of none of the %d words can it be said that they are used in a similar measure, because the intervals are too wide. That a word does not differ does not mean that it is used the same.": [
+                "De ninguna de las %d palabras se puede decir que se use en una medida parecida, porque los intervalos son demasiado anchos. Que una palabra no difiera no significa que se use igual."
+            ],
+            "Of only one of the %1$d words can it be said that it is used in a similar measure, between half and double: %2$s.": [
+                "Solo de una de las %1$d palabras se puede decir que se usa en una medida parecida, entre la mitad y el doble: %2$s."
+            ],
+            "Of the %1$d most used words, %2$d stay near the centre: %3$s.": [
+                "De las %1$d palabras más usadas, %2$d quedan cerca del centro: %3$s."
+            ],
+            "Of the %1$d of the table, %2$d are said by at least half of the people: %3$s. They are common expressions, and not one person's way of speaking.": [
+                "De las %1$d de la tabla, %2$d las dice al menos la mitad de las personas: %3$s. Son expresiones comunes, y no la forma de hablar de una persona."
+            ],
             "Of the first %1$d of the table, %2$d are used by at least half of the people: %3$s. This is what they have in common.": [
                 "De las primeras %1$d de la tabla, %2$d las usa al menos la mitad de las personas: %3$s. Es lo que tienen en común."
             ],
@@ -1085,6 +1391,24 @@
             "Of the words marked as different, about 5 in 100 may be false. It is the usual choice to explore a vocabulary.": [
                 "De las palabras marcadas como distintas, unas 5 de cada 100 pueden ser falsas. Es la opción habitual para explorar un vocabulario."
             ],
+            "Of these %1$d, among the %2$d words, it can be said that they are used in a similar measure, between half and double: %3$s. That is common ground, and not only a lack of evidence.": [
+                "De estas %1$d, entre las %2$d palabras, sí se puede decir que se usan en una medida parecida, entre la mitad y el doble: %3$s. Eso es terreno común, y no solo falta de pruebas."
+            ],
+            "Of those %2$d, %1$d also differ one by one; the others weigh because they are frequent.": [
+                "De esas %2$d, %1$d difieren también una a una; las otras pesan porque son frecuentes."
+            ],
+            "On average, %1$s is the most apart from the others (%2$.2f) and %3$s the closest to them (%4$.2f).": [
+                "De media, %1$s es el más apartado de los demás (%2$.2f) y %3$s el más cercano a ellos (%4$.2f)."
+            ],
+            "On the other hand, it says these less than the rest: %s.": [
+                "En cambio, dice menos que el resto: %s."
+            ],
+            "One person says %.0f%% of the words, so the whole describes that voice more than the others.": [
+                "Una persona dice el %.0f %% de las palabras, así que el conjunto describe esa voz más que las demás."
+            ],
+            "One person says half or more of class %s, so do not read it as a subject of everyone.": [
+                "Una persona dice la mitad o más de la clase %s, así que no la lea como un asunto de todos."
+            ],
             "Only %1$d are used at least %2$d times.": [
                 "Solo %1$d se usan al menos %2$d veces."
             ],
@@ -1093,6 +1417,9 @@
             ],
             "Only one person says: %s. They are a way of speaking of that person.": [
                 "Solo una persona dice: %s. Son una forma de hablar de esa persona."
+            ],
+            "Only the ones used at least %1$d times and by %2$d people were compared, chosen without looking at the groups.": [
+                "Solo se compararon las usadas al menos %1$d veces y por %2$d personas, elegidas sin mirar los grupos."
             ],
             "Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants.": [
                 "Solo se cuenta lo que dijo el participante. Las preguntas repiten las mismas palabras en todas las entrevistas y taparían las de los participantes."
@@ -1133,6 +1460,9 @@
             "Passages (what participants said)": [
                 "Pasajes (lo que dijeron los participantes)"
             ],
+            "Passages with the words of each group": [
+                "Pasajes con las palabras de cada grupo"
+            ],
             "Passages: shown.": [
                 "Pasajes: se muestran."
             ],
@@ -1171,6 +1501,9 @@
             ],
             "Person": [
                 "Persona"
+            ],
+            "Person by person": [
+                "Persona a persona"
             ],
             "Person by person, it goes up in %1$d, goes down in %2$d and stays the same in %3$d.": [
                 "Persona a persona, sube en %1$d, baja en %2$d y sigue igual en %3$d."
@@ -1238,17 +1571,26 @@
             "Readability goes up when the text is easier. INFLESZ scale: below 40, very hard; 40 to 55, somewhat hard; 55 to 65, normal; 65 to 80, fairly easy; above 80, very easy.": [
                 "La legibilidad sube cuando el texto es más fácil. Escala INFLESZ: menos de 40, muy difícil; de 40 a 55, algo difícil; de 55 a 65, normal; de 65 a 80, bastante fácil; más de 80, muy fácil."
             ],
-            "Readability: Flesch's reading ease. The syllables are estimated from the spelling.": [
-                "Legibilidad: facilidad de lectura de Flesch. Las sílabas se estiman a partir de la ortografía."
+            "Readability of each document": [
+                "Legibilidad de cada documento"
             ],
-            "Readability: Szigriszt-Pazos' formula, read with the INFLESZ scale.": [
-                "Legibilidad: fórmula de Szigriszt-Pazos, que se lee con la escala INFLESZ."
+            "Readability was measured with Flesch's formula (1948), with the syllables estimated from the spelling.": [
+                "La legibilidad se midió con la fórmula de Flesch (1948), con las sílabas estimadas por la escritura."
+            ],
+            "Readability was measured with Szigriszt-Pazos' formula (1993) and read with the INFLESZ scale (Barrio-Cantalejo et al., 2008).": [
+                "La legibilidad se midió con la fórmula de Szigriszt-Pazos (1993) y se leyó con la escala INFLESZ (Barrio-Cantalejo et al., 2008)."
+            ],
+            "Readability: Flesch's formula; higher is easier. The syllables are estimated from the spelling.": [
+                "Legibilidad: fórmula de Flesch; más alta, más fácil. Las sílabas se estiman por la escritura."
+            ],
+            "Readability: Szigriszt-Pazos' formula; higher is easier. It is read with INFLESZ, a scale made for texts in Spanish.": [
+                "Legibilidad: fórmula de Szigriszt-Pazos; más alta, más fácil. Se lee con INFLESZ, una escala hecha para textos en español."
             ],
             "Reinert's lexical worlds": [
                 "Mundos léxicos de Reinert"
             ],
             "Report Content": [
-                "Contenido del informe"
+                "Contenido del reporte"
             ],
             "Reproducibility record": [
                 "Registro de reproducibilidad"
@@ -1258,6 +1600,9 @@
             ],
             "Row %s": [
                 "Fila %s"
+            ],
+            "Run (MTLD)": [
+                "Tramo (MTLD)"
             ],
             "Said at least (times)": [
                 "Dichos al menos (veces)"
@@ -1271,11 +1616,17 @@
             "SD": [
                 "DE"
             ],
+            "SD (standard deviation): how much the documents differ from each other.": [
+                "DE (desviación estándar): cuánto se diferencian los documentos entre sí."
+            ],
             "Seconds": [
                 "Segundos"
             ],
             "Seed": [
                 "Semilla"
+            ],
+            "Seen as a distance (1 minus the similarity) it is %1$.2f, where chance gives %2$.2f: %3$.1f times as much.": [
+                "Vista como distancia (1 menos la similitud) es %1$.2f, donde el azar da %2$.2f: %3$.1f veces."
             ],
             "Segments": [
                 "Segmentos"
@@ -1288,6 +1639,9 @@
             ],
             "Sentences": [
                 "Frases"
+            ],
+            "Share of distinct words (TTR)": [
+                "Proporción de palabras distintas (TTR)"
             ],
             "Shows how a word is used and which words go with it, and which words go together in the whole corpus.": [
                 "Muestra cómo se usa una palabra y cuáles la acompañan, y qué palabras van juntas en todo el corpus."
@@ -1328,8 +1682,20 @@
             "Splitting texts into words": [
                 "División de los textos en palabras"
             ],
+            "Spread (entropy)": [
+                "Reparto (entropía)"
+            ],
+            "Spread of the use (entropy)": [
+                "Reparto del uso (entropía)"
+            ],
             "standard, on Flesch's scale": [
                 "estándar, en la escala de Flesch"
+            ],
+            "Stop words were left out with a list of %d, the English one of Snowball with additions of NarrativeLab.": [
+                "Se dejaron fuera las palabras vacías con una lista de %d, la inglesa de Snowball con añadidos de NarrativeLab."
+            ],
+            "Stop words were left out with a list of %d, the Spanish one of Snowball with additions of NarrativeLab.": [
+                "Se dejaron fuera las palabras vacías con una lista de %d, la española de Snowball con añadidos de NarrativeLab."
             ],
             "Stop words: %d words on the list are left out.": [
                 "Palabras vacías: se omiten las %d palabras de la lista."
@@ -1339,6 +1705,12 @@
             ],
             "Strength": [
                 "Fuerza"
+            ],
+            "Strength (lambda)": [
+                "Fuerza (lambda)"
+            ],
+            "Strength / error (z)": [
+                "Fuerza / error (z)"
             ],
             "Strength compares the times a word is near with the times expected by chance: 1 is double, 2 is four times, 0 is what chance gives. With two or three uses it is very unstable.": [
                 "La fuerza compara las veces que una palabra está cerca con las que se esperan por azar: 1 es el doble, 2 es cuatro veces y 0 es lo que da el azar. Con dos o tres usos es muy inestable."
@@ -1387,6 +1759,9 @@
             ],
             "Table of words that go together": [
                 "Tabla de palabras que van juntas"
+            ],
+            "Take %s as hypotheses: if you compare only those words with other people, the correction will weigh much less.": [
+                "Tome %s como hipótesis: si compara solo esas palabras con otras personas, la corrección pesará mucho menos."
             ],
             "Test": [
                 "Prueba"
@@ -1445,14 +1820,29 @@
             "The %1$d words of the network fall into %2$d communities. By their most used words:": [
                 "Las %1$d palabras de la red se reparten en %2$d comunidades. Por sus palabras más usadas:"
             ],
+            "The %d also differ one by one.": [
+                "Las %d difieren también una a una."
+            ],
             "The %d libraries load and give the expected result.": [
                 "Las %d librerías cargan y dan el resultado esperado."
             ],
+            "The %d pairs are all less alike than chance gives: each group has its own way of talking.": [
+                "Los %d pares se parecen menos de lo que da el azar: cada grupo tiene su propia forma de hablar."
+            ],
+            "The analysis was done in jamovi with NarrativeLab %1$s (%2$s).": [
+                "El análisis se hizo en jamovi con NarrativeLab %1$s (%2$s)."
+            ],
+            "The bars go from '%1$s' (%2$.1f per 1000 words) to '%3$s' (%4$.1f): the first one is %5$.1f times the last.": [
+                "Las barras van de «%1$s» (%2$.1f por 1000 palabras) a «%3$s» (%4$.1f): la primera es %5$.1f veces la última."
+            ],
             "The blocks called Interpretation speak of your data and change with them. The guides are fixed text: untick 'Helps' in Report Content to hide them.": [
-                "Los bloques llamados Interpretación hablan de sus datos y cambian con ellos. Las guías son texto fijo: desmarque «Ayudas» en Contenido del informe para ocultarlas."
+                "Los bloques llamados Interpretación hablan de sus datos y cambian con ellos. Las guías son texto fijo: desmarque «Ayudas» en Contenido del reporte para ocultarlas."
             ],
             "The box has no words of a participant. Write ### and a code before each person and a label at the start of each turn (E: asks, P: answers), and check the labels in 'Who Speaks in the Interviews'.": [
                 "La caja no tiene palabras de ningún participante. Escriba ### y un código antes de cada persona y una etiqueta al inicio de cada turno (E: pregunta, P: responde), y revise las etiquetas en «Quién habla en las entrevistas»."
+            ],
+            "The class that takes most room is, %s.": [
+                "La clase que más sitio ocupa es, %s."
             ],
             "The classes are made without looking at the group, so the comparison is not decided beforehand. If people chose their group, a difference may come from anything else that separates them.": [
                 "Las clases se hacen sin mirar el grupo, así que la comparación no está decidida de antemano. Si las personas eligieron su grupo, una diferencia puede venir de cualquier otra cosa que los separe."
@@ -1469,6 +1859,12 @@
             "The classes depend partly on the length of the segments: joining them up to %2$d words instead of %1$d, %3$.0f%% stay in the same class. The double classification keeps only what does not depend on it.": [
                 "Las clases dependen en parte de la longitud de los segmentos: al unirlos hasta %2$d palabras en vez de %1$d, el %3$.0f%% sigue en la misma clase. La clasificación doble se queda solo con lo que no depende de ella."
             ],
+            "The classes hold when the length of the segments changes (%.0f%% stay the same), so they are a firm base to interpret.": [
+                "Las clases se mantienen al cambiar el largo de los segmentos (el %.0f %% sigue igual), así que son una base firme para interpretar."
+            ],
+            "The clearest expressions that more than one person repeats are %s.": [
+                "Las expresiones más claras que repite más de una persona son %s."
+            ],
             "The clearest is '%1$s', said %2$d times by %3$d of the %4$d people.": [
                 "La más clara es «%1$s», dicha %2$d veces por %3$d de las %4$d personas."
             ],
@@ -1481,14 +1877,23 @@
             "The column %s has no text to analyse. Choose a column that holds the answers or the transcripts, one text per cell.": [
                 "La columna %s no tiene texto que analizar. Elija una columna con las respuestas o las transcripciones, un texto por celda."
             ],
+            "The corpus gathers %1$d words of %2$d people.": [
+                "El corpus reúne %1$d palabras de %2$d personas."
+            ],
             "The corpus has %1$d document(s) and %2$d words, %3$d of them distinct.": [
                 "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son distintas."
             ],
             "The corpus has %1$d documents of %2$d people and %3$d words (median of %4$.0f per document, from %5$d to %6$d).": [
                 "El corpus tiene %1$d documentos de %2$d personas y %3$d palabras (mediana de %4$.0f por documento, de %5$d a %6$d)."
             ],
+            "The correction lets some be false: up to about %.0f of these differences may be chance.": [
+                "La corrección deja pasar algunas falsas: hasta unas %.0f de estas diferencias pueden ser azar."
+            ],
             "The data are compatible with a difference from %1$.1f to %2$.1f times.": [
                 "Los datos son compatibles con una diferencia de %1$.1f a %2$.1f veces."
+            ],
+            "The differences between %s were described and not tested.": [
+                "Las diferencias entre %s se describieron y no se pusieron a prueba."
             ],
             "The distance is the one of the text: stop words and punctuation count as places. A small number shows set phrases; a large one, subjects.": [
                 "La distancia es la del texto: las palabras vacías y la puntuación ocupan su lugar. Un número pequeño muestra expresiones hechas; uno grande, asuntos."
@@ -1499,14 +1904,32 @@
             "The documents are of very different length: from %1$d words (%2$s) to %3$d (%4$s). One use of a word is %5$.1f per 1000 in the shortest and %6$.1f in the longest, so compare rates and not times, and do not trust an extreme rate in the short ones.": [
                 "Los documentos tienen longitudes muy distintas: de %1$d palabras (%2$s) a %3$d (%4$s). Un solo uso de una palabra es %5$.1f por 1000 en el más corto y %6$.1f en el más largo, así que compare tasas y no veces, y no se fíe de una tasa extrema en los cortos."
             ],
+            "The documents are short (%.0f words in the middle one): the results speak of the whole and not of each document.": [
+                "Los documentos son cortos (%.0f palabras el central): los resultados hablan del conjunto y no de cada documento."
+            ],
+            "The farthest from the centre is %1$s, with a log-ratio of %2$.1f.": [
+                "La más alejada del centro es %1$s, con una log-razón de %2$.1f."
+            ],
+            "The filled points are further to the left: the words that differ are used less than the rest, %1$.1f per 1000 in the middle against %2$.1f. What sets the sides apart are particular words, and not the most frequent ones.": [
+                "Los puntos rellenos están más a la izquierda: las palabras que difieren se usan menos que el resto, %1$.1f por 1000 en el centro frente a %2$.1f. Lo que separa a los lados son palabras concretas, y no las más frecuentes."
+            ],
+            "The filled points are further to the right: the words that differ are used more than the rest, %1$.1f per 1000 in the middle against %2$.1f. With these people they are the easiest to see.": [
+                "Los puntos rellenos están más a la derecha: las palabras que difieren se usan más que el resto, %1$.1f por 1000 en el centro frente a %2$.1f. Con estas personas son las más fáciles de ver."
+            ],
+            "The firmest are %s: even in the least favourable case they are said twice as much, and at least half of the people of their side say them.": [
+                "Las más firmes son %s: incluso en el caso menos favorable se dicen el doble, y las dice al menos la mitad de las personas de su lado."
+            ],
             "The first %1$d of %2$d texts. The values of all of them can be saved in the data set.": [
                 "Los primeros %1$d de %2$d textos. Los valores de todos se pueden guardar en los datos."
             ],
             "The first division, which is the deepest one, separates %1$s from %2$s.": [
                 "La primera división, que es la más profunda, separa %1$s de %2$s."
             ],
-            "The groups talk alike as a whole, and the difference is in a few words: %s.": [
-                "Los grupos hablan de forma parecida en conjunto, y la diferencia está en unas pocas palabras: %s."
+            "The groups as a whole were compared with the cosine of their frequencies, next to the one of the people shuffled.": [
+                "Los conjuntos se compararon con el coseno de sus frecuencias, junto al de las personas barajadas."
+            ],
+            "The interpretation joins words that the same people tend to say (correlation between people of 0.2 or more). It is a help to find subjects, not a test: the subject appears when the passages are read.": [
+                "La interpretación junta palabras que suelen decir las mismas personas (correlación entre personas de 0.2 o más). Es una ayuda para encontrar asuntos, no una prueba: el asunto aparece al leer los pasajes."
             ],
             "The interval comes from how much people differ within each side. When it is wide, the size of the difference is not known well; when it holds 0, neither is its direction.": [
                 "El intervalo sale de cuánto difieren las personas dentro de cada lado. Si es ancho, no se conoce bien el tamaño de la diferencia; si contiene el 0, tampoco su dirección."
@@ -1519,6 +1942,15 @@
             ],
             "The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.": [
                 "Las entrevistas se guardan dentro del archivo .omv y quien lo reciba puede leerlas. Use códigos, no nombres."
+            ],
+            "The largest step comes after %1$s: from there the bars fall from %2$.1f to %3$.1f. Those words stand out from the rest.": [
+                "El mayor escalón está tras %1$s: ahí las barras caen de %2$.1f a %3$.1f. Esas palabras destacan del resto."
+            ],
+            "The largest step comes after the first word: '%1$s' stands alone with %2$.1f, and the next one has %3$.1f.": [
+                "El mayor escalón está tras la primera palabra: «%1$s» queda sola con %2$.1f, y la siguiente tiene %3$.1f."
+            ],
+            "The last point on the right gathers the %1$d words said only once, %2$.0f%% of the distinct ones.": [
+                "El último punto de la derecha reúne las %1$d palabras dichas una sola vez, el %2$.0f %% de las distintas."
             ],
             "The least alike are %1$s and %2$s (%3$.2f), and the most alike, %4$s and %5$s (%6$.2f).": [
                 "Los menos parecidos son %1$s y %2$s (%3$.2f), y los más parecidos, %4$s y %5$s (%6$.2f)."
@@ -1541,8 +1973,14 @@
             "The log-ratio is the size of the difference: 0 is the same use, 1 is twice as much, 2 is four times and -1 is half. Look at it before p: a small difference can be significant with many people.": [
                 "La log-razón es el tamaño de la diferencia: 0 es el mismo uso, 1 es el doble, 2 es el cuádruple y -1 es la mitad. Mírela antes que p: con muchas personas, una diferencia pequeña puede ser significativa."
             ],
+            "The median is higher in %1$s (%2$s) than in %3$s (%4$s).": [
+                "La mediana es más alta en %1$s (%2$s) que en %3$s (%4$s)."
+            ],
             "The middle document has a readability of %1$.0f: %2$s.": [
                 "El documento central tiene una legibilidad de %1$.0f: %2$s."
+            ],
+            "The middle person goes from %1$s to %2$s.": [
+                "La persona central va de %1$s a %2$s."
             ],
             "The most frequent": [
                 "Las más frecuentes"
@@ -1550,11 +1988,20 @@
             "The most typical": [
                 "Las más típicas"
             ],
+            "The network draws %1$d areas in what is said; by their first words, the largest are: %2$s.": [
+                "La red dibuja %1$d zonas en lo que se dice; por sus primeras palabras, las mayores son: %2$s."
+            ],
             "The network has %1$d separate pieces: between them no two words are said close together %2$d times.": [
                 "La red tiene %1$d partes separadas: entre ellas no hay dos palabras que se digan cerca %2$d veces."
             ],
+            "The network joined the %1$d most used words when they appeared within %2$d words of each other at least %3$d times, and its communities were found with the fast greedy algorithm (igraph).": [
+                "La red unió las %1$d palabras más usadas cuando aparecían a %2$d palabras o menos una de otra al menos %3$d veces, y sus comunidades se hallaron con el algoritmo voraz rápido (fast greedy, igraph)."
+            ],
             "The network joins %1$d words in %2$d communities.": [
                 "La red une %1$d palabras en %2$d comunidades."
+            ],
+            "The one that changes most is %1$s, from %2$s to %3$s.": [
+                "Quien más cambia es %1$s, de %2$s a %3$s."
             ],
             "The one that comes closest to a difference, with a corrected p of %s:": [
                 "La que más se acerca a una diferencia, con una p corregida de %s:"
@@ -1564,6 +2011,12 @@
             ],
             "The one that differs most between the groups is '%1$s': %2$.1f per 1000 words in %3$s and %4$.1f in %5$s. Compare Groups tells whether a difference like this one can be chance.": [
                 "La que más difiere entre los grupos es «%1$s»: %2$.1f por 1000 palabras en %3$s y %4$.1f en %5$s. Comparar grupos dice si una diferencia como esta puede ser azar."
+            ],
+            "The one that most people say is '%1$s' (%2$d) and the one that fewest say, '%3$s' (%4$d).": [
+                "La que más personas dicen es «%1$s» (%2$d) y la que menos, «%3$s» (%4$d)."
+            ],
+            "The one who says most of it, %1$s, has %2$.0f%%, so it does not belong to one person.": [
+                "Quien más dice de ella, %1$s, tiene el %2$.0f %%, así que no es de una sola persona."
             ],
             "The ones that start or end with a stop word are left out, so 'bank of England' stays and 'of the' does not. No group joins two sentences or two turns.": [
                 "Se quitan los que empiezan o acaban en palabra vacía: «madre de familia» queda y «de la» no. Ningún grupo une dos frases ni dos turnos."
@@ -1583,11 +2036,38 @@
             "The part of each class was compared between %s with a permutation test that shuffles the interviews of each person, corrected with Holm.": [
                 "La parte de cada clase se comparó entre %s con una prueba de permutación que baraja las entrevistas de cada persona, corregida con Holm."
             ],
+            "The part of the classes did not differ (lowest corrected p: %s).": [
+                "La parte de las clases no difirió (p corregida más baja: %s)."
+            ],
+            "The parts of a side add up to 100: when one class takes more room, the others have less. With these differences, do not count each one as a separate finding.": [
+                "Las partes de un lado suman 100: cuando una clase ocupa más sitio, a las otras les queda menos. No cuente cada una de estas diferencias como un hallazgo aparte."
+            ],
             "The passages show what the participants said. Before sharing the report, check that nobody can be recognised.": [
                 "Los pasajes muestran lo que dijeron los participantes. Antes de compartir el informe, compruebe que no se puede reconocer a nadie."
             ],
             "The people are few enough to go through every possible arrangement, so the seed does not matter.": [
                 "Las personas son tan pocas que se recorren todos los repartos posibles, así que la semilla no influye."
+            ],
+            "The people do not keep their order (rank correlation of %.2f): the change is different in each one.": [
+                "Las personas no conservan su orden (correlación de rangos de %.2f): el cambio es distinto en cada una."
+            ],
+            "The people more or less keep their order (rank correlation of %.2f): who was high at the start is still high.": [
+                "Las personas conservan más o menos su orden (correlación de rangos de %.2f): quien estaba alto al principio sigue alto."
+            ],
+            "The plot shows %1$d words, and %2$d of them differ (filled points). %3$d are said more in their group and %4$d less.": [
+                "El gráfico muestra %1$d palabras, y %2$d de ellas difieren (puntos rellenos). %3$d se dicen más en su grupo y %4$d menos."
+            ],
+            "The plot shows %1$d words, and %2$d of them differ (filled points). %3$d lean towards %4$s and %5$d towards %6$s.": [
+                "El gráfico muestra %1$d palabras, y %2$d de ellas difieren (puntos rellenos). %3$d se inclinan hacia %4$s y %5$d hacia %6$s."
+            ],
+            "The points fall with a slope of %.2f, less steep than the -1 of Zipf's law: the use is more spread than usual, as happens in short corpora or when each person speaks of different things.": [
+                "Los puntos caen con una pendiente de %.2f, menos inclinada que el -1 de la ley de Zipf: el uso está más repartido de lo habitual, como pasa en corpus cortos o cuando cada persona habla de cosas distintas."
+            ],
+            "The points fall with a slope of %.2f, near the -1 of Zipf's law: these texts share out their words as almost any other does.": [
+                "Los puntos caen con una pendiente de %.2f, cerca del -1 de la ley de Zipf: estos textos reparten sus palabras como casi cualquier otro."
+            ],
+            "The points fall with a slope of %.2f, steeper than the -1 of Zipf's law: a few words are repeated more than usual.": [
+                "Los puntos caen con una pendiente de %.2f, más inclinada que el -1 de la ley de Zipf: unas pocas palabras se repiten más de lo habitual."
             ],
             "The probability that even one of the marked words is false is 5 in 100. It is stricter, for when each word supports a conclusion.": [
                 "La probabilidad de que siquiera una de las palabras marcadas sea falsa es de 5 entre 100. Es más estricta, para cuando cada palabra sostiene una conclusión."
@@ -1622,26 +2102,68 @@
             "The results, and the file that is saved, hold what the participants said. Untick the option before sharing them.": [
                 "Los resultados, y el archivo que se guarda, contienen lo que dijeron los participantes. Desmarque la opción antes de compartirlos."
             ],
+            "The room that each class takes is not clearly different between %s.": [
+                "El sitio que ocupa cada clase no es claramente distinto entre %s."
+            ],
             "The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words.": [
                 "Las filas con el mismo identificador se unen, en el orden de los datos, en un solo documento. Compruebe que la columna contiene solo lo que dijo el participante: las preguntas del entrevistador contarían como palabras suyas."
+            ],
+            "The same people tend to say some of them together, and each set may be one subject: %s. Read their passages before giving it a name.": [
+                "Las mismas personas suelen decir juntas algunas, y cada conjunto puede ser un mismo asunto: %s. Lea sus pasajes antes de ponerle nombre."
             ],
             "The same seed gives the same p. With another seed, p changes a little; more shuffles make that change smaller.": [
                 "La misma semilla da la misma p. Con otra semilla, p cambia un poco; con más repartos, ese cambio es menor."
             ],
+            "The segments fall into %1$d classes. The largest is class %2$d (%3$.0f%%) and the smallest, class %4$d (%5$.0f%%).": [
+                "Los segmentos caen en %1$d clases. La mayor es la clase %2$d (%3$.0f %%) y la menor, la clase %4$d (%5$.0f %%)."
+            ],
             "The sentences have %.0f words in the middle document, too many for speech. The transcripts may have few full stops, and then the readability is lower than it should be.": [
                 "Las frases tienen %.0f palabras en el documento central, demasiadas para el habla. Puede que las transcripciones tengan pocos puntos, y entonces la legibilidad sale más baja de lo debido."
+            ],
+            "The shortest bar is the one of %1$s (%2$.1f from end to end), whose size is best known; the longest, the one of %3$s (%4$.1f).": [
+                "La barra más corta es la de %1$s (%2$.1f de extremo a extremo), cuyo tamaño se conoce mejor; la más larga, la de %3$s (%4$.1f)."
+            ],
+            "The similarity between pairs (cosine) went from %1$.2f to %2$.2f, and %3$d of the %4$d pairs were less alike than with the people shuffled.": [
+                "La similitud entre pares (coseno) fue de %1$.2f a %2$.2f, y %3$d de los %4$d pares se parecieron menos que con las personas barajadas."
             ],
             "The similarity between the two is %1$.2f. With the same people shuffled it would be about %2$.2f.": [
                 "La similitud entre los dos es %1$.2f. Con las mismas personas barajadas sería de alrededor de %2$.2f."
             ],
+            "The similarity between them (cosine) was %1$.2f, against a median of %2$.2f with the people shuffled (p %3$s).": [
+                "La similitud entre ambos (coseno) fue de %1$.2f, frente a una mediana de %2$.2f con las personas barajadas (p %3$s)."
+            ],
             "The similarity compares all the words at once: 1 is the same words in the same proportions, 0 is no word in common.": [
                 "La similitud compara todas las palabras a la vez: 1 son las mismas palabras en la misma proporción y 0, ninguna palabra en común."
+            ],
+            "The size of each difference is given as a log-ratio (Hardie, 2014), with a %s%% interval taken from the variation between people (jackknife).": [
+                "El tamaño de cada diferencia se da como log-razón (Hardie, 2014), con un intervalo del %s %% sacado de la variación entre personas (jackknife)."
+            ],
+            "The strongest cell joins %1$s and %2$s (%3$.2f), the most alike, and the palest, %4$s and %5$s (%6$.2f).": [
+                "La casilla más intensa une %1$s y %2$s (%3$.2f), los más parecidos, y la más pálida, %4$s y %5$s (%6$.2f)."
             ],
             "The texts cannot be divided: there are %1$d segments and %2$d words used in enough of them. Reinert's method needs long texts. Paste more interviews or, in 'How the Classes Are Formed', shorten the segments or lower the segments asked for.": [
                 "Los textos no se pueden dividir: hay %1$d segmentos y %2$d palabras usadas en bastantes de ellos. El método de Reinert necesita textos largos. Pegue más entrevistas o, en «Cómo se forman las clases», acorte los segmentos o baje los segmentos que se piden."
             ],
             "The texts give %1$d classes and not %2$d: no other class has enough segments to be divided.": [
                 "Los textos dan %1$d clases y no %2$d: ninguna otra clase tiene segmentos suficientes para dividirse."
+            ],
+            "The texts of %d people were analysed, joining all the ones of each person.": [
+                "Se analizaron los textos de %d personas, uniendo todos los de cada una."
+            ],
+            "The texts were changed to lower case and split into words with quanteda %s, without punctuation or numbers.": [
+                "Los textos se pasaron a minúsculas y se dividieron en palabras con quanteda %s, sin puntuación ni números."
+            ],
+            "The texts were changed to lower case and split into words with quanteda %s, without punctuation; the numbers were kept.": [
+                "Los textos se pasaron a minúsculas y se dividieron en palabras con quanteda %s, sin puntuación; los números se conservaron."
+            ],
+            "The texts were cut into segments of about %1$d words, and the words found in at least %2$d segments were kept.": [
+                "Los textos se cortaron en segmentos de unas %1$d palabras, y se conservaron las palabras presentes en al menos %2$d segmentos."
+            ],
+            "The thickest line joins '%1$s' and '%2$s', near each other %3$d times.": [
+                "La línea más gruesa une «%1$s» y «%2$s», cerca una de otra %3$d veces."
+            ],
+            "The three longest bars of each group are: %s.": [
+                "Las tres barras más largas de cada grupo son: %s."
             ],
             "The tree is read from the left. The first division separates the two ways of speaking that are most apart, and the last one, the two that are closest. The number of each class is only its place in the tree.": [
                 "El árbol se lee desde la izquierda. La primera división separa las dos maneras de hablar más alejadas, y la última, las dos más cercanas. El número de cada clase es solo su lugar en el árbol."
@@ -1652,26 +2174,68 @@
             "The two classifications have no classes in common, in %1$d segments with %2$d words used in enough of them. Choose the simple classification, or lower the segments asked for to divide a class.": [
                 "Las dos clasificaciones no tienen clases en común, en %1$d segmentos con %2$d palabras usadas en bastantes de ellos. Elija la clasificación simple o baje los segmentos que se piden para dividir una clase."
             ],
+            "The two sides hold %1$.0f%% and %2$.0f%% of the segments.": [
+                "Los dos lados reúnen el %1$.0f %% y el %2$.0f %% de los segmentos."
+            ],
             "The typical fragments hold most of the words of their class, one per person when possible. They are what the participants said: before sharing the report, check that nobody can be recognised.": [
                 "Los fragmentos típicos reúnen la mayoría de las palabras de su clase, uno por persona cuando se puede. Son lo que dijeron los participantes: antes de compartir el informe, compruebe que no se reconoce a nadie."
             ],
-            "The value of z orders the table and is not a test: the words of one person are not independent.": [
-                "El valor de z ordena la tabla y no es una prueba: las palabras de una persona no son independientes."
+            "The unit of analysis was the interview: %1$d interviews of %2$d people.": [
+                "La unidad de análisis fue la entrevista: %1$d entrevistas de %2$d personas."
+            ],
+            "The use of each word was given per 1000 words, with the number of people who say it.": [
+                "El uso de cada palabra se dio por 1000 palabras, con el número de personas que la dicen."
+            ],
+            "The use of the groups of %d words in a row was given per 1000 words, with the number of people who say them.": [
+                "El uso de los grupos de %d palabras seguidas se dio por 1000 palabras, con el número de personas que los dicen."
+            ],
+            "The whole and the words": [
+                "El conjunto y las palabras"
             ],
             "The word most tied to them is '%1$s': it is near %2$d times, when %3$s would be expected, and %4$d people say it there.": [
                 "La palabra más unida a ellas es «%1$s»: está cerca %2$d veces, cuando se esperarían %3$s, y la dicen ahí %4$d personas."
             ],
+            "The word that most of them share in it is '%1$s', said by %2$d.": [
+                "La palabra que más comparten en ella es «%1$s», que dicen %2$d."
+            ],
             "The word that most often links the others is '%s'.": [
                 "La palabra que más enlaza a las demás es «%s»."
+            ],
+            "The words compared one by one and the whole answer different questions. Many small differences can move the whole without any word standing out, and one subject can make a few words differ while the way of talking stays the same.": [
+                "Las palabras una a una y el conjunto responden a preguntas distintas. Muchas diferencias pequeñas pueden mover el conjunto sin que destaque ninguna palabra, y un solo asunto puede hacer que difieran unas pocas mientras la forma de hablar sigue igual."
+            ],
+            "The words looked for were %s.": [
+                "Las palabras buscadas fueron %s."
+            ],
+            "The words most tied to them were %s.": [
+                "Las palabras más ligadas a ellas fueron %s."
             ],
             "The words of a class are in more of its segments than elsewhere. The larger χ², the more typical. There is no p, because the classes were built with these same words: it would always be small.": [
                 "Las palabras de una clase están en más de sus segmentos que en los demás. Cuanto mayor es χ², más típica es. No hay p, porque las clases se hicieron con esas mismas palabras: siempre saldría pequeña."
             ],
+            "The words of the interviewer were counted too.": [
+                "También se contaron las palabras del entrevistador."
+            ],
+            "The words of the interviewer were not counted.": [
+                "No se contaron las palabras del entrevistador."
+            ],
+            "The words that appeared within %1$d words of them at least %2$d times were listed, with the times expected if they were spread evenly.": [
+                "Se listaron las palabras que aparecieron a %1$d palabras o menos de ellas al menos %2$d veces, con las veces esperadas si se repartieran por igual."
+            ],
+            "The words that differ are about as frequent as the rest: %1$.1f per 1000 in the middle against %2$.1f.": [
+                "Las palabras que difieren son más o menos tan frecuentes como el resto: %1$.1f por 1000 en el centro frente a %2$.1f."
+            ],
             "The words that differ are part of a wider difference in how they talk, not an exception.": [
                 "Las palabras que difieren forman parte de una diferencia más amplia en la forma de hablar, no son una excepción."
             ],
+            "The words that go together were ordered by the z of their association, among those said together at least %d times; z was not used as a test.": [
+                "Las palabras que van juntas se ordenaron por la z de su asociación, entre las dichas juntas al menos %d veces; la z no se usó como prueba."
+            ],
             "The words you looked for appear %1$d times, in %2$d of the %3$d documents.": [
                 "Las palabras buscadas aparecen %1$d veces, en %2$d de los %3$d documentos."
+            ],
+            "There are few people (%d in the smallest side): the results describe them, and do not allow speaking of others like them.": [
+                "Hay pocas personas (%d en el lado menor): los resultados las describen, y no permiten hablar de otras como ellas."
             ],
             "There are only %d in the smallest side: just a very large difference would be seen.": [
                 "En el lado menor solo hay %d: únicamente se vería una diferencia muy grande."
@@ -1685,6 +2249,9 @@
             "There is no plot of the documents: none has a value of %s. The texts may be too short for this measure.": [
                 "No hay gráfico de los documentos: ninguno tiene un valor de %s. Puede que los textos sean demasiado cortos para esta medida."
             ],
+            "There is no step among the first words: they fall little by little, so where to cut the list is your decision and not something that the data mark.": [
+                "No hay ningún escalón entre las primeras palabras: bajan poco a poco, así que dónde cortar la lista es decisión suya y no algo que marquen los datos."
+            ],
             "There is nothing to compare: at least two groups with two people each, with text, are needed. Check the column in Group and the codes in Participant ID.": [
                 "No hay nada que comparar: hacen falta al menos dos grupos con dos personas cada uno, con texto. Revise la columna de Grupo y los códigos de ID del participante."
             ],
@@ -1694,6 +2261,15 @@
             "There is one document, of %d words: what follows describes that text and nothing more.": [
                 "Hay un solo documento, de %d palabras: lo que sigue describe ese texto y nada más."
             ],
+            "These %d words changed between the interviews of the same people, but without a control group it cannot be said what made them change.": [
+                "Estas %d palabras cambiaron entre las entrevistas de las mismas personas, pero sin un grupo de control no se puede decir qué las hizo cambiar."
+            ],
+            "These %d words go with the group, but the group need not be the reason: its people may differ in other things, such as age or what they were asked.": [
+                "Estas %d palabras van con el grupo, pero el grupo no tiene por qué ser la causa: sus personas pueden diferir en otras cosas, como la edad o lo que se les preguntó."
+            ],
+            "These are far from the others: %s. Read them before deciding whether they are different or hold a mistake.": [
+                "Quedan lejos de los demás: %s. Léalos antes de decidir si son distintos o tienen un error."
+            ],
             "These codes of the interviews are in no row of Participant ID, so their values cannot be saved: %s.": [
                 "Estos códigos de las entrevistas no están en ninguna fila de Identificador del participante, así que sus valores no se pueden guardar: %s."
             ],
@@ -1702,6 +2278,9 @@
             ],
             "These differences are described, not tested, and the smallest group has %1$d documents. To test them, save the measure as a column and compare the %2$d groups with an ANOVA.": [
                 "Estas diferencias se describen, no se prueban, y el grupo más pequeño tiene %1$d documentos. Para probarlas, guarde la medida como columna y compare los %2$d grupos con un ANOVA."
+            ],
+            "These hardly appear outside it, in fewer than 1 of every 100 segments: %s.": [
+                "Apenas aparecen fuera de ella, en menos de 1 de cada 100 segmentos: %s."
             ],
             "These labels are in both lists and are read as the interviewer: %s.": [
                 "Estas etiquetas están en las dos listas y se leen como del entrevistador: %s."
@@ -1715,8 +2294,14 @@
             "These participants of the data have no interview in the box: %s.": [
                 "Estos participantes de los datos no tienen entrevista en la caja: %s."
             ],
+            "They all go the same way.": [
+                "Todas van en el mismo sentido."
+            ],
             "They are chosen on all the texts together, without looking at the groups. Lower limits compare more words, and then each one needs a clearer difference to survive the correction.": [
                 "Se eligen sobre todos los textos juntos, sin mirar los grupos. Con límites más bajos se comparan más palabras, y entonces cada una necesita una diferencia más clara para superar la corrección."
+            ],
+            "They are few people (%d): the results describe them, and do not allow speaking of others like them.": [
+                "Son pocas personas (%d): los resultados las describen, y no permiten hablar de otras como ellas."
             ],
             "They are high in the table because of one person, who says at least half of their uses: %s. Read them as theirs and not as the group's.": [
                 "Están arriba en la tabla por una sola persona, que dice al menos la mitad de sus usos: %s. Léalas como suyas y no como del grupo."
@@ -1724,14 +2309,23 @@
             "They are the Snowball list of the language, plus two words in Spanish (si, cada), with your changes. The list holds pronouns and negations (I, me, not), which may be what a study of narratives looks at: write them in 'Never leave out' to keep them. The number of words, the distinct words and the length of the documents always count every word.": [
                 "Son la lista Snowball del idioma, más dos palabras en español (si, cada), con sus cambios. La lista incluye pronombres y negaciones (yo, me, no), que pueden ser justo lo que mira un estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. El número de palabras, las palabras distintas y la longitud de los documentos cuentan siempre todas las palabras."
             ],
-            "They differ, but fewer than half of the people of the side that says them more use them: %s. It is a difference of some people and not of the whole group.": [
-                "Difieren, pero las usa menos de la mitad de las personas del lado que más las dice: %s. Es una diferencia de algunas personas y no de todo el grupo."
+            "They go different ways, so the median hides opposite changes.": [
+                "Van en sentidos distintos, así que la mediana esconde cambios opuestos."
             ],
-            "They were classified with Reinert's method (rainette %1$s, double classification, segments joined up to %2$d and %3$d kept words).": [
-                "Se clasificaron con el método de Reinert (rainette %1$s, clasificación doble, segmentos unidos hasta tener %2$d y %3$d palabras útiles)."
+            "They reach a good part of its people, but not all: speak of a tendency and not of how everyone talks.": [
+                "Alcanzan a buena parte de sus personas, pero no a todas: hable de una tendencia y no de cómo hablan todos."
             ],
-            "They were classified with Reinert's method (rainette %1$s, simple classification, segments joined up to %2$d kept words).": [
-                "Se clasificaron con el método de Reinert (rainette %1$s, clasificación simple, segmentos unidos hasta tener %2$d palabras útiles)."
+            "They reach a minority: what differs is what some of its people tell, and not how they talk in general.": [
+                "Alcanzan a una minoría: lo que difiere es lo que cuentan algunas de sus personas, y no cómo hablan en general."
+            ],
+            "They take %1$.0f%% of what %2$s says with the words compared, and %3$.0f%% of what %4$s says.": [
+                "Ocupan el %1$.0f %% de lo que dice %2$s con las palabras comparadas, y el %3$.0f %% de lo que dice %4$s."
+            ],
+            "They were classified with Reinert's method (1983; rainette %2$s), simple classification, joining the segments with fewer than %1$d kept words.": [
+                "Se clasificaron con el método de Reinert (1983; rainette %2$s), clasificación simple, uniendo los segmentos con menos de %1$d palabras conservadas."
+            ],
+            "They were classified with Reinert's method (1983; rainette %3$s), double classification, joining the segments with fewer than %1$d and %2$d kept words.": [
+                "Se clasificaron con el método de Reinert (1983; rainette %3$s), clasificación doble, uniendo los segmentos con menos de %1$d y %2$d palabras conservadas."
             ],
             "Thick line: median. Thin lines: one per person.": [
                 "Línea gruesa: mediana. Líneas finas: una por persona."
@@ -1741,6 +2335,9 @@
             ],
             "This text is too long for jamovi and has not been read: {size} KB of {limit} KB. Paste fewer interviews, or use a column of the data set.": [
                 "Este texto es demasiado largo para jamovi y no se ha leído: {size} KB de {limit} KB. Pegue menos entrevistas o use una columna de los datos."
+            ],
+            "Three questions decide what a difference is worth, and none replaces the others: how large it is (log-ratio), how sure it is (corrected p and interval) and how many people it belongs to (People who use it).": [
+                "Tres preguntas deciden cuánto vale una diferencia, y ninguna sustituye a las otras: cuán grande es (log-razón), cuán segura es (p corregida e intervalo) y de cuántas personas es (Personas que la usan)."
             ],
             "Three words": [
                 "Tres palabras"
@@ -1775,6 +2372,9 @@
             "To compare the interviews of the same people, move their codes to Participant ID and the column that says which interview each row is to Interview or Moment.": [
                 "Para comparar las entrevistas de las mismas personas, pase sus códigos a ID del participante, y la columna que dice qué entrevista es cada fila, a Entrevista o momento."
             ],
+            "To read, the middle text is %1$s (%2$.0f).": [
+                "Al leerlo, el texto central resulta %1$s (%2$.0f)."
+            ],
             "To save values from the interviews, move the column with the codes of the people (P01, P02...) to Participant ID.": [
                 "Para guardar valores de las entrevistas, pase la columna con los códigos de las personas (P01, P02...) a ID del participante."
             ],
@@ -1786,6 +2386,9 @@
             ],
             "Together at least (times)": [
                 "Juntas al menos (veces)"
+            ],
+            "Together they reach most of its people, although each word belongs to a part of them: it is a vocabulary of this side.": [
+                "Juntas alcanzan a la mayoría de sus personas, aunque cada palabra sea de una parte: es un vocabulario de este lado."
             ],
             "Tokens made only of digits (ages, dates, amounts) count as words.": [
                 "Los elementos formados solo por cifras (edades, fechas, cantidades) cuentan como palabras."
@@ -1802,6 +2405,9 @@
             "Tree of the classes and their words": [
                 "Árbol de las clases y sus palabras"
             ],
+            "TTR (type-token ratio): distinct words divided by all the words. It falls as a text gets longer.": [
+                "TTR (del inglés type-token ratio): palabras distintas entre todas las palabras. Baja cuanto más largo es el texto."
+            ],
             "Turns": [
                 "Turnos"
             ],
@@ -1813,6 +2419,12 @@
             ],
             "Typical fragments (what participants said)": [
                 "Fragmentos típicos (lo que se dijo)"
+            ],
+            "Up to %1$d classes were asked for, without dividing the ones with fewer than %2$d segments.": [
+                "Se pidieron hasta %1$d clases, sin dividir las de menos de %2$d segmentos."
+            ],
+            "Up to five for each group, one for each of its clearest words and of different people when possible. Check that nobody can be recognised before sharing them.": [
+                "Hasta cinco por grupo, uno por cada una de sus palabras más claras y de personas distintas si se puede. Compruebe que no se reconoce a nadie antes de compartirlos."
             ],
             "Upper": [
                 "Superior"
@@ -1843,9 +2455,6 @@
             ],
             "Usual (Benjamini-Hochberg)": [
                 "Habitual (Benjamini-Hochberg)"
-            ],
-            "Values of each document": [
-                "Valores de cada documento"
             ],
             "Values of the documents": [
                 "Valores de los documentos"
@@ -1880,20 +2489,92 @@
             "Vocabulary and readability": [
                 "Vocabulario y legibilidad"
             ],
+            "Vocabulary of each document": [
+                "Vocabulario de cada documento"
+            ],
+            "What '%s' says more": [
+                "Lo que más dice «%s»"
+            ],
+            "What can be concluded: that one group gives more room to a class. What cannot: that it cares more about it, or that the group is the reason. The questions of the interview also decide what is spoken about.": [
+                "Qué se puede concluir: que un grupo da más sitio a una clase. Qué no: que le importe más, o que el grupo sea la causa. Las preguntas de la entrevista también deciden de qué se habla."
+            ],
+            "What can be concluded: that the same people say these words more or less than before. What cannot: why. The time that has passed, what happened meanwhile or having been interviewed already also change what is said, and to tell them apart another group without the change is needed.": [
+                "Qué se puede concluir: que las mismas personas dicen estas palabras más o menos que antes. Qué no: por qué. El tiempo que ha pasado, lo que ocurrió entre medias o haber sido ya entrevistado también cambian lo que se dice, y para distinguirlos hace falta otro grupo sin el cambio."
+            ],
+            "What can be concluded: that these words go with one group or the other. What cannot: that belonging to the group makes people say them. The groups may also differ in age, in schooling or in what the interviewer asked, and only a random assignment rules that out.": [
+                "Qué se puede concluir: que estas palabras van con un grupo o con el otro. Qué no: que pertenecer al grupo haga decirlas. Los grupos también pueden diferir en edad, en estudios o en lo que preguntó el entrevistador, y eso solo lo descarta una asignación al azar."
+            ],
+            "What difference and frequency show": [
+                "Qué muestran la diferencia y la frecuencia"
+            ],
             "What is compared": [
                 "Qué se compara"
+            ],
+            "What is said is organised in %1$d ways of speaking: %2$s.": [
+                "Lo que se dice se organiza en %1$d formas de hablar: %2$s."
+            ],
+            "What most marks each one is, in %s.": [
+                "Lo que más marca a cada uno es, en %s."
+            ],
+            "What rank and frequency show": [
+                "Qué muestran el rango y la frecuencia"
+            ],
+            "What the map of similarity shows": [
+                "Qué muestra el mapa de similitud"
             ],
             "What the module uses it for": [
                 "Para qué la usa el módulo"
             ],
+            "What the network shows": [
+                "Qué muestra la red"
+            ],
+            "What the plot of the change shows": [
+                "Qué muestra el gráfico del cambio"
+            ],
+            "What the plot of the differences shows": [
+                "Qué muestra el gráfico de las diferencias"
+            ],
+            "What the plot of the documents shows": [
+                "Qué muestra el gráfico de los documentos"
+            ],
+            "What the plot of the people shows": [
+                "Qué muestra el gráfico de las personas"
+            ],
+            "What the plot of the uses shows": [
+                "Qué muestra el gráfico de los usos"
+            ],
+            "What the plot of the words shows": [
+                "Qué muestra el gráfico de las palabras"
+            ],
             "What the transcriber wrote, as [laughs] or [pause], is not counted as words of anyone. If your transcripts mark speech with square brackets, untick the option.": [
                 "Lo que escribió quien transcribe, como [risas] o [pausa], no se cuenta como palabras de nadie. Si sus transcripciones usan corchetes para lo que se dijo, desmarque la opción."
+            ],
+            "What the tree shows": [
+                "Qué muestra el árbol"
+            ],
+            "What they have in common is that at least half of them say %s.": [
+                "Lo que tienen en común es que al menos la mitad dice %s."
+            ],
+            "What they share": [
+                "Lo que comparten"
             ],
             "What this analysis does": [
                 "Qué hace este análisis"
             ],
+            "What was compared were groups of %d words in a row.": [
+                "Lo que se comparó fueron grupos de %d palabras seguidas."
+            ],
+            "What was found": [
+                "Qué se encontró"
+            ],
             "What was said": [
                 "Lo que se dijo"
+            ],
+            "When a side never says the word, 'how many times more' has no answer: any number is infinitely more than zero. The log-ratio is then computed with half a use, serves only to order the table and has no interval. Read the rate and the people of the side that does say it.": [
+                "Cuando un lado no dice nunca la palabra, «cuántas veces más» no tiene respuesta: cualquier número es infinitamente más que cero. La log-razón se calcula entonces con medio uso, sirve solo para ordenar la tabla y no tiene intervalo. Lea la tasa y las personas del lado que sí la dice."
+            ],
+            "When it is spoken about, two people or more also say %s: look for its meaning there.": [
+                "Al hablar de ello, dos personas o más dicen también %s: busque ahí su significado."
             ],
             "Where the texts are": [
                 "Dónde están los textos"
@@ -1903,6 +2584,18 @@
             ],
             "Where they appear: each line is a document from its start to its end, and each mark, one use. Marks close together show a moment in which the person speaks about it.": [
                 "Dónde aparecen: cada línea es un documento, de su inicio a su final, y cada marca, un uso. Las marcas juntas señalan un momento en que la persona habla de ello."
+            ],
+            "Where to stop: a division is worth keeping when you can tell its two classes apart by reading them. If you cannot, ask for one class fewer. There is no number that decides it for you.": [
+                "Dónde parar: una división vale la pena si puede distinguir sus dos clases al leerlas. Si no puede, pida una clase menos. No hay ningún número que lo decida por usted."
+            ],
+            "Which one to use: MATTR to compare texts of different length, and MTLD to confirm it in texts of 100 words or more. If both point the same way, the conclusion is firmer. TTR and entropy describe one text, and are not for comparing long ones with short ones.": [
+                "Cuál usar: MATTR para comparar textos de distinto largo, y MTLD para confirmarlo en textos de 100 palabras o más. Si las dos apuntan igual, la conclusión es más firme. TTR y entropía describen un texto, y no sirven para comparar largos con cortos."
+            ],
+            "Which words set them apart": [
+                "Qué palabras los alejan"
+            ],
+            "Who is close to whom": [
+                "Quién está cerca de quién"
             ],
             "Who Speaks in Each Class": [
                 "Quién habla en cada clase"
@@ -1931,11 +2624,23 @@
             "Windows of %d words for MATTR.": [
                 "Ventanas de %d palabras para MATTR."
             ],
+            "With %1$d pairs, about %2$.1f would pass by chance alone.": [
+                "Con %1$d pares, alrededor de %2$.1f pasarían solo por azar."
+            ],
+            "With %d uses, everything about the words you looked for is a clue and not a result.": [
+                "Con %d usos, todo lo que se diga de las palabras buscadas es una pista y no un resultado."
+            ],
             "With a window of %1$d words, %2$d of the %3$d documents would have a value.": [
                 "Con una ventana de %1$d palabras, tendrían valor %2$d de los %3$d documentos."
             ],
+            "With more than two groups, each one is compared with all the others together. A word that two groups share against the rest may differ in both, and one that differs in a group does not say from which of the others. To see one pair, filter the data and leave only those two groups.": [
+                "Con más de dos grupos, cada uno se compara con todos los demás juntos. Una palabra que dos grupos comparten frente al resto puede diferir en ambos, y una que difiere en un grupo no dice de cuál de los otros. Para ver un par, filtre los datos y deje solo esos dos grupos."
+            ],
             "With only %d uses, one more or one less would change that a lot: take it as a clue.": [
                 "Con solo %d usos, uno más o uno menos lo cambiaría mucho: tómelo como una pista."
+            ],
+            "With segments of another length only %.0f%% stay in the same class: take the classes as a proposal and confirm them by reading.": [
+                "Con segmentos de otro largo solo el %.0f %% sigue en la misma clase: tome las clases como una propuesta y confírmelas leyendo."
             ],
             "With so few people the lowest possible p is %.3f, whatever the difference: no word can be significant. Read the table as a description.": [
                 "Con tan pocas personas la p más baja posible es %.3f, sea cual sea la diferencia: ninguna palabra puede ser significativa. Lea la tabla como una descripción."
@@ -1946,11 +2651,17 @@
             "With the people shuffled: the median of what the same people would give if the groups did not matter. p: how often it is as low as the one observed.": [
                 "Con las personas barajadas: la mediana de lo que darían las mismas personas si los grupos no importaran. p: con qué frecuencia es tan baja como la observada."
             ],
+            "With these data no difference can be stated between %1$s: none of the %2$d words compared differs.": [
+                "Con estos datos no se puede afirmar ninguna diferencia entre %1$s: no difiere ninguna de las %2$d palabras comparadas."
+            ],
             "With these people, half of the words have an interval that reaches at least %.1f times above or below the estimate. A difference smaller than that can easily go unseen here.": [
                 "Con estas personas, la mitad de las palabras tienen un intervalo que llega al menos %.1f veces por encima o por debajo de la estimación. Una diferencia menor que esa puede pasar inadvertida aquí."
             ],
             "Within %d words. Expected: the times that would fall there if the word were spread evenly along the corpus. Strength: how many times that value is doubled.": [
                 "A %d palabras o menos. Esperadas: las veces que caerían ahí si la palabra estuviera repartida por igual en el corpus. Fuerza: cuántas veces se duplica ese valor."
+            ],
+            "Without a correction, about %.0f words would look different by chance.": [
+                "Sin corrección, unas %.0f palabras parecerían distintas por azar."
             ],
             "Without a test": [
                 "Sin prueba"
@@ -1972,6 +2683,9 @@
             ],
             "Words at each side": [
                 "Palabras a cada lado"
+            ],
+            "Words before repeating (MTLD)": [
+                "Palabras antes de repetirse (MTLD)"
             ],
             "Words compared: used at least %1$d times and by %2$d people.": [
                 "Palabras comparadas: usadas al menos %1$d veces y por %2$d personas."
@@ -2027,6 +2741,9 @@
             "Words that differ": [
                 "Palabras que difieren"
             ],
+            "Words that each group says more than the rest: %s.": [
+                "Palabras que cada grupo dice más que el resto: %s."
+            ],
             "Words That Go Together": [
                 "Palabras que van juntas"
             ],
@@ -2069,8 +2786,11 @@
             "Your choices": [
                 "Sus elecciones"
             ],
-            "χ² orders the words and is not a test: the classes were made with these same words.": [
-                "χ² ordena las palabras y no es una prueba: las clases se hicieron con esas mismas palabras."
+            "z: the strength divided by its error. It orders the table and is not a test: the words of one person are not independent.": [
+                "z: la fuerza dividida por su error. Ordena la tabla y no es una prueba: las palabras de una persona no son independientes."
+            ],
+            "χ² (chi-square): how typical of the class the word is. It orders the words and is not a test: the classes were made with these same words.": [
+                "χ² (ji cuadrado): cuán típica de la clase es la palabra. Ordena las palabras y no es una prueba: las clases se hicieron con estas mismas palabras."
             ]
         }
     }

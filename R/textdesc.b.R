@@ -90,7 +90,8 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 # muestra lo que oculta una opción.
                 for (name in c("guideCorpus", "guideTerms", "guideMeasures", "interviews", "speakers", "keySummary",
                                "choicesGuide", "corpusReading", "terms", "termsPlot", "zipfPlot", "termsReading",
-                               "measuresReading", "measures", "documents", "docsPlot", "changePlot",
+                               "measuresReading", "measures", "documents", "documentsEase", "docsPlot", "changePlot",
+                               "termsPlotReading", "zipfPlotReading", "docsPlotReading", "changePlotReading", "conclusion", "method",
                                "reproducibility", "reproducibilityCode"))
                     self$results[[name]]$setVisible(FALSE)
             }
@@ -106,7 +107,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             corpus$group <- private$.groupOf(lang, corpus)
             corpus$notices <- c(corpus$notices, corpus$group$notices)
             private$.fillInterviews(corpus)
-            private$.fillCorpus(corpus)
+            private$.fillCorpus(corpus, .nl_text(lang, "textdesc", "note_sd"))
             private$.checkpoint()
             corpus$terms <- private$.fillTerms(lang, corpus)
             private$.checkpoint()
@@ -194,9 +195,11 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (is.null(box) || !isTRUE(o$perDoc))
                 return()
             docs <- .nl_interview_documents(box$interviews, o$unit, isTRUE(o$dropInterviewer))
-            for (i in seq_along(docs$text))
-                self$results$documents$addRow(rowKey = i, values = list(person = docs$person[i], moment = docs$moment[i]))
-            self$results$documents$getColumn("moment")$setVisible(any(nzchar(docs$moment)))
+            for (table in list(self$results$documents, self$results$documentsEase)) {
+                for (i in seq_along(docs$text))
+                    table$addRow(rowKey = i, values = list(person = docs$person[i], moment = docs$moment[i]))
+                table$getColumn("moment")$setVisible(any(nzchar(docs$moment)))
+            }
         },
 
         .measuresShown = function() c(
@@ -228,7 +231,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (anyNA(found$group)) sprintf(txt("group_none"), sum(is.na(found$group)))))
         },
 
-        .fillCorpus = function(corpus) {
+        .fillCorpus = function(corpus, note) {
             w <- corpus$words
             kept <- .nl_drop_stop(corpus$toks, corpus$stop_words)
             self$results$corpus$setRow(rowNo = 1, values = list(
@@ -237,6 +240,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             self$results$length$setRow(rowNo = 1, values = list(
                 mean = mean(w), median = stats::median(w), sd = if (length(w) > 1) stats::sd(w) else "",
                 min = min(w), max = max(w)))
+            self$results$length$setNote("sd", note)
         },
 
         # ---------------------------------------------------------------------
@@ -297,16 +301,27 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 }
             short <- c(if (any(corpus$words < o$window)) sprintf(txt("short_mattr"), sum(corpus$words < o$window), o$window),
                        if (any(corpus$words < 100)) sprintf(txt("short_mtld"), sum(corpus$words < 100)))
-            if (isTRUE(o$showVocab))
+            # What each abbreviation means, also when the helps are hidden.
+            # ES: Qué significa cada sigla, también con las ayudas ocultas.
+            if (isTRUE(o$showVocab)) {
+                for (measure in c("ttr", "mattr", "mtld", "entropy"))
+                    table$setNote(measure, if (measure == "mattr") sprintf(txt("note_mattr"), o$window) else txt(paste0("note_", measure)))
+                for (measure in c("mattr", "mtld", "entropy"))
+                    self$results$documents$setNote(measure, if (measure == "mattr") sprintf(txt("note_mattr"), o$window) else txt(paste0("note_", measure)))
                 for (k in seq_along(short))
                     table$setNote(paste0("short", k), short[k])
-            if (isTRUE(o$showReading))
+            }
+            if (isTRUE(o$showReading)) {
                 table$setNote("formula", txt(paste0("formula_", o$language)))
+                self$results$documentsEase$setNote("formula", txt(paste0("formula_", o$language)))
+            }
+            table$setNote("sd", txt("note_sd"))
             if (o$source == "box" && isTRUE(o$perDoc)) {
                 shown <- values
                 shown$moment <- corpus$docs$moment
                 shown$person <- corpus$docs$person
                 .nl_fill_rows(self$results$documents, shown)
+                .nl_fill_rows(self$results$documentsEase, shown)
             }
         },
 
@@ -409,6 +424,37 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             .nl_set_text(res$measuresReading, .nl_read_measures(
                 say, corpus$measures, names, corpus$people, corpus$docs$moment, corpus$group$group, o$window,
                 private$.levelOf(lang), private$.measureTitles(lang), isTRUE(o$showVocab), isTRUE(o$showReading)))
+            private$.readPlots(lang, corpus, names)
+        },
+
+        # What each plot shows. A plot that was hidden has nothing to read.
+        # ES: Lo que muestra cada gráfico. Un gráfico oculto no tiene nada que leer.
+        .readPlots = function(lang, corpus, names) {
+            o <- self$options
+            res <- self$results
+            say <- .nl_say(lang)
+            title <- .nl_text(lang, "textdesc", paste0("m_", o$measure))
+            digits <- c(words = "%.0f", types = "%.0f", readability = "%.0f", mtld = "%.0f", sentence_length = "%.1f")[o$measure]
+            if (is.na(digits))
+                digits <- "%.2f"
+            value <- corpus$measures[[o$measure]]
+            if (isTRUE(o$plotTerms))
+                .nl_set_text(res$termsPlotReading, .nl_read_terms_plot(say, lang, utils::head(corpus$terms, 25), levels(corpus$group$group)))
+            if (isTRUE(o$plotZipf))
+                .nl_set_text(res$zipfPlotReading, .nl_read_zipf_plot(say, corpus$toks))
+            if (isTRUE(o$plotDocs)) {
+                group <- corpus$group$group
+                values <- data.frame(name = names, value = value, group = if (is.null(group)) factor("") else group)
+                values <- droplevels(values[!is.na(values$value) & !is.na(values$group), ])
+                .nl_set_text(res$docsPlotReading, if (nrow(values) > 0) .nl_read_documents_plot(say, lang, title, digits, values))
+            }
+            if (isTRUE(o$plotChange)) {
+                moments <- .nl_moment_order(corpus$docs$moment)
+                values <- data.frame(person = corpus$docs$person, place = match(corpus$docs$moment, moments), value = value)
+                values <- values[!is.na(value) & !is.na(corpus$docs$person), ]
+                named <- ifelse(nzchar(moments), moments, .nl_text(lang, "textdesc", "words_unmarked"))
+                .nl_set_text(res$changePlotReading, if (length(unique(values$place)) > 1) .nl_read_change_plot(say, title, digits, values, named))
+            }
         },
 
         # The words for a value of readability, on the scale of its language.
@@ -434,8 +480,13 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (any(w < 10)) sprintf(txt("key_short"), sum(w < 10)),
                 if (nrow(terms) > 0) sprintf(txt("key_terms"), paste(utils::head(terms$term, 5), collapse = ", ")),
                 if (isTRUE(o$showReading) && !is.na(reading)) sprintf(txt("key_reading"), reading, level(reading)))
-            .nl_write(res$keySummary, .nl_guide_md(items = findings, closing = list(c(say("report"), .nl_report_corpus(
-                say, corpus$measures, corpus$people, o$window, o$language, level, isTRUE(o$showVocab), isTRUE(o$showReading))))))
+            .nl_write(res$keySummary, .nl_guide_md(items = findings))
+            vocab <- isTRUE(o$showVocab)
+            reading_too <- isTRUE(o$showReading)
+            .nl_close(res, say,
+                .nl_conclude_corpus(say, lang, corpus$measures, corpus$people, terms, level, vocab, reading_too),
+                .nl_report_corpus(say, corpus$measures, corpus$people, o$window, o$language, level, vocab, reading_too),
+                .nl_method(say, lang, o, corpus, .nl_method_corpus(say, o, levels(corpus$group$group))))
             .nl_show_choices(res, lang, .nl_textdesc_choices(o, corpus, lang))
             .nl_write(res$reproducibility, .nl_versions(o, lang))
             res$reproducibilityCode$setContent(private$.code())
@@ -446,11 +497,13 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             .nl_show_guides(self$results, lang, "textdesc", list(
                 guideCorpus = c("guide_title", if (o$source == "box") "guide_box", "guide_docs", "guide_words", "guide_kept",
                                 "guide_length", "guide_once", "guide_corpus_matter"),
-                guideTerms = c("guide_terms_title", "guide_rate", "guide_people", if (isTRUE(o$plotZipf)) "guide_zipf",
+                guideTerms = c("guide_terms_title", "guide_rate", "guide_people", if (isTRUE(o$plotTerms)) "guide_terms_plot",
+                               if (isTRUE(o$plotZipf)) "guide_zipf",
                                "guide_mistake", "guide_terms_matter", "guide_terms_report"),
                 guideMeasures = c("guide_measures_title",
-                    if (isTRUE(o$showVocab)) c("guide_ttr", "guide_mattr", "guide_mtld", "guide_entropy"),
+                    if (isTRUE(o$showVocab)) c("guide_ttr", "guide_mattr", "guide_mtld", "guide_entropy", "guide_which"),
                     if (isTRUE(o$showReading)) c(paste0("guide_reading_", o$language), "guide_transcript"),
+                    if (isTRUE(o$plotDocs)) "guide_docs_plot", if (isTRUE(o$plotChange)) "guide_change_plot",
                     "guide_measures_report")))
         },
 

@@ -76,16 +76,17 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             lang <- .nl_lang(o)
             res <- self$results
             .nl_show_guides(res, lang, "worlds", list(
-                guideClasses = c("guide_classes_title", "guide_segments", "guide_tree", "guide_words", "guide_share",
+                guideClasses = c("guide_classes_title", "guide_segments", "guide_tree", "guide_height", "guide_words", "guide_share", "guide_classes_example",
                                  if (o$method == "double") "guide_double", if (isTRUE(o$showFragments)) "guide_fragments",
                                  "guide_mistake", "guide_matter", "guide_classes_report"),
-                guidePeople = c("guide_people_title", "guide_parts", if (isTRUE(o$showGroups)) "guide_test", "guide_save",
+                guidePeople = c("guide_people_title", "guide_parts", if (isTRUE(o$plotPeople)) "guide_people_plot", if (isTRUE(o$showGroups)) c("guide_test", "guide_people_conclude"), "guide_save",
                                 "guide_people_report")))
             ready <- .nl_has_texts(o)
             .nl_set_text(res$start, if (!ready) .nl_text(lang, "corpus", if (o$source == "box") "choose_box" else "choose"))
             if (!ready) {
                 for (name in c("guideClasses", "guidePeople", "keySummary", "choicesGuide", "classTable", "treePlot", "words", "fragments",
-                               "classReading", "people", "peoplePlot", "groups", "peopleReading", "reproducibility",
+                               "treePlotReading", "classReading", "people", "peoplePlot", "peoplePlotReading", "groups", "peopleReading",
+                               "conclusion", "method", "reproducibility",
                                "reproducibilityCode"))
                     res[[name]]$setVisible(FALSE)
                 return()
@@ -395,19 +396,32 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             if (!isTRUE(self$options$showInterpretation))
                 return()
             say <- .nl_say(lang)
+            o <- self$options
             persons <- .nl_person_names(corpus, corpus$names)
+            first <- private$.firstWords(found, 3)
+            # What a plot shows goes under it; without the plot, in the interpretation of its block.
+            # ES: Lo que muestra un gráfico va debajo de él; sin el gráfico, en la interpretación de su bloque.
+            tree <- .nl_read_tree(say, lang, found)
+            shares <- .nl_read_shares_plot(say, found$shares, tabulate(found$segments$doc, length(corpus$words)), corpus$names, first)
+            if (isTRUE(o$plotTree))
+                .nl_set_text(self$results$treePlotReading, tree)
+            if (isTRUE(o$plotPeople))
+                .nl_set_text(self$results$peoplePlotReading, shares)
             .nl_set_text(self$results$classReading, .nl_read_classes(
-                say, lang, found, persons[match(seq_len(max(corpus$people)), corpus$people)], self$options$minWords))
+                say, lang, found, persons[match(seq_len(max(corpus$people)), corpus$people)], o$minWords, if (!isTRUE(o$plotTree)) tree))
             .nl_set_text(self$results$peopleReading, .nl_read_class_people(
-                say, lang, found$shares, tabulate(found$segments$doc, length(corpus$words)), corpus$names, private$.firstWords(found, 3),
-                compared))
+                say, first, compared, if (!isTRUE(o$plotPeople)) shares))
         },
 
         .fillReport = function(lang, corpus, found, compared, findings) {
             o <- self$options
             say <- .nl_say(lang)
-            .nl_write(self$results$keySummary, .nl_guide_md(items = findings, closing = list(c(say("report"), .nl_report_worlds(
-                say, found, length(corpus$words), length(unique(corpus$people)), o, private$.firstWords(found, 3), compared)))))
+            first <- private$.firstWords(found, 3)
+            .nl_write(self$results$keySummary, .nl_guide_md(items = findings))
+            .nl_close(self$results, say,
+                .nl_conclude_worlds(say, lang, found, first, length(unique(corpus$people)), compared),
+                .nl_report_worlds(say, found, first, compared),
+                .nl_method(say, lang, o, corpus, .nl_method_worlds(say, o, compared)))
             .nl_show_choices(self$results, lang, .nl_worlds_choices(o, corpus, lang))
             .nl_write(self$results$reproducibility, .nl_versions(o, lang))
             self$results$reproducibilityCode$setContent(private$.code())

@@ -80,6 +80,11 @@ items:
         - removeNumbers
         - search
 
+    - name: dispersionPlotReading
+      title: What the plot of the uses shows
+      type: Text
+      visible: (showInterpretation && plotDispersion)
+
     - name: passages
       title: Passages
       type: Table
@@ -208,10 +213,10 @@ items:
           title: People
           type: integer
         - name: lambda
-          title: Lambda
+          title: Strength (lambda)
           type: number
         - name: z
-          title: z
+          title: Strength / error (z)
           type: number
 
     - name: networkPlot
@@ -243,6 +248,11 @@ items:
         - window
         - netSize
         - minLink
+
+    - name: networkPlotReading
+      title: What the network shows
+      type: Text
+      visible: (showInterpretation && (plotNetwork || showCentral))
 
     - name: central
       title: Position of each word in the network
@@ -305,6 +315,18 @@ items:
       title: Your choices
       type: Text
       visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
 
     - name: reproducibility
       title: Reproducibility record

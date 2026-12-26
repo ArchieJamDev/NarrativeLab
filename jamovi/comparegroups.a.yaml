@@ -273,6 +273,13 @@ options:
       type: Bool
       default: false
 
+    # Off by default: the passages are sentences of the participants.
+    # ES: Desactivada por defecto: los pasajes son frases de los participantes.
+    - name: showPassages
+      title: Passages (what participants said)
+      type: Bool
+      default: false
+
     - name: showSimilarity
       title: Table of similarity
       type: Bool
@@ -284,7 +291,7 @@ options:
       default: false
 
     # Report content, the same box as in the other Lab modules.
-    # ES: Contenido del informe, la misma caja que en los demás módulos Lab.
+    # ES: Contenido del reporte, la misma caja que en los demás módulos Lab.
     - name: showKeySummary
       title: Key findings
       type: Bool
@@ -299,6 +306,11 @@ options:
     # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
     - name: showGuides
       title: Helps
+      type: Bool
+      default: true
+
+    - name: showMethod
+      title: Method paragraph
       type: Bool
       default: true
 

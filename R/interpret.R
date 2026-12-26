@@ -281,182 +281,20 @@
 
 # -----------------------------------------------------------------------------
 # .nl_read_together()
-# Input: found - .nl_collocations(), or NULL; net - .nl_word_network(), or NULL; people - how many.
-# ES: Las palabras que van juntas y las comunidades de la red, con sus palabras y con la que las une.
+# Input: found - .nl_collocations(); people - how many there are. The network is in R/interpret-plots.R.
+# ES: Las palabras que van juntas: cuáles son la forma de hablar de una sola persona. La red está en
+# R/interpret-plots.R.
 # -----------------------------------------------------------------------------
-.nl_read_together <- function(say, lang, found, net, people, window, min_link) {
+.nl_read_together <- function(say, lang, found, people) {
+    if (NROW(found) == 0)
+        return(NULL)
     alone <- found$term[found$people == 1]
-    out <- c(
-        if (NROW(found) > 0) say("first_pair", found$term[1], as.integer(found$count[1]), as.integer(found$people[1]), people),
-        if (people > 1 && length(alone) > 0) say("pairs_one", .nl_enumerate(alone, lang, 6L)))
-    nodes <- net$nodes
-    if (NROW(nodes) == 0)
-        return(out)
-    size <- table(nodes$community)
-    if (length(size) == 1)
-        return(c(out, say("one_community", nrow(nodes), window)))
-    of_community <- function(k) {
-        mine <- nodes[nodes$community == k, ]
-        say("community", k, nrow(mine), paste(utils::head(mine$term[order(-mine$count, mine$term)], 6), collapse = ", "))
-    }
-    centre <- order(-nodes$between, nodes$term)[1]
-    reached <- unique(nodes$community[c(net$links$to[net$links$from == centre], net$links$from[net$links$to == centre])])
-    reached <- union(nodes$community[centre], reached)
-    pieces <- igraph::components(igraph::graph_from_data_frame(net$links[c("from", "to")], directed = FALSE))$no
-    c(out, say("communities", nrow(nodes), length(size)), vapply(seq_len(min(8, length(size))), of_community, ""),
-      if (nodes$between[centre] > 0)
-          if (length(reached) > 1) say("bridge", nodes$term[centre], length(reached))
-          else say("inside", nodes$term[centre], as.integer(reached)),
-      if (pieces > 1) say("pieces", pieces, min_link))
-}
-
-# -----------------------------------------------------------------------------
-# .nl_read_words()
-#
-# Input: words - $words of .nl_compare(), from the clearest difference; sides - the names of the two
-#   sides (NULL with more than two groups: each one against the rest); size - data frame with the
-#   people of the two sides of each contrast (contrast, a, b); adjust; change - function(term)
-#   with the people in whom the word goes up, down and stays, or NULL.
-# ES: Las palabras que difieren: cuánto, en cuántas personas y con qué precisión; las que son de unos
-# pocos; las que solo marcaría G2; y, si no difiere ninguna, qué diferencia habría podido pasar
-# inadvertida.
-# -----------------------------------------------------------------------------
-.nl_read_words <- function(say, lang, words, sides, size, adjust, change = NULL) {
-    if (nrow(words) == 0)
-        return(NULL)
-    side <- function(row, first) if (is.null(sides) && !first) say("the_rest")
-        else say("quoted", if (is.null(sides)) row$contrast else sides[2 - first])
-    describe <- function(row) {
-        people <- size[match(row$contrast, size$contrast), ]
-        up <- row$ratio >= 0
-        # From the side that says it more.
-        # ES: Desde el lado que más la dice.
-        rate <- c(row$rate_a, row$rate_b)
-        users <- as.integer(c(row$people_a, row$people_b))
-        all <- as.integer(c(people$a, people$b))
-        ends <- c(row$lower, row$upper)
-        if (!up) {
-            rate <- rev(rate); users <- rev(users); all <- rev(all); ends <- -rev(ends)
-        }
-        .nl_join(
-            if (rate[2] == 0) say("only_in", row$term, side(row, up), side(row, !up), rate[1], users[1], all[1])
-            else say("more_in", row$term, 2^abs(row$ratio), side(row, up), side(row, !up), rate[1], rate[2],
-                     users[1], all[1], users[2], all[2]),
-            if (rate[2] > 0 && !anyNA(ends))
-                if (ends[1] > 0) say("between", 2^ends[1], 2^ends[2]) else say("includes_none", 2^-ends[1], 2^ends[2]),
-            if (!is.null(change)) {
-                n <- change(row$term)
-                say("by_person", n[1], n[2], n[3])
-            })
-    }
-    each <- function(rows) vapply(seq_len(nrow(rows)), function(i) describe(rows[i, ]), "")
-    differ <- words[words$adjusted <= 0.05, ]
-    differ <- differ[order(differ$adjusted, differ$p, -abs(differ$ratio)), ]
-    raw <- say("uncorrected", sum(words$p <= 0.05), nrow(words), 0.05 * nrow(words))
-    half <- stats::median((words$upper - words$lower) / 2, na.rm = TRUE)
-    precision <- if (!is.na(half)) say("precision", 2^half)
-    g2_only <- .nl_only_g2(say, words, adjust)
-    if (nrow(differ) == 0) {
-        nearest <- words[order(words$adjusted, words$p, -abs(words$ratio)), ][1, ]
-        return(c(
-            .nl_join(say(if (adjust == "none") "closest_none" else "closest", .nl_p(nearest$adjusted, say, FALSE)), describe(nearest)),
-            if (adjust != "none") raw, precision, g2_only))
-    }
-    # The clearest of each side, so that no side is left without its words.
-    # ES: Las más claras de cada lado, para que ninguno quede sin sus palabras.
-    from <- if (is.null(sides)) differ$contrast else differ$ratio >= 0
-    place <- stats::ave(seq_len(nrow(differ)), from, FUN = seq_along)
-    # In how many people of the side that says it more.
-    # ES: En cuántas personas del lado que más la dice.
-    people <- size[match(differ$contrast, size$contrast), ]
-    part <- ifelse(differ$ratio >= 0, differ$people_a / people$a, differ$people_b / people$b)
-    few <- unique(differ$term[part < 0.5])
-    reach <- which.max(part)
-    shown <- utils::head(differ[place <= if (is.null(sides)) 1 else 2, ], 5)
-    zeros <- unique(shown$term[is.na(shown$lower)])
-    one_side <- !is.null(sides) && nrow(differ) > 2 && length(unique(differ$ratio > 0)) == 1
-    up <- differ$ratio[1] > 0
-    c(each(shown),
-      if (length(zeros) > 0) say("zeros", .nl_enumerate(zeros, lang)),
-      if (all(part < 0.5))
-          say("minority_all", differ$term[reach], as.integer(ifelse(differ$ratio >= 0, differ$people_a, differ$people_b)[reach]),
-              as.integer(ifelse(differ$ratio >= 0, people$a, people$b)[reach]))
-      else if (length(few) > 0) say("minority", .nl_enumerate(few, lang, 6L)),
-      if (one_side) say("one_side", say("quoted", sides[2 - up]), say("quoted", sides[1 + up])),
-      if (adjust == "none") raw,
-      g2_only,
-      say("look_differ", differ$term[1], side(differ[1, ], TRUE), side(differ[1, ], FALSE)))
-}
-
-# The words that G2 marks with the correction that corresponds, and the test by people does not.
-# ES: Las palabras que marca G2 con la corrección que corresponde, y no la prueba por personas.
-.nl_only_g2 <- function(say, words, adjust) {
-    marked <- stats::p.adjust(stats::pchisq(words$g2, 1, lower.tail = FALSE), switch(adjust, bh = "BH", max = "holm", "none"))
-    only <- words[marked <= 0.05 & !words$term %in% words$term[words$adjusted <= 0.05], ]
-    if (nrow(only) == 0)
-        return(NULL)
-    # The example is the one that most depends on few people.
-    # ES: El ejemplo es la que más depende de pocas personas.
-    users <- only$people_a + only$people_b
-    uses <- only$a + only$b
-    i <- which.max(uses / users)
-    say("only_g2", length(unique(only$term)), only$term[i], as.integer(uses[i]), as.integer(users[i]))
-}
-
-# -----------------------------------------------------------------------------
-# .nl_read_similarity()
-# Input: found - .nl_similarity(); differ - the words that differ after the correction.
-# ES: Los grupos enteros, y si coincide con lo que dicen las palabras una a una.
-# -----------------------------------------------------------------------------
-.nl_read_similarity <- function(say, lang, found, differ) {
-    found$one <- say("quoted", found$one)
-    found$two <- say("quoted", found$two)
-    if (nrow(found) == 1) {
-        apart <- found$p <= 0.05
-        some <- length(differ) > 0
-        return(c(
-            say(if (apart) "less_alike" else "as_alike", found$one, found$two, found$cosine, found$shuffled, .nl_p(found$p, say)),
-            if (apart && some) say("both_levels") else if (apart) say("spread_difference")
-            else if (some) say("few_words", .nl_enumerate(differ, lang, 6L)) else say("no_level")))
-    }
-    apart <- found[found$p <= 0.05, ]
-    low <- found[which.min(found$cosine), ]
-    high <- found[which.max(found$cosine), ]
-    c(if (nrow(apart) > 0)
-          say("pairs_differ", nrow(apart), nrow(found), .nl_enumerate(say("a_pair", apart$one, apart$two), lang, 6L))
-      else say("pairs_none", nrow(found)),
-      say("pair_extremes", low$one, low$two, low$cosine, high$one, high$two, high$cosine))
-}
-
-# The sentences of a report about the comparison.
-# ES: Las frases para un informe sobre la comparación.
-.nl_report_compare <- function(say, words, two, sizes, within, people, adjust, ci) {
-    levels <- if (within) say("quoted", names(sizes)) else say("size_of", say("quoted", names(sizes)), as.integer(sizes))
-    last <- length(levels)
-    levels <- say("and", paste(levels[-last], collapse = ", "), levels[last])
-    total <- length(unique(words$term))
-    differ <- words[words$adjusted <= 0.05, ]
-    # With several groups, each word is told once, in the group where it is clearest.
-    # ES: Con varios grupos, cada palabra se cuenta una vez, en el grupo donde es más clara.
-    differ <- differ[order(differ$adjusted, differ$p, -abs(differ$ratio)), ]
-    differ <- differ[!duplicated(differ$term), ]
-    many <- nrow(differ)
-    differ <- utils::head(differ, 5)
-    each <- vapply(seq_len(nrow(differ)), function(i) {
-        row <- differ[i, ]
-        p <- .nl_p(row$adjusted, say)
-        name <- if (two) say("quoted", row$term) else say("word_of", row$term, say("quoted", row$contrast))
-        if (is.na(row$lower)) say("report_word_zero", name, row$ratio, p)
-        else say("report_word", name, row$ratio, format(ci), row$lower, row$upper, p)
-    }, "")
-    each <- paste(each, collapse = "; ")
-    if (many > 5)
-        each <- say("and_more", each, many - 5L)
-    .nl_join(
-        if (within) say("report_moments", total, levels, people) else say("report_groups", total, levels),
-        say(paste0("report_", adjust)),
-        if (nrow(differ) == 0) say("report_no_differ", .nl_p(min(words$adjusted), say, FALSE))
-        else say(if (two) "report_differ" else "report_differ_groups", many, each))
+    several <- found[found$people >= people / 2, ]
+    c(say("first_pair", found$term[1], as.integer(found$count[1]), as.integer(found$people[1]), people),
+      if (people > 1) c(
+          if (nrow(several) > 0) say("pairs_shared", nrow(found), nrow(several), .nl_enumerate(several$term, lang, 6L)),
+          if (length(alone) > 0) say("pairs_one", .nl_enumerate(alone, lang, 6L)),
+          if (length(alone) < nrow(found)) say("look_pair", found$term[found$people > 1][1])))
 }
 
 # -----------------------------------------------------------------------------
@@ -467,41 +305,45 @@
 # ES: Las clases: qué separa la primera división, qué reúne cada una y de quién es, si las dos últimas se
 # distinguen y cuánto dependen de la longitud de los segmentos.
 # -----------------------------------------------------------------------------
-.nl_read_classes <- function(say, lang, found, persons, min_words) {
+.nl_read_classes <- function(say, lang, found, persons, min_words, tree = NULL) {
     sizes <- found$sizes
     words <- found$words
-    of <- function(class, most = 3) paste(utils::head(words$term[words$class %in% class], most), collapse = ", ")
-    side <- function(classes) if (length(classes) == 1) say("side_one", classes, of(classes, 4))
-        else say("side_many", .nl_and(say, classes), paste(unlist(lapply(classes, of, 2)), collapse = ", "))
-    leaves <- function(node) if (node < 0) -node else unlist(lapply(found$merge[node, ], leaves))
-    root <- if (!is.null(found$merge)) lapply(found$merge[nrow(found$merge), ], leaves)
     one <- function(class) {
         own <- words[words$class == class, ]
         size <- sizes[class, ]
         if (nrow(own) == 0)
-            return(say("class_no_words", class, size$percent))
-        .nl_join(
-            say("class_is", class, size$percent, .nl_enumerate(own$term, lang, 5L)),
-            say("class_word", own$term[1], own$inside[1], own$outside[1]),
-            if (length(persons) > 1) say("class_people", size$people, length(persons)),
-            if (length(persons) > 1 && size$share >= 50) say("class_one_person", persons[size$who], size$share))
+            return(say("class_no_words", size$percent))
+        # Of its first words, the one that most people say, and the one that most sets it apart.
+        # ES: De sus primeras palabras, la que más personas dicen y la que más la distingue.
+        first <- utils::head(own, 10)
+        wide <- first[which.max(first$people), ]
+        only <- first$term[first$outside < 1]
+        c(say("class_is", size$percent, .nl_enumerate(own$term, lang, 8L)),
+          say("class_word", own$term[1], own$inside[1], own$outside[1]),
+          if (length(only) > 0) say("class_only", .nl_enumerate(only, lang, 5L)),
+          if (length(persons) > 1) c(
+              say("class_people", size$people, length(persons)),
+              if (size$share >= 50) say("class_one_person", persons[size$who], size$share)
+              else say("class_top_person", persons[size$who], size$share),
+              if (wide$people > 1) say("class_wide", wide$term, wide$people)))
     }
-    # The two classes of the last division: many words in common ask for one class fewer.
-    # ES: Las dos clases de la última división: muchas palabras en común piden una clase menos.
-    last <- if (!is.null(found$merge) && found$k > 2) -found$merge[1, ]
-    common <- if (!is.null(last)) intersect(utils::head(words$term[words$class == last[1]], 15), utils::head(words$term[words$class == last[2]], 15))
     left <- 100 * mean(is.na(found$group))
     typical <- utils::head(words[words$class == which.max(sizes$segments), ], 10)
     typical <- typical[which.max(typical$people), ]
-    c(if (!is.null(root)) say("first_division", side(sort(root[[1]])), side(sort(root[[2]]))),
-      vapply(seq_len(found$k), one, ""),
-      if (length(common) >= 2) say("last_division", last[1], last[2], length(common), .nl_enumerate(common, lang, 5L)),
-      if (is.null(found$merge) || left >= 20)
-          say(if (left < 20) "few_left" else if (left < 50) "some_left" else "many_left", sum(is.na(found$group)), length(found$group), left),
-      if (!is.null(found$agreement))
-          say(if (found$agreement >= 80) "steady" else if (found$agreement >= 60) "half_steady" else "fragile",
-              min_words, ceiling(1.5 * min_words), found$agreement),
-      if (nrow(typical) > 0) say("look_class", typical$class, typical$term, typical$people))
+    big <- which.max(sizes$percent)
+    small <- which.min(sizes$percent)
+    do.call(.nl_paragraphs, c(
+        list(function(key) if (is.numeric(key)) say("lead_class", key) else say(key)),
+        list(list("lead_found", c(say("classes_sizes", found$k, big, sizes$percent[big], small, sizes$percent[small]), tree))),
+        lapply(seq_len(found$k), function(class) list(class, one(class))),
+        list(list("lead_trust", c(
+                 if (!is.null(found$agreement))
+                     say(if (found$agreement >= 80) "steady" else if (found$agreement >= 60) "half_steady" else "fragile",
+                         min_words, ceiling(1.5 * min_words), found$agreement),
+                 if (is.null(found$merge) || left >= 20)
+                     say(if (left < 20) "few_left" else if (left < 50) "some_left" else "many_left", sum(is.na(found$group)), length(found$group), left),
+                 if (min(sizes$segments) < 10) say("class_small", which.min(sizes$segments), min(sizes$segments)))),
+             list("lead_next", if (nrow(typical) > 0) say("look_class", typical$class, typical$term, typical$people)))))
 }
 
 # Numbers or names in a sentence: "1, 2 and 4".
@@ -511,45 +353,31 @@
 # -----------------------------------------------------------------------------
 # .nl_read_class_people()
 #
-# Input: shares - .nl_class_shares() by text; segments - of each text; names - of the texts; first - the first
-#   words of each class; compared - NULL, or list(test, levels, within, people) of the analysis.
-# ES: Quién habla en cada clase: los textos más concentrados y más repartidos, las clases de casi todos y si
-# alguna ocupa más sitio en un grupo o momento.
+# Input: first - the first words of each class; compared - NULL, or list(test, levels, within, people) of the
+#   analysis; shares - the sentences of .nl_read_shares_plot() when the plot is not shown.
+# ES: Si alguna clase ocupa más sitio en un grupo o momento: cuánto, en qué lado, y qué permite decir.
 # -----------------------------------------------------------------------------
-.nl_read_class_people <- function(say, lang, shares, segments, names, first, compared = NULL) {
-    # With fewer than 5 segments, a share jumps 20 points or more with a single one.
-    # ES: Con menos de 5 segmentos, una parte salta 20 puntos o más con uno solo.
-    able <- which(!is.na(shares[, 1]) & segments >= 5)
-    top <- apply(shares, 1, max)
-    out <- NULL
-    if (length(able) > 1) {
-        most <- able[which.max(top[able])]
-        least <- able[which.min(top[able])]
-        in_all <- which(colSums(shares[able, , drop = FALSE] > 0) == length(able))
-        out <- c(
-            say("most_in_one", names[most], which.max(shares[most, ]), 100 * top[most], first[which.max(shares[most, ])]),
-            if (top[least] < top[most] - 0.1) say("most_mixed", names[least], 100 * top[least], which.max(shares[least, ])),
-            if (length(in_all) > 0) say("class_in_all", .nl_and(say, in_all), length(able)))
-    }
-    short <- sum(!is.na(shares[, 1]) & segments < 5)
-    if (nrow(shares) > 1 && short > nrow(shares) / 2)
-        out <- c(out, say("short_texts", short, nrow(shares)))
+.nl_read_class_people <- function(say, first, compared = NULL, shares = NULL) {
     test <- compared$test
     if (is.null(test))
-        return(out)
-    extremes <- function(class) {
-        mean <- test$mean[class, ]
-        list(high = say("quoted", names(mean)[which.max(mean)]), low = say("quoted", names(mean)[which.min(mean)]),
-             top = 100 * max(mean), bottom = 100 * min(mean))
-    }
+        return(shares)
     told <- function(key, class) {
-        x <- extremes(class)
-        say(key, class, first[class], x$high, x$top, x$low, x$bottom, .nl_p(test$adjusted[class], say))
+        mean <- test$mean[class, ]
+        say(key, class, first[class], say("quoted", names(mean)[which.max(mean)]), 100 * max(mean),
+            say("quoted", names(mean)[which.min(mean)]), 100 * min(mean), .nl_p(test$adjusted[class], say))
     }
     differ <- which(test$adjusted <= 0.05)
-    c(out, if (length(differ) > 0) vapply(differ[order(test$adjusted[differ])], function(class) told("class_differs", class), "")
-      else c(told("class_closest", which.min(test$p)),
-             if (min(compared$levels) < 10) say("few_to_tell", min(compared$levels))))
+    same <- setdiff(seq_along(test$adjusted), differ)
+    main <- say("level_main", say("quoted", colnames(test$mean)), apply(test$mean, 2, which.max), 100 * apply(test$mean, 2, max))
+    .nl_paragraphs(say,
+        list("lead_found", if (length(differ) > 0) c(
+                 vapply(differ[order(test$adjusted[differ])], function(class) told("class_differs", class), ""),
+                 if (length(same) > 0) say("class_same", .nl_and(say, same)))
+             else told("class_closest", which.min(test$p))),
+        list("lead_each", say("levels_main", paste(main, collapse = "; "))),
+        list("lead_people", shares),
+        list("lead_trust", c(if (min(compared$levels) < 10) say("few_to_tell", min(compared$levels)),
+                             if (length(differ) > 0) say("parts_tied"))))
 }
 
 # -----------------------------------------------------------------------------
@@ -557,19 +385,15 @@
 # The sentences for the report of the user.
 # ES: Las frases para el informe del usuario.
 # -----------------------------------------------------------------------------
-.nl_report_worlds <- function(say, found, texts, people, o, first, compared = NULL) {
-    version <- as.character(utils::packageVersion("rainette"))
+.nl_report_worlds <- function(say, found, first, compared = NULL) {
     named <- say("worlds_class", found$sizes$class, found$sizes$percent, first)
     left <- sum(is.na(found$group))
     test <- compared$test
     differ <- if (!is.null(test)) which(test$adjusted <= 0.05)
     .nl_join(
-        say("report_worlds", texts, people, length(found$group), o$segmentSize),
-        if (o$method == "double") say("report_double", version, o$minWords, o$minWords2) else say("report_simple", version, o$minWords),
         say("report_classes", found$k, paste(named, collapse = "; ")),
         if (left > 0) say("report_left", left, 100 * left / length(found$group)),
-        if (!is.null(test)) c(
-            say(if (compared$within) "report_class_moments" else "report_class_groups", paste(say("quoted", names(compared$levels)), collapse = ", ")),
+        if (!is.null(test))
             if (length(differ) > 0) say("report_class_differ", paste(say("report_class_p", differ, vapply(test$adjusted[differ], .nl_p, "", say)), collapse = "; "))
-            else say("report_no_differ", .nl_p(min(test$adjusted), say, FALSE))))
+            else say("report_no_class_differs", .nl_p(min(test$adjusted), say, FALSE)))
 }

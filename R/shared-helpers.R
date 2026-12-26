@@ -160,9 +160,13 @@
 }
 
 # Writes a block of the report, or hides it when these data give it nothing to say.
-# ES: Escribe un bloque del informe, o lo oculta si estos datos no le dan nada que decir.
+# A paragraph with a name opens with it, in bold.
+# ES: Escribe un bloque del informe, o lo oculta si estos datos no le dan nada que decir. Un párrafo con
+# nombre se abre con él, en negrita.
 .nl_set_text <- function(item, paragraphs) {
-    if (length(paragraphs) > 0) .nl_write(item, .nl_guide_md(paragraphs = paragraphs))
+    if (length(paragraphs) > 0 && !is.null(names(paragraphs)))
+        .nl_write(item, .nl_guide_md(pairs = Map(c, paste0(names(paragraphs), "."), paragraphs)))
+    else if (length(paragraphs) > 0) .nl_write(item, .nl_guide_md(paragraphs = paragraphs))
     else item$setVisible(FALSE)
 }
 

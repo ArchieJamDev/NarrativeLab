@@ -266,6 +266,11 @@ items:
         - topTerms
         - minCount
 
+    - name: termsPlotReading
+      title: What the plot of the words shows
+      type: Text
+      visible: (showInterpretation && plotTerms)
+
     - name: zipfPlot
       title: Rank and frequency
       type: Image
@@ -287,6 +292,11 @@ items:
         - moment
         - unit
         - removeNumbers
+
+    - name: zipfPlotReading
+      title: What rank and frequency show
+      type: Text
+      visible: (showInterpretation && plotZipf)
 
     - name: termsReading
       title: Interpretation of the words
@@ -339,28 +349,33 @@ items:
         - name: mean
           title: Mean
           type: number
+          format: zto
         - name: median
           title: Median
           type: number
+          format: zto
         - name: sd
           title: SD
           type: number
+          format: zto
         - name: min
           title: Minimum
           type: number
+          format: zto
         - name: max
           title: Maximum
           type: number
+          format: zto
 
     # One row per document of the box, known from its text. With a column the values are saved
     # in the data, where each document already has its row.
     # ES: Una fila por documento de la caja, que se sabe por su texto. Con una columna los
     # valores se guardan en los datos, donde cada documento ya tiene su fila.
     - name: documents
-      title: Values of each document
+      title: Vocabulary of each document
       type: Table
       rows: 0
-      visible: (perDoc && source:box)
+      visible: (perDoc && source:box && showVocab)
       clearWith:
         - source
         - transcripts
@@ -387,17 +402,45 @@ items:
           title: Words
           type: integer
         - name: types
-          title: Distinct words
+          title: Distinct
           type: integer
         - name: mattr
-          title: MATTR
+          title: Diversity (MATTR)
           type: number
         - name: mtld
-          title: MTLD
+          title: Run (MTLD)
           type: number
         - name: entropy
-          title: Entropy
+          title: Spread (entropy)
           type: number
+
+    - name: documentsEase
+      title: Readability of each document
+      type: Table
+      rows: 0
+      visible: (perDoc && source:box && showReading)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - group
+        - window
+      columns:
+        - name: person
+          title: Person
+          type: text
+        - name: moment
+          title: Interview
+          type: text
         - name: sentences
           title: Sentences
           type: integer
@@ -432,6 +475,11 @@ items:
         - window
         - measure
 
+    - name: docsPlotReading
+      title: What the plot of the documents shows
+      type: Text
+      visible: (showInterpretation && plotDocs)
+
     - name: changePlot
       title: Change between interviews
       type: Image
@@ -456,6 +504,11 @@ items:
         - window
         - measure
 
+    - name: changePlotReading
+      title: What the plot of the change shows
+      type: Text
+      visible: (showInterpretation && plotChange)
+
     - name: measuresReading
       title: Interpretation of vocabulary and readability
       type: Text
@@ -470,6 +523,18 @@ items:
       title: Your choices
       type: Text
       visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
 
     - name: reproducibility
       title: Reproducibility record

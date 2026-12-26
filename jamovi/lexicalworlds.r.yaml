@@ -100,6 +100,11 @@ items:
         - minSegments
         - topWords
 
+    - name: treePlotReading
+      title: What the tree shows
+      type: Text
+      visible: (showInterpretation && plotTree)
+
     - name: words
       title: Words of each class
       type: Table
@@ -274,6 +279,11 @@ items:
         - group
         - topPeople
 
+    - name: peoplePlotReading
+      title: What the plot of the people shows
+      type: Text
+      visible: (showInterpretation && plotPeople)
+
     # The columns of the groups or moments are added in R, known from the header of the data.
     # ES: Las columnas de los grupos o momentos se añaden en R, y se conocen por la cabecera de los datos.
     - name: groups
@@ -334,6 +344,18 @@ items:
       title: Your choices
       type: Text
       visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
 
     - name: reproducibility
       title: Reproducibility record
