@@ -107,6 +107,22 @@ print(context$results$targets$asDF)
 print(context$results$collocations$asDF)
 print(context$results$central$asDF)
 stopifnot(context$results$targets$asDF$count == 6, nrow(context$results$central$asDF) > 2)
+# Compare Groups, between people and between moments.
+# ES: Comparar grupos, entre personas y entre momentos.
+people <- data.frame(story = rep(c("El mercado y la casa.", "La escuela y la casa."), each = 5), side = factor(rep(c("a", "b"), each = 5)))
+compared <- list(
+    list(options = list(source = "column", text = "story", group = "side"), data = people),
+    list(options = list(compare = "moments", transcripts = paste(sprintf("### P%d | %s\nP: %s", rep(1:6, 2), rep(1:2, each = 6),
+         rep(c("mercado casa", "escuela casa"), each = 6)), collapse = "\n")), data = data.frame()))
+for (case in compared) {
+    groups <- NarrativeLab:::comparegroupsClass$new(
+        options = do.call(NarrativeLab:::comparegroupsOptions$new, case$options), data = case$data)
+    groups$init()
+    groups$run()
+    words <- groups$results$words$asDF
+    print(words)
+    stopifnot(words$p[words$term == "mercado"] < 0.05, words$p[words$term == "casa"] > 0.9)
+}
 image <- tempfile(fileext = ".png")
 grDevices::png(image, width = 560, height = 400)
 print(NarrativeLab:::.nl_network_plot(analysis$results$plot$state, NarrativeLab:::.nl_global_palette(2, NULL)))

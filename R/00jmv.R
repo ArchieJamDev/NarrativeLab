@@ -106,4 +106,25 @@
         `year`=2004, 
         `title`="Finding community structure in very large networks", 
         `publisher`="Physical Review E, 70(6), 066111", 
-        `url`="https://doi.org/10.1103/PhysRevE.70.066111"))
+        `url`="https://doi.org/10.1103/PhysRevE.70.066111"), 
+    `mildenberger`=list(
+        `type`="article", 
+        `author`="Mildenberger, T.", 
+        `year`=2023, 
+        `title`="Assessing keyness using permutation tests", 
+        `publisher`="arXiv, 2308.13383", 
+        `url`="https://arxiv.org/abs/2308.13383"), 
+    `chung_romano`=list(
+        `type`="article", 
+        `author`="Chung, E., & Romano, J. P.", 
+        `year`=2013, 
+        `title`="Exact and asymptotically robust permutation tests", 
+        `publisher`="The Annals of Statistics, 41(2), 484-507", 
+        `url`="https://arxiv.org/abs/1304.5939"), 
+    `hardie`=list(
+        `type`="webpage", 
+        `author`="Hardie, A.", 
+        `year`=2014, 
+        `title`="Log Ratio: An informal introduction", 
+        `publisher`="ESRC Centre for Corpus Approaches to Social Science, Lancaster University", 
+        `url`="https://cass.lancs.ac.uk/?p=1133"))

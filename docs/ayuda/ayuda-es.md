@@ -179,6 +179,54 @@ unidas entre sí que con el resto.
 
 Una comunidad es un grupo de palabras para leer, no un tema ya encontrado.
 
+## Comparar grupos
+
+Encuentra las palabras que un grupo dice más que otro, o que cambian entre las entrevistas de las mismas personas, y
+cuánto. Los textos y su preparación funcionan como en la Descripción de los textos. **Usar las del otro análisis**
+llena la caja vacía con las entrevistas que ya pegó allí.
+
+### Qué se compara
+
+- **Grupos de personas:** pase a **Grupo** la columna que las separa. Con entrevistas en la caja, el **ID del
+  participante** une cada código con su fila. Cada persona cuenta una vez, con todas sus entrevistas juntas.
+- **Entrevistas de las mismas personas:** cada persona se compara consigo misma. En la caja, diga cuál es cada
+  entrevista: `### P01 | antes`, `### P01 | después`. En una columna, use **Entrevista o momento**. Las personas con un
+  solo momento quedan fuera.
+
+Con dos grupos o momentos hay una comparación; con más, cada uno se compara con el resto.
+
+### Por qué no la keyness habitual
+
+G² y chi-cuadrado toman cada palabra como independiente, pero las de una misma persona no lo son: alguien que repite
+una palabra crea una «diferencia» entre grupos. En nuestras simulaciones, sin ninguna diferencia, su p declaró
+distintas de 21 a 34 de cada 100 palabras. Aquí se barajan personas completas entre los grupos o, en los momentos,
+las entrevistas de cada persona. En las mismas simulaciones fueron 5 de cada 100 o menos. G² y chi-cuadrado se pueden
+mostrar, sin p.
+
+### Palabras que difieren
+
+- **Por 1000 palabras** y **Personas que la usan**, en cada grupo. Una palabra de pocas personas no es la manera de
+  hablar de un grupo.
+- **Log-razón:** el tamaño de la diferencia. 0 es el mismo uso, 1 es el doble, 2 es el cuádruple y -1 es la mitad.
+- **Intervalo:** sale de la variación entre personas. No se da si un grupo no dice nunca la palabra.
+- **p:** con qué frecuencia, al barajar, sale una diferencia tan clara como esta. Con pocas personas se recorren todos
+  los repartos y p es exacta.
+- **p corregida:** tiene en cuenta que se comparan muchas palabras. Con la *habitual*, unas 5
+  de cada 100 palabras marcadas pueden ser falsas, y sirve para explorar; con la *estricta*, 5 de cada 100 es la
+  probabilidad de que siquiera una sea falsa, para cuando cada palabra sostiene una conclusión.
+- **Usada al menos** y **Usada por al menos** eligen las palabras sobre todos los textos, sin mirar los grupos.
+
+En los gráficos, un punto lleno es una palabra que difiere tras la corrección.
+
+**¿Cuántas personas?** Con menos de 4 personas por grupo, o de 6 con dos momentos, p no puede bajar de 0,05 y un aviso
+lo dice. Es solo el límite aritmético: comparar muchas palabras necesita más personas.
+
+### Similitud entre grupos
+
+Compara todas las palabras a la vez: 1 son las mismas palabras en la misma proporción y 0, ninguna en común. Es más
+baja en textos cortos, así que léala junto al valor **con las personas barajadas**. Solo uno claramente más bajo
+indica que los grupos hablan de otra manera.
+
 ## Comprobación de la instalación
 
 Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo

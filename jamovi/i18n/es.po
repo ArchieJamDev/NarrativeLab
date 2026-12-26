@@ -32,6 +32,10 @@ msgid "%1$d of the %2$d libraries do not work on this computer: %3$s."
 msgstr "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
 
 #: R/texts.R
+msgid "%1$d of the %2$d words compared differ after the correction."
+msgstr "%1$d de las %2$d palabras comparadas difieren tras la corrección."
+
+#: R/texts.R
 msgid "%1$d of the %2$d, taken at equal steps along the corpus."
 msgstr "%1$d de los %2$d, tomados a pasos iguales a lo largo del corpus."
 
@@ -42,6 +46,10 @@ msgid ""
 msgstr ""
 "%1$d de las palabras más usadas quedan fuera porque no están a %2$d palabras "
 "o menos de otra al menos %3$d veces."
+
+#: R/texts.R
+msgid "%1$d people are compared, in %2$d groups or moments: %3$s."
+msgstr "Se comparan %1$d personas, en %2$d grupos o momentos: %3$s."
 
 #: R/texts.R
 msgid "%1$s and %2$d more"
@@ -84,12 +92,34 @@ msgid ""
 msgstr "%d documento(s) unen filas de más de un grupo y cuentan en el primero."
 
 #: R/texts.R
+msgid "%d interview(s) do not say which moment they are and are left out."
+msgstr "%d entrevista(s) no dicen de qué momento son y quedan fuera."
+
+#: R/texts.R
 msgid ""
 "%d interview(s) have no code after ### and are named by their position. "
 "Write the code to link them with the data."
 msgstr ""
 "%d entrevista(s) no tienen código después de ### y se nombran por su "
 "posición. Escriba el código para unirlas con los datos."
+
+#: R/texts.R
+msgid "%d person(s) have no group and are left out."
+msgstr "%d persona(s) no tienen grupo y quedan fuera."
+
+#: R/texts.R
+msgid ""
+"%d person(s) have one moment only and are left out: they say nothing about "
+"change."
+msgstr ""
+"%d persona(s) tienen un solo momento y quedan fuera: no informan de ningún "
+"cambio."
+
+#: R/texts.R
+msgid ""
+"%d person(s) have rows of more than one group and are counted in the first "
+"one."
+msgstr "%d persona(s) tienen filas de más de un grupo y se cuentan en el primero."
 
 #: R/texts.R
 msgid ""
@@ -100,6 +130,15 @@ msgstr ""
 "conserva como un documento aparte; complete el identificador si pertenecen a "
 "un participante."
 
+#: R/texts.R
+msgid "%d words were compared, and the correction counts all of them."
+msgstr "Se compararon %d palabras, y la corrección las cuenta todas."
+
+#: R/texts.R
+msgid "%s%% interval"
+msgstr "Intervalo del %s %%"
+
+#: comparegroups/options/source/column.title
 #: textdesc/options/source/column.title
 #: wordcontext/options/source/column.title
 msgid "A column of the data set"
@@ -123,6 +162,14 @@ msgstr ""
 "Un error frecuente: una palabra frecuente no es una palabra importante. Mire "
 "cómo se usa, en Palabras en contexto, antes de darle un significado."
 
+#: R/texts.R
+msgid ""
+"A common mistake: a word that differs is not an explanation. Look at how "
+"each group uses it, in Words in Context."
+msgstr ""
+"Un error común: una palabra que difiere no es una explicación. Mire cómo la "
+"usa cada grupo en Palabras en contexto."
+
 #: textdesc/options/unit.title
 #: wordcontext/options/unit.title
 msgid "A document is"
@@ -144,6 +191,16 @@ msgstr ""
 msgid "A person (their interviews together)"
 msgstr "Una persona (sus entrevistas juntas)"
 
+#: R/texts.R
+msgid ""
+"About 5 of every 100 words will look different by chance. Use it only for a "
+"few words chosen before seeing the data."
+msgstr ""
+"Unas 5 de cada 100 palabras parecerán distintas por azar. Úsela solo con "
+"unas pocas palabras elegidas antes de ver los datos."
+
+#: comparegroups/options/showChoicesGuide.title
+#: comparegroups/results/choicesGuide.title
 #: textdesc/options/showChoicesGuide.title
 #: textdesc/results/choicesGuide.title
 #: wordcontext/options/showChoicesGuide.title
@@ -163,6 +220,7 @@ msgstr ""
 "Todas las entrevistas de una persona se unen en un documento. Es la unidad "
 "para comparar personas o relacionar los textos con sus otras variables."
 
+#: comparegroups/options/extraStop.title
 #: textdesc/options/extraStop.title
 #: wordcontext/options/extraStop.title
 msgid "Also leave out"
@@ -220,6 +278,33 @@ msgstr "Elija una columna con los textos para empezar."
 msgid "Community"
 msgstr "Comunidad"
 
+#: package/analyses/comparegroups.menuSubgroup
+#: comparegroups/options.menuSubgroup
+#: comparegroups/options/compare.title
+msgid "Compare"
+msgstr "Comparar"
+
+#: package/analyses/comparegroups.title
+#: package/analyses/comparegroups.menuTitle
+#: comparegroups/options.title
+#: comparegroups/options.menuTitle
+#: comparegroups/ui.title
+#: comparegroups/results.title
+msgid "Compare Groups"
+msgstr "Comparar grupos"
+
+#: comparegroups/results/similarity.columns.title
+msgid "Compared with"
+msgstr "Comparado con"
+
+#: comparegroups/results/words.columns.superTitle
+msgid "Confidence interval"
+msgstr "Intervalo de confianza"
+
+#: comparegroups/options/ciWidth.title
+msgid "Confidence interval (%)"
+msgstr "Intervalo de confianza (%)"
+
 #: R/texts.R
 msgid "Constructs guided by seed words"
 msgstr "Constructos guiados por palabras semilla"
@@ -228,6 +313,27 @@ msgstr "Constructos guiados por palabras semilla"
 msgid "Corpus"
 msgstr "Corpus"
 
+#: comparegroups/results/words.columns.title
+msgid "Corrected p"
+msgstr "p corregida"
+
+#: comparegroups/options/adjust.title
+msgid "Correction"
+msgstr "Corrección"
+
+#: R/texts.R
+msgid "Correction: any false finding (Westfall-Young)."
+msgstr "Corrección: algún hallazgo falso (Westfall-Young)."
+
+#: R/texts.R
+msgid "Correction: none."
+msgstr "Corrección: ninguna."
+
+#: R/texts.R
+msgid "Correction: share of false findings (Benjamini-Hochberg)."
+msgstr "Corrección: proporción de hallazgos falsos (Benjamini-Hochberg)."
+
+#: comparegroups/options/ngram.title
 #: textdesc/options/ngram.title
 msgid "Count"
 msgstr "Contar"
@@ -270,6 +376,14 @@ msgstr ""
 #: libcheck/options.menuSubgroup
 msgid "Development"
 msgstr "Desarrollo"
+
+#: comparegroups/results/effectPlot.title
+msgid "Difference and frequency"
+msgstr "Diferencia y frecuencia"
+
+#: R/texts.R
+msgid "Differs after the correction"
+msgstr "Difiere tras la corrección"
 
 #: R/texts.R
 msgid "difficult, on Flesch's scale"
@@ -332,9 +446,14 @@ msgstr ""
 "que quedan fuera de todos los cálculos."
 
 #: R/texts.R
+msgid "Does not"
+msgstr "No difiere"
+
+#: R/texts.R
 msgid "Does not work"
 msgstr "No funciona"
 
+#: comparegroups/options/interviewerLabels.default
 #: textdesc/options/interviewerLabels.default
 #: wordcontext/options/interviewerLabels.default
 msgid "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
@@ -352,9 +471,31 @@ msgstr ""
 "los documentos como independientes."
 
 #: R/texts.R
+msgid ""
+"Each person counts once, with all their interviews together. If people chose "
+"their group or were not assigned at random, a difference in words may come "
+"from anything else that separates the groups."
+msgstr ""
+"Cada persona cuenta una vez, con todas sus entrevistas juntas. Si las "
+"personas eligieron su grupo o no se asignaron al azar, una diferencia en las "
+"palabras puede venir de cualquier otra cosa que separe a los grupos."
+
+#: R/texts.R
+msgid ""
+"Each person is compared with themselves, so what makes a person talk in "
+"their own way does not count as a difference. Without a control group, a "
+"change may also come from the time that has passed or from being interviewed "
+"again."
+msgstr ""
+"Cada persona se compara consigo misma, así que su manera propia de hablar no "
+"cuenta como diferencia. Sin un grupo de control, un cambio también puede "
+"venir del tiempo transcurrido o de volver a ser entrevistado."
+
+#: R/texts.R
 msgid "easy, on Flesch's scale"
 msgstr "fácil, en la escala de Flesch"
 
+#: comparegroups/options/language/en.title
 #: libcheck/options/language/en.title
 #: textdesc/options/language/en.title
 #: wordcontext/options/language/en.title
@@ -382,6 +523,7 @@ msgstr ""
 "cuando unas pocas se llevan casi todo. También crece con la longitud del "
 "texto."
 
+#: comparegroups/results/reproducibilityCode.title
 #: textdesc/results/reproducibilityCode.title
 #: wordcontext/results/reproducibilityCode.title
 msgid "Equivalent R code"
@@ -424,6 +566,28 @@ msgstr "bastante fácil, en la escala de Flesch"
 msgid "fairly easy, on the INFLESZ scale"
 msgstr "bastante fácil, en la escala INFLESZ"
 
+#: R/texts.R
+msgid ""
+"Finds the words that one group says more than another, or that change "
+"between the interviews of the same people, and by how much. The test counts "
+"people and not words, so one talkative person does not make a difference."
+msgstr ""
+"Encuentra las palabras que un grupo dice más que otro, o que cambian entre "
+"las entrevistas de las mismas personas, y cuánto. La prueba cuenta personas "
+"y no palabras, así que una sola persona que habla mucho no crea una "
+"diferencia."
+
+#: package/analyses/comparegroups.description
+#: comparegroups/options.description.main
+msgid ""
+"Finds the words that tell groups of people apart, or the interviews of the "
+"same people, and by how much. The test shuffles whole people, so that one "
+"talkative person does not make a difference."
+msgstr ""
+"Encuentra las palabras que distinguen a grupos de personas, o a las "
+"entrevistas de las mismas personas, y cuánto. La prueba baraja personas "
+"completas, así que una sola persona que habla mucho no crea una diferencia."
+
 #: wordcontext/options/neighbourBy.title
 msgid "First show"
 msgstr "Mostrar primero"
@@ -441,6 +605,37 @@ msgstr ""
 "asterisco, compruebe que ninguna es otra palabra: cas* encuentra casa, pero "
 "también castigo."
 
+#: comparegroups/results/words.columns.title
+msgid "G²"
+msgstr "G²"
+
+#: comparegroups/options/showKeyness.title
+msgid "G² and chi-square (without a test)"
+msgstr "G² y chi-cuadrado (sin prueba)"
+
+#: R/texts.R
+msgid ""
+"G² and chi-square are the usual keyness. They are shown to compare with "
+"other studies, without p: in our simulations without any difference, their p "
+"called 21 to 34 of every 100 words different."
+msgstr ""
+"G² y chi-cuadrado son la keyness habitual. Se muestran para comparar con "
+"otros estudios, sin p: en nuestras simulaciones sin ninguna diferencia, su p "
+"declaró distintas de 21 a 34 de cada 100 palabras."
+
+#: R/texts.R
+msgid ""
+"G², with the same strictness, would call %d of them different, because it "
+"counts words and not people."
+msgstr ""
+"G², con la misma exigencia, declararía distintas %d, porque cuenta palabras "
+"y no personas."
+
+#: comparegroups/options/group.title
+#: comparegroups/ui[3][3].label
+#: comparegroups/results/groups.columns.title
+#: comparegroups/results/words.columns.title
+#: comparegroups/results/similarity.columns.title
 #: textdesc/options/group.title
 #: textdesc/results/measures.columns.title
 msgid "Group"
@@ -458,10 +653,16 @@ msgstr "Grupo: %s."
 msgid "Groups of"
 msgstr "Grupos de"
 
+#: comparegroups/options/compare/groups.title
+msgid "Groups of people"
+msgstr "Grupos de personas"
+
+#: comparegroups/options/ngram/3.title
 #: textdesc/options/ngram/3.title
 msgid "Groups of three words"
 msgstr "Grupos de tres palabras"
 
+#: comparegroups/options/ngram/2.title
 #: textdesc/options/ngram/2.title
 msgid "Groups of two words"
 msgstr "Grupos de dos palabras"
@@ -471,9 +672,14 @@ msgid "Groups of words: formed on everything that was said."
 msgstr "Grupos de palabras: formados con todo lo que se dijo."
 
 #: R/texts.R
+msgid "Groups: %s."
+msgstr "Grupos: %s."
+
+#: R/texts.R
 msgid "Guide: %s"
 msgstr "Guía: %s"
 
+#: comparegroups/options/topWords.title
 #: textdesc/options/topTerms.title
 #: wordcontext/options/topNear.title
 #: wordcontext/options/topPassages.title
@@ -481,6 +687,7 @@ msgstr "Guía: %s"
 msgid "How many to show"
 msgstr "Cuántas mostrar"
 
+#: comparegroups/options/showGuides.title
 #: textdesc/options/showGuides.title
 #: wordcontext/options/showGuides.title
 msgid "How to read each table"
@@ -495,6 +702,16 @@ msgstr "Cómo leer las tablas del corpus"
 #: textdesc/results/guideTerms.title
 msgid "How to read the frequencies"
 msgstr "Cómo leer las frecuencias"
+
+#: R/texts.R
+#: comparegroups/results/guideSimilarity.title
+msgid "How to read the similarity"
+msgstr "Cómo leer la similitud"
+
+#: R/texts.R
+#: comparegroups/results/guideWords.title
+msgid "How to read the words that differ"
+msgstr "Cómo leer las palabras que difieren"
 
 #: R/texts.R
 #: wordcontext/results/guideTogether.title
@@ -524,6 +741,11 @@ msgstr ""
 "es mejor: es una descripción."
 
 #: R/texts.R
+#: comparegroups/results/words.columns.title
+msgid "In the group"
+msgstr "En el grupo"
+
+#: R/texts.R
 msgid ""
 "In the network, two words are joined when they are said close to each other. "
 "Size: how much the word is used. Width: times that the two are close. "
@@ -533,6 +755,12 @@ msgstr ""
 "la palabra. Grosor: veces que las dos están cerca. Color: comunidad. La "
 "distancia en el papel no mide nada."
 
+#: R/texts.R
+#: comparegroups/results/words.columns.title
+msgid "In the rest"
+msgstr "En el resto"
+
+#: comparegroups/options/insertExample.title
 #: textdesc/options/insertExample.title
 #: wordcontext/options/insertExample.title
 msgid "Insert example interviews"
@@ -556,6 +784,7 @@ msgstr "Entrevista"
 msgid "Interview %d"
 msgstr "Entrevista %d"
 
+#: comparegroups/options/moment.title
 #: textdesc/options/moment.title
 #: wordcontext/options/moment.title
 msgid "Interview or Moment"
@@ -565,6 +794,7 @@ msgstr "Entrevista o momento"
 msgid "Interview or moment"
 msgstr "Entrevista o momento"
 
+#: comparegroups/ui[3][2].label
 #: textdesc/ui[2][2].label
 #: wordcontext/ui[2][2].label
 msgid "Interview or Moment (Optional)"
@@ -583,16 +813,23 @@ msgstr "Entrevistador: se cuenta."
 msgid "Interviewer: left out."
 msgstr "Entrevistador: se excluye."
 
+#: comparegroups/options/transcripts.title
 #: textdesc/options/transcripts.title
 #: wordcontext/options/transcripts.title
 msgid "Interviews"
 msgstr "Entrevistas"
 
+#: comparegroups/ui[2].label
 #: textdesc/ui[1].label
 #: wordcontext/ui[1].label
 msgid "Interviews (### and a code open each person; E: asks, P: answers)"
 msgstr "Entrevistas (### y código: persona; E: pregunta, P: responde)"
 
+#: comparegroups/options/compare/moments.title
+msgid "Interviews of the same people"
+msgstr "Entrevistas de las mismas personas"
+
+#: comparegroups/options/source/box.title
 #: textdesc/options/source/box.title
 #: wordcontext/options/source/box.title
 msgid "Interviews pasted in the box"
@@ -612,6 +849,18 @@ msgstr ""
 "falta nadie y que los turnos coinciden con su transcripción; Etiquetas "
 "encontradas muestra a quién se tomó como entrevistador y como participante."
 
+#: R/texts.R
+msgid ""
+"It is lower in short texts, also without any difference. That is why it is "
+"read next to the value with the people shuffled: only a clearly lower one "
+"means that the groups talk in another way."
+msgstr ""
+"Es más baja en textos cortos, también sin ninguna diferencia. Por eso se lee "
+"junto al valor con las personas barajadas: solo uno claramente más bajo "
+"indica que los grupos hablan de otra manera."
+
+#: comparegroups/options/showKeySummary.title
+#: comparegroups/results/keySummary.title
 #: libcheck/options/showKeySummary.title
 #: libcheck/results/keySummary.title
 #: textdesc/options/showKeySummary.title
@@ -629,11 +878,13 @@ msgstr "Etiqueta"
 msgid "Labels found"
 msgstr "Etiquetas encontradas"
 
+#: comparegroups/options/interviewerLabels.title
 #: textdesc/options/interviewerLabels.title
 #: wordcontext/options/interviewerLabels.title
 msgid "Labels of the interviewer"
 msgstr "Etiquetas del entrevistador"
 
+#: comparegroups/options/participantLabels.title
 #: textdesc/options/participantLabels.title
 #: wordcontext/options/participantLabels.title
 msgid "Labels of the participant"
@@ -651,6 +902,7 @@ msgstr ""
 "Lambda es la fuerza de la asociación, y z la divide entre su error: una z "
 "grande necesita fuerza y también usos suficientes."
 
+#: comparegroups/options/language.title
 #: libcheck/options/language.title
 #: textdesc/options/language.title
 #: wordcontext/options/language.title
@@ -661,25 +913,33 @@ msgstr "Idioma de los textos"
 msgid "Largest part (%)"
 msgstr "Parte mayor (%)"
 
+#: comparegroups/options/dropNotes.title
 #: textdesc/options/dropNotes.title
 #: wordcontext/options/dropNotes.title
 msgid "Leave out notes in square brackets"
 msgstr "Omitir las notas entre corchetes"
 
+#: comparegroups/options/removeNumbers.title
 #: textdesc/options/removeNumbers.title
 #: wordcontext/options/removeNumbers.title
 msgid "Leave out numbers"
 msgstr "Omitir números"
 
+#: comparegroups/options/removeStop.title
 #: textdesc/options/removeStop.title
 #: wordcontext/options/removeStop.title
 msgid "Leave out stop words"
 msgstr "Omitir palabras vacías"
 
+#: comparegroups/options/dropInterviewer.title
 #: textdesc/options/dropInterviewer.title
 #: wordcontext/options/dropInterviewer.title
 msgid "Leave out the interviewer"
 msgstr "Omitir al entrevistador"
+
+#: R/texts.R
+msgid "Left out, because only one person has them: %s."
+msgstr "Quedan fuera, porque solo los tiene una persona: %s."
 
 #: R/texts.R
 msgid "Lexical diversity and words that tell groups apart"
@@ -693,9 +953,45 @@ msgstr "Librerías"
 msgid "Library"
 msgstr "Librería"
 
+#: comparegroups/results/words.columns.title
+msgid "Log-ratio"
+msgstr "Log-razón"
+
+#: R/texts.R
+msgid "Log-ratio (less than the rest ← 0 → more)"
+msgstr "Log-razón (menos que el resto ← 0 → más)"
+
+#: R/texts.R
+msgid "Log-ratio (more in %2$s ← 0 → more in %1$s)"
+msgstr "Log-razón (más en %2$s ← 0 → más en %1$s)"
+
+#: R/texts.R
+msgid ""
+"Log-ratio: positive, more in %1$s; negative, more in %2$s. 1 is twice as "
+"much, 2 is four times."
+msgstr ""
+"Log-razón: positiva, más en %1$s; negativa, más en %2$s. 1 es el doble y 2, "
+"el cuádruple."
+
+#: R/texts.R
+msgid ""
+"Log-ratio: positive, more in the group than in the rest; negative, less. 1 "
+"is twice as much, 2 is four times."
+msgstr ""
+"Log-razón: positiva, más en el grupo que en el resto; negativa, menos. 1 es "
+"el doble y 2, el cuádruple."
+
 #: wordcontext/results/targets.columns.title
 msgid "Looked for"
 msgstr "Buscada"
+
+#: comparegroups/results/words.columns.title
+msgid "Lower"
+msgstr "Inferior"
+
+#: comparegroups/results/similarityPlot.title
+msgid "Map of similarity"
+msgstr "Mapa de similitud"
 
 #: R/texts.R
 #: textdesc/results/documents.columns.title
@@ -741,6 +1037,14 @@ msgstr "Mediana"
 msgid "Minimum"
 msgstr "Mínimo"
 
+#: R/texts.R
+msgid "Moments: compared within each person."
+msgstr "Momentos: se comparan dentro de cada persona."
+
+#: R/texts.R
+msgid "More in %1$s: %2$s."
+msgstr "Más en %1$s: %2$s."
+
 #: textdesc/ui[3].label
 msgid "Most Frequent Words"
 msgstr "Palabras más frecuentes"
@@ -759,6 +1063,24 @@ msgid "Most used: %s."
 msgstr "Las más usadas: %s."
 
 #: R/texts.R
+msgid ""
+"Move the column that separates the people (for example, treatment and "
+"control) to Group. To compare the interviews of the same people, choose it "
+"in Compare."
+msgstr ""
+"Pase a Grupo la columna que separa a las personas (por ejemplo, tratamiento "
+"y control). Para comparar las entrevistas de las mismas personas, elíjalo en "
+"Comparar."
+
+#: R/texts.R
+msgid ""
+"Move the column with the codes of the people (P01, P02...) to Participant "
+"ID, so that each interview finds its group in the data."
+msgstr ""
+"Pase a ID del participante la columna con los códigos de las personas (P01, "
+"P02...), para que cada entrevista encuentre su grupo en los datos."
+
+#: R/texts.R
 #: textdesc/results/documents.columns.title
 #: textdesc/results/mtldOV.title
 msgid "MTLD"
@@ -775,7 +1097,9 @@ msgstr ""
 #: package.title
 #: package/analyses/textdesc.menuGroup
 #: package/analyses/wordcontext.menuGroup
+#: package/analyses/comparegroups.menuGroup
 #: package/analyses/libcheck.menuGroup
+#: comparegroups/options.menuGroup
 #: libcheck/options.menuGroup
 #: textdesc/options.menuGroup
 #: wordcontext/options.menuGroup
@@ -795,14 +1119,16 @@ msgid ""
 "NarrativeLab turns texts (open answers, interviews, narratives) into "
 "measurable variables and relates them to the rest of the data. In "
 "development: this version describes the texts (frequencies, vocabulary, "
-"readability) and the use of words in their context. It uses no pretrained "
-"model, downloads nothing, and no text leaves the computer."
+"readability), shows the use of words in their context and compares groups "
+"and moments. It uses no pretrained model, downloads nothing, and no text "
+"leaves the computer."
 msgstr ""
 "NarrativeLab convierte textos (respuestas abiertas, entrevistas, "
 "narraciones) en variables medibles y las relaciona con el resto de los "
 "datos. En desarrollo: esta versión describe los textos (frecuencias, "
-"vocabulario, legibilidad) y el uso de las palabras en su contexto. No usa "
-"ningún modelo preentrenado, no descarga nada y ningún texto sale del equipo."
+"vocabulario, legibilidad), muestra el uso de las palabras en su contexto y "
+"compara grupos y momentos. No usa ningún modelo preentrenado, no descarga "
+"nada y ningún texto sale del equipo."
 
 #: wordcontext/options/minLink.title
 msgid "Near each other at least (times)"
@@ -828,6 +1154,7 @@ msgstr "Red de palabras"
 msgid "Networks of words"
 msgstr "Redes de palabras"
 
+#: comparegroups/options/keepWords.title
 #: textdesc/options/keepWords.title
 #: wordcontext/options/keepWords.title
 msgid "Never leave out"
@@ -854,6 +1181,10 @@ msgid "No word appears within %1$d words of them at least %2$d times."
 msgstr "Ninguna palabra aparece a %1$d palabras o menos de ellas al menos %2$d veces."
 
 #: R/texts.R
+msgid "No word is used at least %1$d times by at least %2$d people."
+msgstr "Ninguna palabra se usa al menos %1$d veces por al menos %2$d personas."
+
+#: R/texts.R
 msgid ""
 "No words are left after splitting the interviews: they hold only numbers, "
 "symbols or punctuation. Check the box, or untick 'Leave out numbers'."
@@ -878,6 +1209,19 @@ msgid ""
 msgstr ""
 "No se encontraron palabras del participante en: %s. Revise las etiquetas en "
 "«Quién habla en las entrevistas»."
+
+#: comparegroups/options/adjust/none.title
+msgid "None"
+msgstr "Ninguna"
+
+#: R/texts.R
+msgid ""
+"None of the %d words compared differs after the correction. It does not show "
+"that the groups talk alike: with few people only large differences are seen."
+msgstr ""
+"Ninguna de las %d palabras comparadas difiere tras la corrección. Eso no "
+"demuestra que los grupos hablen igual: con pocas personas solo se ven las "
+"diferencias grandes."
 
 #: R/texts.R
 msgid ""
@@ -915,6 +1259,14 @@ msgid "Numbers: left out."
 msgstr "Números: se omiten."
 
 #: R/texts.R
+msgid ""
+"Of the words marked as different, about 5 in 100 may be false. It is the "
+"usual choice to explore a vocabulary."
+msgstr ""
+"De las palabras marcadas como distintas, unas 5 de cada 100 pueden ser "
+"falsas. Es la opción habitual para explorar un vocabulario."
+
+#: R/texts.R
 msgid "Only %1$d are used at least %2$d times."
 msgstr "Solo %1$d se usan al menos %2$d veces."
 
@@ -926,21 +1278,51 @@ msgstr ""
 "Solo se cuenta lo que dijo el participante. Las preguntas repiten las mismas "
 "palabras en todas las entrevistas y taparían las de los participantes."
 
+#: R/texts.R
+msgid ""
+"p is how often a difference as clear as this one appears when the people are "
+"shuffled. The corrected p takes into account that many words are compared at "
+"once: without it, 1 in 20 words would look different by chance."
+msgstr ""
+"p es con qué frecuencia aparece una diferencia tan clara como esta al "
+"barajar a las personas. La p corregida tiene en cuenta que se comparan "
+"muchas palabras a la vez: sin ella, 1 de cada 20 palabras parecería distinta "
+"por azar."
+
+#: comparegroups/options/participantLabels.default
 #: textdesc/options/participantLabels.default
 #: wordcontext/options/participantLabels.default
 msgid "P, R, A, Entrevistado, Entrevistada, Participante"
 msgstr "P, R, A, Entrevistado, Entrevistada, Participante"
 
 #: R/texts.R
+msgid "p: exact, with the %d ways of ordering the interviews of each person."
+msgstr "p: exacta, con las %d maneras de ordenar las entrevistas de cada persona."
+
+#: R/texts.R
+msgid "p: exact, with the %d ways of sharing the people between the groups."
+msgstr "p: exacta, con las %d maneras de repartir a las personas entre los grupos."
+
+#: R/texts.R
+msgid "p: the interviews of each person shuffled %d times."
+msgstr "p: las entrevistas de cada persona se barajaron %d veces."
+
+#: R/texts.R
+msgid "p: whole people shuffled between the groups %d times."
+msgstr "p: las personas completas se barajaron entre los grupos %d veces."
+
+#: R/texts.R
 #: textdesc/results/interviews.columns.superTitle
 msgid "Participant"
 msgstr "Participante"
 
+#: comparegroups/options/docId.title
 #: textdesc/options/docId.title
 #: wordcontext/options/docId.title
 msgid "Participant ID"
 msgstr "ID del participante"
 
+#: comparegroups/ui[3][1].label
 #: textdesc/ui[2][1].label
 #: wordcontext/ui[2][1].label
 msgid "Participant ID (Optional)"
@@ -968,6 +1350,7 @@ msgstr ""
 "de ejemplo» para ver cómo se escriben. Si sus textos son respuestas en una "
 "columna, cambie «Dónde están los textos»."
 
+#: comparegroups/results/groups.columns.title
 #: textdesc/results/terms.columns.title
 #: wordcontext/results/targets.columns.title
 #: wordcontext/results/neighbours.columns.title
@@ -993,6 +1376,19 @@ msgstr ""
 "de quien más la dice. Una palabra de una sola persona, o con una parte "
 "grande, describe a esa persona y no al grupo."
 
+#: comparegroups/results/words.columns.superTitle
+msgid "People who use it"
+msgstr "Personas que la usan"
+
+#: R/texts.R
+msgid ""
+"People who use it says whether a word belongs to the group. A word of three "
+"people out of thirty is not how the group talks."
+msgstr ""
+"Personas que la usan dice si una palabra es del grupo. Una palabra de tres "
+"personas entre treinta no es la manera de hablar del grupo."
+
+#: comparegroups/results/words.columns.superTitle
 #: textdesc/results/terms.columns.title
 #: wordcontext/results/targets.columns.title
 msgid "Per 1000 words"
@@ -1021,13 +1417,25 @@ msgstr "Persona"
 msgid "Phase"
 msgstr "Fase"
 
+#: comparegroups/options/plotEffect.title
+msgid "Plot of difference and frequency"
+msgstr "Gráfico de diferencia y frecuencia"
+
 #: textdesc/options/plotTerms.title
 msgid "Plot of frequencies"
 msgstr "Gráfico de frecuencias"
 
+#: comparegroups/options/plotSimilarity.title
+msgid "Plot of similarity (three groups or more)"
+msgstr "Gráfico de similitud (tres grupos o más)"
+
 #: textdesc/options/plotChange.title
 msgid "Plot of the change between interviews"
 msgstr "Gráfico del cambio entre entrevistas"
+
+#: comparegroups/options/plotRatio.title
+msgid "Plot of the differences"
+msgstr "Gráfico de las diferencias"
 
 #: textdesc/options/plotDocs.title
 msgid "Plot of the documents"
@@ -1122,12 +1530,15 @@ msgstr "Legibilidad: fórmula de Szigriszt-Pazos, que se lee con la escala INFLE
 msgid "Reinert's lexical worlds"
 msgstr "Mundos léxicos de Reinert"
 
+#: comparegroups/ui[9].label
 #: libcheck/ui[1].label
 #: textdesc/ui[8].label
 #: wordcontext/ui[8].label
 msgid "Report Content"
 msgstr "Contenido del informe"
 
+#: comparegroups/options/showRepro.title
+#: comparegroups/results/reproducibility.title
 #: libcheck/options/showRepro.title
 #: libcheck/results/reproducibility.title
 #: textdesc/options/showRepro.title
@@ -1162,6 +1573,10 @@ msgstr "DE"
 msgid "Seconds"
 msgstr "Segundos"
 
+#: comparegroups/options/seed.title
+msgid "Seed"
+msgstr "Semilla"
+
 #: R/texts.R
 msgid "Send this report, with the notes of the table, to the authors of the module."
 msgstr "Envíe este informe, con las notas de la tabla, a los autores del módulo."
@@ -1189,14 +1604,40 @@ msgstr ""
 "pasajes que la rodean, las palabras cercanas, las que van juntas en todo el "
 "corpus y su red."
 
+#: R/texts.R
+msgid "Shuffles: %1$d, with seed %2$d."
+msgstr "Repartos: %1$d, con la semilla %2$d."
+
+#: R/texts.R
+msgid "Similarity"
+msgstr "Similitud"
+
+#: comparegroups/results/similarity.columns.title
+msgid "Similarity (0 to 1)"
+msgstr "Similitud (0 a 1)"
+
+#: comparegroups/ui[6].label
+msgid "Similarity Between Groups"
+msgstr "Similitud entre grupos"
+
+#: comparegroups/results/similarity.title
+msgid "Similarity between groups"
+msgstr "Similitud entre grupos"
+
+#: comparegroups/options/ngram/1.title
 #: textdesc/options/ngram/1.title
 msgid "Single words"
 msgstr "Palabras sueltas"
+
+#: comparegroups/results/ratioPlot.title
+msgid "Size of the differences"
+msgstr "Tamaño de las diferencias"
 
 #: R/texts.R
 msgid "somewhat hard, on the INFLESZ scale"
 msgstr "algo difícil, en la escala INFLESZ"
 
+#: comparegroups/options/language/es.title
 #: libcheck/options/language/es.title
 #: textdesc/options/language/es.title
 #: wordcontext/options/language/es.title
@@ -1233,6 +1674,10 @@ msgstr ""
 "esperan por azar: 1 es el doble, 2 es cuatro veces y 0 es lo que da el azar. "
 "Con dos o tres usos es muy inestable."
 
+#: comparegroups/options/adjust/max.title
+msgid "Strict (Westfall-Young)"
+msgstr "Estricta (Westfall-Young)"
+
 #: package/datasets/Syntheticinterviewswithcaregivers,inEnglish(8people).name
 msgid "Synthetic interviews with caregivers, in English (8 people)"
 msgstr "Entrevistas sintéticas a cuidadores, en inglés (8 personas)"
@@ -1265,9 +1710,21 @@ msgstr "Tabla de cada documento"
 msgid "Table of frequencies"
 msgstr "Tabla de frecuencias"
 
+#: comparegroups/options/showSimilarity.title
+msgid "Table of similarity"
+msgstr "Tabla de similitud"
+
+#: comparegroups/options/showWords.title
+msgid "Table of words"
+msgstr "Tabla de palabras"
+
 #: wordcontext/options/showColloc.title
 msgid "Table of words that go together"
 msgstr "Tabla de palabras que van juntas"
+
+#: comparegroups/ui[5].label
+msgid "Test"
+msgstr "Prueba"
 
 #: libcheck/options/showPlot.title
 msgid "Test plot"
@@ -1277,6 +1734,12 @@ msgstr "Gráfico de prueba"
 msgid "Test Plot"
 msgstr "Gráfico de prueba"
 
+#: R/texts.R
+msgid "Test: exact."
+msgstr "Prueba: exacta."
+
+#: comparegroups/options/text.title
+#: comparegroups/ui[3][0].label
 #: textdesc/options/text.title
 #: textdesc/ui[2][0].label
 #: wordcontext/options/text.title
@@ -1305,6 +1768,7 @@ msgstr ""
 msgid "Text Description"
 msgstr "Descripción de los textos"
 
+#: comparegroups/ui[7].label
 #: textdesc/ui[5].label
 #: wordcontext/ui[6].label
 msgid "Text Preparation"
@@ -1442,6 +1906,16 @@ msgstr ""
 "La distancia es la del texto: las palabras vacías y la puntuación ocupan su "
 "lugar. Un número pequeño muestra expresiones hechas; uno grande, asuntos."
 
+#: R/texts.R
+msgid ""
+"The interval comes from how much people differ within each side. When it is "
+"wide, the size of the difference is not known well; when it holds 0, neither "
+"is its direction."
+msgstr ""
+"El intervalo sale de cuánto difieren las personas dentro de cada lado. Si es "
+"ancho, no se conoce bien el tamaño de la diferencia; si contiene el 0, "
+"tampoco su dirección."
+
 #: jamovi/js/interviews-editor.js:212
 msgid ""
 "The interviews are saved inside the .omv file, and whoever receives it can "
@@ -1457,6 +1931,16 @@ msgstr "La librería se ejecuta, pero su resultado no es el esperado."
 #: R/texts.R
 msgid "The library stopped with this message: %s"
 msgstr "La librería se detuvo con este mensaje: %s"
+
+#: R/texts.R
+msgid ""
+"The log-ratio is the size of the difference: 0 is the same use, 1 is twice "
+"as much, 2 is four times and -1 is half. Look at it before p: a small "
+"difference can be significant with many people."
+msgstr ""
+"La log-razón es el tamaño de la diferencia: 0 es el mismo uso, 1 es el "
+"doble, 2 es el cuádruple y -1 es la mitad. Mírela antes que p: con muchas "
+"personas, una diferencia pequeña puede ser significativa."
 
 #: wordcontext/options/neighbourBy/count.title
 msgid "The most frequent"
@@ -1486,6 +1970,23 @@ msgid ""
 msgstr ""
 "Los pasajes muestran lo que dijeron los participantes. Antes de compartir el "
 "informe, compruebe que no se puede reconocer a nadie."
+
+#: R/texts.R
+msgid ""
+"The people are few enough to go through every possible arrangement, so the "
+"seed does not matter."
+msgstr ""
+"Las personas son tan pocas que se recorren todos los repartos posibles, así "
+"que la semilla no influye."
+
+#: R/texts.R
+msgid ""
+"The probability that even one of the marked words is false is 5 in 100. It "
+"is stricter, for when each word supports a conclusion."
+msgstr ""
+"La probabilidad de que siquiera una de las palabras marcadas sea falsa es de "
+"5 entre 100. Es más estricta, para cuando cada palabra sostiene una "
+"conclusión."
 
 #: R/texts.R
 msgid ""
@@ -1528,11 +2029,35 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The same seed gives the same p. With another seed, p changes a little; more "
+"shuffles make that change smaller."
+msgstr ""
+"La misma semilla da la misma p. Con otra semilla, p cambia un poco; con más "
+"repartos, ese cambio es menor."
+
+#: R/texts.R
+msgid ""
 "The sentences have %.0f words in the middle document. The transcripts may "
 "have few full stops, and then the readability is not reliable."
 msgstr ""
 "Las frases tienen %.0f palabras en el documento central. Puede que las "
 "transcripciones tengan pocos puntos, y entonces la legibilidad no es fiable."
+
+#: R/texts.R
+msgid ""
+"The similarity between the two is %1$.2f. With the same people shuffled it "
+"would be about %2$.2f."
+msgstr ""
+"La similitud entre los dos es %1$.2f. Con las mismas personas barajadas "
+"sería de alrededor de %2$.2f."
+
+#: R/texts.R
+msgid ""
+"The similarity compares all the words at once: 1 is the same words in the "
+"same proportions, 0 is no word in common."
+msgstr ""
+"La similitud compara todas las palabras a la vez: 1 son las mismas palabras "
+"en la misma proporción y 0, ninguna palabra en común."
 
 #: R/texts.R
 msgid ""
@@ -1587,6 +2112,25 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"There is nothing to compare: at least two groups with two people each, with "
+"text, are needed. Check the column in Group and the codes in Participant ID."
+msgstr ""
+"No hay nada que comparar: hacen falta al menos dos grupos con dos personas "
+"cada uno, con texto. Revise la columna de Grupo y los códigos de ID del "
+"participante."
+
+#: R/texts.R
+msgid ""
+"There is nothing to compare: at least two people with the same two "
+"interviews are needed. Write which one each interview is, as in ### P01 | "
+"before and ### P01 | after."
+msgstr ""
+"No hay nada que comparar: hacen falta al menos dos personas con las mismas "
+"dos entrevistas. Escriba cuál es cada entrevista, como en ### P01 | antes y "
+"### P01 | después."
+
+#: R/texts.R
+msgid ""
 "These codes of the interviews are in no row of Participant ID, so their "
 "values cannot be saved: %s."
 msgstr ""
@@ -1621,17 +2165,27 @@ msgstr "Estos participantes de los datos no tienen entrevista en la caja: %s."
 
 #: R/texts.R
 msgid ""
-"They are the Snowball list of the language, with your changes. The list "
-"holds pronouns and negations (I, me, not), which may be what a study of "
-"narratives looks at: write them in 'Never leave out' to keep them. The "
-"number of words, the distinct words and the length of the documents always "
-"count every word."
+"They are chosen on all the texts together, without looking at the groups. "
+"Lower limits compare more words, and then each one needs a clearer "
+"difference to survive the correction."
 msgstr ""
-"Son la lista Snowball del idioma, con sus cambios. La lista incluye "
-"pronombres y negaciones (yo, me, no), que pueden ser justo lo que mira un "
-"estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. El "
-"número de palabras, las palabras distintas y la longitud de los documentos "
-"cuentan siempre todas las palabras."
+"Se eligen sobre todos los textos juntos, sin mirar los grupos. Con límites "
+"más bajos se comparan más palabras, y entonces cada una necesita una "
+"diferencia más clara para superar la corrección."
+
+#: R/texts.R
+msgid ""
+"They are the Snowball list of the language, plus two words in Spanish (si, "
+"cada), with your changes. The list holds pronouns and negations (I, me, "
+"not), which may be what a study of narratives looks at: write them in 'Never "
+"leave out' to keep them. The number of words, the distinct words and the "
+"length of the documents always count every word."
+msgstr ""
+"Son la lista Snowball del idioma, más dos palabras en español (si, cada), "
+"con sus cambios. La lista incluye pronombres y negaciones (yo, me, no), que "
+"pueden ser justo lo que mira un estudio de narrativas: escríbalos en «No "
+"omitir nunca» para conservarlos. El número de palabras, las palabras "
+"distintas y la longitud de los documentos cuentan siempre todas las palabras."
 
 #: R/texts.R
 msgid "Thick line: median. Thin lines: one per person."
@@ -1672,9 +2226,23 @@ msgstr "Veces cerca de ellas"
 msgid "Times per 1000 words"
 msgstr "Veces por 1000 palabras"
 
+#: comparegroups/options/shuffles.title
+msgid "Times the people are shuffled"
+msgstr "Veces que se barajan las personas"
+
 #: R/texts.R
 msgid "Times used (logarithmic)"
 msgstr "Veces que se usa (logarítmico)"
+
+#: R/texts.R
+msgid ""
+"To compare the interviews of the same people, move their codes to "
+"Participant ID and the column that says which interview each row is to "
+"Interview or Moment."
+msgstr ""
+"Para comparar las entrevistas de las mismas personas, pase sus códigos a ID "
+"del participante, y la columna que dice qué entrevista es cada fila, a "
+"Entrevista o momento."
 
 #: R/texts.R
 msgid ""
@@ -1721,14 +2289,32 @@ msgstr "Turnos"
 msgid "Two words"
 msgstr "Dos palabras"
 
+#: comparegroups/results/words.columns.title
+msgid "Upper"
+msgstr "Superior"
+
+#: comparegroups/options/copyInterviews.title
 #: textdesc/options/copyInterviews.title
 #: wordcontext/options/copyInterviews.title
 msgid "Use the ones of the other analysis"
 msgstr "Usar las del otro análisis"
 
+#: comparegroups/options/minCount.title
 #: textdesc/options/minCount.title
 msgid "Used at least (times)"
 msgstr "Usadas al menos (veces)"
+
+#: comparegroups/options/minPeople.title
+msgid "Used by at least (people)"
+msgstr "Usada por al menos (personas)"
+
+#: R/texts.R
+msgid "Uses per 1000 words, both sides together (logarithmic)"
+msgstr "Usos por 1000 palabras, los dos lados juntos (logarítmico)"
+
+#: comparegroups/options/adjust/bh.title
+msgid "Usual (Benjamini-Hochberg)"
+msgstr "Habitual (Benjamini-Hochberg)"
 
 #: textdesc/results/documents.title
 msgid "Values of each document"
@@ -1782,6 +2368,10 @@ msgstr "Vocabulario y legibilidad"
 msgid "Vocabulary and readability"
 msgstr "Vocabulario y legibilidad"
 
+#: comparegroups/results/groups.title
+msgid "What is compared"
+msgstr "Qué se compara"
+
 #: libcheck/results/libraries.columns.title
 msgid "What the module uses it for"
 msgstr "Para qué la usa el módulo"
@@ -1796,12 +2386,14 @@ msgstr ""
 "palabras de nadie. Si sus transcripciones usan corchetes para lo que se "
 "dijo, desmarque la opción."
 
+#: comparegroups/results/intro.title
 #: libcheck/results/intro.title
 #: textdesc/results/intro.title
 #: wordcontext/results/intro.title
 msgid "What this analysis does"
 msgstr "Qué hace este análisis"
 
+#: comparegroups/options/source.title
 #: textdesc/options/source.title
 #: wordcontext/options/source.title
 msgid "Where the texts are"
@@ -1822,6 +2414,7 @@ msgstr ""
 "marca, un uso. Las marcas juntas señalan un momento en que la persona habla "
 "de ello."
 
+#: comparegroups/ui[8].label
 #: textdesc/ui[6].label
 #: wordcontext/ui[7].label
 msgid "Who Speaks in the Interviews"
@@ -1837,6 +2430,28 @@ msgstr "Ventanas de %d palabras para MATTR."
 
 #: R/texts.R
 msgid ""
+"With so few people the lowest possible p is %.3f, whatever the difference: "
+"no word can be significant. Read the table as a description."
+msgstr ""
+"Con tan pocas personas la p más baja posible es %.3f, sea cual sea la "
+"diferencia: ninguna palabra puede ser significativa. Lea la tabla como una "
+"descripción."
+
+#: comparegroups/results/similarity.columns.title
+msgid "With the people shuffled"
+msgstr "Con las personas barajadas"
+
+#: R/texts.R
+msgid ""
+"With the people shuffled: the median of what the same people would give if "
+"the groups did not matter. p: how often it is as low as the one observed."
+msgstr ""
+"Con las personas barajadas: la mediana de lo que darían las mismas personas "
+"si los grupos no importaran. p: con qué frecuencia es tan baja como la "
+"observada."
+
+#: R/texts.R
+msgid ""
 "Within %d words. Expected: the times that would fall there if the word were "
 "spread evenly along the corpus. Strength: how many times that value is "
 "doubled."
@@ -1845,10 +2460,21 @@ msgstr ""
 "estuviera repartida por igual en el corpus. Fuerza: cuántas veces se duplica "
 "ese valor."
 
+#: comparegroups/results/words.columns.superTitle
+msgid "Without a test"
+msgstr "Sin prueba"
+
+#: R/texts.R
+msgid ""
+"Without an interval: one side never says the word, and half a use stands for "
+"the zero."
+msgstr "Sin intervalo: un lado no dice nunca la palabra, y medio uso hace de cero."
+
 #: textdesc/results/corpus.columns.title
 msgid "Without text"
 msgstr "Sin texto"
 
+#: comparegroups/results/words.columns.title
 #: textdesc/results/terms.columns.title
 #: wordcontext/results/passages.columns.title
 #: wordcontext/results/neighbours.columns.title
@@ -1857,6 +2483,7 @@ msgid "Word"
 msgstr "Palabra"
 
 #: R/texts.R
+#: comparegroups/results/groups.columns.title
 #: textdesc/results/interviews.columns.title
 #: textdesc/results/corpus.columns.title
 #: textdesc/results/documents.columns.title
@@ -1867,6 +2494,10 @@ msgstr "Palabras"
 #: wordcontext/options/window.title
 msgid "Words at each side"
 msgstr "Palabras a cada lado"
+
+#: R/texts.R
+msgid "Words compared: used at least %1$d times and by %2$d people."
+msgstr "Palabras comparadas: usadas al menos %1$d veces y por %2$d personas."
 
 #: R/texts.R
 msgid ""
@@ -1932,6 +2563,10 @@ msgstr ""
 "parecidas. Cuando no es así, las frecuencias brutas favorecen a los largos: "
 "compare tasas."
 
+#: comparegroups/results/groups.columns.title
+msgid "Words per person (median)"
+msgstr "Palabras por persona (mediana)"
+
 #: R/texts.R
 #: textdesc/options/measure/sentence_length.title
 #: textdesc/results/documents.columns.title
@@ -1945,6 +2580,14 @@ msgstr "Palabras por ventana (MATTR)"
 #: libcheck/results/plot.title
 msgid "Words that appear in the same text"
 msgstr "Palabras que aparecen en el mismo texto"
+
+#: comparegroups/ui[4].label
+msgid "Words That Differ"
+msgstr "Palabras que difieren"
+
+#: comparegroups/results/words.title
+msgid "Words that differ"
+msgstr "Palabras que difieren"
 
 #: wordcontext/ui[4].label
 msgid "Words That Go Together"

@@ -137,7 +137,7 @@ libcheckBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "libcheck",
-                version = c(0,2,0),
+                version = c(0,3,0),
                 options = options,
                 results = libcheckResults$new(options=options),
                 data = data,

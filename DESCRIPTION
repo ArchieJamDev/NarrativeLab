@@ -1,13 +1,15 @@
 Package: NarrativeLab
 Title: Quantitative Analysis of Texts as a Research Strategy
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
 Description: A jamovi module that turns texts (open answers, interviews,
     narratives) into measurable variables and relates them to the rest of the
     data. In development: this version prepares the corpus from pasted
     interviews or from a text column, and describes it: frequencies of words
     and groups of words, lexical diversity, readability, words in context,
-    collocations and networks of words. Values of each document can be saved
+    collocations and networks of words. It also compares groups of people and
+    interviews of the same people, with tests that take the person as the unit.
+    Values of each document can be saved
     in the data set. It uses CRAN packages
     only, with no pretrained model and no downloads, and no text leaves the
     computer.
@@ -19,6 +21,8 @@ Imports:
     R6,
     ggplot2,
     igraph,
+    Matrix,
+    methods,
     quanteda,
     quanteda.textstats,
     rainette,

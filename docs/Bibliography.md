@@ -13,10 +13,13 @@ uses it, after it has been checked against its publisher or its CRAN page
 - Barrio-Cantalejo, I. M., Simón-Lorda, P., Melguizo, M., Escalona, I., Marijuán, M. I., & Hernando, P. (2008). Validación de la Escala INFLESZ para evaluar la legibilidad de los textos dirigidos a pacientes. *Anales del Sistema Sanitario de Navarra, 31(2), 135-152*. https://recyt.fecyt.es/index.php/ASSN/article/view/1953
 - Benoit, K., Watanabe, K., Wang, H., Lua, J. W., & Kuha, J. (2025). quanteda.textstats: Textual statistics for the quantitative analysis of textual data. *R package*. https://cran.r-project.org/package=quanteda.textstats
 - Blaheta, D., & Johnson, M. (2001). Unsupervised learning of multi-word verbs. *Proceedings of the ACL/EACL Workshop on the Computational Extraction, Analysis and Exploitation of Collocations, 54-60*. https://cs.longwood.edu/~dblaheta/research/dpb-colloc01.html
+- Chung, E., & Romano, J. P. (2013). Exact and asymptotically robust permutation tests. *The Annals of Statistics, 41(2), 484-507*. https://arxiv.org/abs/1304.5939
 - Clauset, A., Newman, M. E. J., & Moore, C. (2004). Finding community structure in very large networks. *Physical Review E, 70(6), 066111*. https://doi.org/10.1103/PhysRevE.70.066111
 - Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type-token ratio (MATTR). *Journal of Quantitative Linguistics, 17(2), 94-100*. https://doi.org/10.1080/09296171003643098
 - Flesch, R. (1948). A new readability yardstick. *Journal of Applied Psychology, 32(3), 221-233*. https://doi.org/10.1037/h0057532
+- Hardie, A. (2014). Log Ratio: An informal introduction. *ESRC Centre for Corpus Approaches to Social Science, Lancaster University*. https://cass.lancs.ac.uk/?p=1133
 - McCarthy, P. M., & Jarvis, S. (2010). MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches to lexical diversity assessment. *Behavior Research Methods, 42(2), 381-392*. https://doi.org/10.3758/BRM.42.2.381
+- Mildenberger, T. (2023). Assessing keyness using permutation tests. *arXiv, 2308.13383*. https://arxiv.org/abs/2308.13383
 - Piantadosi, S. T. (2014). Zipf's word frequency law in natural language: A critical review and future directions. *Psychonomic Bulletin & Review, 21(5), 1112-1130*. https://doi.org/10.3758/s13423-014-0585-6
 - Szigriszt Pazos, F. (1993). Sistemas predictivos de legibilidad del mensaje escrito: Fórmula de perspicuidad. *Universidad Complutense de Madrid*. https://webs.ucm.es/BUCM/tesis/19911996/S/3/S3019601.pdf
 

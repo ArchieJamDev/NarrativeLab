@@ -1,3 +1,20 @@
+# NarrativeLab 0.3.0 (development)
+
+Phase 2, Compare.
+
+* **New analysis, *Compare Groups*:** the words that tell groups of people, or the interviews of the same people,
+  apart. Log-ratio with an interval, a test that shuffles whole people (or the interviews of each person),
+  two corrections for many words, similarity between groups and three plots.
+* G² and chi-square, the usual keyness, are shown only as a description. In simulations without differences their
+  p called 21 to 34 % of the words different; the test by people, 5 % or less.
+* Spanish: *si* and *cada* are stop words, as *if* and *each* already were in English.
+* *Text Description*: in the plot of the change, the names of two people with close values no longer hide each other.
+
+## Internal changes
+
+* `R/compare.R` calculates; `validation/compare_false_positives.R` repeats the simulations.
+* Matrix, which comes with R, is now called directly.
+
 # NarrativeLab 0.2.0 (development)
 
 Phase 1, Describe.

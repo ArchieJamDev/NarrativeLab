@@ -1,0 +1,307 @@
+# -----------------------------------------------------------------------------
+name: comparegroups
+title: Compare Groups
+menuGroup: Narrative Lab
+menuSubgroup: Compare
+menuTitle: Compare Groups
+version: '0.3.0'
+jas: '1.2'
+
+description:
+    main: >
+      Finds the words that tell groups of people apart, or the interviews of the same
+      people, and by how much. The test shuffles whole people, so that one talkative
+      person does not make a difference.
+
+options:
+    - name: data
+      type: Data
+
+    # The corpus: the same options, with the same names, open every analysis
+    # of the module (docs/DESIGN.md), so that the user prepares the texts once and
+    # the same way everywhere.
+    # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
+    # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
+    # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
+    - name: text
+      title: Text
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    # Optional: the rows of one participant (the turns of an interview, several
+    # open answers) are joined, in the order of the data, into one document.
+    # ES: Opcional: las filas de un participante se unen, en el orden de los datos,
+    # en un solo documento.
+    - name: docId
+      title: Participant ID
+      type: Variable
+      default: null
+      suggested:
+        - id
+        - nominal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # Optional: which interview of the participant the row belongs to (1, 2; before, after).
+    # ES: Opcional: a qué entrevista del participante pertenece la fila (1, 2; antes, después).
+    - name: moment
+      title: Interview or Moment
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # The language of the texts, independent of the language of jamovi: it only
+    # chooses the list of stop words.
+    # ES: El idioma de los textos, independiente del idioma de jamovi: solo elige la
+    # lista de palabras vacías.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    - name: removeStop
+      title: Leave out stop words
+      type: Bool
+      default: true
+
+    - name: removeNumbers
+      title: Leave out numbers
+      type: Bool
+      default: true
+
+    # Words to add to, or to keep from, the list of stop words, separated by commas
+    # or spaces.
+    # ES: Palabras que se añaden a la lista de palabras vacías o que se conservan,
+    # separadas por comas o espacios.
+    - name: extraStop
+      title: Also leave out
+      type: String
+      default: ""
+
+    - name: keepWords
+      title: Never leave out
+      type: String
+      default: ""
+
+    # What is compared. It also decides what a document is: a person, with their interviews
+    # together, to compare groups; each interview, to compare the moments of the same people.
+    # ES: Qué se compara. También decide qué es un documento: una persona, con sus entrevistas
+    # juntas, para comparar grupos; cada entrevista, para comparar momentos de las mismas personas.
+    - name: compare
+      title: Compare
+      type: List
+      options:
+        - title: Groups of people
+          name: groups
+        - title: Interviews of the same people
+          name: moments
+      default: groups
+
+    - name: group
+      title: Group
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+    - name: ngram
+      title: Count
+      type: List
+      options:
+        - title: Single words
+          name: '1'
+        - title: Groups of two words
+          name: '2'
+        - title: Groups of three words
+          name: '3'
+      default: '1'
+
+    # Which words are compared: decided on the whole corpus, never on the groups.
+    # ES: Qué palabras se comparan: se decide sobre todo el corpus, nunca sobre los grupos.
+    - name: minCount
+      title: Used at least (times)
+      type: Integer
+      min: 1
+      default: 5
+
+    - name: minPeople
+      title: Used by at least (people)
+      type: Integer
+      min: 1
+      default: 3
+
+    - name: adjust
+      title: Correction
+      type: List
+      options:
+        - title: Usual (Benjamini-Hochberg)
+          name: bh
+        - title: Strict (Westfall-Young)
+          name: max
+        - title: None
+          name: none
+      default: bh
+
+    - name: ciWidth
+      title: Confidence interval (%)
+      type: Number
+      min: 50
+      max: 99.9
+      default: 95
+
+    - name: shuffles
+      title: Times the people are shuffled
+      type: Integer
+      min: 199
+      max: 19999
+      default: 4999
+
+    - name: seed
+      title: Seed
+      type: Integer
+      min: 1
+      max: 999999
+      default: 1234
+
+    - name: showWords
+      title: Table of words
+      type: Bool
+      default: true
+
+    - name: topWords
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 200
+      default: 20
+
+    # They describe: their usual p takes every word as independent.
+    # ES: Describen: su p habitual toma cada palabra como independiente.
+    - name: showKeyness
+      title: G² and chi-square (without a test)
+      type: Bool
+      default: false
+
+    - name: plotRatio
+      title: Plot of the differences
+      type: Bool
+      default: true
+
+    - name: plotEffect
+      title: Plot of difference and frequency
+      type: Bool
+      default: false
+
+    - name: showSimilarity
+      title: Table of similarity
+      type: Bool
+      default: true
+
+    - name: plotSimilarity
+      title: Plot of similarity (three groups or more)
+      type: Bool
+      default: false
+
+    # Report content, the same box as in the other Lab modules.
+    # ES: Contenido del informe, la misma caja que en los demás módulos Lab.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showChoicesGuide
+      title: About your choices
+      type: Bool
+      default: false
+
+    - name: showGuides
+      title: How to read each table
+      type: Bool
+      default: false
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+...
