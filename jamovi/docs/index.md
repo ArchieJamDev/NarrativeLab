@@ -11,6 +11,8 @@ Analyses ribbon:
   the words that go together and their network.
 - [Compare Groups](comparegroups.md) finds the words that tell groups of people, or the
   interviews of the same people, apart.
+- [Topics and Variables](topics.md) finds what many texts speak of, and which topics go with the variables of the people
+  or with time.
 - [Lexical Worlds](lexicalworlds.md) finds the ways of speaking in a few long texts, with
   Reinert's method, and how much each person or group speaks in each one.
 

@@ -817,7 +817,7 @@ comparegroupsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "comparegroups",
-                version = c(0,4,0),
+                version = c(0,5,0),
                 options = options,
                 results = comparegroupsResults$new(options=options),
                 data = data,

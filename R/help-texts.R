@@ -216,6 +216,45 @@
         why_group = .("The classes are made without looking at the group, so the comparison is not decided beforehand. If people chose their group, a difference may come from anything else that separates them."),
         h_moments = .("Compared by: the interviews of the same people."),
         why_moments = .("Each person is compared with themselves. Without a control group, a change may also come from the time that has passed or from being interviewed again.")
+    ),
+    topics = list(
+        guide_topics_title = .("How to read the topics"),
+        intro = .("Finds what many texts speak of. A topic is a group of words that tend to appear in the same texts, and each text has a part of every topic. Then it says which topics go with the variables of the people, or change between their interviews."),
+        intro_when = .("Use it with many texts, about ten or more for each topic: the open answers of a survey, or interviews cut into segments. With a few long interviews, Lexical Worlds suits them better; if you already know what you are looking for, use Guided Constructs."),
+        guide_topic = .("A topic is not an idea of the participant: it is a group of words that appear together. The program finds the group, and its meaning and its name are given by you after reading the texts."),
+        guide_part = .("The topics are not boxes: a text can be 70% of one and 30% of another. The percentage of each topic is how much of everything that was said belongs to it."),
+        guide_own = .("Look at two columns of the words: how much of the topic each one takes, and how much of its use is of the topic. The first says what is spoken about; the second, what sets it apart from the others."),
+        guide_example = .("An example of reading: if 'night' takes 5% of a topic and 95% of its use is there, that topic is about the night. If only 30% is, the night is spoken about in several topics and does not tell which one this is."),
+        guide_steady = .("Words that return says whether the topic would be there with other participants. From 7 of 10 it is firm; below 5, another sample could give another topic. These limits are a guide and not a rule."),
+        guide_quality = .("Coherence and exclusivity compare models of the same texts. A topic of very common words is coherent but not exclusive; one of rare words, the opposite. Look for a balance, and do not compare them with those of another study."),
+        guide_choice = .("How many topics: there is no right number. Choose first the ones that hold when some people are missing, and among them the number whose topics you can tell apart by reading. With more topics you see more detail; with fewer, the whole."),
+        guide_choice_plot = .("In the plot, each circle is a number of topics. The best place is up and to the right, and a darker circle holds better."),
+        guide_links = .("The topics that go together: above 0, whoever speaks of one tends to speak of the other. As the parts add up to 100, some below 0 is expected."),
+        guide_texts = .("The typical texts are the ones where the topic takes most room. They are what the participants said: before sharing the report, check that nobody can be recognised."),
+        guide_mistake = .("A common mistake: taking the topics for the answer. They are a way of ordering the texts, and another number of topics orders them in another way. The finding is what you can defend after reading."),
+        guide_matter = .("Why it matters: the topics come from all the texts at once and in the same way, so you can compare people without having coded each answer by hand, and without the last ones being coded differently from the first."),
+        guide_topics_report = .("In your report, give the number of topics and how you chose it, the first words and the percentage of each one, the name that you gave it and how, and how steady they are."),
+        guide_people_title = .("How to read the topics and the variables"),
+        guide_row = .("The parts of each text add up to 100. In the plot each bar is a text or, with more than 30, the mean of a group; each colour is a topic."),
+        guide_points = .("The differences are in percentage points. An example: if a topic takes 20% of what is said by those with children and 12% by the others, the difference is 8 points. For a number such as age, it is how much the topic moves when age goes up by one standard deviation."),
+        guide_test = .("Each person counts once, however many texts they have. p says how often a difference like this one, or larger, would appear if the variable had nothing to do with the topic. The usual test of topic models counts texts and not people, and in our simulations it found differences that did not exist up to 25% of the time instead of 5%."),
+        guide_several = .("With several variables, each difference is the one that remains when the others do not change. If two variables go very close together, such as age and years of work, neither may come out clear although one of them matters."),
+        guide_cross = .("A crossing (×) asks whether the difference between groups is the same for everyone. If it is clear, do not speak of the difference between groups without saying for whom."),
+        guide_moments = .("The change between interviews compares each person with themselves. Only people with both interviews count."),
+        guide_effects_plot = .("In the plot of the differences, each point is a topic and its bar, the interval: the sizes that are compatible with the data. If it crosses the zero line, there may be no difference. A long bar means that the size is not well known."),
+        guide_conclude = .("What can be concluded: that some people speak more of a topic. What cannot: that the topic matters more to them, or that the variable is the reason."),
+        guide_save = .("You can save the part of each topic for a correlation, a regression or an ANOVA in jamovi. As the parts add up to 100, leave one out if you put them together in a regression."),
+        guide_people_report = .("In your report, give the difference in points with its interval, the corrected p, the number of people, and that the test shuffles people and not texts."),
+        h_topics = .("Topics: %d."),
+        why_topics = .("The number is your decision. Tick the comparison of several numbers of topics to see which ones hold when some people are missing."),
+        h_least = .("Words used in at least %d texts or segments."),
+        why_least = .("A word of one text cannot join two texts. With many texts you can raise the limit: the topics hardly change, and the calculation is faster."),
+        h_cut = .("Texts: cut into segments of about %d words."),
+        why_cut = .("The model counts words that appear together, and in a long text everything appears together. The score of each text is the mean of its segments."),
+        h_variables = .("Variables: %s."),
+        why_variables = .("They are not used to form the topics. The program can do it, but then the scores of each person are drawn towards those of their group, and the comparison would find in part what the model had put there."),
+        h_texts = .("Typical texts: shown."),
+        why_texts = .("The results, and the file that is saved, hold what the participants said. Untick the option before sharing them.")
     )
 )
 
@@ -310,4 +349,14 @@
           if (!is.null(o$group)) list(c(sprintf(txt("h_group"), o$group), txt("why_group")))
           else if (o$unit == "interview") list(c(txt("h_moments"), txt("why_moments"))),
       if (isTRUE(o$showFragments)) list(c(txt("h_fragments"), txt("why_fragments"))))
+}
+
+.nl_topics_choices <- function(o, corpus, lang, names) {
+    txt <- function(key) .nl_help(lang, "topics", key)
+    c(.nl_corpus_choices(o, corpus, lang),
+      list(c(sprintf(txt("h_topics"), o$topics), txt("why_topics"))),
+      if (isTRUE(o$cut)) list(c(sprintf(txt("h_cut"), o$segmentSize), txt("why_cut"))),
+      list(c(sprintf(txt("h_least"), o$minSegments), txt("why_least"))),
+      if (isTRUE(o$showEffects) && length(names) > 0) list(c(sprintf(txt("h_variables"), .nl_enumerate(names, lang)), txt("why_variables"))),
+      if (isTRUE(o$showTexts)) list(c(txt("h_texts"), txt("why_texts"))))
 }
