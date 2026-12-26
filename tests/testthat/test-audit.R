@@ -62,10 +62,11 @@ speech <- function(person, turn) paste(vapply(1:9, function(i) {
 worlds_data <- data.frame(id = LETTERS[1:8], place = factor(rep(c("city", "town"), 4)),
                           story = vapply(1:8, function(i) paste(speech(i, 1), if (i == 2) paste("Yo era", secret, "en la ciudad.")), ""),
                           stringsAsFactors = FALSE)
-example_data_of <- function(name) if (name %in% c("lexicalworlds", "topics", "constructs")) worlds_data else example_data
+example_data_of <- function(name) if (name %in% c("lexicalworlds", "topics", "constructs", "emotions")) worlds_data else example_data
 worlds_box <- paste(vapply(1:8, function(i) paste0(
     "### ", LETTERS[i], " | antes\nE: \u00bfTrabajaba?\nP: ", speech(i, 1), "\n### ", LETTERS[i], " | despu\u00e9s\nP: ", speech(i, 2)), ""),
     collapse = "\n")
+worlds_dictionary <- paste0(names(worlds), c(" (+)", " (-)", ""), ": ", vapply(worlds, function(x) paste(x[1:5], collapse = ", "), ""), collapse = "\n")
 worlds_seeds <- lapply(names(worlds), function(name) list(name = name, words = paste(worlds[[name]][1:5], collapse = ", ")))
 # Options with which each analysis shows everything it can show.
 # ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
@@ -83,6 +84,8 @@ example_options <- function(name) switch(name,
                   showPeople = TRUE),
     constructs = list(source = "column", text = "story", docId = "id", group = "place", constructs = worlds_seeds, segmentSize = 10, minSegments = 2,
                       topWords = 5, shuffles = 199, repeats = 2, showPeople = TRUE, showWithin = TRUE),
+    emotions = list(source = "column", text = "story", docId = "id", group = "place", dictionary = worlds_dictionary, topWords = 5, shuffles = 199,
+                    showPeople = TRUE, showPassages = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
@@ -105,6 +108,7 @@ example_cases <- function(name) c(list(example_options(name)), if (name != "libc
         topics = list(topics = 3, cut = TRUE, segmentSize = 10, minSegments = 2, topWords = 5, shuffles = 199, transcripts = worlds_box),
         constructs = list(constructs = worlds_seeds, segmentSize = 10, minSegments = 2, topWords = 5, shuffles = 199, repeats = 2, showWithin = TRUE,
                           transcripts = worlds_box),
+        emotions = list(dictionary = worlds_dictionary, topWords = 5, shuffles = 199, showPassages = TRUE, transcripts = worlds_box),
         wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
 build <- function(name, options = example_options(name), data = example_data_of(name)) {
     ns <- asNamespace("NarrativeLab")
@@ -340,7 +344,7 @@ test_that("numbers go in numeric columns", {
 test_that("the rows are laid out before the calculation, with the header of the data only", {
     # Lists of words of a length that the user asks for: a small corpus may have fewer.
     # ES: Listas de palabras de la longitud que pide el usuario: un corpus pequeño puede tener menos.
-    lists <- c("words", "terms", "passages", "neighbours", "collocations", "central", "people", "fragments")
+    lists <- c("words", "terms", "passages", "neighbours", "collocations", "central", "people", "fragments", "missing")
     for (name in analyses()) for (options in example_cases(name)) {
         before <- build(name, options, data = example_data_of(name)[0, ])
         before$init()

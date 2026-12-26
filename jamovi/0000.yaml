@@ -100,6 +100,19 @@ analyses:
       which adds the words that go with them. It says which seeds were found,
       how stable the measure is, which constructs go with the variables or with
       time, and how they change from the start to the end of the texts.
+  - title: Emotions and Categories
+    name: emotions
+    ns: NarrativeLab
+    category: analyses
+    menuGroup: Narrative Lab
+    menuSubgroup: Dictionary
+    menuTitle: Emotions and Categories
+    description: >
+      Counts the words of a dictionary of the user, by categories such as
+      emotions, in each text. It tells apart the words that are denied, says how
+      much of the text the dictionary recognises and which frequent words it
+      lacks, how each category goes from the start to the end of the texts, and
+      which ones go with the variables of the people or with time.
 datasets:
   - name: Synthetic interviews with caregivers, in Spanish (8 people)
     path: narrativelab_entrevistas_es.csv

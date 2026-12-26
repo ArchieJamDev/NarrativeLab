@@ -203,9 +203,10 @@
 # Input: effects - list(rows, people, dropped) of the analysis; named; bars - the sentences of .nl_read_parts() when the plot is not
 #   shown.
 # Output: a paragraph for each question (a variable, a crossing or a change), and how far it can be trusted.
-# ES: Un párrafo por pregunta (una variable, un cruce o un cambio), y cuánto fiarse.
+# whole - the scores of a text add up to 100: what one gains, the others lose.
+# ES: Un párrafo por pregunta (una variable, un cruce o un cambio), y cuánto fiarse. whole: las puntuaciones de un texto suman 100.
 # -----------------------------------------------------------------------------
-.nl_read_effects <- function(say, effects, named, bars = NULL) {
+.nl_read_effects <- function(say, effects, named, bars = NULL, whole = TRUE) {
     rows <- effects$rows
     questions <- lapply(split(rows, rows$question), function(mine) {
         firm <- mine[mine$adjusted <= 0.05, ]
@@ -224,7 +225,7 @@
     lost <- sum(rows$p <= 0.05) - nrow(differ)
     # What another topic gives when one grows: the parts add up to 100.
     # ES: Lo que cede un tema cuando otro crece: las partes suman 100.
-    both <- Filter(function(x) any(x$estimate > 0) && any(x$estimate < 0), unname(split(differ, paste(differ$question, differ$contrast))))
+    both <- if (whole) Filter(function(x) any(x$estimate > 0) && any(x$estimate < 0), unname(split(differ, paste(differ$question, differ$contrast))))
     do.call(.nl_paragraphs, c(
         list(function(key) if (startsWith(key, "lead_")) say(key) else key),
         unname(questions),

@@ -73,7 +73,9 @@
     bad <- !validUTF8(x)
     if (any(bad))
         x[bad] <- iconv(x[bad], from = "windows-1252", to = "UTF-8", sub = " ")
-    x <- enc2utf8(x)
+    # A letter and its accent can come as two characters (texts from a PDF or a Mac): they would not be the same word.
+    # ES: Una letra y su tilde pueden venir como dos caracteres (textos de un PDF o de un Mac): no serían la misma palabra.
+    x <- stringi::stri_trans_nfc(enc2utf8(x))
     x <- gsub("[\uFEFF\u200B\u200C\u200D\u2060\u00AD]", "", x, perl = TRUE)
     x <- gsub("[\u00A0\u2000-\u200A\u202F\u205F\u3000\u2028\u2029\u0085]", " ", x, perl = TRUE)
     x <- gsub("[[:cntrl:]]", " ", x, perl = TRUE)

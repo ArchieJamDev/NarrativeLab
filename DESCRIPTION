@@ -32,6 +32,7 @@ Imports:
     SingleCaseES,
     stm,
     stats,
+    stringi,
     utils
 Suggests:
     jsonlite,

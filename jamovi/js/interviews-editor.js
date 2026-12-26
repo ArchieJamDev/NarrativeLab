@@ -38,6 +38,7 @@
 const ace = require('brace');
 require('brace/mode/text');
 const examples = require('./example-interviews');
+const dictionary = require('./dictionary-editor');
 
 // Seed words for the example interviews: only Guided Constructs has a place for them.
 // ES: Palabras semilla para las entrevistas de ejemplo: solo Constructos guiados tiene dónde ponerlas.
@@ -227,7 +228,11 @@ const events = {
             _('The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.');
     }),
 
+    creatingDictionary: safely('creatingDictionary', dictionary.creating),
+
     loaded: safely('loaded', function(ui) {
+        if (dictionary.has(ui))
+            safely('dictionary', () => dictionary.loaded(ui))();
         let $contents = ui.interviewsEditor.el;
         let state = {
             ui: ui, sessions: {}, timer: undefined,
@@ -270,6 +275,8 @@ const events = {
 
     update: safely('update', function(ui, event) {
         let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
+        if (dictionary.has(ui) && this.state !== undefined)
+            safely('dictionary', () => dictionary.show(ui))();
         if (this.state === undefined)
             this.pending = { ui: ui, id: id };
         else
@@ -291,6 +298,13 @@ const events = {
         // ES: Las palabras del usuario nunca se sustituyen.
         if (ui.constructs !== undefined && (ui.constructs.value() || []).every((one) => !one || !(one.words || '').trim()))
             ui.constructs.setValue(exampleConstructs[language] || exampleConstructs.es);
+        if (dictionary.has(ui))
+            dictionary.insertExample(ui);
+    }),
+
+    onInsertDictionary: safely('onInsertDictionary', function(ui) {
+        if (ui.insertDictionary.value() === true)
+            dictionary.insertExample(ui);
     }),
 
     onCopyInterviews: safely('onCopyInterviews', function(ui) {

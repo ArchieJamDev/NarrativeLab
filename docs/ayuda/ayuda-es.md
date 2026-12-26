@@ -413,6 +413,74 @@ variables**: cada persona cuenta una vez. Solo se prueban los constructos, y no 
   así (`validation/construct_runs.R`). Es una de las ejecuciones de seededlda y no un promedio: el código equivalente del informe
   da los mismos números.
 
+## Emociones y categorías
+
+Cuenta cuánto usa cada texto las palabras de un diccionario que usted trae: emociones o cualquier otro conjunto de categorías. Separa lo
+que se niega, dice cuánto del texto reconoce el diccionario y después qué categorías van con las variables de las personas, cambian
+entre sus entrevistas o cambian del principio al final del texto.
+
+Úselo cuando sabe qué palabras cuentan en cada categoría, o tiene un diccionario publicado con permiso para usarlo. Si solo conoce
+algunas de las palabras, use **Constructos guiados**. Los textos y su preparación funcionan como en **Descripción de los textos**.
+
+**El módulo no trae ningún diccionario.** Los más conocidos piden no redistribuirse. *Insertar diccionario de ejemplo* escribe uno corto,
+hecho para los textos de ejemplo: no está validado, y sirve para aprender y no para concluir.
+
+### Diccionario
+
+Se puede escribir o pegar de cualquiera de estas formas:
+
+```
+Tristeza (-): trist*, llor*, me siento mal
+Alegría (+): alegr*, feliz, risa*
+```
+
+- Una categoría por línea, con sus palabras separadas por comas; o su nombre tras `#`, y las palabras en las líneas de debajo.
+- Dos columnas copiadas de una hoja de cálculo, palabra y categoría. Una tercera columna con 0 deja fuera la palabra.
+- El contenido de un archivo `.dic` de LIWC, si tiene licencia para usarlo.
+
+- **Un asterisco** vale por cualquier terminación. Se admiten **expresiones** de varias palabras: *me siento mal*.
+- **(+) y (-)** tras el nombre dicen que la categoría es agradable o desagradable. Solo hacen falta para el balance.
+- **Ignorar las tildes** (apagado): en español una tilde puede cambiar la palabra. Márquelo si los textos se escribieron sin cuidarlas.
+
+### Palabras negadas
+
+*No tuve miedo* no habla con miedo. Una palabra se toma como negada cuando *no*, *nunca*, *sin* o una parecida va unas palabras antes,
+sin puntuación en medio; *No, estoy feliz* no niega nada. Usted elige cuántas palabras alcanza una negación, qué otras palabras
+niegan y qué se hace con lo negado: no cuenta en ninguna categoría (lo habitual), cuenta del otro lado del balance, o cuenta como lo
+demás.
+
+Es una regla sencilla y falla con algunas frases. **Palabras en su pasaje** (apagado) muestra algunos usos, primero los negados. Se
+guardan en el archivo: desmarque la opción antes de compartirlo.
+
+### Categorías
+
+- **Categorías:** usos por cada 100 palabras, personas que la usan, usos negados y cuántas de sus entradas están en los textos.
+- **Cuánto reconoce el diccionario**, de todas las palabras y sin las palabras vacías.
+- **Palabras frecuentes que no tiene:** para completar el diccionario. Hágalo antes de mirar las diferencias entre grupos.
+- **Palabras de cada categoría:** cuáles hay detrás de cada número. Si una sola es casi toda la categoría, lo que se mide es esa palabra.
+
+Las cuentas son las de `quanteda::tokens_lookup()`, con cada palabra contada una vez en cada categoría.
+
+### Con qué van las categorías
+
+El gráfico de cada texto o grupo, las diferencias con su intervalo y la prueba por personas funcionan como en **Temas y variables**:
+cada persona cuenta una vez.
+
+**Del principio al final de los textos:** cada texto se divide en tres partes con el mismo número de palabras, y el cambio de la primera a
+la última se prueba dentro de cada persona. Con un grupo, se prueba también si los grupos cambian de manera distinta: cuando unas
+historias mejoran y otras empeoran, el cambio del conjunto es cero. En una entrevista, el orden de las preguntas puede producir por
+sí solo este cambio. Un texto necesita 30 palabras.
+
+### Informe de las categorías
+
+- **Interpretación de sus resultados**, bajo cada bloque, y **qué muestra cada gráfico**, bajo cada gráfico: escritas con sus datos.
+- **Conclusión**, al final, con **Para su informe**: frases con sus números, para adaptarlas.
+- **Párrafo de método**, para la sección de Método, escrito según lo que hizo el análisis.
+- **Ayudas:** cómo leer cada tabla, qué informar y sus elecciones. Estos textos no cambian con los datos.
+- **Guardar:** la puntuación de cada categoría, el balance y el porcentaje reconocido, como columnas de los datos.
+
+Un diccionario cuenta palabras. No entiende la ironía, y no dice lo que siente una persona ni si tiene un trastorno.
+
 ## Comprobación de la instalación
 
 Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo

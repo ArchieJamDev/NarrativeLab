@@ -25,6 +25,7 @@ legal advice.
 | seededlda | 1.4.3 | GPL-3 | Yes |
 | SingleCaseES | 0.7 | GPL-3 | Yes |
 | stm | 1.3.8 | MIT | Yes |
+| stringi | brought by quanteda | BSD 3 clauses (and ICU) | Yes; quanteda already uses it |
 
 ## Libraries that they bring with them
 

@@ -64,7 +64,9 @@ cases <- list(
                                                                     toTopics = 5, repeats = 3))),
     constructs = list("narrativelab_relatos_es.csv", utils::modifyList(answers, list(text = "relato", covs = c("trayectoria"),
         constructs = list(list(name = "Autonom\u00eda", words = "decid*, elegir, independencia, reglas"),
-                          list(name = "Competencia", words = "aprend*, logr*, practi*, habilidad"))))))
+                          list(name = "Competencia", words = "aprend*, logr*, practi*, habilidad"))))),
+    emotions = list("narrativelab_relatos_es.csv", utils::modifyList(answers, list(text = "relato", group = "trayectoria", showPassages = TRUE,
+        showPeople = TRUE, dictionary = "Tristeza (-): tristeza, llor*, pena\nMiedo (-): miedo*, angusti*\nAlegr\u00eda (+): alegr*, felic*"))))
 case <- cases[[name]]
 data <- read(case[[1]])
 class <- getFromNamespace(paste0(name, "Class"), "NarrativeLab")
