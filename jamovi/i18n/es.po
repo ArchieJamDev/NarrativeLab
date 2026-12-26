@@ -4674,6 +4674,10 @@ msgstr "Persona a persona, sube en %1$d, baja en %2$d y sigue igual en %3$d."
 msgid "Phase"
 msgstr "Fase"
 
+#: R/texts.R
+msgid "Phases of a single case"
+msgstr "Fases de un caso único"
+
 #: comparegroups/options/plotEffect.title
 msgid "Plot of difference and frequency"
 msgstr "Gráfico de diferencia y frecuencia"
@@ -5053,6 +5057,10 @@ msgstr "Simple"
 #: textdesc/options/ngram/1.title
 msgid "Single words"
 msgstr "Palabras sueltas"
+
+#: R/texts.R
+msgid "Size of the change between phases"
+msgstr "Tamaño del cambio entre fases"
 
 #: comparegroups/results/ratioPlot.title
 msgid "Size of the differences"

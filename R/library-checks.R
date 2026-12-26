@@ -130,6 +130,18 @@
         identical(as.character(seededlda::topics(fit)), c("school", "health")[corpus$theme])
     },
 
+    # A change of level with no other change: every value of B is above every value of A (NAP = 1), and scan finds the 4 points.
+    # ES: Un cambio de nivel y nada más: todo valor de B supera a todo valor de A (NAP = 1), y scan encuentra los 4 puntos.
+    SingleCaseES = function() {
+        nap <- SingleCaseES::NAP(c(2, 3, 2, 3, 2), c(6, 7, 6, 7, 6))
+        isTRUE(all.equal(nap$Est, 1)) && isTRUE(all.equal(SingleCaseES::NAP(1:4, 1:4)$Est, 0.5))
+    },
+    scan = function() {
+        case <- scan::scdf(c(2, 3, 2, 3, 2, 6, 7, 6, 7, 6), phase_design = c(A = 5, B = 5))
+        fit <- scan::plm(case, trend = FALSE, slope = FALSE)
+        isTRUE(all.equal(unname(stats::coef(fit$full.model)), c(2.4, 4)))
+    },
+
     # Words that appear together form one group per theme.
     # ES: Las palabras que aparecen juntas forman un grupo por tema.
     igraph = function() {

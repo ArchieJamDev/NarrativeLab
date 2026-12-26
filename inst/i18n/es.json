@@ -2219,6 +2219,9 @@
             "Phase": [
                 "Fase"
             ],
+            "Phases of a single case": [
+                "Fases de un caso único"
+            ],
             "Plot of difference and frequency": [
                 "Gráfico de diferencia y frecuencia"
             ],
@@ -2425,6 +2428,9 @@
             ],
             "Single words": [
                 "Palabras sueltas"
+            ],
+            "Size of the change between phases": [
+                "Tamaño del cambio entre fases"
             ],
             "Size of the differences": [
                 "Tamaño de las diferencias"

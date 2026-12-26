@@ -27,7 +27,9 @@ Imports:
     quanteda,
     quanteda.textstats,
     rainette,
+    scan,
     seededlda,
+    SingleCaseES,
     stm,
     stats,
     utils

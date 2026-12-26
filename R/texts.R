@@ -856,6 +856,8 @@
         use_rainette = .("Reinert's lexical worlds"),
         use_stm = .("Topics and variables"),
         use_seededlda = .("Constructs guided by seed words"),
+        use_SingleCaseES = .("Size of the change between phases"),
+        use_scan = .("Phases of a single case"),
         use_igraph = .("Networks of words"),
         use_ggplot2 = .("Plots"),
         works = .("Works"),
