@@ -19,6 +19,58 @@
 
 **Español:** NarrativeLab será un módulo de código abierto para jamovi, dedicado al análisis de textos como estrategia de investigación, desde un enfoque cuantitativo. Está en desarrollo: todavía no hay una versión para instalar.
 
+<p align="center">
+  <img src="docs/narrativelab-demo.gif" width="90%" alt="NarrativeLab in jamovi: Text Description, Words in Context, Compare Groups and Lexical Worlds">
+</p>
+
+<details>
+<summary><strong>Screenshots / Capturas</strong></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/01-frequent-words.png"><img src="docs/screenshots/01-frequent-words.png" loading="lazy" alt="Text Description: the most frequent words of each group"></a>
+      <p>Text Description: the most frequent words of each group<br><em>Descripción de los textos: las palabras más frecuentes de cada grupo</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/02-vocabulary.png"><img src="docs/screenshots/02-vocabulary.png" loading="lazy" alt="Text Description: how varied the vocabulary is"></a>
+      <p>Text Description: how varied the vocabulary is<br><em>Descripción de los textos: la variedad del vocabulario</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/03-word-network.png"><img src="docs/screenshots/03-word-network.png" loading="lazy" alt="Words in Context: network of words that go together"></a>
+      <p>Words in Context: network of words that go together<br><em>Palabras en contexto: red de palabras que van juntas</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/04-group-differences.png"><img src="docs/screenshots/04-group-differences.png" loading="lazy" alt="Compare Groups: size of the differences"></a>
+      <p>Compare Groups: size of the differences<br><em>Comparar grupos: tamaño de las diferencias</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/05-difference-and-frequency.png"><img src="docs/screenshots/05-difference-and-frequency.png" loading="lazy" alt="Compare Groups: difference and frequency"></a>
+      <p>Compare Groups: difference and frequency<br><em>Comparar grupos: diferencia y frecuencia</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/06-similarity-map.png"><img src="docs/screenshots/06-similarity-map.png" loading="lazy" alt="Compare Groups: similarity map"></a>
+      <p>Compare Groups: similarity map<br><em>Comparar grupos: mapa de similitud</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/07-class-tree.png"><img src="docs/screenshots/07-class-tree.png" loading="lazy" alt="Lexical Worlds: tree of the classes"></a>
+      <p>Lexical Worlds: tree of the classes<br><em>Mundos léxicos: árbol de las clases</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/08-classes-by-person.png"><img src="docs/screenshots/08-classes-by-person.png" loading="lazy" alt="Lexical Worlds: how much each person speaks in each class"></a>
+      <p>Lexical Worlds: how much each person speaks in each class<br><em>Mundos léxicos: cuánto habla cada persona en cada clase</em></p>
+    </td>
+  </tr>
+</table>
+
+</details>
+
 ## Status / Estado
 
 | Step | Paso | Status / Estado |
