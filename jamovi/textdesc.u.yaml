@@ -31,6 +31,14 @@ children:
   - type: VariableSupplier
     persistentItems: false
     stretchFactor: 1
+    # jamovi does not take these types from the .a.yaml: without them, long texts (which
+    # it reads as ID) cannot be moved to their box.
+    # ES: jamovi no toma estos tipos del .a.yaml: sin ellos, los textos largos (que lee
+    # como ID) no se pueden pasar a su casilla.
+    permitted:
+      - factor
+      - numeric
+      - id
     children:
       - type: TargetLayoutBox
         label: Text

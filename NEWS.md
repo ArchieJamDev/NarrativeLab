@@ -1,3 +1,13 @@
+# NarrativeLab 0.1.1 (development)
+
+Corrections after the first test inside jamovi (28.21).
+
+* *Text Description*: open answers and other long texts, which jamovi reads as ID, can now be
+  moved to the *Text* box. Before, their measure type had to be changed to Nominal.
+* *Installation Check*: the test plot no longer shows a legend with internal code.
+* `test-audit.R` checks that the list of variables accepts every type its boxes accept, and draws
+  every plot with jamovi's own theme to look for internal names in it.
+
 # NarrativeLab 0.1.0 (development)
 
 First step of the module. Nothing is released yet.
