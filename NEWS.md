@@ -27,7 +27,9 @@ First step of the module. Nothing is released yet.
 * `R/corpus.R` holds the preparation of the texts, shared by every future analysis.
 * The .jmo for Windows is built by `build-jmo.yml`, adapted from DataQualityLab.
 * The libraries of the plan are declared: quanteda.textstats, stm, seededlda, rainette, igraph and
-  ggplot2. The installer weighs 14.4 MB with them.
+  ggplot2. The installer weighs 14.6 MB with them.
+* The lists of stop words are in the module (`R/stopword-lists.R`): jamovi's compiler removes the data of
+  the packages, so *Text Description* stopped with an error in jamovi with its default options.
 * `docs/LICENSES.md` answers the licence of every library and language resource.
 * `tests/testthat/test-audit.R` has a test for each observation that jamovi made to the other
   modules of the suite, and reads every analysis of the module.

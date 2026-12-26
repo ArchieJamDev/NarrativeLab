@@ -92,6 +92,8 @@ test_that("every language of the panel has stop words, and the user can change t
                     function(o) if (identical(o$name, "language")) paste(vapply(o$options, `[[`, "", "name"), collapse = " ") else "", "")
     for (l in strsplit(langs[nzchar(langs)], " ")[[1]])
         expect_gt(length(NarrativeLab:::.nl_stopwords(l)), 100)
+    for (l in names(NarrativeLab:::.nl_stopword_lists))
+        expect_equal(NarrativeLab:::.nl_stopword_lists[[l]], stopwords::stopwords(l, source = "snowball"), info = l)
     words <- NarrativeLab:::.nl_stopwords("es", extra = "Bueno, pues", keep = "yo; no")
     expect_true(all(c("bueno", "pues") %in% words))
     expect_false(any(c("yo", "no") %in% words))

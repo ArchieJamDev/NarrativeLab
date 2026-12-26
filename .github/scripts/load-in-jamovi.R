@@ -31,7 +31,7 @@
 # The library holds only the module and what jamovi brings, never the packages of
 # the machine that builds: a dependency left out of the .jmo fails here.
 #
-# It then runs the Installation Check of the module as jamovi would and draws its plot, so
+# It then runs the analyses of the module as jamovi would and draws the test plot, so
 # that a library that loads but does not calculate fails here too.
 #
 # ES: La biblioteca tiene solo el módulo y lo que trae jamovi, nunca los paquetes de la
@@ -73,6 +73,18 @@ if (any(table$status != "Works")) {
     cat(sprintf("::error title=Libraries that do not calculate in jamovi::%s\n",
                 paste(table$library[table$status != "Works"], collapse = ", ")))
     quit(status = 1)
+}
+# Text Description with its default options, in both languages.
+# ES: Descripción de los textos con sus opciones por defecto, en los dos idiomas.
+texts <- data.frame(story = c("Mi madre no quiso volver a la escuela.", "I did not go back to the school."))
+for (language in c("es", "en")) {
+    description <- NarrativeLab:::textdescClass$new(
+        options = NarrativeLab:::textdescOptions$new(text = "story", language = language), data = texts)
+    description$init()
+    description$run()
+    corpus <- description$results$corpus$asDF
+    print(corpus)
+    stopifnot(corpus$words == 16, corpus$kept < 16)
 }
 image <- tempfile(fileext = ".png")
 grDevices::png(image, width = 560, height = 400)

@@ -65,8 +65,8 @@ msgid ""
 "are not used."
 msgstr ""
 "Comprueba que las librerías del módulo funcionan en este equipo. Cada una "
-"hace un cálculo pequeño, con respuesta conocida, sobre textos inventados; "
-"no se usan sus datos."
+"hace un cálculo pequeño, con respuesta conocida, sobre textos inventados; no "
+"se usan sus datos."
 
 #: R/texts.R
 msgid "Choose a column with the texts to begin."
@@ -205,10 +205,6 @@ msgstr "Librerías"
 #: libcheck/results/libraries.columns.title
 msgid "Library"
 msgstr "Librería"
-
-#: R/texts.R
-msgid "Lists of stop words"
-msgstr "Listas de palabras vacías"
 
 #: textdesc/results/length.columns.title
 msgid "Maximum"
@@ -353,8 +349,7 @@ msgstr "Segundos"
 
 #: R/texts.R
 msgid "Send this report, with the notes of the table, to the authors of the module."
-msgstr ""
-"Envíe este informe, con las notas de la tabla, a los autores del módulo."
+msgstr "Envíe este informe, con las notas de la tabla, a los autores del módulo."
 
 #: libcheck/options/language/es.title
 #: textdesc/options/language/es.title

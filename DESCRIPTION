@@ -22,11 +22,11 @@ Imports:
     rainette,
     seededlda,
     stm,
-    stopwords,
     stats,
     utils
 Suggests:
     jsonlite,
+    stopwords,
     testthat (>= 3.2.0),
     withr,
     yaml
