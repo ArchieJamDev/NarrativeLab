@@ -228,7 +228,7 @@ children:
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox
-            name: showChoicesGuide
+            name: showInterpretation
           - type: CheckBox
             name: showGuides
           - type: CheckBox

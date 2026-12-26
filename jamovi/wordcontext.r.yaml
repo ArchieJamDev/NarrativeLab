@@ -4,29 +4,19 @@ title: Words in Context
 jrs:   '1.1'
 
 items:
+    - name: start
+      title: To begin
+      type: Text
+
     - name: intro
       title: What this analysis does
       type: Text
+      visible: (showGuides)
 
     - name: keySummary
       title: Key findings
       type: Text
       visible: (showKeySummary)
-
-    - name: choicesGuide
-      title: About your choices
-      type: Text
-      visible: (showChoicesGuide)
-
-    - name: guideSearch
-      title: How to read the words you looked for
-      type: Text
-      visible: (showGuides)
-
-    - name: guideTogether
-      title: How to read the words that go together
-      type: Text
-      visible: (showGuides)
 
     # One row per word written in the box: known before reading any text.
     # ES: Una fila por palabra escrita en la casilla: se sabe antes de leer ningún texto.
@@ -170,6 +160,16 @@ items:
           title: People
           type: integer
 
+    - name: searchReading
+      title: Interpretation of the words you looked for
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideSearch
+      title: How to read the words you looked for
+      type: Text
+      visible: (showGuides)
+
     - name: collocations
       title: Words that go together
       type: Table
@@ -290,6 +290,21 @@ items:
         - name: between
           title: Bridge (0 to 1)
           type: number
+
+    - name: togetherReading
+      title: Interpretation of the words that go together
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideTogether
+      title: How to read the words that go together
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
 
     - name: reproducibility
       title: Reproducibility record

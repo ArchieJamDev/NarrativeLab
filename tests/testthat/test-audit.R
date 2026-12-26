@@ -54,18 +54,17 @@ example_data <- data.frame(
 # ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
 example_options <- function(name) switch(name,
     textdesc = list(source = "column", text = "story", docId = "id", group = "place", minCount = 1, topTerms = 5,
-                    showReading = TRUE, perDoc = TRUE, plotDocs = TRUE, measure = "words", plotZipf = TRUE, window = 10,
-                    showChoicesGuide = TRUE, showGuides = TRUE),
+                    showReading = TRUE, perDoc = TRUE, plotDocs = TRUE, measure = "words", plotZipf = TRUE, window = 10),
     wordcontext = list(source = "column", text = "story", docId = "id", search = "mi, el*", minNear = 1, topNear = 5,
-                       minLink = 1, topColloc = 5, showCentral = TRUE, showChoicesGuide = TRUE, showGuides = TRUE),
+                       minLink = 1, topColloc = 5, showCentral = TRUE),
     comparegroups = list(source = "column", text = "story", group = "place", minCount = 1, minPeople = 1, topWords = 5,
-                         showKeyness = TRUE, plotEffect = TRUE, showChoicesGuide = TRUE, showGuides = TRUE),
+                         showKeyness = TRUE, plotEffect = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
 # ES: Lo mismo, para cada forma de usar un análisis: la caja es otra entrada.
 example_cases <- function(name) c(list(example_options(name)), if (name != "libcheck") list(utils::modifyList(list(
-    source = "box", docId = "id", unit = "interview", showChoicesGuide = TRUE, showGuides = TRUE,
+    source = "box", docId = "id", unit = "interview",
     transcripts = paste("### A | antes | base", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
                         paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo en el mercado.", sep = "\n")),
     switch(name,
@@ -434,11 +433,44 @@ test_that("the report is native: no HTML, and the long help is in the help panel
     }
 })
 
-test_that("the guides are off when an analysis is opened", {
-    for (name in analyses())
-        for (option in read_yaml("jamovi", paste0(name, ".a.yaml"))$options)
-            if (grepl("Guide", option$name))
-                expect_false(option$default, info = paste(name, option$name))
+test_that("one option hides all the fixed text, and what speaks of the data stays", {
+    # The texts of the helps go to the help panel of jamovi when it exists: they live in one file.
+    # ES: Los textos de las ayudas irán al panel de ayuda de jamovi cuando exista: viven en un archivo.
+    fixed <- NarrativeLab:::.nl_help_table(identity)
+    fixed <- gsub("%[0-9]*\\$?[ds]", "", unlist(fixed))
+    fixed <- NarrativeLab:::.nl_md_escape(fixed[nchar(fixed) > 40])
+    said <- function(a) paste(unlist(lapply(a$results$items, function(it)
+        if (it$visible && inherits(it, c("Preformatted", "Text"))) it$content)), collapse = "\n")
+    seen <- character()
+    for (name in setdiff(analyses(), "libcheck")) {
+        guides <- grep("^(intro|.*[gG]uide.*)$", vapply(results_of(name), `[[`, "", "name"), value = TRUE)
+        for (options in example_cases(name)) {
+            with <- run_all(name, c(options, showGuides = TRUE))
+            without <- run_all(name, c(options, showGuides = FALSE))
+            expect_true(all(vapply(guides, function(g) with$results[[g]]$visible, TRUE)), info = name)
+            expect_false(any(vapply(guides, function(g) without$results[[g]]$visible, TRUE)), info = name)
+            expect_equal(names(which(vapply(fixed, grepl, TRUE, x = said(without), fixed = TRUE))), character(), info = name)
+            seen <- union(seen, names(which(vapply(fixed, grepl, TRUE, x = said(with), fixed = TRUE))))
+        }
+        # Without texts yet, what to do first is said also with the helps hidden.
+        # ES: Sin textos aún, se dice qué hacer primero también con las ayudas ocultas.
+        first <- run_all(name, list(showGuides = FALSE), data.frame())
+        expect_true(first$results$start$visible && nzchar(first$results$start$content), info = name)
+    }
+    expect_gt(length(seen), 0.6 * length(fixed))
+    # No other file reads them.
+    # ES: Ningún otro archivo los lee.
+    for (file in setdiff(names(r_code()), "help-texts.R"))
+        expect_length(grep("nl_help\\(|nl_help_table", r_code()[[file]]), 0)
+})
+
+test_that("no text of the report is missing or half filled", {
+    for (name in analyses()) for (options in example_cases(name)) {
+        done <- run_all(name, options)
+        for (it in done$results$items)
+            if (it$visible && inherits(it, "Text"))
+                expect_no_match(it$content, "missing (text|help)|\\bNA\\b|NaN|Inf|%[0-9]", label = paste(name, it$name))
+    }
 })
 
 # -----------------------------------------------------------------------------
@@ -559,7 +591,10 @@ test_that("no text of a participant reaches the report, the code or what is save
         for (it in elements(run_all(name, options)$results)) {
             kept <- list(tryCatch(it$state, error = function(e) NULL), tryCatch(it$content, error = function(e) NULL),
                          tryCatch(it$asDF, error = function(e) NULL))
-            expect_false(any(grepl(secret, unlist(lapply(kept, function(x) utils::capture.output(utils::str(x, nchar.max = 1e6)))))),
+            # An interpretation names words of the tables, one by one, and never what was said with them.
+            # ES: Una interpretación nombra palabras de las tablas, una a una, y nunca lo que se dijo con ellas.
+            found <- if (grepl("Reading$", it$name)) paste("era", secret) else secret
+            expect_false(any(grepl(found, unlist(lapply(kept, function(x) utils::capture.output(utils::str(x, nchar.max = 1e6)))))),
                          info = paste(name, it$name))
         }
 })

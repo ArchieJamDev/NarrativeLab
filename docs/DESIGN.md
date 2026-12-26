@@ -83,6 +83,14 @@ data of the study.
 - Not built: whether a change differs between groups (group by moment).
 - Keyness was not found in any module of jamovi (search of 2026-12-26).
 
+### Texts of the report (2026-12-26)
+
+- **Fixed and dynamic text are apart.** Fixed is what never changes with the data: `R/help-texts.R`, one option, and later
+  jamovi's help panel. Dynamic is what is written with the data: `R/interpret.R`, a block under each group of results.
+- **The depth is the one of AssumptionsLab** (result, why it matters, caution, decision). There the interpretation mixes
+  fixed paragraphs with the ones of the data; here it does not.
+- **The helps are on by default**, as in AssumptionsLab, until the panel exists.
+
 ### Pending
 
 - Lemma tables: build them from the original files when the option enters the panel.
@@ -220,6 +228,13 @@ grupo de palabras una dos. Los pasajes solo salen si el usuario los pide.
 **Decidido en la fase 2.** La unidad de la prueba es la persona: entre grupos se barajan personas completas y entre
 momentos, las entrevistas de cada persona. El intervalo sale de la variación entre personas. G² y chi-cuadrado se
 muestran sin p. «si» y «cada» pasan a ser palabras vacías; los números, no.
+
+**Textos del informe (2026-12-26).** El texto fijo y el dinámico van separados. Fijo es lo que nunca cambia con los
+datos: vive en `R/help-texts.R`, se muestra u oculta con una sola opción y pasará al panel de ayuda de jamovi.
+Dinámico es lo que se escribe con los datos: `R/interpret.R`, un bloque debajo de cada grupo de resultados. La
+profundidad es la de AssumptionsLab (resultado, por qué importa, cautela y decisión), pero allí la
+interpretación mezcla párrafos fijos con los del dato, y aquí no. Las ayudas están encendidas por defecto, como en
+AssumptionsLab, hasta que exista el panel.
 
 **Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel.
 

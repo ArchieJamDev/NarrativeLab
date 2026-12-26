@@ -38,8 +38,8 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             plotDocs = FALSE,
             plotChange = FALSE,
             showKeySummary = TRUE,
-            showChoicesGuide = FALSE,
-            showGuides = FALSE,
+            showInterpretation = TRUE,
+            showGuides = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -224,14 +224,14 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showKeySummary",
                 showKeySummary,
                 default=TRUE)
-            private$..showChoicesGuide <- jmvcore::OptionBool$new(
-                "showChoicesGuide",
-                showChoicesGuide,
-                default=FALSE)
+            private$..showInterpretation <- jmvcore::OptionBool$new(
+                "showInterpretation",
+                showInterpretation,
+                default=TRUE)
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=FALSE)
+                default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -279,7 +279,7 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..plotDocs)
             self$.addOption(private$..plotChange)
             self$.addOption(private$..showKeySummary)
-            self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..wordsOV)
@@ -321,7 +321,7 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         plotDocs = function() private$..plotDocs$value,
         plotChange = function() private$..plotChange$value,
         showKeySummary = function() private$..showKeySummary$value,
-        showChoicesGuide = function() private$..showChoicesGuide$value,
+        showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
         showRepro = function() private$..showRepro$value,
         wordsOV = function() private$..wordsOV$value,
@@ -362,7 +362,7 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..plotDocs = NA,
         ..plotChange = NA,
         ..showKeySummary = NA,
-        ..showChoicesGuide = NA,
+        ..showInterpretation = NA,
         ..showGuides = NA,
         ..showRepro = NA,
         ..wordsOV = NA,
@@ -376,23 +376,27 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "textdescResults",
     inherit = jmvcore::Group,
     active = list(
+        start = function() private$.items[["start"]],
         intro = function() private$.items[["intro"]],
         keySummary = function() private$.items[["keySummary"]],
-        choicesGuide = function() private$.items[["choicesGuide"]],
-        guideCorpus = function() private$.items[["guideCorpus"]],
-        guideTerms = function() private$.items[["guideTerms"]],
-        guideMeasures = function() private$.items[["guideMeasures"]],
         interviews = function() private$.items[["interviews"]],
         speakers = function() private$.items[["speakers"]],
         corpus = function() private$.items[["corpus"]],
         length = function() private$.items[["length"]],
+        corpusReading = function() private$.items[["corpusReading"]],
+        guideCorpus = function() private$.items[["guideCorpus"]],
         terms = function() private$.items[["terms"]],
         termsPlot = function() private$.items[["termsPlot"]],
         zipfPlot = function() private$.items[["zipfPlot"]],
+        termsReading = function() private$.items[["termsReading"]],
+        guideTerms = function() private$.items[["guideTerms"]],
         measures = function() private$.items[["measures"]],
         documents = function() private$.items[["documents"]],
         docsPlot = function() private$.items[["docsPlot"]],
         changePlot = function() private$.items[["changePlot"]],
+        measuresReading = function() private$.items[["measuresReading"]],
+        guideMeasures = function() private$.items[["guideMeasures"]],
+        choicesGuide = function() private$.items[["choicesGuide"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]],
         wordsOV = function() private$.items[["wordsOV"]],
@@ -409,33 +413,18 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Text Description")
             self$add(jmvcore::Text$new(
                 options=options,
+                name="start",
+                title="To begin"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="intro",
-                title="What this analysis does"))
+                title="What this analysis does",
+                visible="(showGuides)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="choicesGuide",
-                title="About your choices",
-                visible="(showChoicesGuide)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideCorpus",
-                title="How to read the corpus tables",
-                visible="(showGuides)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideTerms",
-                title="How to read the frequencies",
-                visible="(showGuides)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideMeasures",
-                title="How to read vocabulary and readability",
-                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="interviews",
@@ -590,6 +579,16 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="max", 
                         `title`="Maximum", 
                         `type`="integer"))))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="corpusReading",
+                title="Interpretation of the corpus",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideCorpus",
+                title="How to read the corpus tables",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="terms",
@@ -689,6 +688,16 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "moment",
                     "unit",
                     "removeNumbers")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="termsReading",
+                title="Interpretation of the words",
+                visible="(showInterpretation && (showTerms || plotTerms))"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideTerms",
+                title="How to read the frequencies",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="measures",
@@ -863,6 +872,21 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "measure")))
             self$add(jmvcore::Text$new(
                 options=options,
+                name="measuresReading",
+                title="Interpretation of vocabulary and readability",
+                visible="(showInterpretation && (showVocab || showReading))"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideMeasures",
+                title="How to read vocabulary and readability",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="choicesGuide",
+                title="Your choices",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="reproducibility",
                 title="Reproducibility record",
                 visible="(showRepro)"))
@@ -982,7 +1006,7 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "textdesc",
-                version = c(0,3,0),
+                version = c(0,3,1),
                 options = options,
                 results = textdescResults$new(options=options),
                 data = data,
@@ -1035,28 +1059,32 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param plotDocs .
 #' @param plotChange .
 #' @param showKeySummary .
-#' @param showChoicesGuide .
+#' @param showInterpretation .
 #' @param showGuides .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
+#'   \code{results$start} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideCorpus} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideTerms} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideMeasures} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$interviews} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$speakers} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$corpus} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$length} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$corpusReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideCorpus} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$terms} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$termsPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$zipfPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$termsReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideTerms} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measures} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$documents} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$docsPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$changePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$measuresReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideMeasures} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$wordsOV} \tab \tab \tab \tab \tab an output \cr
@@ -1107,8 +1135,8 @@ textdesc <- function(
     plotDocs = FALSE,
     plotChange = FALSE,
     showKeySummary = TRUE,
-    showChoicesGuide = FALSE,
-    showGuides = FALSE,
+    showInterpretation = TRUE,
+    showGuides = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -1161,7 +1189,7 @@ textdesc <- function(
         plotDocs = plotDocs,
         plotChange = plotChange,
         showKeySummary = showKeySummary,
-        showChoicesGuide = showChoicesGuide,
+        showInterpretation = showInterpretation,
         showGuides = showGuides,
         showRepro = showRepro)
 

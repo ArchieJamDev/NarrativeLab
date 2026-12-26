@@ -61,6 +61,8 @@
     hits <- hits[hits$term == term, ]
     forms <- vapply(seq_len(nrow(hits)), function(i)
         paste(words[[hits$doc[i]]][hits$from[i]:hits$to[i]], collapse = " "), "")
+    if (length(forms) == 0)
+        return(character())
     counts <- table(forms)
     names(counts)[order(-counts, names(counts))]
 }

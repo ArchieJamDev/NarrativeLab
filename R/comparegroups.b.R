@@ -76,16 +76,17 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             txt <- function(key) .nl_text(lang, "compare", key)
             res <- self$results
             missing <- private$.missing()
-            res$intro$setContent(.nl_guide_md(paragraphs = c(txt("intro"), if (!is.null(missing))
-                if (missing %in% c("choose", "choose_box")) .nl_text(lang, "corpus", missing) else txt(missing))))
-            .nl_set_guide(res$guideWords, txt("guide_words_title"), label = txt("guide"), items = c(
-                txt("guide_ratio"), txt("guide_interval"), txt("guide_p"), txt("guide_people"),
-                if (isTRUE(o$showKeyness)) txt("guide_keyness"), txt("guide_mistake")))
-            .nl_set_guide(res$guideSimilarity, txt("guide_similarity_title"), label = txt("guide"), items = c(
-                txt("guide_cosine"), txt("guide_shuffled")))
+            .nl_show_guides(res, lang, "compare", list(
+                guideWords = c("guide_words_title", "guide_ratio", "guide_interval", "guide_p", "guide_people",
+                               if (isTRUE(o$showKeyness)) "guide_keyness", "guide_mistake", "guide_words_matter",
+                               "guide_words_report"),
+                guideSimilarity = c("guide_similarity_title", "guide_cosine", "guide_shuffled", "guide_similarity_report")))
+            .nl_set_text(res$start, if (!is.null(missing))
+                if (missing %in% c("choose", "choose_box")) .nl_text(lang, "corpus", missing) else txt(missing))
             if (!is.null(missing)) {
-                for (name in c("keySummary", "choicesGuide", "groups", "words", "ratioPlot", "effectPlot", "similarity",
-                               "similarityPlot", "reproducibility", "reproducibilityCode"))
+                for (name in c("guideWords", "guideSimilarity", "keySummary", "choicesGuide", "groups", "words",
+                               "ratioPlot", "effectPlot", "wordsReading", "similarity", "similarityPlot",
+                               "similarityReading", "reproducibility", "reproducibilityCode"))
                     res[[name]]$setVisible(FALSE)
                 return()
             }
@@ -110,7 +111,7 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
                                  checkpoint = function() private$.checkpoint())
             findings <- private$.fillWords(lang, corpus, found)
             private$.checkpoint()
-            findings <- c(findings, private$.fillSimilarity(lang, corpus))
+            findings <- c(findings, private$.fillSimilarity(lang, corpus, found$words))
             .nl_insert_notices(self$results, o, c(corpus$notices, private$.warnings(lang, found)))
             private$.fillReport(lang, corpus, found, findings)
         },
@@ -269,6 +270,7 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             if (nrow(words) == 0) {
                 res$ratioPlot$setVisible(FALSE)
                 res$effectPlot$setVisible(FALSE)
+                res$wordsReading$setVisible(FALSE)
                 .nl_fill_rows(res$words, words)
                 res$words$setNote("none", sprintf(txt("no_words"), o$minCount, o$minPeople))
                 return(c(size, sprintf(txt("no_words"), o$minCount, o$minPeople)))
@@ -288,24 +290,53 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             if (anyNA(shown$lower))
                 res$words$setNote("zero", txt("no_interval"))
             private$.drawWords(txt, words, shown, sides, two)
+            if (isTRUE(o$showInterpretation))
+                .nl_set_text(res$wordsReading, .nl_read_words(
+                    .nl_say(lang), lang, words, if (two) sides, private$.sizes(corpus), o$adjust,
+                    if (two && private$.within()) private$.change(corpus)))
             c(size, private$.wordFindings(txt, words, sides, two))
         },
 
         .wordFindings = function(txt, words, sides, two) {
             differ <- words[words$adjusted <= 0.05, ]
             total <- length(unique(words$term))
-            # G2 with the correction that corresponds, to count its findings on equal terms.
-            # ES: G2 con la corrección que corresponde, para contar sus hallazgos en igualdad.
-            naive <- stats::p.adjust(stats::pchisq(words$g2, 1, lower.tail = FALSE),
-                                     switch(self$options$adjust, bh = "BH", max = "holm", "none"))
-            naive <- length(unique(words$term[naive <= 0.05]))
             many <- length(unique(differ$term))
             of <- function(rows) paste(utils::head(rows$term, 5), collapse = ", ")
             more <- function(rows, name) if (nrow(rows) > 0) sprintf(txt("key_more"), name, of(rows))
             c(if (many == 0) sprintf(txt("key_none"), total) else sprintf(txt("key_differ"), many, total),
               if (two) c(more(differ[differ$ratio > 0, ], sides[1]), more(differ[differ$ratio < 0, ], sides[2]))
-              else unlist(lapply(unique(differ$contrast), function(g) more(differ[differ$contrast == g & differ$ratio > 0, ], g))),
-              if (naive > many) sprintf(txt("key_naive"), naive))
+              else unlist(lapply(unique(differ$contrast), function(g) more(differ[differ$contrast == g & differ$ratio > 0, ], g))))
+        },
+
+        # The people of the two sides of each contrast.
+        # ES: Las personas de los dos lados de cada contraste.
+        .sizes = function(corpus) {
+            levels <- levels(corpus$level)
+            with <- function(level) unique(corpus$people[corpus$level %in% level])
+            all <- length(unique(corpus$people))
+            a <- vapply(levels, function(l) length(with(l)), 0L)
+            both <- vapply(levels, function(l) length(intersect(with(l), with(setdiff(levels, l)))), 0L)
+            within <- private$.within()
+            data.frame(contrast = levels, a = if (within) both else a, b = if (within) both else all - a)
+        },
+
+        # In how many people a word goes up, down and stays between two moments: its rate in each one.
+        # ES: En cuántas personas una palabra sube, baja y sigue igual entre dos momentos: su tasa en cada uno.
+        .change = function(corpus) function(term) {
+            rate <- as.numeric(corpus$counts[, term]) / corpus$words
+            person <- unique(corpus$people)
+            at <- function(l) rate[corpus$level == l][match(person, corpus$people[corpus$level == l])]
+            change <- at(levels(corpus$level)[2]) - at(levels(corpus$level)[1])
+            c(sum(change > 0), sum(change < 0), sum(change == 0))
+        },
+
+        # The words that differ after the correction, from the clearest; none when no word is compared.
+        # ES: Las palabras que difieren tras la corrección, de la más clara a la menos.
+        .differing = function(words) {
+            if (nrow(words) == 0)
+                return(character())
+            words <- words[words$adjusted <= 0.05, ]
+            unique(words$term[order(words$adjusted, words$p, -abs(words$ratio))])
         },
 
         .drawWords = function(txt, words, shown, sides, two) {
@@ -335,17 +366,23 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
         # The groups as a whole.
         # ES: Los grupos enteros.
         # ---------------------------------------------------------------------
-        .fillSimilarity = function(lang, corpus) {
+        .fillSimilarity = function(lang, corpus, words) {
             txt <- function(key) .nl_text(lang, "compare", key)
             o <- self$options
-            if (!isTRUE(o$showSimilarity) && !isTRUE(o$plotSimilarity))
+            if (!isTRUE(o$showSimilarity) && !isTRUE(o$plotSimilarity)) {
+                self$results$similarityReading$setVisible(FALSE)
                 return(NULL)
+            }
             found <- .nl_similarity(corpus$counts, corpus$people, corpus$level, private$.within(), min(o$shuffles, 999), o$seed)
             if (anyNA(found$cosine)) {
                 self$results$similarity$setVisible(FALSE)
                 self$results$similarityPlot$setVisible(FALSE)
+                self$results$similarityReading$setVisible(FALSE)
                 return(NULL)
             }
+            if (isTRUE(o$showInterpretation))
+                .nl_set_text(self$results$similarityReading, .nl_read_similarity(
+                    .nl_say(lang), lang, found, private$.differing(words)))
             .nl_fill_rows(self$results$similarity, found)
             self$results$similarity$setNote("shuffled", txt("similarity_note"))
             if (nlevels(corpus$level) > 2)
@@ -366,15 +403,12 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
 
         .fillReport = function(lang, corpus, found, findings) {
             o <- self$options
-            txt <- function(key) .nl_text(lang, "compare", key)
-            self$results$keySummary$setContent(.nl_guide_md(items = findings))
-            self$results$choicesGuide$setContent(.nl_guide_md(pairs = c(
-                list(if (private$.within()) c(txt("h_moments"), txt("moments")) else c(sprintf(txt("h_groups"), o$group), txt("groups"))),
-                .nl_corpus_choices(private$.corpusOptions(), corpus, lang),
-                list(c(sprintf(txt("h_tested"), o$minCount, o$minPeople), txt("why_tested")),
-                     c(txt(paste0("h_", o$adjust)), txt(paste0("why_", o$adjust))),
-                     c(if (found$exact) txt("h_exact") else sprintf(txt("h_shuffles"), o$shuffles, o$seed),
-                       if (found$exact) txt("exact") else txt("shuffles"))))))
+            say <- .nl_say(lang)
+            words <- found$words
+            self$results$keySummary$setContent(.nl_guide_md(items = findings, closing = if (nrow(words) > 0) list(
+                c(say("report"), .nl_report_compare(say, words, nlevels(corpus$level) == 2, table(corpus$level), private$.within(),
+                                                    length(unique(corpus$people)), o$adjust, o$ciWidth)))))
+            .nl_show_choices(self$results, lang, .nl_compare_choices(o, private$.corpusOptions(), corpus, found$exact, lang))
             self$results$reproducibility$setContent(.nl_versions(o, lang))
             self$results$reproducibilityCode$setContent(private$.code())
         },

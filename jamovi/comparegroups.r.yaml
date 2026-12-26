@@ -4,29 +4,19 @@ title: Compare Groups
 jrs:   '1.1'
 
 items:
+    - name: start
+      title: To begin
+      type: Text
+
     - name: intro
       title: What this analysis does
       type: Text
+      visible: (showGuides)
 
     - name: keySummary
       title: Key findings
       type: Text
       visible: (showKeySummary)
-
-    - name: choicesGuide
-      title: About your choices
-      type: Text
-      visible: (showChoicesGuide)
-
-    - name: guideWords
-      title: How to read the words that differ
-      type: Text
-      visible: (showGuides)
-
-    - name: guideSimilarity
-      title: How to read the similarity
-      type: Text
-      visible: (showGuides)
 
     # One row per group or moment, known from the options and the header of the data.
     # ES: Una fila por grupo o momento, que se conoce por las opciones y la cabecera de los datos.
@@ -217,6 +207,16 @@ items:
         - shuffles
         - seed
 
+    - name: wordsReading
+      title: Interpretation of the differences
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideWords
+      title: How to read the words that differ
+      type: Text
+      visible: (showGuides)
+
     - name: similarity
       title: Similarity between groups
       type: Table
@@ -285,6 +285,21 @@ items:
         - extraStop
         - keepWords
         - ngram
+
+    - name: similarityReading
+      title: Interpretation of the similarity
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideSimilarity
+      title: How to read the similarity
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
 
     - name: reproducibility
       title: Reproducibility record

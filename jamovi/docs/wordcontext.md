@@ -47,6 +47,13 @@ words joined more to each other than to the rest.
 
 A community is a group of words to read, not a theme already found.
 
+## Report
+
+- **Interpretation of your results:** under each block, a text written with your data. It says what was found and in
+  how many people, what it means here, how far it can be trusted and what to look at next.
+- **Helps (fixed text):** what the analysis is for, how to read each table, what to report and your choices. These texts
+  never change with the data; untick the option for a short report.
+
 ## References
 
 Clauset, A., Newman, M. E. J., & Moore, C. (2004). Finding community structure in very large networks.

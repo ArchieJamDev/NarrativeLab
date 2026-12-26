@@ -119,3 +119,10 @@ test_that("the network is always the same, and its numbers are the ones of igrap
     expect_false(is.unsorted(rev(sizes)))
     expect_equal(nrow(NarrativeLab:::.nl_word_network(small("uno. dos."), character(), 1, 10, 5)$nodes), 0)
 })
+
+test_that("a word that is not in the texts does not stop the analysis", {
+    toks <- NarrativeLab:::.nl_tokens(c(D1 = "el mar azul"), padding = TRUE)
+    hits <- NarrativeLab:::.nl_find(toks, c("mar", "nube"))
+    expect_equal(NarrativeLab:::.nl_forms(toks, hits, 1), "mar")
+    expect_equal(NarrativeLab:::.nl_forms(toks, hits, 2), character())
+})

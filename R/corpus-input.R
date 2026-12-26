@@ -126,6 +126,13 @@
     notices <- input$notices
     if (all(quanteda::types(toks) %in% stop_words))
         notices <- c(notices, txt("none_kept"))
+    # The list of the wrong language leaves out almost nothing, and the readability would be wrong too.
+    # ES: La lista del idioma equivocado apenas quita nada, y la legibilidad también saldría mal.
+    listed <- vapply(c("es", "en"), function(language) 100 * sum(quanteda::ntoken(
+        quanteda::tokens_select(toks, .nl_stopwords(language), valuetype = "fixed"))) / sum(words), 0)
+    other <- setdiff(names(listed), o$language)
+    if (sum(words) >= 50 && listed[[other]] > listed[[o$language]])
+        notices <- c(notices, sprintf(txt("wrong_language"), listed[[other]], listed[[o$language]]))
     list(input = input, docs = docs, toks = toks, padded = .nl_tokens(docs$text, o$removeNumbers, padding = TRUE),
          words = words, people = .nl_people(docs), stop_words = stop_words, notices = notices)
 }
@@ -145,29 +152,6 @@
         out[is.na(out)] <- sprintf(.nl_text(lang, "corpus", "row"), rownames(data)[first[is.na(out)]])
     }
     unname(out)
-}
-
-# -----------------------------------------------------------------------------
-# .nl_corpus_choices()
-# One paragraph per decision about the texts, for "About your choices".
-# ES: Un párrafo por cada decisión sobre los textos.
-# -----------------------------------------------------------------------------
-.nl_corpus_choices <- function(o, corpus, lang) {
-    txt <- function(key) .nl_text(lang, "corpus", key)
-    Filter(Negate(is.null), list(
-        if (corpus$docs$unit == "interview") c(txt("h_interview"), txt("interview"))
-        else if (o$source == "box") c(txt("h_box_person"), txt("box_person"))
-        else if (is.null(o$docId)) c(txt("h_unit_row"), txt("unit_row"))
-        else c(sprintf(txt("h_unit_id"), o$docId), txt("unit_id")),
-        if (o$source == "box") {
-            if (isTRUE(o$dropInterviewer)) c(txt("h_drop_asked"), txt("drop_asked"))
-            else c(txt("h_keep_asked"), txt("keep_asked"))
-        },
-        if (o$source == "box" && isTRUE(o$dropNotes)) c(txt("h_drop_notes"), txt("drop_notes")),
-        if (isTRUE(o$removeStop)) c(sprintf(txt("h_stop"), length(corpus$stop_words)), txt("stop"))
-        else c(txt("h_nostop"), txt("nostop")),
-        if (isTRUE(o$removeNumbers)) c(txt("h_numbers"), txt("numbers"))
-        else c(txt("h_nonumbers"), txt("nonumbers"))))
 }
 
 # -----------------------------------------------------------------------------

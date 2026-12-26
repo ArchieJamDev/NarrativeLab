@@ -219,15 +219,15 @@ test_that("no mistake in the box ends in an error of R", {
 
 test_that("an empty box says what to do", {
     a <- box_analysis("  \n ")
-    expect_match(a$results$intro$content, "Paste your interviews")
+    expect_match(a$results$start$content, "Paste your interviews")
     expect_false(a$results$interviews$visible)
     expect_false(a$results$speakers$visible)
 })
 
-test_that("only single words of the texts reach the results, in the list of frequent words and its summary", {
+test_that("only single words of the texts reach the results, in the list of frequent words and what is said of it", {
     a <- box_analysis(c(two, "P: xilofonista", "Mar\u00eda: xilofonista", "Mar\u00eda: b", "Mar\u00eda: c", "# xilofonista"),
-                      showGuides = TRUE, showChoicesGuide = TRUE)
-    items <- Filter(function(x) !x$name %in% c("terms", "keySummary"), a$results$items)
+                      showGuides = TRUE)
+    items <- Filter(function(x) !x$name %in% c("terms", "keySummary", "termsReading"), a$results$items)
     texts <- c(vapply(items, function(x) paste(utils::capture.output(print(x)), collapse = " "), ""), a$asSource())
     expect_false(any(grepl("xilofonista|temporal", texts)))
     expect_match(a$asSource(), 'transcripts = "..."', fixed = TRUE)

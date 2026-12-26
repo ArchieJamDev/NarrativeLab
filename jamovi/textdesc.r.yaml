@@ -27,34 +27,19 @@ title: Text Description
 jrs:   '1.1'
 
 items:
+    - name: start
+      title: To begin
+      type: Text
+
     - name: intro
       title: What this analysis does
       type: Text
+      visible: (showGuides)
 
     - name: keySummary
       title: Key findings
       type: Text
       visible: (showKeySummary)
-
-    - name: choicesGuide
-      title: About your choices
-      type: Text
-      visible: (showChoicesGuide)
-
-    - name: guideCorpus
-      title: How to read the corpus tables
-      type: Text
-      visible: (showGuides)
-
-    - name: guideTerms
-      title: How to read the frequencies
-      type: Text
-      visible: (showGuides)
-
-    - name: guideMeasures
-      title: How to read vocabulary and readability
-      type: Text
-      visible: (showGuides)
 
     # What was read in the box, one row per interview: the user checks it before trusting
     # anything else. The rows are laid out in .init(), from the text of the option.
@@ -195,6 +180,16 @@ items:
           title: Maximum
           type: integer
 
+    - name: corpusReading
+      title: Interpretation of the corpus
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideCorpus
+      title: How to read the corpus tables
+      type: Text
+      visible: (showGuides)
+
     # Laid out with the rows asked for. A small corpus may have fewer words, and then the
     # table is shortened when it is filled.
     # ES: Dispuesta con las filas pedidas. Un corpus pequeño puede tener menos palabras, y
@@ -292,6 +287,16 @@ items:
         - moment
         - unit
         - removeNumbers
+
+    - name: termsReading
+      title: Interpretation of the words
+      type: Text
+      visible: (showInterpretation && (showTerms || plotTerms))
+
+    - name: guideTerms
+      title: How to read the frequencies
+      type: Text
+      visible: (showGuides)
 
     - name: measures
       title: Vocabulary and readability
@@ -450,6 +455,21 @@ items:
         - group
         - window
         - measure
+
+    - name: measuresReading
+      title: Interpretation of vocabulary and readability
+      type: Text
+      visible: (showInterpretation && (showVocab || showReading))
+
+    - name: guideMeasures
+      title: How to read vocabulary and readability
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
 
     - name: reproducibility
       title: Reproducibility record

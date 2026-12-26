@@ -84,7 +84,7 @@ test_that("one document has no standard deviation and does not fail", {
 
 test_that("nothing is computed until a column is chosen", {
     a <- run(data.frame())
-    expect_match(a$results$intro$content, "Choose a column")
+    expect_match(a$results$start$content, "Choose a column")
     expect_false(a$results$keySummary$visible)
     expect_equal(nrow(a$readDataset(TRUE)), 0)
 })

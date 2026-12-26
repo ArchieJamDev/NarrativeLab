@@ -41,8 +41,8 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             netSize = 40,
             minLink = 2,
             showKeySummary = TRUE,
-            showChoicesGuide = FALSE,
-            showGuides = FALSE,
+            showInterpretation = TRUE,
+            showGuides = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -238,14 +238,14 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 "showKeySummary",
                 showKeySummary,
                 default=TRUE)
-            private$..showChoicesGuide <- jmvcore::OptionBool$new(
-                "showChoicesGuide",
-                showChoicesGuide,
-                default=FALSE)
+            private$..showInterpretation <- jmvcore::OptionBool$new(
+                "showInterpretation",
+                showInterpretation,
+                default=TRUE)
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=FALSE)
+                default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -286,7 +286,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$.addOption(private$..netSize)
             self$.addOption(private$..minLink)
             self$.addOption(private$..showKeySummary)
-            self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
             self$.addOption(private$..showRepro)
         }),
@@ -326,7 +326,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         netSize = function() private$..netSize$value,
         minLink = function() private$..minLink$value,
         showKeySummary = function() private$..showKeySummary$value,
-        showChoicesGuide = function() private$..showChoicesGuide$value,
+        showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
         showRepro = function() private$..showRepro$value),
     private = list(
@@ -365,7 +365,7 @@ wordcontextOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ..netSize = NA,
         ..minLink = NA,
         ..showKeySummary = NA,
-        ..showChoicesGuide = NA,
+        ..showInterpretation = NA,
         ..showGuides = NA,
         ..showRepro = NA)
 )
@@ -374,18 +374,21 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
     "wordcontextResults",
     inherit = jmvcore::Group,
     active = list(
+        start = function() private$.items[["start"]],
         intro = function() private$.items[["intro"]],
         keySummary = function() private$.items[["keySummary"]],
-        choicesGuide = function() private$.items[["choicesGuide"]],
-        guideSearch = function() private$.items[["guideSearch"]],
-        guideTogether = function() private$.items[["guideTogether"]],
         targets = function() private$.items[["targets"]],
         dispersionPlot = function() private$.items[["dispersionPlot"]],
         passages = function() private$.items[["passages"]],
         neighbours = function() private$.items[["neighbours"]],
+        searchReading = function() private$.items[["searchReading"]],
+        guideSearch = function() private$.items[["guideSearch"]],
         collocations = function() private$.items[["collocations"]],
         networkPlot = function() private$.items[["networkPlot"]],
         central = function() private$.items[["central"]],
+        togetherReading = function() private$.items[["togetherReading"]],
+        guideTogether = function() private$.items[["guideTogether"]],
+        choicesGuide = function() private$.items[["choicesGuide"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
     private = list(),
@@ -397,28 +400,18 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 title="Words in Context")
             self$add(jmvcore::Text$new(
                 options=options,
+                name="start",
+                title="To begin"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="intro",
-                title="What this analysis does"))
+                title="What this analysis does",
+                visible="(showGuides)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="choicesGuide",
-                title="About your choices",
-                visible="(showChoicesGuide)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideSearch",
-                title="How to read the words you looked for",
-                visible="(showGuides)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideTogether",
-                title="How to read the words that go together",
-                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="targets",
@@ -575,6 +568,16 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `name`="people", 
                         `title`="People", 
                         `type`="integer"))))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="searchReading",
+                title="Interpretation of the words you looked for",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideSearch",
+                title="How to read the words you looked for",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="collocations",
@@ -709,6 +712,21 @@ wordcontextResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `type`="number"))))
             self$add(jmvcore::Text$new(
                 options=options,
+                name="togetherReading",
+                title="Interpretation of the words that go together",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideTogether",
+                title="How to read the words that go together",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="choicesGuide",
+                title="Your choices",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="reproducibility",
                 title="Reproducibility record",
                 visible="(showRepro)"))
@@ -726,7 +744,7 @@ wordcontextBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "wordcontext",
-                version = c(0,3,0),
+                version = c(0,3,1),
                 options = options,
                 results = wordcontextResults$new(options=options),
                 data = data,
@@ -781,23 +799,26 @@ wordcontextBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param netSize .
 #' @param minLink .
 #' @param showKeySummary .
-#' @param showChoicesGuide .
+#' @param showInterpretation .
 #' @param showGuides .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
+#'   \code{results$start} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideSearch} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideTogether} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$targets} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$dispersionPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$passages} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$neighbours} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$searchReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideSearch} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$collocations} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$networkPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$central} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$togetherReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideTogether} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
@@ -846,8 +867,8 @@ wordcontext <- function(
     netSize = 40,
     minLink = 2,
     showKeySummary = TRUE,
-    showChoicesGuide = FALSE,
-    showGuides = FALSE,
+    showInterpretation = TRUE,
+    showGuides = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -900,7 +921,7 @@ wordcontext <- function(
         netSize = netSize,
         minLink = minLink,
         showKeySummary = showKeySummary,
-        showChoicesGuide = showChoicesGuide,
+        showInterpretation = showInterpretation,
         showGuides = showGuides,
         showRepro = showRepro)
 

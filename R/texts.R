@@ -23,8 +23,10 @@
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
-# Report text.
-# ES: Texto del informe.
+# Report text: names, notices and what speaks of the data. The fixed text that explains the
+# method is in R/help-texts.R.
+# ES: Texto del informe: nombres, avisos y lo que habla de los datos. El texto fijo que explica
+# el método está en R/help-texts.R.
 #
 # Every string is an English `.()` literal so that jamovi's compiler extracts it into
 # jamovi/i18n/es.po (CODE_STYLE.md section 20). The argument of `.()` is never built
@@ -38,6 +40,7 @@
 
     corpus = list(
         no_text = .("The column %s has no text to analyse. Choose a column that holds the answers or the transcripts, one text per cell."),
+        wrong_language = .("Check the language in 'Text Preparation': the stop words of the other language are %1$.0f%% of what was said, and the ones of the chosen language %2$.0f%%."),
         no_words = .("No words are left after splitting the texts of the column %s: they hold only numbers, symbols or punctuation. Choose another column, or untick 'Leave out numbers'."),
         no_id = .("%d row(s) with text have no participant ID. Each one is kept as a separate document; fill in the ID if they belong to a participant."),
         none_kept = .("Every word of the corpus is on the list of stop words, so no word is kept. Write the words you need in 'Never leave out', or untick 'Leave out stop words'."),
@@ -67,33 +70,10 @@
         choose_box = .("Paste your interviews in the box to begin, or press 'Insert example interviews' to see how they are written. If your texts are answers in a column, change 'Where the texts are'."),
         repro = .("NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s."),
         repro_box = .("The code below makes the same calculations. It holds none of the interviews: save the content of the box as interviews.txt to run it."),
-        repro_code = .("The code below makes the same calculations. It names your columns but holds none of the texts."),
-        h_box_person = .("Document: one per person."),
-        box_person = .("All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables."),
-        h_interview = .("Document: one per interview."),
-        interview = .("Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply."),
-        h_drop_asked = .("Interviewer: left out."),
-        drop_asked = .("Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants."),
-        h_keep_asked = .("Interviewer: counted."),
-        keep_asked = .("The questions count as words of the document. The most frequent words may be those of the interview guide."),
-        h_drop_notes = .("Notes in square brackets: left out."),
-        drop_notes = .("What the transcriber wrote, as [laughs] or [pause], is not counted as words of anyone. If your transcripts mark speech with square brackets, untick the option."),
-        h_unit_row = .("Document: one per row."),
-        unit_row = .("Every row of the data is one document. If a participant has several rows (the turns of an interview, several open answers), put their identifier in Participant ID so that the rows are joined into one document."),
-        h_unit_id = .("Document: one per participant (%s)."),
-        unit_id = .("The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words."),
-        h_stop = .("Stop words: %d words on the list are left out."),
-        stop = .("They are the Snowball list of the language, plus two words in Spanish (si, cada), with your changes. The list holds pronouns and negations (I, me, not), which may be what a study of narratives looks at: write them in 'Never leave out' to keep them. The number of words, the distinct words and the length of the documents always count every word."),
-        h_nostop = .("Stop words: all kept."),
-        nostop = .("Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic."),
-        h_numbers = .("Numbers: left out."),
-        numbers = .("Tokens made only of digits (ages, dates, amounts) do not count as words."),
-        h_nonumbers = .("Numbers: kept."),
-        nonumbers = .("Tokens made only of digits (ages, dates, amounts) count as words.")
+        repro_code = .("The code below makes the same calculations. It names your columns but holds none of the texts.")
     ),
 
     textdesc = list(
-        intro = .("Describes the texts: their size, the words they use most, how varied their vocabulary is and how easy they are to read. It describes and does not test: a difference seen here may be chance."),
         rate_in = .("Per 1000 words in"),
         few_terms = .("Only %1$d are used at least %2$d times."),
         axis_rate = .("Times per 1000 words"),
@@ -126,33 +106,11 @@
         save_entropy = .("Entropy"),
         save_readability = .("Readability"),
         save_of = .("%1$s: %2$s"),
-        guide = .("Guide: %s"),
-        guide_title = .("How to read the corpus tables"),
-        guide_box = .("Interviews recognised shows what was read in the box. Check that no one is missing and that the turns match your transcript; Labels found shows who was taken as interviewer and as participant."),
-        guide_docs = .("Documents is the number of texts analysed; Without text counts the empty ones, which are left out of every calculation."),
-        guide_words = .("Words counts every word, repeated or not; Distinct words counts each one once. Distinct words grows with the length of the texts, so it does not compare the vocabulary of texts of different length."),
-        guide_kept = .("Words kept is what remains without the stop words. No value is right or wrong: it depends on the language and on the kind of text."),
-        guide_length = .("Words per document shows whether the documents are of similar length. When they are not, raw frequencies favour the long ones: compare rates instead."),
-        guide_terms_title = .("How to read the frequencies"),
-        guide_rate = .("Per 1000 words divides the times by all the words said, stop words included. It is the value to compare texts or groups that did not speak the same amount."),
-        guide_people = .("People is how many use the word, and Largest part, how much of its use comes from the person who says it most. A word with one person, or with a large part, describes that person and not the group."),
-        guide_mistake = .("A common mistake: a frequent word is not an important one. Look at how it is used, in Words in Context, before giving it a meaning."),
-        guide_zipf = .("Rank and frequency: in almost any text the points fall near a straight line, few words used often and many used once. It is a property of language, not a finding about your participants."),
-        guide_measures_title = .("How to read vocabulary and readability"),
-        guide_ttr = .("Distinct words / words (TTR) falls as a text grows, because words come back. Do not compare it between texts of different length."),
-        guide_mattr = .("MATTR is the mean of that ratio in windows of the same number of words, so it does compare texts of different length. From 0 to 1: higher, fewer repetitions."),
-        guide_mtld = .("MTLD is how many words in a row, on average, a person says before repeating enough for the ratio to fall below 0.72. Higher, more varied."),
-        guide_entropy = .("Entropy is higher when the use is spread over many words, and lower when a few take most of it. It also grows with the length of the text."),
-        guide_reading_es = .("Readability goes up when the text is easier. INFLESZ scale: below 40, very hard; 40 to 55, somewhat hard; 55 to 65, normal; 65 to 80, fairly easy; above 80, very easy."),
-        guide_reading_en = .("Readability goes up when the text is easier: 60 to 70 is standard English, below 30 very hard and above 90 very easy."),
-        guide_transcript = .("In a transcript, the full stops were written by whoever transcribed. Readability and Words per sentence depend on them, so compare only texts transcribed in the same way. A varied vocabulary or an easy text is not better: it is a description."),
         key_size = .("The corpus has %1$d document(s) and %2$d words, %3$d of them distinct."),
         key_empty = .("%d document(s) have no text and are left out."),
         key_short = .("%d document(s) have fewer than 10 words: any rate computed from them is unstable."),
         key_terms = .("Most used: %s."),
-        key_one_voice = .("%1$d of the %2$d in the table are used by one person only: %3$s."),
         key_reading = .("The readability of the middle document is %1$.0f: %2$s."),
-        key_pauses = .("The sentences have %.0f words in the middle document. The transcripts may have few full stops, and then the readability is not reliable."),
         level_es_1 = .("very hard, on the INFLESZ scale"),
         level_es_2 = .("somewhat hard, on the INFLESZ scale"),
         level_es_3 = .("normal, on the INFLESZ scale"),
@@ -164,17 +122,10 @@
         level_en_4 = .("standard, on Flesch's scale"),
         level_en_5 = .("fairly easy, on Flesch's scale"),
         level_en_6 = .("easy, on Flesch's scale"),
-        level_en_7 = .("very easy, on Flesch's scale"),
-        h_groups = .("Groups of words: formed on everything that was said."),
-        groups = .("The ones that start or end with a stop word are left out, so 'bank of England' stays and 'of the' does not. No group joins two sentences or two turns."),
-        h_group = .("Group: %s."),
-        group = .("The rates of each group are divided by the words of that group. Differences are described, not tested: a few talkative people can create them."),
-        h_window = .("Windows of %d words for MATTR."),
-        window = .("Texts with fewer words have no value, instead of shortening the window for all of them. Use the same number to compare with another study.")
+        level_en_7 = .("very easy, on Flesch's scale")
     ),
 
     context = list(
-        intro = .("Shows how a word is used and which words go with it, and which words go together in the whole corpus."),
         choose_word = .("Write the words you want to follow in 'Words to look for', separated by commas. With an asterisk, work* also finds works and working."),
         not_found = .("not found"),
         key_not_found = .("None of the words you looked for is in the texts. Check the accents, or use an asterisk: work*."),
@@ -190,24 +141,7 @@
         z_note = .("The value of z orders the table and is not a test: the words of one person are not independent."),
         no_network = .("There is no network: no pair of the most used words is within %1$d words at least %2$d times."),
         alone = .("%1$d of the most used words are left out because they are not within %2$d words of another at least %3$d times."),
-        axis_position = .("Position in the document (from its start to its end)"),
-        guide = .("Guide: %s"),
-        guide_search_title = .("How to read the words you looked for"),
-        guide_targets = .("Found as shows the forms that each entry found. With an asterisk, check that none is another word: cas* finds casa, but also castigo."),
-        guide_place = .("Where they appear: each line is a document from its start to its end, and each mark, one use. Marks close together show a moment in which the person speaks about it."),
-        guide_strength = .("Strength compares the times a word is near with the times expected by chance: 1 is double, 2 is four times, 0 is what chance gives. With two or three uses it is very unstable."),
-        guide_near_people = .("People is how many say the word there. With one person, the association belongs to that person."),
-        guide_passages = .("The passages show what the participants said. Before sharing the report, check that nobody can be recognised."),
-        guide_together_title = .("How to read the words that go together"),
-        guide_colloc = .("Words that go together are said one after the other more often than their separate frequencies explain: names, set phrases, ideas that people express in the same way."),
-        guide_z = .("Lambda is the strength of the association, and z divides it by its error: a large z needs both strength and enough uses."),
-        guide_network = .("In the network, two words are joined when they are said close to each other. Size: how much the word is used. Width: times that the two are close. Colour: community. The distance on the paper measures nothing."),
-        guide_central = .("Words joined to it is with how many a word appears. Bridge is how often it lies on the shortest path between others: a word can be little used and still link two subjects."),
-        guide_mistake = .("A common mistake: a community of words is not a topic that the participants chose. It is a group of words that are said close together, and you give it a meaning after reading the passages."),
-        h_window = .("Near: up to %d words at each side."),
-        window = .("The distance is the one of the text: stop words and punctuation count as places. A small number shows set phrases; a large one, subjects."),
-        h_passages = .("Passages: shown."),
-        passages = .("The results, and the file that is saved, hold sentences of the participants. Untick the option before sharing them.")
+        axis_position = .("Position in the document (from its start to its end)")
     ),
 
     # -------------------------------------------------------------------------
@@ -215,7 +149,6 @@
     # ES: Comparar grupos
     # -------------------------------------------------------------------------
     compare = list(
-        intro = .("Finds the words that one group says more than another, or that change between the interviews of the same people, and by how much. The test counts people and not words, so one talkative person does not make a difference."),
         choose_group = .("Move the column that separates the people (for example, treatment and control) to Group. To compare the interviews of the same people, choose it in Compare."),
         choose_id = .("Move the column with the codes of the people (P01, P02...) to Participant ID, so that each interview finds its group in the data."),
         choose_moment = .("To compare the interviews of the same people, move their codes to Participant ID and the column that says which interview each row is to Interview or Moment."),
@@ -243,7 +176,6 @@
         key_none = .("None of the %d words compared differs after the correction. It does not show that the groups talk alike: with few people only large differences are seen."),
         key_differ = .("%1$d of the %2$d words compared differ after the correction."),
         key_more = .("More in %1$s: %2$s."),
-        key_naive = .("G², with the same strictness, would call %d of them different, because it counts words and not people."),
         key_similar = .("The similarity between the two is %1$.2f. With the same people shuffled it would be about %2$.2f."),
         differs = .("Differs after the correction"),
         not_differs = .("Does not"),
@@ -251,34 +183,127 @@
         axis_rest = .("Log-ratio (less than the rest \u2190 0 \u2192 more)"),
         axis_rate = .("Uses per 1000 words, both sides together (logarithmic)"),
         similarity = .("Similarity"),
-        similarity_note = .("With the people shuffled: the median of what the same people would give if the groups did not matter. p: how often it is as low as the one observed."),
-        guide = .("Guide: %s"),
-        guide_words_title = .("How to read the words that differ"),
-        guide_ratio = .("The log-ratio is the size of the difference: 0 is the same use, 1 is twice as much, 2 is four times and -1 is half. Look at it before p: a small difference can be significant with many people."),
-        guide_interval = .("The interval comes from how much people differ within each side. When it is wide, the size of the difference is not known well; when it holds 0, neither is its direction."),
-        guide_p = .("p is how often a difference as clear as this one appears when the people are shuffled. The corrected p takes into account that many words are compared at once: without it, 1 in 20 words would look different by chance."),
-        guide_people = .("People who use it says whether a word belongs to the group. A word of three people out of thirty is not how the group talks."),
-        guide_keyness = .("G² and chi-square are the usual keyness. They are shown to compare with other studies, without p: in our simulations without any difference, their p called 21 to 34 of every 100 words different."),
-        guide_mistake = .("A common mistake: a word that differs is not an explanation. Look at how each group uses it, in Words in Context."),
-        guide_similarity_title = .("How to read the similarity"),
-        guide_cosine = .("The similarity compares all the words at once: 1 is the same words in the same proportions, 0 is no word in common."),
-        guide_shuffled = .("It is lower in short texts, also without any difference. That is why it is read next to the value with the people shuffled: only a clearly lower one means that the groups talk in another way."),
-        h_groups = .("Groups: %s."),
-        groups = .("Each person counts once, with all their interviews together. If people chose their group or were not assigned at random, a difference in words may come from anything else that separates the groups."),
-        h_moments = .("Moments: compared within each person."),
-        moments = .("Each person is compared with themselves, so what makes a person talk in their own way does not count as a difference. Without a control group, a change may also come from the time that has passed or from being interviewed again."),
-        h_tested = .("Words compared: used at least %1$d times and by %2$d people."),
-        why_tested = .("They are chosen on all the texts together, without looking at the groups. Lower limits compare more words, and then each one needs a clearer difference to survive the correction."),
-        h_bh = .("Correction: share of false findings (Benjamini-Hochberg)."),
-        why_bh = .("Of the words marked as different, about 5 in 100 may be false. It is the usual choice to explore a vocabulary."),
-        h_max = .("Correction: any false finding (Westfall-Young)."),
-        why_max = .("The probability that even one of the marked words is false is 5 in 100. It is stricter, for when each word supports a conclusion."),
-        h_none = .("Correction: none."),
-        why_none = .("About 5 of every 100 words will look different by chance. Use it only for a few words chosen before seeing the data."),
-        h_shuffles = .("Shuffles: %1$d, with seed %2$d."),
-        shuffles = .("The same seed gives the same p. With another seed, p changes a little; more shuffles make that change smaller."),
-        h_exact = .("Test: exact."),
-        exact = .("The people are few enough to go through every possible arrangement, so the seed does not matter.")
+        similarity_note = .("With the people shuffled: the median of what the same people would give if the groups did not matter. p: how often it is as low as the one observed.")
+    ),
+
+    # -------------------------------------------------------------------------
+    # Interpretation of the data (R/interpret.R). Every sentence carries a value of the data, or
+    # is only written when the data call for it.
+    # ES: Interpretación de los datos (R/interpret.R). Cada frase lleva un valor de los datos, o solo
+    # se escribe cuando los datos la piden.
+    # -------------------------------------------------------------------------
+    read = list(
+        report = .("For your report:"),
+        and = .("%1$s and %2$s"),
+        quoted = .("'%s'"),
+        word_of = .("'%1$s' in %2$s"),
+        and_more = .("%1$s and %2$d more"),
+        with_percent = .("%1$s (%2$.0f%%)"),
+        lowest_p = .("< .001"),
+
+        # The corpus
+        one_document = .("There is one document, of %d words: what follows describes that text and nothing more."),
+        one_person = .("The %1$d documents come from one person: the results describe how that person talks, not a group."),
+        leaning = .("%1$s says %2$s%% of all the words; if everyone spoke the same it would be %3$s%%. What is frequent in the whole corpus leans towards that person, so read it next to People and Largest part."),
+        balanced = .("Nobody dominates the corpus: %1$s, who speaks most, says %2$s%% of the words, and if everyone spoke the same it would be %3$s%%."),
+        uneven = .("The documents are of very different length: from %1$d words (%2$s) to %3$d (%4$s). One use of a word is %5$.1f per 1000 in the shortest and %6$.1f in the longest, so compare rates and not times, and do not trust an extreme rate in the short ones."),
+        even = .("The documents are of similar length, from %1$d to %2$d words: here the times and the rates tell almost the same story."),
+        remains = .("Without the stop words, %1$d words remain (%2$.0f%% of what was said), %3$d of them distinct. %4$d are said only once: any pattern has to come from the other %5$d."),
+        asked_more = .("The interviewer says more words than the participant in %1$d of the %2$d interviews (%3$s): there is little text of these people to describe."),
+
+        # The frequent words
+        first_term = .("'%1$s' is the most used: %2$d times, %3$.1f per 1000 words, by %4$d of the %5$d people."),
+        shared = .("Of the first %1$d of the table, %2$d are used by at least half of the people: %3$s. This is what they have in common."),
+        not_shared = .("None of the first %1$d of the table is used by half of the people: the list gathers what each one tells, and is not a common vocabulary."),
+        one_voice = .("They are high in the table because of one person, who says at least half of their uses: %s. Read them as theirs and not as the group's."),
+        group_gap = .("The one that differs most between the groups is '%1$s': %2$.1f per 1000 words in %3$s and %4$.1f in %5$s. Compare Groups tells whether a difference like this one can be chance."),
+        look_at = .("Next step: look at '%s' in Words in Context before giving it a meaning. It is the most used of those that do not depend on one person."),
+
+        # Vocabulary and readability
+        distinct = .("In the middle document, of every %1$d words in a row about %2$.0f are distinct (MATTR %3$.2f)."),
+        value_range = .("%1$s goes from %2$s in %3$s to %4$s in %5$s."),
+        no_window = .("%1$d of the %2$d documents are shorter than the window of %3$d words and have no MATTR."),
+        smaller_window = .("With a window of %1$d words, %2$d of the %3$d documents would have a value."),
+        ttr_length = .("Do not use TTR to compare these documents: it falls as they get longer (rank correlation of %.2f), so it speaks of their length. MATTR does not have that problem."),
+        middle_reading = .("The middle document has a readability of %1$.0f: %2$s."),
+        long_sentences = .("The sentences have %.0f words in the middle document, too many for speech. The transcripts may have few full stops, and then the readability is lower than it should be."),
+        by_group = .("%1$s, median of each group: %2$s."),
+        group_value = .("%1$s %2$s (%3$d documents)"),
+        test_two = .("This difference is described, not tested, and the smaller group has %d documents. To test it, save the measure as a column and compare the two groups with a t test."),
+        test_more = .("These differences are described, not tested, and the smallest group has %1$d documents. To test them, save the measure as a column and compare the %2$d groups with an ANOVA."),
+        test_moments = .("To test the change in these %d people, save the measure as columns and use a repeated measures ANOVA: the interviews of one person are not independent."),
+        change = .("%1$s, from '%2$s' to '%3$s': it goes up in %4$d of the %5$d people with both and down in %6$d."),
+        report_corpus = .("The corpus has %1$d documents of %2$d people and %3$d words (median of %4$.0f per document, from %5$d to %6$d)."),
+        report_mattr = .("The lexical diversity (MATTR, window of %1$d words) has a median of %2$.2f in the %3$d documents long enough."),
+        report_reading_es = .("The readability (Szigriszt-Pazos) has a median of %1$.0f, %2$s."),
+        report_reading_en = .("The readability (Flesch) has a median of %1$.0f, %2$s."),
+
+        # The words looked for
+        use = .("'%1$s' appears %2$d times and is used by %3$d of the %4$d people."),
+        use_one = .("%1$s says %2$d of them (%3$.0f%%): read it as a word of that person."),
+        at_start = .("%1$d of the %2$d uses are in the first third of the documents: it may answer the first questions rather than come up on its own."),
+        at_middle = .("%1$d of the %2$d uses are in the middle third of the documents: look at which question comes before."),
+        at_end = .("%1$d of the %2$d uses are in the last third of the documents: people reach it late, or it answers the last questions."),
+        spread_out = .("Its uses are spread along the documents: %1$d in the first third, %2$d in the second and %3$d in the last."),
+        some_missing = .("Not in the texts: %s. Check the accents, or use an asterisk."),
+        tied = .("The word most tied to them is '%1$s': it is near %2$d times, when %3$.1f would be expected, and %4$d people say it there."),
+        few_uses = .("With only %d uses, one more or one less would change that a lot: take it as a clue."),
+        near_one = .("Only one person says these near them: %s. The association is of that person."),
+        near_shared = .("Said near them by two people or more: %s. These are the ones that can speak of the group."),
+        none_shared = .("No word is said near them by two people or more: nothing here speaks of the group yet."),
+
+        # The words that go together
+        first_pair = .("The clearest is '%1$s', said %2$d times by %3$d of the %4$d people."),
+        pairs_one = .("Only one person says: %s. They are a way of speaking of that person."),
+        one_community = .("The %1$d words form a single community: with a distance of %2$d words, everything is said near everything. A shorter distance may separate the subjects."),
+        communities = .("The %1$d words of the network fall into %2$d communities. By their most used words:"),
+        community = .("Community %1$d (%2$d words): %3$s."),
+        bridge = .("'%1$s' joins words of %2$d communities: the texts pass through it from one subject to another. Read its passages to see how."),
+        inside = .("'%1$s' links more words than any other, but all of community %2$d: it is the centre of a subject and not a passage between subjects."),
+        pieces = .("The network has %1$d separate pieces: between them no two words are said close together %2$d times."),
+
+        # The words that differ
+        more_in = .("'%1$s' is said %2$.1f times more in %3$s than in %4$s: %5$.1f against %6$.1f per 1000 words, by %7$d of %8$d people against %9$d of %10$d."),
+        between = .("The data are compatible with a difference from %1$.1f to %2$.1f times."),
+        includes_none = .("The interval goes from %1$.1f times less to %2$.1f times more, so not even the direction is sure."),
+        only_in = .("'%1$s' is only said in %2$s, not in %3$s: %4$.1f per 1000 words, by %5$d of %6$d people."),
+        zeros = .("How many times more cannot be said of these words, because one side never uses them: %s."),
+        the_rest = .("the rest"),
+        by_person = .("Person by person, it goes up in %1$d, goes down in %2$d and stays the same in %3$d."),
+        closest = .("The one that comes closest to a difference, with a corrected p of %s:"),
+        closest_none = .("The one that comes closest to a difference, with a p of %s:"),
+        uncorrected = .("Before the correction, %1$d of the %2$d comparisons have p \u2264 .05, and about %3$.0f would have it by chance alone."),
+        precision = .("With these people, half of the words have an interval that reaches at least %.1f times above or below the estimate. A difference smaller than that can easily go unseen here."),
+        minority = .("They differ, but fewer than half of the people of the side that says them more use them: %s. It is a difference of some people and not of the whole group."),
+        minority_all = .("None of the words that differ is used by half of the people of its side. The one that reaches most is '%1$s', with %2$d of %3$d: each word marks a part of the group and not the whole."),
+        one_side = .("All the words that differ are said more in %1$s: %2$s has none of its own among the ones compared."),
+        only_g2 = .("G², with the same strictness, would also mark %1$d words that the test by people does not support. For example, '%2$s': %3$d uses by %4$d people."),
+        look_differ = .("Next step: look at '%1$s' in Words in Context, in %2$s and in %3$s, to see what is said with it."),
+
+        # The groups as a whole
+        less_alike = .("%1$s and %2$s talk less alike than chance gives: their similarity is %3$.2f and, with the people shuffled, it would be about %4$.2f (p %5$s)."),
+        as_alike = .("%1$s and %2$s are about as alike as chance gives: their similarity is %3$.2f and, with the people shuffled, it would be about %4$.2f (p %5$s)."),
+        spread_difference = .("No single word differs after the correction, but the whole does: the difference is spread over many words, each with too little to stand out."),
+        few_words = .("The groups talk alike as a whole, and the difference is in a few words: %s."),
+        both_levels = .("The words that differ are part of a wider difference in how they talk, not an exception."),
+        no_level = .("Neither the words one by one nor the whole show a difference with these people."),
+        pairs_differ = .("%1$d of the %2$d pairs are less alike than chance gives: %3$s."),
+        pairs_none = .("None of the %d pairs is less alike than chance gives."),
+        pair_extremes = .("The least alike are %1$s and %2$s (%3$.2f), and the most alike, %4$s and %5$s (%6$.2f)."),
+        a_pair = .("%1$s with %2$s"),
+
+        # For the report
+        size_of = .("%1$s (n = %2$d)"),
+        report_groups = .("The rates of %1$d words were compared between %2$s, with a permutation test that shuffles people."),
+        report_moments = .("The rates of %1$d words were compared between %2$s in %3$d people, with a permutation test that shuffles the interviews of each person."),
+        report_bh = .("The p values were corrected with Benjamini-Hochberg."),
+        report_max = .("The p values were corrected with Westfall-Young."),
+        report_none = .("The p values were not corrected."),
+        report_differ = .("%1$d differed: %2$s."),
+        report_differ_groups = .("%1$d words differed in at least one group: %2$s."),
+        report_no_differ = .("None differed (lowest p: %s)."),
+        report_word = .("%1$s (log-ratio = %2$.2f, %3$s%% CI [%4$.2f, %5$.2f], p %6$s)"),
+        report_word_zero = .("%1$s (log-ratio = %2$.2f, p %3$s)")
     ),
 
     libcheck = list(

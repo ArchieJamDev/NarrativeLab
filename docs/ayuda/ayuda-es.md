@@ -124,6 +124,11 @@ Las mayúsculas, la puntuación, los símbolos y las direcciones web nunca cuent
 
 #### Informe
 
+- **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
+  cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
+- **Para su informe**, en Hallazgos clave: frases con sus números, para adaptarlas.
+- **Ayudas (texto fijo):** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
+  Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 - **Registro de reproducibilidad:** versiones y código R equivalente. El código nombra sus
   columnas y no contiene ninguno de los textos.
 
@@ -179,6 +184,13 @@ unidas entre sí que con el resto.
 
 Una comunidad es un grupo de palabras para leer, no un tema ya encontrado.
 
+### Informe
+
+- **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
+  cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
+- **Ayudas (texto fijo):** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
+  Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
+
 ## Comparar grupos
 
 Encuentra las palabras que un grupo dice más que otro, o que cambian entre las entrevistas de las mismas personas, y
@@ -226,6 +238,14 @@ lo dice. Es solo el límite aritmético: comparar muchas palabras necesita más 
 Compara todas las palabras a la vez: 1 son las mismas palabras en la misma proporción y 0, ninguna en común. Es más
 baja en textos cortos, así que léala junto al valor **con las personas barajadas**. Solo uno claramente más bajo
 indica que los grupos hablan de otra manera.
+
+### Informe
+
+- **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
+  cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
+- **Para su informe**, en Hallazgos clave: frases con sus números, para adaptarlas.
+- **Ayudas (texto fijo):** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
+  Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 
 ## Comprobación de la instalación
 
