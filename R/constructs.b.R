@@ -330,7 +330,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
               if (any(lost)) txt("lost", of(lost)),
               if (any(few)) txt("few_seeds", of(few)),
               if (length(two) > 0) txt("twice", paste(two, collapse = ", ")),
-              if (any(away)) txt("drifted", of(away)),
+              if (any(away)) paste(c(txt("drifted", of(away)), if (isTRUE(self$options$sequential)) txt("drifted_carried")), collapse = " "),
               if (found$m == 1 && found$k == 2) txt("one_rest"),
               if (spoken < 10 * found$k) txt("few_texts", spoken),
               if (!isTRUE(self$options$cut) && stats::median(corpus$words) > 300) txt("long_texts", stats::median(corpus$words)))
@@ -406,19 +406,19 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .plotWords = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_topic_words(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_topic_words(image$state, ggtheme, theme))
         },
         .plotPeople = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_shares(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_shares(image$state, ggtheme, theme))
         },
         .plotEffects = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_effects(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_effects(image$state, ggtheme, theme))
         },
         .plotWithin = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_within(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_within(image$state, ggtheme, theme))
         }
     )
 )

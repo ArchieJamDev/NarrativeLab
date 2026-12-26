@@ -1,4 +1,14 @@
-# NarrativeLab 0.5.0 (development)
+# NarrativeLab 0.5.1 (development)
+
+* *Topics and Variables* no longer closes jamovi's engine when several numbers of topics are compared: the plot of the comparison had two
+  colour scales and could not be drawn. In every analysis, a plot that cannot be drawn now leaves a message in its place and
+  the rest of the report stays.
+* Before an installer is published, every analysis runs with the example data, its plots and its saved state in the R that jamovi bundles for Windows.
+* *Guided Constructs*: the example has more seed words for the emotional burden, and its score now follows them. When a construct goes away from its
+  seed words and each segment takes the previous one into account, the report says that this option can be the cause. The tables name each construct
+  only once.
+
+# NarrativeLab 0.5.0
 
 * New analysis: *Topics and Variables*. It finds what many texts speak of with a topic model (stm), says how well each topic holds
   when some people are missing, and helps to choose how many. It tests which topics go with the variables of the people, their

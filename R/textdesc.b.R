@@ -525,19 +525,19 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .plotTerms = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_terms(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_terms(image$state, ggtheme, theme))
         },
         .plotZipf = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_zipf(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_zipf(image$state, ggtheme, theme))
         },
         .plotDocuments = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_documents(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_documents(image$state, ggtheme, theme))
         },
         .plotChange = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_change(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_change(image$state, ggtheme, theme))
         }
     )
 )

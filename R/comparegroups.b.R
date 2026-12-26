@@ -553,15 +553,15 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
 
         .plotRatio = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_ratio(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_ratio(image$state, ggtheme, theme))
         },
         .plotEffect = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_effect(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_effect(image$state, ggtheme, theme))
         },
         .plotSimilarity = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_similarity(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_similarity(image$state, ggtheme, theme))
         }
     )
 )

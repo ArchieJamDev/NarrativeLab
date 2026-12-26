@@ -656,7 +656,8 @@ constructsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="class", 
                         `title`="Construct", 
-                        `type`="text"),
+                        `type`="text", 
+                        `combineBelow`=TRUE),
                     list(
                         `name`="seed", 
                         `title`="Seed word", 
@@ -710,7 +711,8 @@ constructsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="class", 
                         `title`="Construct", 
-                        `type`="text"),
+                        `type`="text", 
+                        `combineBelow`=TRUE),
                     list(
                         `name`="term", 
                         `title`="Word", 
@@ -810,7 +812,8 @@ constructsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="class", 
                         `title`="Construct", 
-                        `type`="text"),
+                        `type`="text", 
+                        `combineBelow`=TRUE),
                     list(
                         `name`="person", 
                         `title`="Text", 
@@ -1235,7 +1238,7 @@ constructsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "constructs",
-                version = c(0,5,0),
+                version = c(0,5,1),
                 options = options,
                 results = constructsResults$new(options=options),
                 data = data,

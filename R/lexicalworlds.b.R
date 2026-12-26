@@ -438,11 +438,11 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
 
         .plotTree = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_tree(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_tree(image$state, ggtheme, theme))
         },
         .plotPeople = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_shares(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_shares(image$state, ggtheme, theme))
         }
     )
 )

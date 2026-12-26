@@ -121,6 +121,7 @@ items:
         - name: class
           title: Construct
           type: text
+          combineBelow: true
         - name: seed
           title: Seed word
           type: text
@@ -170,6 +171,7 @@ items:
         - name: class
           title: Construct
           type: text
+          combineBelow: true
         - name: term
           title: Word
           type: text
@@ -264,6 +266,7 @@ items:
         - name: class
           title: Construct
           type: text
+          combineBelow: true
         - name: person
           title: Text
           type: text

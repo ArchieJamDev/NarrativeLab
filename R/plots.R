@@ -57,6 +57,28 @@
 }
 
 # -----------------------------------------------------------------------------
+# .nl_safe_plot()
+#
+# jamovi draws a plot outside the part where it catches errors: one that cannot be drawn stops its engine, and the user reads that
+# the analysis ended for lack of resources. Here the plot is built first, and if that fails a message takes its place.
+# ES: jamovi dibuja los gráficos fuera de la parte donde recoge los errores: uno que no se puede dibujar cierra su motor, y el
+# usuario lee que el análisis terminó por falta de recursos. Aquí el gráfico se arma antes, y si falla, un mensaje ocupa su lugar.
+#
+# Input: analysis - self; plot - the call that makes it. With NARRATIVELAB_CHECK, as in the tests, the error is not hidden.
+# ES: Con NARRATIVELAB_CHECK, como en las pruebas, el error no se oculta.
+# -----------------------------------------------------------------------------
+.nl_safe_plot <- function(analysis, plot) tryCatch({
+    suppressMessages(suppressWarnings(ggplot2::ggplotGrob(plot)))
+    plot
+}, error = function(e) {
+    if (nzchar(Sys.getenv("NARRATIVELAB_CHECK")))
+        stop(e)
+    txt <- function(key) .nl_text(.nl_lang(analysis$options), "corpus", key)
+    said <- paste(strwrap(c(txt("plot_failed"), txt("plot_failed_rest"), "", conditionMessage(e)), 60), collapse = "\n")
+    ggplot2::ggplot() + ggplot2::annotate("text", x = 0, y = 0, label = said, size = 4.4) + ggplot2::theme_void()
+})
+
+# -----------------------------------------------------------------------------
 # .nl_plot_terms()
 # How often each word is used per 1000 words, one panel per group: the rate and not the
 # count, because the groups did not speak the same amount.
@@ -398,12 +420,14 @@
     p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$coherence, y = .data$exclusivity)) +
         ggplot2::geom_path(colour = "grey75", linewidth = 0.4)
     p <- if (anyNA(d$steady)) p + ggplot2::geom_point(shape = 21, size = 9, fill = "white", colour = theme$color[1])
-        else p + ggplot2::geom_point(ggplot2::aes(fill = .data$steady), shape = 21, size = 9, colour = theme$color[1]) +
-            ggplot2::scale_fill_gradient(low = "white", high = theme$fill[2], name = state$labels$steady)
-    p + ggplot2::geom_text(ggplot2::aes(label = .data$k), size = 4.4, colour = theme$color[1]) +
+        else p + ggplot2::geom_point(ggplot2::aes(fill = .data$steady), shape = 21, size = 9, colour = theme$color[1])
+    p <- p + ggplot2::geom_text(ggplot2::aes(label = .data$k), size = 4.4, colour = theme$color[1]) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.1)) + ggplot2::scale_y_continuous(expand = ggplot2::expansion(0.12)) +
         ggplot2::labs(x = state$labels$coherence, y = state$labels$exclusivity) + ggtheme + .nl_grid("y") +
         ggplot2::theme(axis.title = ggplot2::element_text(size = 13), legend.title = ggplot2::element_text(size = 11))
+    # After jamovi's theme, which brings a scale of its own for groups: before it, the plot would stop.
+    # ES: Después del tema de jamovi, que trae su propia escala para grupos: antes de él, el gráfico se detendría.
+    if (anyNA(d$steady)) p else p + ggplot2::scale_fill_gradient(low = "white", high = theme$fill[2], name = state$labels$steady)
 }
 
 # -----------------------------------------------------------------------------

@@ -194,3 +194,22 @@ test_that("few texts, long texts and topics that cannot be formed are said", {
     expect_match(notices(analysis(data = long, topics = 2)), "The texts are long")
     expect_error(analysis(data = data[1:3, ], topics = 5), "5 topics cannot be formed")
 })
+
+test_that("the choice of how many topics is drawn with the theme of jamovi, also when the words that return are known", {
+    state <- list(choice = data.frame(k = 3:5, coherence = c(-60, -70, -75), exclusivity = c(8, 9, 9.2), steady = c(9, 8, 6.5)),
+                  labels = list(coherence = "a", exclusivity = "b", steady = "c"))
+    theme <- list(palette = "jmv", color = c("#333333", "#333333"), fill = c("#FFFFFF", "#9F9F9F"))
+    jamovi <- jmvcore::theme_default(16, "discrete", "jmv")
+    expect_no_error(ggplot2::ggplotGrob(suppressMessages(ns$.nl_plot_choice(state, jamovi, theme))))
+    state$choice$steady <- NA_real_
+    expect_no_error(ggplot2::ggplotGrob(suppressMessages(ns$.nl_plot_choice(state, jamovi, theme))))
+})
+
+test_that("a plot that cannot be drawn leaves a message and does not stop the analysis", {
+    withr::local_envvar(NARRATIVELAB_CHECK = "")
+    analysis <- list(options = ns$topicsOptions$new())
+    broken <- ggplot2::ggplot(data.frame(a = 1:3), ggplot2::aes(a, a, fill = a)) + ggplot2::geom_point() + ggplot2::scale_fill_manual(values = "red")
+    expect_match(ggplot2::layer_data(ns$.nl_safe_plot(analysis, broken))$label, "could not be drawn")
+    withr::local_envvar(NARRATIVELAB_CHECK = "1")
+    expect_error(ns$.nl_safe_plot(analysis, broken))
+})

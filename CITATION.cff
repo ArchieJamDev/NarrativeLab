@@ -12,6 +12,6 @@ authors:
     orcid: "https://orcid.org/0000-0002-7014-7513"
 repository-code: "https://github.com/ArchieJamDev/NarrativeLab"
 license: "GPL-3.0-or-later"
-version: "0.5.0"
+version: "0.5.1"
 abstract: "An open-source jamovi module, in development, that studies texts (open answers, interviews, narratives) from a quantitative approach: it turns them into measurable variables and relates them to the rest of the data. It uses CRAN packages only, with no pretrained model and no downloads, in English and Spanish."
 keywords: [jamovi, Text Analysis, Quantitative Text Analysis, Narratives, Open Science]

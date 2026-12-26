@@ -237,6 +237,7 @@ test_that("every plot uses the theme of jamovi and draws only from its state", {
             expect_true(all(c("image", "ggtheme", "theme") %in% names(formals(render))), info = info)
             code <- paste(deparse(body(render)), collapse = "\n")
             expect_match(code, "ggtheme", info = info)
+            expect_match(code, ".nl_safe_plot(self", fixed = TRUE, info = info)
             expect_match(code, "image$state", fixed = TRUE, info = info)
             expect_false(grepl("self$data", code, fixed = TRUE), info = info)
         }
@@ -252,6 +253,7 @@ drawn_text <- function(grob) c(
     unlist(lapply(c(unname(as.list(grob$children)), grob$grobs), drawn_text)))
 
 test_that("every plot is drawn again from its saved state when it is exported", {
+    withr::local_envvar(NARRATIVELAB_CHECK = "1")
     theme <- list(palette = "jmv", color = c("#333333", "#333333"), fill = c("#FFFFFF", "#9F9F9F"))
     devices <- list(png = function(f) grDevices::png(f, 560, 400), pdf = function(f) grDevices::cairo_pdf(f),
                     svg = function(f) grDevices::svg(f))
