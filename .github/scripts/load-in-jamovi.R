@@ -95,6 +95,18 @@ box$init()
 box$run()
 print(box$results$interviews$asDF)
 stopifnot(box$results$corpus$asDF$docs == 2, box$results$corpus$asDF$words == 4)
+# Words in Context with every table and plot, so that the network and the collocations are calculated.
+# ES: Palabras en contexto con todas sus tablas y gráficos, para calcular la red y las colocaciones.
+context <- NarrativeLab:::wordcontextClass$new(options = NarrativeLab:::wordcontextOptions$new(source = "column",
+    text = "story", language = "es", search = "escuela", showPassages = TRUE, showColloc = TRUE, plotNetwork = TRUE,
+    showCentral = TRUE, minNear = 1, minColloc = 2, minLink = 1),
+    data = data.frame(story = rep("Mi madre no quiso volver a la escuela del pueblo. La maestra lloraba en la escuela vieja.", 3)))
+context$init()
+context$run()
+print(context$results$targets$asDF)
+print(context$results$collocations$asDF)
+print(context$results$central$asDF)
+stopifnot(context$results$targets$asDF$count == 6, nrow(context$results$central$asDF) > 2)
 image <- tempfile(fileext = ".png")
 grDevices::png(image, width = 560, height = 400)
 print(NarrativeLab:::.nl_network_plot(analysis$results$plot$state, NarrativeLab:::.nl_global_palette(2, NULL)))

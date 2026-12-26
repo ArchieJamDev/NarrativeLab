@@ -89,6 +89,7 @@ const save = safely('save', function(state) {
     let size = bytes(text);
     let session = state.editor.getSession();
     session.nlTooLong = size > LIMIT;
+    session.nlWhen = Date.now();
     showSize(state, size);
     let value = session.nlTooLong ? '' : text;
     if (readOption(state.ui) !== value)
@@ -96,11 +97,45 @@ const save = safely('save', function(state) {
     allowExample(state);
 });
 
-// The example only goes into an empty box: it never replaces what the user wrote.
-// ES: El ejemplo solo entra en una caja vacía: nunca sustituye lo que escribió el usuario.
+// The interviews of the other analyses of the module that are open in this jamovi window, the
+// last ones written first. Each kind of analysis has a frame of its own, with the same
+// origin, so the frames can see each other; nothing is written anywhere to share the text.
+// An analysis that has not been opened since the file was loaded has no frame yet.
+// ES: Las entrevistas de los demás análisis del módulo abiertos en esta ventana de jamovi,
+// primero las últimas que se escribieron. Cada tipo de análisis tiene su propio marco, con
+// el mismo origen, así que los marcos se ven entre sí; el texto no se escribe en ningún
+// sitio para compartirlo. Un análisis sin abrir desde que se cargó el archivo no tiene marco.
+const otherInterviews = function(state) {
+    let found = [];
+    let current = state.editor.getSession();
+    for (let i = 0; i < window.parent.frames.length; i++) {
+        try {
+            let sessions = window.parent.frames[i].nlInterviews;
+            for (let id in sessions) {
+                let session = sessions[id];
+                if (session !== current && !session.nlTooLong && session.getValue().trim() !== '')
+                    found.push({ text: session.getValue(), when: session.nlWhen || 0 });
+            }
+        }
+        catch (e) {
+            // A frame of another origin (the results): it cannot be read, and it has no box.
+            // ES: Un marco de otro origen (los resultados): no se puede leer ni tiene caja.
+        }
+    }
+    return found.sort((a, b) => b.when - a.when);
+};
+
+// Both buttons only fill an empty box: they never replace what the user wrote.
+// ES: Los dos botones solo llenan una caja vacía: nunca sustituyen lo que escribió el usuario.
 const allowExample = function(state) {
-    state.ui.insertExample.setPropertyValue('enable',
-        state.ui.source.value() === 'box' && state.editor.getValue().trim() === '');
+    let empty = state.ui.source.value() === 'box' && state.editor.getValue().trim() === '';
+    state.ui.insertExample.setPropertyValue('enable', empty);
+    state.ui.copyInterviews.setPropertyValue('enable', empty && otherInterviews(state).length > 0);
+};
+
+const fill = function(state, text) {
+    state.editor.setValue(text, -1);
+    save(state);
 };
 
 // With the texts in a column, the box keeps its text but cannot be used.
@@ -207,6 +242,13 @@ const events = {
         editor.on('paste', () => setTimeout(() => save(state), 0));
         editor.on('blur', () => save(state));
         this.state = state;
+        window.nlInterviews = state.sessions;
+        // jamovi calls `update` only when the panel changes to another analysis, not when the user
+        // comes back to the same one after pasting the interviews elsewhere.
+        // ES: jamovi llama a `update` solo cuando el panel cambia a otro análisis, no cuando el
+        // usuario vuelve al mismo después de pegar las entrevistas en otro sitio.
+        for (let name of ['mouseenter', 'focusin'])
+            document.documentElement.addEventListener(name, () => allowExample(state));
         let first = this.pending || { ui: ui, id: 'first' };
         showSession(state, first.ui, first.id);
     }),
@@ -228,8 +270,16 @@ const events = {
         let state = this.state;
         if (state === undefined || ui.insertExample.value() !== true || state.editor.getValue().trim() !== '')
             return;
-        state.editor.setValue(examples[ui.language.value()] || examples.es, -1);
-        save(state);
+        fill(state, examples[ui.language.value()] || examples.es);
+    }),
+
+    onCopyInterviews: safely('onCopyInterviews', function(ui) {
+        let state = this.state;
+        if (state === undefined || ui.copyInterviews.value() !== true || state.editor.getValue().trim() !== '')
+            return;
+        let others = otherInterviews(state);
+        if (others.length > 0)
+            fill(state, others[0].text);
     })
 };
 

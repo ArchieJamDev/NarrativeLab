@@ -15,7 +15,7 @@ data of the study.
 | Step | Question | State |
 | --- | --- | --- |
 | Corpus | What is a document, what is a word, what is left out? | Built |
-| 1. Describe | How large is the corpus, and what does it hold? | Size and length built; the rest pending |
+| 1. Describe | How large is the corpus, and what does it hold? | Built: Text Description and Words in Context |
 | 2. Compare groups | Which words tell the groups apart, and by how much? | Method pending |
 | 3. Structure | Which lexical worlds or topics organise the texts? | Methods decided |
 | 4. Measure categories | How much of a construct does each participant express? | Method pending |
@@ -53,10 +53,21 @@ data of the study.
   warn about it.
 - Networks are drawn with igraph and ggplot2, without ggraph.
 
+### Decided in phase 1 (2026-12-26)
+
+- **Two analyses, not one:** Text Description says how much; Words in Context, how a word is used.
+- **What quanteda does, quanteda does.** MATTR, TTR, entropy, frequencies, co-occurrences and collocations are
+  compared with it in the tests. MTLD is ours, because quanteda has none.
+- **Syllables are counted with rules of the module.** jamovi leaves out the dictionary that quanteda's
+  formulas use (DEVELOPER_GUIDE.md §19). Spanish: 143 words divided by hand, all right. English: a heuristic
+  tested on texts it was not tuned with, with more than 95 % of the words right.
+- **A frequent word shows its people.** The tables say how many people use it and how much is of one person,
+  because the words of one person are not independent. For the same reason z is not offered as a test.
+- **Turns are separated by a mark** (`.nl_turn`), so that no group of words or sentence joins two turns.
+- **Passages are off** until the user asks for them, with a notice that they are saved in the .omv.
+
 ### Pending
 
-- Readability in phase 1 needs its own count of syllables in English too: jamovi leaves out
-  the dictionary that quanteda's formulas use (DEVELOPER_GUIDE.md §19).
 - Lemma tables: build them from the original files when the option enters the panel.
 
 ## What already exists in jamovi
@@ -92,8 +103,9 @@ Search of 2026-12-25; repeat it before each new method.
   the engine keeps the default maximum of 1 MB (`engine/coms.cpp` sets no other). A test program with
   the same library received 1024 KB and lost 1025 KB. The editor itself is not the limit: in Chromium,
   890 KB are pasted in less than 0.1 s, and R reads and splits 1 MB in about 1.5 s.
-- **Pending, before a second analysis has the box:** each analysis keeps its own copy of the text, so
-  the user would paste it again, and the .omv would grow with each one.
+- **Each analysis keeps its own copy of the text**, because jamovi has no option shared between analyses. A
+  button copies the interviews from another analysis, so they are pasted once. The .omv grows with each copy,
+  and correcting one copy does not correct the others.
 - In a column, a document is a row or, with *Participant ID*, all the rows of a participant
   joined in the order of the data. A row without an identifier stays as a document of its own, with a
   notice.
@@ -182,15 +194,20 @@ muestra en jamovi que cada librería funciona y sale del menú antes de la 1.0.0
 espectral, que recuperó los temas de prueba con todas las semillas. Los constructos guiados necesitan
 varias palabras semilla: con dos salieron intercambiados en 2 de 40 ejecuciones.
 
-**Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel. La legibilidad
-de la fase 1 necesita un conteo propio de sílabas también en inglés, porque jamovi deja fuera el
-diccionario que usan las fórmulas de quanteda.
+**Decidido en la fase 1.** Dos análisis: la Descripción de los textos dice cuánto, y Palabras en contexto,
+cómo se usa una palabra. Los cálculos se comparan con quanteda en las pruebas. Las sílabas se cuentan con
+reglas propias, comprobadas con una lista revisada a mano, porque jamovi deja fuera el diccionario de
+quanteda. Las tablas dicen cuántas personas usan cada palabra. Una marca separa los turnos, para que ningún
+grupo de palabras una dos. Los pasajes solo salen si el usuario los pide.
+
+**Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel.
 
 **Entrada de los textos (2026-12-26).** Las entrevistas se pegan en una caja, que es la primera opción;
 las respuestas abiertas son una columna. `###` y un código abren cada persona; `### P01 | 2`, otra
 entrevista suya; `E:` y `P:` dicen quién habla. Las etiquetas se pueden cambiar, porque «P:» es el
 participante en unas transcripciones y la pregunta en otras. La caja admite 900 KB, porque el motor de
-jamovi pierde los mensajes de más de 1 MB. Pendiente: cada análisis guarda su copia del texto.
+jamovi pierde los mensajes de más de 1 MB. Cada análisis guarda su copia del
+texto; un botón la trae de otro análisis, para pegarlo una sola vez.
 
 **Unidad.** Un documento es una persona o una entrevista. Las entrevistas de una misma persona no son
 independientes: desde la fase 2, toda prueba entre documentos debe tenerlo en cuenta. En una columna, un

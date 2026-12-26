@@ -1,10 +1,16 @@
 # Narrative Lab
 
 Narrative Lab studies texts (open answers, interviews, narratives) from a
-quantitative approach. It is in development. For now it has one analysis,
-[Text Description](textdesc.md), under Narrative Lab in the Analyses ribbon: it
-prepares the texts, describes the size of the corpus and saves the number of
-words of each document in the data set. [Installation Check](libcheck.md) shows
+quantitative approach. It is in development. It is under Narrative Lab in the
+Analyses ribbon:
+
+- [Text Description](textdesc.md) prepares the texts and describes their size, the
+  words used most, the variety of the vocabulary and the readability. It can save
+  these values in the data set.
+- [Words in Context](wordcontext.md) shows how a word is used, the words near it,
+  the words that go together and their network.
+
+[Installation Check](libcheck.md) shows
 whether the libraries of the module work on your computer.
 
 ## Example texts

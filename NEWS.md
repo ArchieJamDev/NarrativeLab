@@ -1,3 +1,23 @@
+# NarrativeLab 0.2.0 (development)
+
+Phase 1, Describe.
+
+* *Text Description* adds the most frequent words, or groups of two and three words, with their rate per
+  1000 words, how many people use them and by group; the variety of the vocabulary (TTR, MATTR, MTLD,
+  entropy); and readability (Szigriszt-Pazos with the INFLESZ scale in Spanish, Flesch in English).
+* Plots of the frequencies, of rank and frequency, of the documents and of the change between interviews.
+* MATTR, MTLD, entropy and readability can be saved in the data set.
+* **New analysis, *Words in Context*:** where the words you look for appear, the words near them, their
+  passages (only when asked for), the words that go together and a network of words.
+* *Use the ones of the other analysis* fills the box with the interviews pasted in another analysis.
+* Groups of words and sentences never cross from one turn, row or interview to the next.
+
+## Internal changes
+
+* `R/measures.R`, `R/frequencies.R` and `R/context.R` calculate, `R/plots.R` draws; none depends on jmvcore.
+* The syllables are counted with rules of the module, tested against a list revised by hand, because jamovi
+  leaves out the dictionary that quanteda uses.
+
 # NarrativeLab 0.1.3 (development)
 
 Corrections after the first use of the box inside jamovi (28.21).

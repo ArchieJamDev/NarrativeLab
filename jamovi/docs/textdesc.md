@@ -2,8 +2,10 @@
 
 ## Overview
 
-Prepares the texts, from interviews pasted in a box or from a column, and describes the size of
-the corpus and the length of the documents.
+Prepares the texts, from interviews pasted in a box or from a column, and describes them: their size,
+the words used most, how varied the vocabulary is and how easy they are to read. It describes and does
+not test: a difference between groups may be chance. To see how a word is used, open
+[Words in Context](wordcontext.md).
 
 ## Interviews pasted in the box
 
@@ -30,6 +32,8 @@ P: ...
 - **Labels:** *E*, *I*, *Q* or *Interviewer* ask; *P*, *R*, *A* or *Participant* answer. Transcripts differ
   (*P:* can be the question), so write yours in **Who Speaks in the Interviews**.
 - **Leave out the interviewer** and **Leave out notes in square brackets**, as [laughs], are ticked.
+- **Use the ones of the other analysis** copies the interviews already pasted in another analysis of the
+  module, so that they are not pasted twice.
 - **Insert example interviews** fills the empty box with synthetic ones, in the language of the texts.
 
 Look first at **Interviews recognised** and **Labels found**: they show what was read. Lines that
@@ -78,20 +82,63 @@ Capitals, punctuation, symbols and web addresses never count.
   texts, so it does not compare the vocabulary of texts of different length.
 - **Words per document:** mean, median, standard deviation, minimum and maximum, counting
   every word.
+
+### Most Frequent Words
+
+- **Single words**, or **groups of two or three words** formed on everything that was said: a group never
+  crosses a full stop or the turn of another person.
+- **Per 1000 words** compares texts and groups that did not speak the same amount.
+- **People** and **Largest part** say whether the word belongs to the group or to one talkative person.
+- **Group (optional)** gives the rate in each group. With an interview as the document, use a column that has
+  one value per interview.
+- **Rank and frequency (Zipf)** draws all the words, from the most used to the least. In most texts the points
+  follow a line.
+
+### Vocabulary and Readability
+
+- **Distinct words / words (TTR)** falls as a text grows: do not compare it between texts of different length.
+- **MATTR** is the mean of that ratio in windows of the same number of words (50 unless you change it). Texts
+  shorter than the window have no value.
+- **MTLD** is how many words are said, on average, before the vocabulary repeats enough. It needs at least
+  100 words.
+- **Entropy** is higher when the use is spread over many words. It also grows with the length.
+- **Readability** is Szigriszt-Pazos' formula with the INFLESZ scale in Spanish, and Flesch's reading ease in
+  English. Higher is easier. The full stops of a transcript are of whoever transcribed: compare only texts
+  transcribed in the same way.
+- **Table of each document**, **Plot of the documents** and **Plot of the change between interviews** show the values
+  one by one. The last one needs *An interview* in **A document is**, and draws a line for each person.
+
+### Report
+
 - **Reproducibility record:** versions and the equivalent R code. The code names your columns
   and holds none of the texts.
 
 ## Save to the Data Set
 
-**Number of words** adds a column that other analyses of jamovi can use. When a participant has
+**Number of words**, **Vocabulary (MATTR)**, **Vocabulary (MTLD)**, **Entropy** and **Readability** add columns that
+other analyses of jamovi can use. When a participant has
 several rows, the value goes to the first one and the others stay empty, so that the person
 counts once.
 
 With one row per person and an interview as the document, there is one column per interview (*Words:
 before*, *Words: after*), as the repeated measures ANOVA of jamovi needs.
 
-## Reference
+## References
 
 Benoit, K., Watanabe, K., Wang, H., Nulty, P., Obeng, A., Müller, S., & Matsuo, A. (2018).
 quanteda: An R package for the quantitative analysis of textual data. *Journal of Open Source
 Software, 3*(30), 774. https://doi.org/10.21105/joss.00774
+
+Barrio-Cantalejo, I. M., Simón-Lorda, P., Melguizo, M., Escalona, I., Marijuán, M. I., & Hernando, P. (2008).
+Validación de la Escala INFLESZ para evaluar la legibilidad de los textos dirigidos a pacientes. *Anales
+del Sistema Sanitario de Navarra, 31*(2), 135-152.
+
+Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type-token ratio
+(MATTR). *Journal of Quantitative Linguistics, 17*(2), 94-100. https://doi.org/10.1080/09296171003643098
+
+Flesch, R. (1948). A new readability yardstick. *Journal of Applied Psychology, 32*(3), 221-233.
+https://doi.org/10.1037/h0057532
+
+McCarthy, P. M., & Jarvis, S. (2010). MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches
+to lexical diversity assessment. *Behavior Research Methods, 42*(2), 381-392.
+https://doi.org/10.3758/BRM.42.2.381

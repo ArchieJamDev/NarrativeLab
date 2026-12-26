@@ -46,21 +46,29 @@ results_of_type <- function(name, type) Filter(function(it) identical(it$type, t
 secret <- "xilofonista"      # a word that only a participant says / solo la dice un participante
 example_data <- data.frame(
     id = c("A", "B", "A", "C", "D"),
+    place = factor(c("city", "town", "city", "town", "town")),
     story = c("Mi madre trabajaba en el mercado.", paste("Yo era", secret, "en la ciudad."),
               "Despu\u00e9s nos mudamos.", "", "No quise volver a la escuela, ten\u00eda miedo."),
     stringsAsFactors = FALSE)
 # Options with which each analysis shows everything it can show.
 # ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
 example_options <- function(name) switch(name,
-    textdesc = list(source = "column", text = "story", docId = "id", showChoicesGuide = TRUE, showGuides = TRUE),
+    textdesc = list(source = "column", text = "story", docId = "id", group = "place", minCount = 1, topTerms = 5,
+                    showReading = TRUE, perDoc = TRUE, plotDocs = TRUE, measure = "words", plotZipf = TRUE, window = 10,
+                    showChoicesGuide = TRUE, showGuides = TRUE),
+    wordcontext = list(source = "column", text = "story", docId = "id", search = "mi, el*", minNear = 1, topNear = 5,
+                       minLink = 1, topColloc = 5, showCentral = TRUE, showChoicesGuide = TRUE, showGuides = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
 # ES: Lo mismo, para cada forma de usar un análisis: la caja es otra entrada.
-example_cases <- function(name) c(list(example_options(name)), if (name == "textdesc") list(list(
+example_cases <- function(name) c(list(example_options(name)), if (name != "libcheck") list(c(list(
     source = "box", docId = "id", unit = "interview", showChoicesGuide = TRUE, showGuides = TRUE,
     transcripts = paste("### A | antes | base", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
-                        paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo.", sep = "\n"))))
+                        paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo en el mercado.", sep = "\n")),
+    switch(name,
+        textdesc = list(group = "place", perDoc = TRUE, showReading = TRUE, plotChange = TRUE, measure = "words", topTerms = 5),
+        wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
 build <- function(name, options = example_options(name), data = example_data) {
     ns <- asNamespace("NarrativeLab")
     # Without variables jamovi sends an empty data set (readDataset() of the analysis).
@@ -210,14 +218,18 @@ test_that("every plot is drawn again from its saved state when it is exported", 
     theme <- list(palette = "jmv", color = c("#333333", "#333333"), fill = c("#FFFFFF", "#9F9F9F"))
     devices <- list(png = function(f) grDevices::png(f, 560, 400), pdf = function(f) grDevices::cairo_pdf(f),
                     svg = function(f) grDevices::svg(f))
-    for (name in analyses()) {
-        done <- run_all(name)
+    drawn_once <- character()
+    for (name in analyses()) for (options in example_cases(name)) {
+        done <- run_all(name, options)
         for (image in results_of_type(name, "Image")) {
+            if (!done$results[[image$name]]$visible)
+                next
+            drawn_once <- c(drawn_once, paste(name, image$name))
             # A new analysis that never ran, with the state read back from the file.
             # ES: Un análisis nuevo que nunca se ejecutó, con el estado leído del archivo.
             state <- unserialize(serialize(done$results[[image$name]]$state, NULL))
             expect_false(is.null(state), info = image$name)
-            fresh <- build(name)$.__enclos_env__$private
+            fresh <- build(name, options)$.__enclos_env__$private
             # The theme that jamovi itself sends: it also carries a fill scale, which replaces
             # the one of the plot (and its guide = "none").
             # ES: El tema que envía jamovi: trae también una escala de relleno, que sustituye a
@@ -238,6 +250,8 @@ test_that("every plot is drawn again from its saved state when it is exported", 
             }
         }
     }
+    every <- unlist(lapply(analyses(), function(name) paste(name, vapply(results_of_type(name, "Image"), `[[`, "", "name"))))
+    expect_setequal(drawn_once, every)
 })
 
 # -----------------------------------------------------------------------------
@@ -266,13 +280,20 @@ test_that("numbers go in numeric columns", {
 })
 
 test_that("the rows are laid out before the calculation, with the header of the data only", {
+    # Lists of words of a length that the user asks for: a small corpus may have fewer.
+    # ES: Listas de palabras de la longitud que pide el usuario: un corpus pequeño puede tener menos.
+    lists <- c("terms", "passages", "neighbours", "collocations", "central")
     for (name in analyses()) for (options in example_cases(name)) {
         before <- build(name, options, data = example_data[0, ])
         before$init()
         after <- run_all(name, options)
         for (table in results_of_type(name, "Table"))
-            expect_equal(before$results[[table$name]]$rowCount, after$results[[table$name]]$rowCount,
-                         info = paste(name, table$name))
+            if (table$name %in% lists)
+                expect_lte(after$results[[table$name]]$rowCount, before$results[[table$name]]$rowCount,
+                           label = paste(name, table$name))
+            else
+                expect_equal(before$results[[table$name]]$rowCount, after$results[[table$name]]$rowCount,
+                             info = paste(name, table$name))
     }
 })
 
@@ -519,4 +540,21 @@ test_that("no text of a participant reaches the report, the code or what is save
             expect_false(any(grepl(secret, unlist(lapply(kept, function(x) utils::capture.output(utils::str(x, nchar.max = 1e6)))))),
                          info = paste(name, it$name))
         }
+})
+
+# -----------------------------------------------------------------------------
+# Every analysis asks for the texts in the same way
+# ES: Todos los análisis piden los textos de la misma manera
+# -----------------------------------------------------------------------------
+
+test_that("the options that prepare the texts are the same in every analysis", {
+    shared <- c("source", "transcripts", "insertExample", "copyInterviews", "interviewerLabels", "participantLabels",
+                "dropInterviewer", "dropNotes", "text", "docId", "moment", "unit", "language", "removeStop", "removeNumbers",
+                "extraStop", "keepWords")
+    options_of <- function(name) {
+        found <- yaml::read_yaml(repo_file("jamovi", paste0(name, ".a.yaml")))$options
+        names(found) <- vapply(found, function(option) option$name, "")
+        found[shared]
+    }
+    expect_equal(options_of("wordcontext"), options_of("textdesc"))
 })

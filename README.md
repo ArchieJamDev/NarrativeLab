@@ -24,7 +24,7 @@
 | Step | Paso | Status / Estado |
 | --- | --- | --- |
 | Corpus: one document per row or participant | Corpus: un documento por fila o participante | Built / Hecho |
-| 1. Describe the texts | 1. Describir los textos | Size and length built / Tamaño y longitud, hechos |
+| 1. Describe the texts | 1. Describir los textos | Built / Hecho |
 | 2. Compare groups | 2. Comparar grupos | Pending / Pendiente |
 | 3. Find the structure: Reinert, stm, seeded topics | 3. Encontrar la estructura: Reinert, stm, temas con semillas | Methods decided / Métodos decididos |
 | 4. Measure categories | 4. Medir categorías | Pending / Pendiente |
