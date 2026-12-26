@@ -72,10 +72,29 @@ Search of 2026-12-25; repeat it before each new method.
 ## Decisions
 
 ### Texts and documents
-- The texts are a column of the data set, not a box to type in: the variables of the
-  participants are in the same rows.
-- A document is a row or, with *Participant ID*, all the rows of a participant joined in
-  the order of the data. A row without an identifier stays as a document of its own, with a
+- **Two ways in (decided 2026-12-26).** Interviews are pasted in a box, which is the first choice of
+  the panel, because researchers have transcripts and not a column. The open answers of a survey are
+  a column. The code of each person links the box with the data.
+- **Marks:** `###` and a code open a person; `### P01 | 2` or `### P01 | after`, another interview of the same
+  person; `E:` and `P:` say who speaks. Two things were adjusted for real transcripts. The labels are
+  two lists that the user can change, because *P:* is the participant in some and the question
+  (*pregunta*) in others, and the tables show who was taken for whom. And a single `#` does not open a
+  person, because an answer can start with a hashtag; it gives a notice.
+- **Nothing is dropped in silence:** each line that belongs to no one is named by its number. Notices
+  never quote what was said.
+- **The unit is a person or an interview**, chosen by the user, in the box and in the column. Saved
+  with one row per person, there is one column per interview.
+- **Interviews of one person are not independent.** Every document keeps its `person` and `moment`.
+  From phase 2 on, a test between documents must use them (compare within the person, permute whole
+  people, or refuse), and must never count two interviews of a person as two people.
+- **The limit of the box is 900 KB.** jamovi sends the options to its R engine in one nanomsg message, and
+  the engine keeps the default maximum of 1 MB (`engine/coms.cpp` sets no other). A test program with
+  the same library received 1024 KB and lost 1025 KB. The editor itself is not the limit: in Chromium,
+  890 KB are pasted in less than 0.1 s, and R reads and splits 1 MB in about 1.5 s.
+- **Pending, before a second analysis has the box:** each analysis keeps its own copy of the text, so
+  the user would paste it again, and the .omv would grow with each one.
+- In a column, a document is a row or, with *Participant ID*, all the rows of a participant
+  joined in the order of the data. A row without an identifier stays as a document of its own, with a
   notice.
 - The number of words, the distinct words and the length count every word; stop words are
   left out only of what is counted afterwards.
@@ -102,7 +121,7 @@ Search of 2026-12-25; repeat it before each new method.
   participant. A result that shows passages will be off by default.
 
 ### Interface
-- Every analysis opens with the same options (Text, Participant ID, Text Preparation) and
+- Every analysis opens with the same options (the texts, Participant ID, Text Preparation) and
   ends with *Save to the Data Set* and *Report Content*.
 - A slow method starts with a button; light counts run at once.
 
@@ -133,7 +152,7 @@ ItemSemanticLab, MokkenLab, PLSsemLab and ThurstoneLab.
 | Report Content box, saved analysis record, help panel | Adapted | The record names the columns and never copies the texts |
 | Check workflow, UI compiler script, icon script | Adapted | Without the model steps |
 | Plots, permutation tests, saved results (`.is_memo()`) | Later | Ported with the first analysis that needs them |
-| Text editor in the panel (`items-editor.js`, brace) | Later | Useful for the seed words of each construct |
+| Text editor in the panel (`items-editor.js`, brace) | Adapted | The box of the interviews: one editor, saves on pasting, has a size limit |
 | GGUF models, edgemodelr, NLI, `models.csv` | Removed | The module has no pretrained model |
 | Factor model, DIF, semantic factor analysis, SJT, definitions | Removed | They belong to scale items |
 | Validation scripts, example data, screenshots | Removed | They describe the other module |
@@ -166,7 +185,15 @@ varias palabras semilla: con dos salieron intercambiados en 2 de 40 ejecuciones.
 de la fase 1 necesita un conteo propio de sílabas también en inglés, porque jamovi deja fuera el
 diccionario que usan las fórmulas de quanteda.
 
-**Unidad.** Un documento es una fila o, con el ID del participante, todas sus filas unidas.
+**Entrada de los textos (2026-12-26).** Las entrevistas se pegan en una caja, que es la primera opción;
+las respuestas abiertas son una columna. `###` y un código abren cada persona; `### P01 | 2`, otra
+entrevista suya; `E:` y `P:` dicen quién habla. Las etiquetas se pueden cambiar, porque «P:» es el
+participante en unas transcripciones y la pregunta en otras. La caja admite 900 KB, porque el motor de
+jamovi pierde los mensajes de más de 1 MB. Pendiente: cada análisis guarda su copia del texto.
+
+**Unidad.** Un documento es una persona o una entrevista. Las entrevistas de una misma persona no son
+independientes: desde la fase 2, toda prueba entre documentos debe tenerlo en cuenta. En una columna, un
+documento es una fila o, con el ID del participante, todas sus filas unidas.
 Cada columna guardada lleva un valor por persona, en su primera fila.
 
 **Privacidad.** El código R, los gráficos y los resultados guardados nunca contienen el texto

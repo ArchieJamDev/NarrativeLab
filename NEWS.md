@@ -1,3 +1,22 @@
+# NarrativeLab 0.1.2 (development)
+
+* **Interviews are pasted in a box.** *Text Description* reads transcripts with `###` and a code before each
+  person and a label at the start of each turn (`E:` asks, `P:` answers; the labels can be changed). It
+  shows the people, turns and words it recognised, and names the lines that belong to no one. The
+  turns of the interviewer are left out unless the user keeps them. A column of the data is still
+  the way for open answers.
+* **Several interviews of one person:** `### P01 | before`, `### P01 | after`, or a column *Interview or
+  Moment*. A document can be the person or the interview, and the number of words is saved in one
+  column per interview.
+* *Insert example interviews* fills the box with the synthetic interviews.
+* The box takes up to 900 KB, because jamovi loses longer texts.
+* jamovi's syntax mode does not copy the interviews.
+
+## Internal changes
+
+* `R/transcripts.R` reads the box, `R/corpus-input.R` gives every analysis its documents, and
+  `jamovi/js/interviews-editor.js` is the editor, adapted from ItemSemanticLab.
+
 # NarrativeLab 0.1.1 (development)
 
 Corrections after the first test inside jamovi (28.21).

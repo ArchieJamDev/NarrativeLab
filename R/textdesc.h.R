@@ -6,8 +6,17 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Options,
     public = list(
         initialize = function(
+            source = "box",
+            transcripts = "",
+            insertExample = FALSE,
+            interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question",
+            participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer",
+            dropInterviewer = TRUE,
+            dropNotes = TRUE,
             text = NULL,
             docId = NULL,
+            moment = NULL,
+            unit = "person",
             language = "es",
             removeStop = TRUE,
             removeNumbers = TRUE,
@@ -24,6 +33,37 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 requiresData=TRUE,
                 ...)
 
+            private$..source <- jmvcore::OptionList$new(
+                "source",
+                source,
+                options=list(
+                    "box",
+                    "column"),
+                default="box")
+            private$..transcripts <- jmvcore::OptionString$new(
+                "transcripts",
+                transcripts,
+                hidden=TRUE,
+                default="")
+            private$..insertExample <- jmvcore::OptionAction$new(
+                "insertExample",
+                insertExample)
+            private$..interviewerLabels <- jmvcore::OptionString$new(
+                "interviewerLabels",
+                interviewerLabels,
+                default="E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question")
+            private$..participantLabels <- jmvcore::OptionString$new(
+                "participantLabels",
+                participantLabels,
+                default="P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer")
+            private$..dropInterviewer <- jmvcore::OptionBool$new(
+                "dropInterviewer",
+                dropInterviewer,
+                default=TRUE)
+            private$..dropNotes <- jmvcore::OptionBool$new(
+                "dropNotes",
+                dropNotes,
+                default=TRUE)
             private$..text <- jmvcore::OptionVariable$new(
                 "text",
                 text,
@@ -45,6 +85,24 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factor",
                     "numeric",
                     "id"))
+            private$..moment <- jmvcore::OptionVariable$new(
+                "moment",
+                moment,
+                default=NULL,
+                suggested=list(
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "factor",
+                    "numeric",
+                    "id"))
+            private$..unit <- jmvcore::OptionList$new(
+                "unit",
+                unit,
+                options=list(
+                    "person",
+                    "interview"),
+                default="person")
             private$..language <- jmvcore::OptionList$new(
                 "language",
                 language,
@@ -87,8 +145,17 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..wordsOV <- jmvcore::OptionOutput$new(
                 "wordsOV")
 
+            self$.addOption(private$..source)
+            self$.addOption(private$..transcripts)
+            self$.addOption(private$..insertExample)
+            self$.addOption(private$..interviewerLabels)
+            self$.addOption(private$..participantLabels)
+            self$.addOption(private$..dropInterviewer)
+            self$.addOption(private$..dropNotes)
             self$.addOption(private$..text)
             self$.addOption(private$..docId)
+            self$.addOption(private$..moment)
+            self$.addOption(private$..unit)
             self$.addOption(private$..language)
             self$.addOption(private$..removeStop)
             self$.addOption(private$..removeNumbers)
@@ -101,8 +168,17 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wordsOV)
         }),
     active = list(
+        source = function() private$..source$value,
+        transcripts = function() private$..transcripts$value,
+        insertExample = function() private$..insertExample$value,
+        interviewerLabels = function() private$..interviewerLabels$value,
+        participantLabels = function() private$..participantLabels$value,
+        dropInterviewer = function() private$..dropInterviewer$value,
+        dropNotes = function() private$..dropNotes$value,
         text = function() private$..text$value,
         docId = function() private$..docId$value,
+        moment = function() private$..moment$value,
+        unit = function() private$..unit$value,
         language = function() private$..language$value,
         removeStop = function() private$..removeStop$value,
         removeNumbers = function() private$..removeNumbers$value,
@@ -114,8 +190,17 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showRepro = function() private$..showRepro$value,
         wordsOV = function() private$..wordsOV$value),
     private = list(
+        ..source = NA,
+        ..transcripts = NA,
+        ..insertExample = NA,
+        ..interviewerLabels = NA,
+        ..participantLabels = NA,
+        ..dropInterviewer = NA,
+        ..dropNotes = NA,
         ..text = NA,
         ..docId = NA,
+        ..moment = NA,
+        ..unit = NA,
         ..language = NA,
         ..removeStop = NA,
         ..removeNumbers = NA,
@@ -136,6 +221,8 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         keySummary = function() private$.items[["keySummary"]],
         choicesGuide = function() private$.items[["choicesGuide"]],
         guideCorpus = function() private$.items[["guideCorpus"]],
+        interviews = function() private$.items[["interviews"]],
+        speakers = function() private$.items[["speakers"]],
         corpus = function() private$.items[["corpus"]],
         length = function() private$.items[["length"]],
         reproducibility = function() private$.items[["reproducibility"]],
@@ -169,14 +256,86 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
+                name="interviews",
+                title="Interviews recognised",
+                visible="(source:box)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropNotes",
+                    "removeNumbers"),
+                columns=list(
+                    list(
+                        `name`="person", 
+                        `title`="Person", 
+                        `type`="text"),
+                    list(
+                        `name`="moment", 
+                        `title`="Interview", 
+                        `type`="text"),
+                    list(
+                        `name`="askedTurns", 
+                        `title`="Turns", 
+                        `superTitle`="Interviewer", 
+                        `type`="integer"),
+                    list(
+                        `name`="askedWords", 
+                        `title`="Words", 
+                        `superTitle`="Interviewer", 
+                        `type`="integer"),
+                    list(
+                        `name`="saidTurns", 
+                        `title`="Turns", 
+                        `superTitle`="Participant", 
+                        `type`="integer"),
+                    list(
+                        `name`="saidWords", 
+                        `title`="Words", 
+                        `superTitle`="Participant", 
+                        `type`="integer"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="speakers",
+                title="Labels found",
+                visible="(source:box)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels"),
+                columns=list(
+                    list(
+                        `name`="label", 
+                        `title`="Label", 
+                        `type`="text"),
+                    list(
+                        `name`="role", 
+                        `title`="Read as", 
+                        `type`="text"),
+                    list(
+                        `name`="turns", 
+                        `title`="Turns", 
+                        `type`="integer"))))
+            self$add(jmvcore::Table$new(
+                options=options,
                 name="corpus",
                 title="Corpus",
                 rows=1,
                 refs=list(
                     "quanteda_pkg"),
                 clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
                     "text",
                     "docId",
+                    "moment",
+                    "unit",
                     "language",
                     "removeStop",
                     "removeNumbers",
@@ -213,8 +372,16 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Words per document",
                 rows=1,
                 clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
                     "text",
                     "docId",
+                    "moment",
+                    "unit",
                     "removeNumbers"),
                 columns=list(
                     list(
@@ -253,10 +420,19 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Number of words",
                 varTitle="Words",
                 varDescription="Number of words of the document",
+                initInRun=TRUE,
                 measureType="continuous",
                 clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
                     "text",
                     "docId",
+                    "moment",
+                    "unit",
                     "removeNumbers")))}))
 
 textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -267,7 +443,7 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "textdesc",
-                version = c(0,1,1),
+                version = c(0,1,2),
                 options = options,
                 results = textdescResults$new(options=options),
                 data = data,
@@ -282,13 +458,23 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
 #' Text Description
 #'
-#' Prepares the corpus from a text column, one document per row or per 
-#' participant, describes its size and the length of the documents, and saves 
-#' the number of words of each document in the data set.
+#' Prepares the corpus from interviews pasted in a box or from a text column, 
+#' one document per person, interview or row, describes its size and the 
+#' length of the documents, and saves the number of words of each document in 
+#' the data set.
 #' 
 #' @param data .
+#' @param source .
+#' @param transcripts .
+#' @param insertExample .
+#' @param interviewerLabels .
+#' @param participantLabels .
+#' @param dropInterviewer .
+#' @param dropNotes .
 #' @param text .
 #' @param docId .
+#' @param moment .
+#' @param unit .
 #' @param language .
 #' @param removeStop .
 #' @param removeNumbers .
@@ -304,6 +490,8 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$guideCorpus} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$interviews} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$speakers} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$corpus} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$length} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
@@ -313,15 +501,24 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
 #'
-#' \code{results$corpus$asDF}
+#' \code{results$interviews$asDF}
 #'
-#' \code{as.data.frame(results$corpus)}
+#' \code{as.data.frame(results$interviews)}
 #'
 #' @export
 textdesc <- function(
     data,
+    source = "box",
+    transcripts = "",
+    insertExample = FALSE,
+    interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question",
+    participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer",
+    dropInterviewer = TRUE,
+    dropNotes = TRUE,
     text = NULL,
     docId = NULL,
+    moment = NULL,
+    unit = "person",
     language = "es",
     removeStop = TRUE,
     removeNumbers = TRUE,
@@ -337,16 +534,27 @@ textdesc <- function(
 
     if ( ! missing(text)) text <- jmvcore::resolveQuo(jmvcore::enquo(text))
     if ( ! missing(docId)) docId <- jmvcore::resolveQuo(jmvcore::enquo(docId))
+    if ( ! missing(moment)) moment <- jmvcore::resolveQuo(jmvcore::enquo(moment))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(text), text, NULL),
-            `if`( ! missing(docId), docId, NULL))
+            `if`( ! missing(docId), docId, NULL),
+            `if`( ! missing(moment), moment, NULL))
 
 
     options <- textdescOptions$new(
+        source = source,
+        transcripts = transcripts,
+        insertExample = insertExample,
+        interviewerLabels = interviewerLabels,
+        participantLabels = participantLabels,
+        dropInterviewer = dropInterviewer,
+        dropNotes = dropNotes,
         text = text,
         docId = docId,
+        moment = moment,
+        unit = unit,
         language = language,
         removeStop = removeStop,
         removeNumbers = removeNumbers,

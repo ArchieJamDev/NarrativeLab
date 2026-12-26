@@ -46,6 +46,65 @@ items:
       type: Text
       visible: (showGuides)
 
+    # What was read in the box, one row per interview: the user checks it before trusting
+    # anything else. The rows are laid out in .init(), from the text of the option.
+    # ES: Lo que se leyó en la caja, una fila por entrevista: el usuario lo comprueba antes de
+    # fiarse de lo demás. Las filas se disponen en .init(), con el texto de la opción.
+    - name: interviews
+      title: Interviews recognised
+      type: Table
+      visible: (source:box)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropNotes
+        - removeNumbers
+      columns:
+        - name: person
+          title: Person
+          type: text
+        - name: moment
+          title: Interview
+          type: text
+        - name: askedTurns
+          title: Turns
+          superTitle: Interviewer
+          type: integer
+        - name: askedWords
+          title: Words
+          superTitle: Interviewer
+          type: integer
+        - name: saidTurns
+          title: Turns
+          superTitle: Participant
+          type: integer
+        - name: saidWords
+          title: Words
+          superTitle: Participant
+          type: integer
+
+    - name: speakers
+      title: Labels found
+      type: Table
+      visible: (source:box)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+      columns:
+        - name: label
+          title: Label
+          type: text
+        - name: role
+          title: Read as
+          type: text
+        - name: turns
+          title: Turns
+          type: integer
+
     # One row, laid out from the start so that the table keeps its shape.
     # ES: Una fila, dispuesta desde el inicio para que la tabla conserve su forma.
     - name: corpus
@@ -55,8 +114,16 @@ items:
       refs:
         - quanteda_pkg
       clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
         - text
         - docId
+        - moment
+        - unit
         - language
         - removeStop
         - removeNumbers
@@ -87,8 +154,16 @@ items:
       type: Table
       rows: 1
       clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
         - text
         - docId
+        - moment
+        - unit
         - removeNumbers
       columns:
         - name: mean
@@ -122,9 +197,20 @@ items:
       type: Output
       varTitle: Words
       varDescription: Number of words of the document
+      # One column, or one per interview of each person: known only when the texts are read.
+      # ES: Una columna, o una por entrevista de cada persona: se sabe al leer los textos.
+      initInRun: true
       measureType: continuous
       clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
         - text
         - docId
+        - moment
+        - unit
         - removeNumbers
 ...

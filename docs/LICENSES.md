@@ -38,6 +38,12 @@ with the libraries and is how CRAN distributes them. The .jmo carries each one
 as a separate and unmodified package, with its own licence. NarrativeLab must never copy code from
 them.
 
+## JavaScript in the panel
+
+| Component | Licence | Answer |
+| --- | --- | --- |
+| [brace](https://registry.npmjs.org/brace/-/brace-0.11.1.tgz) 0.11.1, a build of the Ace editor, in `jamovi/js/node_modules/brace` | MIT (brace), BSD 3 clauses (Ace) | **Yes**. The same unchanged files as in ItemSemanticLab: `package.json`, `LICENSE`, `README.md`, `index.js` and `mode/text.js` |
+
 ## Language resources
 
 | Resource | Licence | Answer |

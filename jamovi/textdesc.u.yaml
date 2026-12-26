@@ -27,7 +27,35 @@ name: textdesc
 jus: '3.0'
 stage: 0
 compilerMode: tame
+events:
+  loaded: ./interviews-editor::loaded
+  update: ./interviews-editor::update
 children:
+  - type: LayoutBox
+    margin: large
+    stretchFactor: 1
+    children:
+      - type: ComboBox
+        name: source
+        events:
+          change: ./interviews-editor::onSourceChanged
+  - type: Label
+    label: 'Interviews (### and a code open each person; E: asks, P: answers)'
+    stretchFactor: 1
+    children:
+      - type: CustomControl
+        name: interviewsEditor
+        stretchFactor: 1
+        events:
+          creating: ./interviews-editor::creating
+      - type: ActionButton
+        name: insertExample
+        events:
+          change: ./interviews-editor::onInsertExample
+      # What is pasted travels with the file: it is said where it is pasted.
+      # ES: Lo pegado viaja con el archivo: se dice donde se pega.
+      - type: Label
+        label: The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.
   - type: VariableSupplier
     persistentItems: false
     stretchFactor: 1
@@ -47,11 +75,19 @@ children:
             name: text
             maxItemCount: 1
             isTarget: true
+            enable: (source:column)
       - type: TargetLayoutBox
         label: Participant ID (Optional)
         children:
           - type: VariablesListBox
             name: docId
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Interview or Moment (Optional)
+        children:
+          - type: VariablesListBox
+            name: moment
             maxItemCount: 1
             isTarget: true
   - type: CollapseBox
@@ -62,6 +98,8 @@ children:
       - type: LayoutBox
         margin: large
         children:
+          - type: ComboBox
+            name: unit
           - type: ComboBox
             name: language
           - type: CheckBox
@@ -79,6 +117,30 @@ children:
                 format: string
                 width: large
                 enable: (removeStop)
+  - type: CollapseBox
+    label: Who Speaks in the Interviews
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: interviewerLabels
+            format: string
+            width: large
+            enable: (source:box)
+          - type: TextBox
+            name: participantLabels
+            format: string
+            width: large
+            enable: (source:box)
+          - type: CheckBox
+            name: dropInterviewer
+            enable: (source:box)
+          - type: CheckBox
+            name: dropNotes
+            enable: (source:box)
   - type: CollapseBox
     label: Save to the Data Set
     collapsed: true

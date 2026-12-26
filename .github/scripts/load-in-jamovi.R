@@ -79,13 +79,22 @@ if (any(table$status != "Works")) {
 texts <- data.frame(story = c("Mi madre no quiso volver a la escuela.", "I did not go back to the school."))
 for (language in c("es", "en")) {
     description <- NarrativeLab:::textdescClass$new(
-        options = NarrativeLab:::textdescOptions$new(text = "story", language = language), data = texts)
+        options = NarrativeLab:::textdescOptions$new(source = "column", text = "story", language = language), data = texts)
     description$init()
     description$run()
     corpus <- description$results$corpus$asDF
     print(corpus)
     stopifnot(corpus$words == 16, corpus$kept < 16)
 }
+# The box, with two interviews of one person, in the encoding of Windows' R.
+# ES: La caja, con dos entrevistas de una persona, con la codificación del R de Windows.
+box <- NarrativeLab:::textdescClass$new(options = NarrativeLab:::textdescOptions$new(unit = "interview",
+    transcripts = "### P01 | antes\nE: \u00bfC\u00f3mo empez\u00f3?\nP: Dej\u00e9 el trabajo.\n### P01 | despu\u00e9s\nP: Volv\u00ed."),
+    data = data.frame())
+box$init()
+box$run()
+print(box$results$interviews$asDF)
+stopifnot(box$results$corpus$asDF$docs == 2, box$results$corpus$asDF$words == 4)
 image <- tempfile(fileext = ".png")
 grDevices::png(image, width = 560, height = 400)
 print(NarrativeLab:::.nl_network_plot(analysis$results$plot$state, NarrativeLab:::.nl_global_palette(2, NULL)))

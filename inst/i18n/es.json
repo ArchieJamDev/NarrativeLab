@@ -8,8 +8,17 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "{size} KB of {limit} KB": [
+                "{size} KB de {limit} KB"
+            ],
+            "%1$d interviews come from %2$d people. Interviews of one person are not independent: do not compare them as if they were different people.": [
+                "%1$d entrevistas son de %2$d personas. Las entrevistas de una misma persona no son independientes: no las compare como si fueran de personas distintas."
+            ],
             "%1$d of the %2$d libraries do not work on this computer: %3$s.": [
                 "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
+            ],
+            "%1$s and %2$d more": [
+                "%1$s y %2$d más"
             ],
             "%d document(s) have fewer than 10 words: any rate computed from them is unstable.": [
                 "%d documento(s) tienen menos de 10 palabras: cualquier tasa calculada con ellos es inestable."
@@ -17,14 +26,35 @@
             "%d document(s) have no text and are left out.": [
                 "%d documento(s) no tienen texto y quedan fuera."
             ],
+            "%d interview(s) have no code after ### and are named by their position. Write the code to link them with the data.": [
+                "%d entrevista(s) no tienen código después de ### y se nombran por su posición. Escriba el código para unirlas con los datos."
+            ],
             "%d row(s) with text have no participant ID. Each one is kept as a separate document; fill in the ID if they belong to a participant.": [
                 "%d fila(s) con texto no tienen identificador de participante. Cada una se conserva como un documento aparte; complete el identificador si pertenecen a un participante."
+            ],
+            "A column of the data set": [
+                "Una columna de los datos"
+            ],
+            "A document is": [
+                "Un documento es"
+            ],
+            "A document is an interview only if the data say which one each row is: move that column to Interview or Moment, with the participant in Participant ID. Until then the rows are joined as if the unit were the person.": [
+                "Un documento es una entrevista solo si los datos dicen cuál es cada fila: pase esa columna a Entrevista o momento, con el participante en ID del participante. Mientras tanto, las filas se unen como si la unidad fuera la persona."
+            ],
+            "A person (their interviews together)": [
+                "Una persona (sus entrevistas juntas)"
             ],
             "About your choices": [
                 "Acerca de sus elecciones"
             ],
+            "All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables.": [
+                "Todas las entrevistas de una persona se unen en un documento. Es la unidad para comparar personas o relacionar los textos con sus otras variables."
+            ],
             "Also leave out": [
                 "Omitir también"
+            ],
+            "An interview": [
+                "Una entrevista"
             ],
             "Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic.": [
                 "Los artículos, las preposiciones y los pronombres se quedan en el corpus. Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
@@ -56,8 +86,14 @@
             "Distinct words kept": [
                 "Palabras distintas conservadas"
             ],
+            "Document: one per interview.": [
+                "Documento: uno por entrevista."
+            ],
             "Document: one per participant (%s).": [
                 "Documento: uno por participante (%s)."
+            ],
+            "Document: one per person.": [
+                "Documento: uno por persona."
             ],
             "Document: one per row.": [
                 "Documento: uno por fila."
@@ -70,6 +106,12 @@
             ],
             "Does not work": [
                 "No funciona"
+            ],
+            "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question": [
+                "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question"
+            ],
+            "Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply.": [
+                "Cada entrevista es un documento, también cuando una persona tiene varias. Es la unidad para ver cambios entre momentos. Las entrevistas de una misma persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen los documentos como independientes."
             ],
             "English": [
                 "Inglés"
@@ -92,20 +134,77 @@
             "How to read the corpus tables": [
                 "Cómo leer las tablas del corpus"
             ],
+            "Insert example interviews": [
+                "Insertar entrevistas de ejemplo"
+            ],
             "Installation Check": [
                 "Comprobación de la instalación"
+            ],
+            "Interview": [
+                "Entrevista"
+            ],
+            "Interview %d": [
+                "Entrevista %d"
+            ],
+            "Interview or Moment": [
+                "Entrevista o momento"
+            ],
+            "Interview or Moment (Optional)": [
+                "Entrevista o momento (opcional)"
+            ],
+            "Interviewer": [
+                "Entrevistador"
+            ],
+            "Interviewer: counted.": [
+                "Entrevistador: se cuenta."
+            ],
+            "Interviewer: left out.": [
+                "Entrevistador: se excluye."
+            ],
+            "Interviews": [
+                "Entrevistas"
+            ],
+            "Interviews (### and a code open each person; E: asks, P: answers)": [
+                "Entrevistas (### y un código abren cada persona; E: pregunta, P: responde)"
+            ],
+            "Interviews pasted in the box": [
+                "Entrevistas pegadas en la caja"
+            ],
+            "Interviews recognised": [
+                "Entrevistas reconocidas"
+            ],
+            "Interviews recognised shows what was read in the box. Check that no one is missing and that the turns match your transcript; Labels found shows who was taken as interviewer and as participant.": [
+                "Entrevistas reconocidas muestra lo que se leyó en la caja. Compruebe que no falta nadie y que los turnos coinciden con su transcripción; Etiquetas encontradas muestra a quién se tomó como entrevistador y como participante."
             ],
             "Key findings": [
                 "Hallazgos clave"
             ],
+            "Label": [
+                "Etiqueta"
+            ],
+            "Labels found": [
+                "Etiquetas encontradas"
+            ],
+            "Labels of the interviewer": [
+                "Etiquetas del entrevistador"
+            ],
+            "Labels of the participant": [
+                "Etiquetas del participante"
+            ],
             "Language of the texts": [
                 "Idioma de los textos"
+            ],
+            "Leave out notes in square brackets": [
+                "Omitir las notas entre corchetes"
             ],
             "Leave out numbers": [
                 "Omitir números"
             ],
             "Leave out stop words": [
                 "Omitir palabras vacías"
+            ],
+            "Leave out the interviewer": [
+                "Omitir al entrevistador"
             ],
             "Lexical diversity and words that tell groups apart": [
                 "Diversidad léxica y palabras que distinguen grupos"
@@ -146,11 +245,29 @@
             "Never leave out": [
                 "No omitir nunca"
             ],
+            "No line starts with ###, so the whole box is read as one interview. Write ### and a code before each person.": [
+                "Ninguna línea empieza con ###, así que toda la caja se lee como una sola entrevista. Escriba ### y un código antes de cada persona."
+            ],
+            "no mark": [
+                "sin marca"
+            ],
+            "No words are left after splitting the interviews: they hold only numbers, symbols or punctuation. Check the box, or untick 'Leave out numbers'.": [
+                "No quedan palabras al dividir las entrevistas: solo contienen números, símbolos o puntuación. Revise la caja o desmarque «Omitir números»."
+            ],
             "No words are left after splitting the texts of the column %s: they hold only numbers, symbols or punctuation. Choose another column, or untick 'Leave out numbers'.": [
                 "No queda ninguna palabra al dividir los textos de la columna %s: solo contienen números, símbolos o puntuación. Elija otra columna o desmarque «Omitir números»."
             ],
+            "No words of the participant were found in: %s. Check the labels in 'Who Speaks in the Interviews'.": [
+                "No se encontraron palabras del participante en: %s. Revise las etiquetas en «Quién habla en las entrevistas»."
+            ],
+            "Notes in square brackets: left out.": [
+                "Notas entre corchetes: se excluyen."
+            ],
             "Number of words": [
                 "Número de palabras"
+            ],
+            "Number of words of the document": [
+                "Número de palabras del documento"
             ],
             "Numbers: kept.": [
                 "Números: se conservan."
@@ -158,20 +275,38 @@
             "Numbers: left out.": [
                 "Números: se omiten."
             ],
+            "Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants.": [
+                "Solo se cuenta lo que dijo el participante. Las preguntas repiten las mismas palabras en todas las entrevistas y taparían las de los participantes."
+            ],
+            "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer": [
+                "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer"
+            ],
+            "Participant": [
+                "Participante"
+            ],
             "Participant ID": [
                 "ID del participante"
             ],
             "Participant ID (Optional)": [
                 "ID del participante (opcional)"
             ],
+            "Paste your interviews in the box to begin, or press 'Insert example interviews' to see how they are written. If your texts are answers in a column, change 'Where the texts are'.": [
+                "Pegue sus entrevistas en la caja para empezar, o pulse «Insertar entrevistas de ejemplo» para ver cómo se escriben. Si sus textos son respuestas en una columna, cambie «Dónde están los textos»."
+            ],
+            "Person": [
+                "Persona"
+            ],
             "Plots": [
                 "Gráficos"
             ],
-            "Prepares the corpus from a text column, one document per row or per participant, describes its size and the length of the documents, and saves the number of words of each document in the data set.": [
-                "Prepara el corpus a partir de una columna de texto, con un documento por fila o por participante, describe su tamaño y la longitud de los documentos, y guarda en los datos el número de palabras de cada documento."
+            "Prepares the corpus from interviews pasted in a box or from a text column, one document per person, interview or row, describes its size and the length of the documents, and saves the number of words of each document in the data set.": [
+                "Prepara el corpus a partir de entrevistas pegadas en una caja o de una columna de texto, con un documento por persona, entrevista o fila; describe su tamaño y la longitud de los documentos, y guarda en los datos el número de palabras de cada documento."
             ],
             "Prepares the texts and describes the size of the corpus. Development version: the analyses of the texts are not available yet.": [
                 "Prepara los textos y describe el tamaño del corpus. Versión en desarrollo: los análisis de los textos aún no están disponibles."
+            ],
+            "Read as": [
+                "Se lee como"
             ],
             "Reinert's lexical worlds": [
                 "Mundos léxicos de Reinert"
@@ -236,6 +371,12 @@
             "Text": [
                 "Texto"
             ],
+            "Text before the first ### belongs to no one and is left out: line(s) %s.": [
+                "El texto anterior al primer ### no es de nadie y se excluye: línea(s) %s."
+            ],
+            "Text between ### and the first label is left out, because it does not say who speaks: line(s) %s.": [
+                "El texto entre ### y la primera etiqueta se excluye, porque no dice quién habla: línea(s) %s."
+            ],
             "Text Description": [
                 "Descripción de los textos"
             ],
@@ -263,6 +404,12 @@
             "The %d libraries load and give the expected result.": [
                 "Las %d librerías cargan y dan el resultado esperado."
             ],
+            "The box has no words of a participant. Write ### and a code before each person and a label at the start of each turn (E: asks, P: answers), and check the labels in 'Who Speaks in the Interviews'.": [
+                "La caja no tiene palabras de ningún participante. Escriba ### y un código antes de cada persona y una etiqueta al inicio de cada turno (E: pregunta, P: responde), y revise las etiquetas en «Quién habla en las entrevistas»."
+            ],
+            "The code below makes the same calculations. It holds none of the interviews: save the content of the box as interviews.txt to run it.": [
+                "El código de abajo hace los mismos cálculos. No contiene ninguna entrevista: para ejecutarlo, guarde el contenido de la caja como interviews.txt."
+            ],
             "The code below makes the same calculations. It names your columns but holds none of the texts.": [
                 "El código siguiente hace los mismos cálculos. Nombra sus columnas, pero no contiene ninguno de los textos."
             ],
@@ -272,17 +419,47 @@
             "The corpus has %1$d document(s) and %2$d words, %3$d of them distinct.": [
                 "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son distintas."
             ],
+            "The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.": [
+                "Las entrevistas se guardan dentro del archivo .omv y quien lo reciba puede leerlas. Use códigos, no nombres."
+            ],
             "The library runs, but its result is not the expected one.": [
                 "La librería se ejecuta, pero su resultado no es el esperado."
             ],
             "The library stopped with this message: %s": [
                 "La librería se detuvo con este mensaje: %s"
             ],
+            "The questions count as words of the document. The most frequent words may be those of the interview guide.": [
+                "Las preguntas cuentan como palabras del documento. Las palabras más frecuentes pueden ser las del guion de la entrevista."
+            ],
             "The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words.": [
                 "Las filas con el mismo identificador se unen, en el orden de los datos, en un solo documento. Compruebe que la columna contiene solo lo que dijo el participante: las preguntas del entrevistador contarían como palabras suyas."
             ],
+            "The turns read as the interviewer have more words than those of the participants. Check in 'Labels found' that the two sides are not exchanged.": [
+                "Los turnos leídos como del entrevistador tienen más texto que los de los participantes. Compruebe en «Etiquetas encontradas» que las dos partes no estén intercambiadas."
+            ],
+            "These codes of the interviews are in no row of Participant ID, so their values cannot be saved: %s.": [
+                "Estos códigos de las entrevistas no están en ninguna fila de Identificador del participante, así que sus valores no se pueden guardar: %s."
+            ],
+            "These labels are in both lists and are read as the interviewer: %s.": [
+                "Estas etiquetas están en las dos listas y se leen como del entrevistador: %s."
+            ],
+            "These lines start with a single # and were read as text: line(s) %s. A person opens with ###.": [
+                "Estas líneas empiezan con un solo # y se leyeron como texto: línea(s) %s. Una persona se abre con ###."
+            ],
+            "These lines start with what looks like a label that is in neither list, so they were read as part of the turn above: line(s) %s. Add it in 'Who Speaks in the Interviews'.": [
+                "Estas líneas empiezan con lo que parece una etiqueta que no está en ninguna de las dos listas, así que se leyeron como parte del turno anterior: línea(s) %s. Añádala en «Quién habla en las entrevistas»."
+            ],
+            "These participants of the data have no interview in the box: %s.": [
+                "Estos participantes de los datos no tienen entrevista en la caja: %s."
+            ],
             "They are the Snowball list of the language, with your changes. The list holds pronouns and negations (I, me, not), which may be what a study of narratives looks at: write them in 'Never leave out' to keep them. The number of words, the distinct words and the length of the documents always count every word.": [
                 "Son la lista Snowball del idioma, con sus cambios. La lista incluye pronombres y negaciones (yo, me, no), que pueden ser justo lo que mira un estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. El número de palabras, las palabras distintas y la longitud de los documentos cuentan siempre todas las palabras."
+            ],
+            "This text is too long for jamovi and has not been read: {size} KB of {limit} KB. Paste fewer interviews, or use a column of the data set.": [
+                "Este texto es demasiado largo para jamovi y no se ha leído: {size} KB de {limit} KB. Pegue menos entrevistas o use una columna de los datos."
+            ],
+            "To save values from the interviews, move the column with the codes of the people (P01, P02...) to Participant ID.": [
+                "Para guardar valores de las entrevistas, pase la columna con los códigos de las personas (P01, P02...) a ID del participante."
             ],
             "Tokens made only of digits (ages, dates, amounts) count as words.": [
                 "Los elementos formados solo por cifras (edades, fechas, cantidades) cuentan como palabras."
@@ -293,14 +470,26 @@
             "Topics and variables": [
                 "Temas y variables"
             ],
+            "Turns": [
+                "Turnos"
+            ],
             "Version": [
                 "Versión"
             ],
             "What the module uses it for": [
                 "Para qué la usa el módulo"
             ],
+            "What the transcriber wrote, as [laughs] or [pause], is not counted as words of anyone. If your transcripts mark speech with square brackets, untick the option.": [
+                "Lo que escribió quien transcribe, como [risas] o [pausa], no se cuenta como palabras de nadie. Si sus transcripciones usan corchetes para lo que se dijo, desmarque la opción."
+            ],
             "What this analysis does": [
                 "Qué hace este análisis"
+            ],
+            "Where the texts are": [
+                "Dónde están los textos"
+            ],
+            "Who Speaks in the Interviews": [
+                "Quién habla en las entrevistas"
             ],
             "Without text": [
                 "Sin texto"
@@ -326,8 +515,14 @@
             "Words that appear in the same text": [
                 "Palabras que aparecen en el mismo texto"
             ],
+            "Words: %s": [
+                "Palabras: %s"
+            ],
             "Works": [
                 "Funciona"
+            ],
+            "Written more than once: %s. The texts were joined; if one was pasted twice, delete the copy. If they are different interviews of one person, name each one: ### P01 | 1 and ### P01 | 2.": [
+                "Aparece más de una vez: %s. Los textos se unieron; si uno se pegó dos veces, borre la copia. Si son entrevistas distintas de una misma persona, dé nombre a cada una: ### P01 | 1 y ### P01 | 2."
             ]
         }
     }

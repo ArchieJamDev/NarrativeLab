@@ -1,7 +1,7 @@
 ---
 name: NarrativeLab
 title: Narrative Lab
-version: 0.1.1
+version: 0.1.2
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -24,9 +24,10 @@ analyses:
     menuSubgroup: Describe
     menuTitle: Text Description
     description: >
-      Prepares the corpus from a text column, one document per row or per
-      participant, describes its size and the length of the documents, and saves
-      the number of words of each document in the data set.
+      Prepares the corpus from interviews pasted in a box or from a text column,
+      one document per person, interview or row, describes its size and the
+      length of the documents, and saves the number of words of each document in
+      the data set.
     category: analyses
   - title: Installation Check
     name: libcheck

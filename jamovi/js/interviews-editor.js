@@ -1,0 +1,227 @@
+'use strict';
+
+// -----------------------------------------------------------------------------
+// NarrativeLab
+// The box where the interviews are pasted. R/transcripts.R explains how they are written.
+//
+// Copyright (C) 2026 Arquímedes De León Chacón Chacón
+//
+// This file is part of NarrativeLab; see the GNU General Public License v3.0 or later in
+// the LICENSE file. It bundles the Ace editor through the npm package `brace` (MIT licence;
+// Ace is BSD-3-Clause), see docs/LICENSES.md.
+// -----------------------------------------------------------------------------
+
+// -----------------------------------------------------------------------------
+// Adapted from the item editor of ItemSemanticLab. jamovi has no control for several lines
+// of text, so an empty `CustomControl` (`interviewsEditor`) holds an Ace editor, and the
+// text is kept in the hidden option `transcripts`, which has no control of its own. The
+// numbers of its lines are the ones that the notices of the results name.
+//
+// Two things differ from ItemSemanticLab, because interviews are long:
+//  - The text is written on pasting and after a pause in the typing, not only on leaving
+//    the box: a file saved with the cursor still inside must hold the interviews.
+//  - There is a limit. jamovi sends the options to its R engine in one message, and the
+//    engine drops the messages of more than 1 MB (the default of nanomsg, checked on
+//    2026-12-26): the analysis would wait forever, without an error. A longer text stays
+//    in the box, is not sent, and a line under the box says so.
+//
+// ES: Adaptado del editor de ítems de ItemSemanticLab. jamovi no tiene un control de varias
+// líneas, así que un `CustomControl` vacío contiene un editor Ace y el texto se guarda en la
+// opción oculta `transcripts`. Los números de línea son los que nombran los avisos.
+// Dos diferencias, porque las entrevistas son largas: el texto se escribe al pegar y tras una
+// pausa al teclear, no solo al salir de la caja; y hay un límite, porque jamovi envía las
+// opciones a R en un solo mensaje y el motor descarta los de más de 1 MB: el análisis
+// esperaría para siempre, sin error. Un texto más largo se queda en la caja, no se envía, y
+// una línea bajo la caja lo dice.
+// -----------------------------------------------------------------------------
+
+const ace = require('brace');
+require('brace/mode/text');
+const examples = require('./example-interviews');
+
+const LIMIT = 900 * 1024;      // bytes; the rest of the message needs some room
+const PAUSE = 2000;            // milliseconds without typing before the text is written
+
+const PLACEHOLDER = '### P01\nE: ...\nP: ...\n\n### P02\nE: ...\nP: ...\n';
+
+// A failure here must never stop the options panel from loading.
+// ES: Un fallo aquí nunca debe impedir que cargue el panel de opciones.
+const safely = function(name, handler) {
+    return function(...args) {
+        try {
+            return handler.apply(this, args);
+        }
+        catch (e) {
+            console.error('NarrativeLab editor (' + name + ')', e);
+        }
+    };
+};
+
+const readOption = function(ui) {
+    let value = ui.transcripts.value();
+    return (value === null || value === undefined) ? '' : String(value);
+};
+
+const bytes = (text) => new TextEncoder().encode(text).length;
+
+// The line under the box: how much of the room is used, or that the text does not fit.
+// ES: La línea bajo la caja: cuánto espacio se usa, o que el texto no cabe.
+const showSize = function(state, size) {
+    let kb = (n) => String(Math.ceil(n / 1024));
+    let over = size > LIMIT;
+    let text = '';
+    if (over)
+        text = _('This text is too long for jamovi and has not been read: {size} KB of {limit} KB. Paste fewer interviews, or use a column of the data set.');
+    else if (size > 0)
+        text = _('{size} KB of {limit} KB');
+    state.$size.textContent = text.replace('{size}', kb(size)).replace('{limit}', kb(LIMIT));
+    state.$size.style.color = over ? '#B00020' : '#666666';
+};
+
+// Write the text of the box in the option. A text over the limit leaves the option empty,
+// so that no result of an older text stays on screen as if it were of this one.
+// ES: Escribir el texto en la opción. Un texto que supera el límite deja la opción vacía,
+// para que no quede en pantalla un resultado de otro texto como si fuera de este.
+const save = safely('save', function(state) {
+    clearTimeout(state.timer);
+    state.timer = undefined;
+    let text = state.editor.getValue();
+    let size = bytes(text);
+    let session = state.editor.getSession();
+    session.nlTooLong = size > LIMIT;
+    showSize(state, size);
+    let value = session.nlTooLong ? '' : text;
+    if (readOption(state.ui) !== value)
+        state.ui.transcripts.setValue(value);
+    allowExample(state);
+});
+
+// The example only goes into an empty box: it never replaces what the user wrote.
+// ES: El ejemplo solo entra en una caja vacía: nunca sustituye lo que escribió el usuario.
+const allowExample = function(state) {
+    state.ui.insertExample.setPropertyValue('enable',
+        state.ui.source.value() === 'box' && state.editor.getValue().trim() === '');
+};
+
+// With the texts in a column, the box keeps its text but cannot be used.
+// ES: Con los textos en una columna, la caja conserva su texto pero no se puede usar.
+const followSource = function(state) {
+    let active = state.ui.source.value() === 'box';
+    state.editor.setReadOnly(!active);
+    state.$box.style.opacity = active ? '1' : '0.4';
+    allowExample(state);
+};
+
+// One editor is shared by all the analyses of the session, and jamovi hands the options of
+// each one to `update`, with its id: every analysis keeps its own Ace session.
+// ES: Un solo editor lo comparten todos los análisis de la sesión, y jamovi entrega las
+// opciones de cada uno a `update`, con su id: cada análisis tiene su propia sesión de Ace.
+const showSession = function(state, ui, id) {
+    if (state.timer !== undefined && state.ui !== ui)
+        save(state);
+    state.ui = ui;
+    let text = readOption(ui);
+    let session = state.sessions[id];
+    if (session === undefined) {
+        session = ace.createEditSession(text, 'ace/mode/text');
+        session.setUseWrapMode(true);
+        state.sessions[id] = session;
+    }
+    else if (session.getValue() !== text && !session.nlTooLong && !state.editor.isFocused()) {
+        session.setValue(text);
+    }
+    if (state.editor.getSession() !== session)
+        state.editor.setSession(session);
+    state.editor.resize();
+    state.togglePlaceholder();
+    showSize(state, bytes(session.getValue()));
+    followSource(state);
+};
+
+const events = {
+
+    creating: safely('creating', function(ui) {
+        // The elements of Ace are absolutely positioned, so the control needs a width of its own
+        // or jamovi's grid shrinks it to nothing (ItemSemanticLab, jamovi 28.11).
+        // ES: Los elementos de Ace tienen posición absoluta: sin un ancho propio, la cuadrícula
+        // de jamovi encoge el control hasta casi nada (ItemSemanticLab, jamovi 28.11).
+        let $contents = ui.interviewsEditor.el;
+        Object.assign($contents.style, {
+            width: '100%', minWidth: '280px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column' });
+        let add = function($parent, name, style) {
+            let $el = document.createElement('div');
+            $el.className = name;
+            Object.assign($el.style, style);
+            $parent.appendChild($el);
+            return $el;
+        };
+        let $box = add($contents, 'nl-editor-box', {
+            position: 'relative', width: '100%', minWidth: '280px', height: '320px', overflow: 'hidden' });
+        add($box, 'nl-editor', {
+            position: 'absolute', top: '0', left: '0', right: '0', bottom: '0',
+            border: '1px solid #AAAAAA', fontSize: '13px' });
+        add($box, 'nl-placeholder', {
+            position: 'absolute', top: '4px', left: '56px', right: '40px', color: '#767676',
+            fontFamily: "Consolas, 'Courier New', monospace", fontSize: '13px', lineHeight: '1.4',
+            whiteSpace: 'pre-wrap', pointerEvents: 'none', zIndex: '5' }).textContent = PLACEHOLDER;
+        add($contents, 'nl-size', { fontSize: '11px', minHeight: '16px', margin: '2px 0 6px 0' })
+            .setAttribute('role', 'status');
+    }),
+
+    loaded: safely('loaded', function(ui) {
+        let $contents = ui.interviewsEditor.el;
+        let state = {
+            ui: ui, sessions: {}, timer: undefined,
+            $box: $contents.querySelector('.nl-editor-box'),
+            $size: $contents.querySelector('.nl-size') };
+        let $placeholder = $contents.querySelector('.nl-placeholder');
+        let editor = ace.edit($contents.querySelector('.nl-editor'));
+        state.editor = editor;
+        editor.$blockScrolling = Infinity;
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        // Tab leaves the box instead of writing a tab: the panel is used with the keyboard too.
+        // ES: El tabulador sale de la caja en vez de escribirse: el panel también se usa con el
+        // teclado.
+        editor.commands.bindKey('Tab', null);
+        editor.commands.bindKey('Shift-Tab', null);
+        state.togglePlaceholder = () => {
+            $placeholder.style.display = editor.getValue().length === 0 ? 'block' : 'none';
+        };
+        editor.on('change', state.togglePlaceholder);
+        editor.on('input', () => {
+            if (!editor.isFocused())
+                return;
+            clearTimeout(state.timer);
+            state.timer = setTimeout(() => save(state), PAUSE);
+        });
+        editor.on('paste', () => setTimeout(() => save(state), 0));
+        editor.on('blur', () => save(state));
+        this.state = state;
+        let first = this.pending || { ui: ui, id: 'first' };
+        showSession(state, first.ui, first.id);
+    }),
+
+    update: safely('update', function(ui, event) {
+        let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
+        if (this.state === undefined)
+            this.pending = { ui: ui, id: id };
+        else
+            showSession(this.state, ui, id);
+    }),
+
+    onSourceChanged: safely('onSourceChanged', function(ui) {
+        if (this.state !== undefined)
+            followSource(this.state);
+    }),
+
+    onInsertExample: safely('onInsertExample', function(ui) {
+        let state = this.state;
+        if (state === undefined || ui.insertExample.value() !== true || state.editor.getValue().trim() !== '')
+            return;
+        state.editor.setValue(examples[ui.language.value()] || examples.es, -1);
+        save(state);
+    })
+};
+
+module.exports = events;
