@@ -197,7 +197,6 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             txt <- function(key) .nl_text(lang, "compare", key)
             res <- self$results
             two <- length(levels) == 2
-            .nl_lay_rows(res$passages, 5 * length(levels))
             sides <- if (two) private$.sides(levels) else c(txt("in_it"), txt("in_rest"))
             if (private$.lastFirst(levels))
                 sides <- rev(sides)
@@ -217,6 +216,7 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             .nl_lay_rows(res$groups, length(levels))
             .nl_lay_rows(res$words, self$options$topWords * if (two) 1 else length(levels))
             .nl_lay_rows(res$similarity, length(levels) * (length(levels) - 1) / 2)
+            .nl_lay_rows(res$passages, 5 * length(levels))
         },
 
         # The two sides of a comparison, the one that a positive difference favours first: the
