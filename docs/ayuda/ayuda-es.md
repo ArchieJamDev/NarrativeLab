@@ -40,7 +40,7 @@ P: ...
 - **Varias entrevistas de una persona:** repita el código y diga cuál es tras una barra: `### P01 | 1` y
   `### P01 | 2`, o `### P01 | antes` y `### P01 | después`. La misma línea dos veces se une, con un aviso,
   porque puede ser un pegado doble. Una tercera parte, `### P01 | 8 | B`, anota la fase de un diseño de
-  caso único; se muestra en la tabla y todavía no se usa.
+  caso único, que usa el análisis **Caso único**.
 - **Turnos:** una etiqueta y dos puntos al inicio de la línea. Una línea sin etiqueta continúa el turno
   anterior. También se leen etiquetas en negrita, tiempos y tablas de Word.
 - **Etiquetas:** *E*, *Entrevistador* o *Pregunta* preguntan; *P*, *R*, *Participante* o *Respuesta* responden.
@@ -480,6 +480,46 @@ sí solo este cambio. Un texto necesita 30 palabras.
 - **Guardar:** la puntuación de cada categoría, el balance y el porcentaje reconocido, como columnas de los datos.
 
 Un diccionario cuenta palabras. No entiende la ironía, y no dice lo que siente una persona ni si tiene un trastorno.
+
+## Caso único
+
+Sigue a una persona, o a unas pocas, sesión tras sesión: cómo cambia lo que dicen, o una puntuación, de una línea base a las fases que vienen
+después, como un tratamiento, un curso o una situación nueva.
+
+Úselo cuando tiene muchas sesiones de pocas personas. Con dos o tres entrevistas de muchas personas, use **Emociones y categorías**, que
+compara los momentos por personas.
+
+### Sesiones
+
+- **En la caja:** cada sesión se abre con su persona, su número y su fase: `### P01 | 8 | B`. *Insertar entrevistas de ejemplo* escribe las
+  de tres personas.
+- **En los datos:** una fila por sesión, con su texto o su puntuación en una columna, la fase en **Fase** y, si las filas no van en orden, el
+  número o la fecha en **Sesión**. Con **ID del participante**, varias personas.
+- **La línea base** es la fase de la primera sesión de cada persona. Cada otra fase se compara con la línea base anterior.
+
+### Qué se mide
+
+Una medida cada vez: el porcentaje de palabras de una categoría que usted escribe, el número de palabras dichas, la variedad del vocabulario
+(MATTR) o una puntuación de los datos, como una escala o las columnas que guardan otros análisis. Con **Qué se esperaba** se da la dirección del
+cambio antes de mirar los datos.
+
+### Resultados
+
+- **Fases:** sesiones, media, desviación estándar, mediana, rango y cambio por sesión de cada persona y fase.
+- **Tamaño del cambio:** diferencia de medias, porcentaje de cambio y diferencia de medias estandarizada, con su intervalo.
+- **Solapamiento:** NAP y Tau-BC, que quita primero la tendencia de la línea base. Son los de `SingleCaseES`.
+- **Regresión por fases:** tendencia de la línea base, salto al empezar la fase y cambio de la tendencia, con `scan`.
+- **Prueba de aleatorización:** solo si el inicio de la fase se sorteó. Con una persona y cinco sesiones al menos por fase hacen falta 29
+  sesiones para llegar a p = .05.
+- **Palabras que más cambian:** de la línea base a las fases, solo para describir.
+
+Con menos de tres sesiones en una fase solo se dan las medias; se recomiendan cinco.
+
+### Qué permite concluir
+
+Con un solo cambio en una persona se puede decir que cambió, y no qué lo causó. Para atribuirlo a la fase hay que verlo tres veces: volviendo a
+la línea base o con tres personas que empiezan en momentos distintos. El informe describe cómo habla cada persona: no es un diagnóstico ni una
+mejoría clínica.
 
 ## Comprobación de la instalación
 

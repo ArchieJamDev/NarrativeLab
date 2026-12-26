@@ -1,0 +1,51 @@
+[neutral]
+This week {there were three meetings|we had two deliveries|a new project arrived} and almost everything happened at the office.
+On {Monday|Tuesday|Thursday} I left at seven and took the usual bus.
+They changed the time of lunch and now we eat at one.
+My manager asked for the report by Friday and I handed it in that same day.
+A new colleague came and I showed them where the files are.
+At home we fixed {the door|the lamp|the sink} and went to the market.
+On Wednesday I talked to my sister on the phone after dinner.
+I went through the mail in the morning and left the calls for the afternoon.
+The power went out and we worked on paper for a couple of hours.
+I had to serve customers {two|three|four} days in a row.
+On Saturday I took my son to his match and we walked back.
+They put a new program on the computers and we are still learning it.
+I finished the folder of orders that had been open since last month.
+My shift changed on Thursday because a colleague was travelling.
+I ate at the coffee shop on the corner with two people from another section.
+On Sunday I cooked for the whole week and put the food away.
+[distress]
+I felt very overwhelmed when {the orders piled up|all the phones rang|they changed the date}.
+I had insomnia for {two|three|four} nights and stared at the ceiling until three.
+The anxiety started on Sunday afternoon.
+I ended the day with an exhaustion that not even sleep took away.
+My head ached from the tension and I could not think.
+I felt anguish before opening the mail.
+The pressure of the deadlines left me out of breath.
+I was irritable with my family and then I felt bad.
+I cried in the office bathroom and nobody noticed.
+A call {from a customer|from my manager|from another section} was too much, and I was overwhelmed.
+I was afraid of getting something simple wrong.
+Exhaustion won and I stopped answering messages.
+The worry about work followed me to bed.
+I had anxiety again in the meeting and my hands were shaking.
+I felt that being overwhelmed was closing my chest.
+I spent another night of insomnia going over what was left to do.
+[coping]
+I took a break of five minutes and breathed slowly.
+I set a limit and turned the phone off at eight.
+I went for a walk {in the park|around the neighborhood|by the river} and came back in calm.
+I wrote a list of what mattered and left the rest for another day.
+I asked a colleague for help and we shared the orders.
+I practised my breathing before the meeting and it helped.
+I slept well and got up with some rest.
+I said no to a task that was not mine.
+I took the afternoon break without looking at the mail.
+I spoke with calm to my manager about the deadlines.
+I played the guitar again and felt relief.
+I breathed before answering and the call ended well.
+I organised the week on Sunday and it gave me peace.
+I had a real rest over the weekend.
+I noticed the tension in my shoulders and let it go by stretching.
+I had dinner without hurry and in peace with my family.

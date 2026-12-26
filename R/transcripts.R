@@ -18,8 +18,8 @@
 #
 # "##" or more opens an interview and gives the code of the person; after "|", which
 # interview of that person it is (a number, "before", "after"), when there are several. A third
-# part, "### P01 | 8 | B", is the phase of a single-case design: it is kept and shown, and no
-# analysis uses it yet. A label at the start of a line says
+# part, "### P01 | 8 | B", is the phase of a single-case design, for the analysis of that name.
+# A label at the start of a line says
 # who speaks; the user writes the labels of each side, because "P:" is the participant in
 # some transcripts and the question (pregunta) in others. A line without a label goes on
 # with the turn above it. Nothing is dropped in silence: every line that cannot be given
@@ -29,8 +29,8 @@
 #
 # ES: «##» o más abre una entrevista y da el código de la persona; tras «|», cuál de sus
 # entrevistas es (un número, «antes», «después»), cuando hay varias. Una tercera parte,
-# «### P01 | 8 | B», es la fase de un diseño de caso único: se conserva y se muestra, y ningún
-# análisis la usa todavía. Una etiqueta al inicio de la línea dice
+# «### P01 | 8 | B», es la fase de un diseño de caso único, para el análisis de ese nombre.
+# Una etiqueta al inicio de la línea dice
 # quién habla; el usuario escribe las etiquetas de cada parte, porque «P:» es el participante
 # en unas transcripciones y la pregunta en otras. Una línea sin etiqueta continúa el turno
 # anterior. Nada se descarta en silencio: toda línea que no se puede asignar a alguien se
@@ -102,7 +102,7 @@
 # Input: text - the content of the box, one string or its lines; interviewer, participant -
 #   the labels of each side, separated by commas; drop_notes - leave out what the
 #   transcriber wrote in [square brackets]; unnamed - template of the code of a person
-#   without one.
+#   without one; by_phase - the same person and moment in another phase is another session.
 # Output: list with
 #   interviews  one row per interview: code, moment and phase ("" without one), turns of each side,
 #               and the text of the participant (said), of the interviewer (asked) and of
@@ -116,7 +116,7 @@
 # problemas, con sus números de línea o sus códigos.
 # -----------------------------------------------------------------------------
 .nl_transcripts <- function(text, interviewer, participant, drop_notes = TRUE,
-                            unnamed = "Interview %d") {
+                            unnamed = "Interview %d", by_phase = FALSE) {
     lines <- .nl_split_lines(text)
     interviewer <- .nl_speaker_labels(interviewer)
     participant <- .nl_speaker_labels(participant)
@@ -154,7 +154,10 @@
     # ES: Una sola forma de escribir cada persona y cada momento: la primera.
     code <- code[match(tolower(code), tolower(code))]
     moment <- moment[match(tolower(moment), tolower(moment))]
-    key <- paste(code, moment, sep = "|")
+    # In a single case the sessions may be numbered again in each phase.
+    # ES: En un caso único las sesiones pueden numerarse de nuevo en cada fase.
+    phase <- phase[match(tolower(phase), tolower(phase))]
+    key <- paste(code, moment, if (by_phase) phase else "", sep = "|")
     again <- duplicated(key)
     repeated <- unique(ifelse(nzchar(moment), paste(code, moment, sep = " | "), code)[again])
     inside <- interview > 0

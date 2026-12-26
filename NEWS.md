@@ -1,4 +1,17 @@
-# NarrativeLab 0.5.1 (development)
+# NarrativeLab 0.6.0 (development)
+
+* New analysis: *Emotions and Categories*. The researcher writes a dictionary of categories, and it counts how much of each one there is,
+  leaves out the denied words, says how much of the dictionary was found, and follows the change along the texts, between moments and
+  between groups. No emotion lexicon comes inside the module.
+* New analysis: *Single Case*. It follows each person along their sessions and compares the phases: the size of the change, how apart
+  the phases are (NAP, Tau-BC), a regression by phases and, when the start was drawn at random, a randomisation test. It uses SingleCaseES
+  and scan, and says what each design allows to conclude.
+* The regression by phases finds false changes when neighbouring sessions resemble each other, and the report says so
+  (`validation/single_case.R`).
+* New example data: 42 diary entries of 3 people before and during a workshop, in Spanish and in English. The box of interviews takes
+  `### person | session | phase`.
+
+# NarrativeLab 0.5.1
 
 * *Topics and Variables* no longer closes jamovi's engine when several numbers of topics are compared: the plot of the comparison had two
   colour scales and could not be drawn. In every analysis, a plot that cannot be drawn now leaves a message in its place and

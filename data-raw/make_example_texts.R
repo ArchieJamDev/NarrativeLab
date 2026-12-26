@@ -176,6 +176,12 @@ make_transcript <- function(interviews, lang) {
 # The transcripts as the JavaScript that the panel loads; JSON strings are valid in it.
 # ES: Las transcripciones como el JavaScript que carga el panel.
 make_example_js <- function(files) {
+    # The sessions of a single case, with their phase, for the box of Single Case.
+    # ES: Las sesiones de un caso único, con su fase, para la caja de Caso único.
+    sessions <- function(name) {
+        d <- stats::setNames(files[[name]], c("origin", "case", "week", "phase", "score", "sentences", "diary"))
+        jsonlite::toJSON(paste(sprintf("### %s | %d | %s\nP: %s\n", d$case, d$week, d$phase, d$diary), collapse = "\n"), auto_unbox = TRUE)
+    }
     text <- function(name, lang) jsonlite::toJSON(paste(make_transcript(files[[name]], lang), collapse = "\n"),
                                                   auto_unbox = TRUE)
     c("'use strict';", "",
@@ -184,7 +190,9 @@ make_example_js <- function(files) {
       "// ES: Entrevistas sint\u00e9ticas, escritas por una IA para este m\u00f3dulo; ninguna persona real.",
       "module.exports = {",
       paste0("    es: ", text("narrativelab_entrevistas_es.csv", "es"), ","),
-      paste0("    en: ", text("narrativelab_interviews_en.csv", "en")),
+      paste0("    en: ", text("narrativelab_interviews_en.csv", "en"), ","),
+      paste0("    sessions_es: ", sessions("narrativelab_sesiones_es.csv"), ","),
+      paste0("    sessions_en: ", sessions("narrativelab_sessions_en.csv")),
       "};")
 }
 
@@ -315,6 +323,39 @@ make_stories <- function(dir, n = 120L) {
 }
 
 # -----------------------------------------------------------------------------
+# Sessions: 3 people who write once a week about their work, before and during a workshop on handling stress, which each one
+# starts in a different week (multiple baseline across people).
+# ES: Sesiones: 3 personas que escriben una vez por semana sobre su trabajo, antes y durante un taller para manejar el estrés, que
+# cada una empieza en una semana distinta (línea base múltiple entre personas).
+# -----------------------------------------------------------------------------
+make_sessions <- function(dir, weeks = 14L, starts = c(6L, 8L, 10L)) {
+    banks <- read_bank(dir, "sessions")
+    # Sentences of distress of each person before and during the workshop: clear, clear and small.
+    # ES: Frases de malestar de cada persona antes y durante el taller: claro, claro y pequeño.
+    before <- c(5, 4.5, 4)
+    during <- c(1.5, 1.5, 3)
+    rows <- expand.grid(week = seq_len(weeks), person = seq_along(starts))
+    treated <- rows$week >= starts[rows$person]
+    expected <- ifelse(treated, during[rows$person], before[rows$person])
+    distress <- pmin(6L, pmax(0L, as.integer(round(expected + stats::rnorm(nrow(rows), sd = 0.8)))))
+    coping <- pmin(6L, pmax(0L, as.integer(round(6 - distress + stats::rnorm(nrow(rows), sd = 0.7)))))
+    score <- round(pmin(10, pmax(0, 1.5 + 1.3 * expected + stats::rnorm(nrow(rows), sd = 0.8))), 1)
+    text <- list(es = character(nrow(rows)), en = character(nrow(rows)))
+    for (i in seq_len(nrow(rows))) {
+        s <- Map(c, draw(banks, "neutral", 5L), draw(banks, "distress", distress[i]), draw(banks, "coping", coping[i]))
+        order <- c(1L, sample(seq_along(s$es)[-1]))
+        for (lang in example_languages)
+            text[[lang]][i] <- paste(s[[lang]][order], collapse = " ")
+    }
+    lapply(stats::setNames(nm = example_languages), function(lang) {
+        d <- data.frame(synthetic[[lang]], sprintf("C%02d", rows$person), rows$week, ifelse(treated, "B", "A"), score, distress, text[[lang]])
+        names(d) <- list(es = c("origen", "caso", "semana", "fase", "malestar", "frases_malestar", "diario"),
+                         en = c("origin", "case", "week", "phase", "distress", "distress_sentences", "diary"))[[lang]]
+        d
+    })
+}
+
+# -----------------------------------------------------------------------------
 # All the files, each with a seed of its own, so that changing one does not change the
 # others. The generator of the session is left as it was.
 # ES: Todos los archivos, cada uno con su semilla, para que cambiar uno no cambie los
@@ -327,9 +368,11 @@ make_example_texts <- function(dir = file.path("data-raw", "example-texts")) {
     interviews <- make_interviews(dir)
     remote <- seeded(20261225, make_remote)
     stories <- seeded(20261226, make_stories)
+    sessions <- seeded(20261227, make_sessions)
     list(narrativelab_entrevistas_es.csv = interviews$es, narrativelab_interviews_en.csv = interviews$en,
          narrativelab_respuestas_es.csv = remote$es, narrativelab_answers_en.csv = remote$en,
-         narrativelab_relatos_es.csv = stories$es, narrativelab_stories_en.csv = stories$en)
+         narrativelab_relatos_es.csv = stories$es, narrativelab_stories_en.csv = stories$en,
+         narrativelab_sesiones_es.csv = sessions$es, narrativelab_sessions_en.csv = sessions$en)
 }
 
 # UTF-8 with a byte order mark: jamovi guesses the encoding from the first bytes of the

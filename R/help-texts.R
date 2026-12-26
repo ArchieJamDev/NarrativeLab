@@ -48,6 +48,8 @@
         box_person = .("All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables."),
         h_interview = .("Document: one per interview."),
         interview = .("Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply."),
+        h_session = .("Document: one per session."),
+        session = .("Each session has its value, and the sessions of a person are read in their order."),
         h_drop_asked = .("Interviewer: left out."),
         drop_asked = .("Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants."),
         h_keep_asked = .("Interviewer: counted."),
@@ -321,6 +323,47 @@
         h_no_accents = .("Accents: ignored."),
         why_no_accents = .("It finds the words of people who write without accents. As a price, it can join two words that only the accent tells apart."),
         why_variables = .("They are tested together, with one mean per person: each difference is the one that remains with the others held still.")
+    ),
+    singlecase = list(
+        guide_phases_title = .("How to read the phases"),
+        intro = .("Follows one person, or a few, session after session: how what they say, or a score, changes from a baseline to the phases that come after it, such as a treatment, a course or a new situation."),
+        intro_when = .("Use it when you have many sessions of few people. With two or three interviews of many people, use Emotions and Categories, which compares the moments by people."),
+        guide_baseline = .("The baseline is the phase of the first session: what the person did before anything changed. Each other phase is compared with the baseline before it. If the baseline comes back (A, B, A, B), each B is compared with its own A."),
+        guide_trend = .("Look first at where the baseline was going. An example: if the discomfort was already going down before the treatment, going on down after it proves nothing. That is why a good baseline is long and flat."),
+        guide_how_many = .("Five sessions in each phase are usually asked for, and three is the least. With fewer than three, only the means are given."),
+        guide_mistake = .("A common mistake: saying that the treatment worked because the measure changed after it began. With one person who changes once, anything else that happened then explains it just as well."),
+        guide_matter = .("Why it matters: the change is seen in the person, and not in the mean of many. When it is repeated three times (by going back to the baseline, or in three people who begin at different moments), it can be attributed to the phase."),
+        guide_report = .("In your report, give the plot with all the sessions, how many there are in each phase, how the start of the phase was decided, the measure with its words, the effect sizes with their intervals, and also the people who did not change."),
+        guide_effects_title = .("How to read the size of the change"),
+        guide_nap = .("NAP takes each session of the baseline with each one of the phase. An example: 0.90 means that in 90 of each 100 pairs the second is on the good side. 0.50 is no difference. As a guide: up to 0.65 small, up to 0.92 medium, and from 0.93 large (Parker and Vannest, 2009)."),
+        guide_tau = .("Tau-BC first takes away the trend that the baseline had. If NAP is high and Tau-BC is low, the change was already on its way."),
+        guide_percent = .("The % of change compares the means: -50% is half of what it was. It is the easiest one to tell, and the one that can be compared between people and studies that measure in the same way."),
+        guide_smd = .("SMD divides the change by how much the baseline varies. With a very steady baseline it can be enormous, so do not compare it with the 0.2, 0.5 and 0.8 of the studies of groups."),
+        guide_none = .("None of these values says what caused the change, nor whether it matters to the person: that is for the design and for the person to say."),
+        guide_regression_title = .("How to read the regression by phases"),
+        guide_terms = .("It draws a line in each phase. The change of level is the jump between the two lines when the phase begins; the change of the trend, how much more the second one goes up or down in each session. An example: a level of -3 and a trend of 0 is a drop that is kept."),
+        guide_alike = .("Sessions close in time usually resemble each other, and then the p are smaller than they should be. The option for resembling sessions tries to correct it, but it needs long series: with 12 sessions it makes more mistakes and not fewer, and with 30 it only helps when they resemble each other a lot."),
+        guide_p = .("So do not decide with this p alone. Look at the plot, the overlap and the people in whom it is repeated."),
+        guide_random_title = .("How to read the randomisation test"),
+        guide_draw = .("If the first session of the phase was drawn, the test repeats the draw: what difference would have come out if the phase had begun at another session. p is the share of the draws with a difference like yours or larger."),
+        guide_least = .("It only counts if there was a real draw, before beginning, among the sessions that this panel describes. If the start was decided by looking at how the person was, its p means nothing."),
+        guide_smallest = .("With one person and five sessions at least in each phase, 29 sessions are needed for p to be able to reach .05. With three people who begin at different moments, 12 sessions of each one are enough."),
+        h_baseline = .("Comparison: each phase with the baseline before it."),
+        why_baseline = .("Neighbouring phases share almost everything but the change. Comparing the first with the last one mixes the change with all the time in between."),
+        h_category = .("Measure: words of a category."),
+        why_category = .("Decide the words before looking at the sessions. If they are chosen by looking at what changed, any person seems to change."),
+        h_window = .("Measure: MATTR with a window of %d words."),
+        why_window = .("The proportion of distinct words falls as a text gets longer; in windows of the same size, long and short sessions can be compared."),
+        h_none = .("Direction: none was said."),
+        h_up = .("Direction: it was expected to go up."),
+        h_down = .("Direction: it was expected to go down."),
+        why_direction = .("It turns NAP and Tau-BC around so that high is good, and it makes the randomisation test look at one side. Say it before looking at the data; without a direction, high means that the phase is higher."),
+        h_independent = .("Regression: sessions taken as independent."),
+        why_independent = .("With few sessions it makes fewer mistakes than the correction. If the sessions resemble each other (autocorrelation of 0.3 or more), it finds a false change in one or two of each ten cases, more often in the slope and in long series."),
+        h_alike = .("Regression: resembling sessions, AR(1)."),
+        why_alike = .("It is for long series. With 20 sessions per person or fewer it finds more false changes than the ordinary one; with 60, and sessions that resemble each other, fewer, though still more than 5 in 100."),
+        h_draw = .("Draw: at least %d sessions in each phase."),
+        why_draw = .("It has to be the rule that was used to draw, and not the shortest phase that came out.")
     )
 )
 
@@ -363,7 +406,8 @@
 .nl_corpus_choices <- function(o, corpus, lang) {
     txt <- function(key) .nl_help(lang, "corpus", key)
     Filter(Negate(is.null), list(
-        if (corpus$docs$unit == "interview") c(txt("h_interview"), txt("interview"))
+        if (corpus$docs$unit == "session") c(txt("h_session"), txt("session"))
+        else if (corpus$docs$unit == "interview") c(txt("h_interview"), txt("interview"))
         else if (o$source == "box") c(txt("h_box_person"), txt("box_person"))
         else if (is.null(o$docId)) c(txt("h_unit_row"), txt("unit_row"))
         else c(sprintf(txt("h_unit_id"), o$docId), txt("unit_id")),
@@ -454,4 +498,15 @@
       if (isTRUE(o$showEffects) && length(names) > 0)
           list(c(sprintf(.nl_help(lang, "topics", "h_variables"), .nl_enumerate(names, lang)), txt("why_variables"))),
       if (isTRUE(o$showPassages)) list(c(.nl_help(lang, "topics", "h_texts"), .nl_help(lang, "topics", "why_texts"))))
+}
+
+.nl_singlecase_choices <- function(o, corpus, lang) {
+    txt <- function(key) .nl_help(lang, "singlecase", key)
+    c(if (!is.null(corpus)) .nl_corpus_choices(.nl_case_corpus(o), corpus, lang),
+      list(c(txt("h_baseline"), txt("why_baseline"))),
+      if (o$measure == "category") list(c(txt("h_category"), txt("why_category"))),
+      if (o$measure == "mattr") list(c(sprintf(txt("h_window"), o$window), txt("why_window"))),
+      list(c(txt(paste0("h_", o$direction)), txt("why_direction"))),
+      if (isTRUE(o$showRegression)) list(if (isTRUE(o$autocorrelation)) c(txt("h_alike"), txt("why_alike")) else c(txt("h_independent"), txt("why_independent"))),
+      if (isTRUE(o$randomStart)) list(c(sprintf(txt("h_draw"), o$minPhase), txt("why_draw"))))
 }

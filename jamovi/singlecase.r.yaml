@@ -1,0 +1,623 @@
+# -----------------------------------------------------------------------------
+name:  singlecase
+title: Single Case
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this analysis does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row per person and phase.
+    # ES: Una fila por persona y fase.
+    - name: phaseTable
+      title: Phases
+      type: Table
+      rows: 0
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+      columns:
+        - name: person
+          title: Person
+          combineBelow: true
+          type: text
+        - name: name
+          title: Phase
+          type: text
+        - name: count
+          title: Sessions
+          type: integer
+        - name: mean
+          title: Mean
+          format: zto
+          type: number
+        - name: sd
+          title: SD
+          format: zto
+          type: number
+        - name: median
+          title: Median
+          format: zto
+          type: number
+        - name: low
+          title: Lowest
+          format: zto
+          type: number
+        - name: high
+          title: Highest
+          format: zto
+          type: number
+        - name: trend
+          title: Change per session
+          format: zto
+          type: number
+
+    - name: evolutionPlot
+      title: Evolution by phases
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotEvolution
+      visible: (plotEvolution)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - plotTrend
+
+    - name: evolutionPlotReading
+      title: What the plot of the evolution shows
+      type: Text
+      visible: (showInterpretation && plotEvolution)
+
+    - name: sessions
+      title: Sessions
+      type: Table
+      rows: 0
+      visible: (showSessions)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+      columns:
+        - name: person
+          title: Person
+          combineBelow: true
+          type: text
+        - name: number
+          title: Number
+          type: integer
+        - name: label
+          title: Session
+          type: text
+        - name: phase
+          title: Phase
+          type: text
+        - name: value
+          title: Value
+          format: zto
+          type: number
+        - name: words
+          title: Words
+          type: integer
+
+    - name: phasesPlot
+      title: Sessions of each phase
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotPhases
+      visible: (plotPhases)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+
+    - name: phasesPlotReading
+      title: What the plot of the sessions of each phase shows
+      type: Text
+      visible: (showInterpretation && plotPhases)
+
+    - name: guidePhases
+      title: How to read the phases
+      type: Text
+      visible: (showGuides)
+
+    # One row per person and phase compared with its baseline.
+    # ES: Una fila por persona y fase comparada con su línea base.
+    - name: changeTable
+      title: Size of the change
+      type: Table
+      rows: 0
+      visible: (showEffects)
+      refs:
+        - singlecaseES_pkg
+        - pustejovsky_lrr
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - direction
+        - ciWidth
+      columns:
+        - name: person
+          title: Person
+          combineBelow: true
+          type: text
+        - name: compared
+          title: What is compared
+          type: text
+        - name: difference
+          title: Difference of means
+          format: zto
+          type: number
+        - name: percent
+          title: '% of change'
+          format: zto
+          type: number
+        - name: percent_lower
+          title: Lower
+          format: zto
+          type: number
+        - name: percent_upper
+          title: Upper
+          format: zto
+          type: number
+        - name: smd
+          title: SMD
+          format: zto
+          type: number
+        - name: smd_lower
+          title: Lower
+          format: zto
+          type: number
+        - name: smd_upper
+          title: Upper
+          format: zto
+          type: number
+
+    - name: overlapTable
+      title: Overlap between the phases
+      type: Table
+      rows: 0
+      visible: (showEffects)
+      refs:
+        - parker_vannest
+        - tarlow
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - direction
+        - ciWidth
+      columns:
+        - name: person
+          title: Person
+          combineBelow: true
+          type: text
+        - name: compared
+          title: What is compared
+          type: text
+        - name: nap
+          title: NAP
+          format: zto
+          type: number
+        - name: nap_lower
+          title: Lower
+          format: zto
+          type: number
+        - name: nap_upper
+          title: Upper
+          format: zto
+          type: number
+        - name: tau
+          title: Tau-BC
+          format: zto
+          type: number
+        - name: tau_lower
+          title: Lower
+          format: zto
+          type: number
+        - name: tau_upper
+          title: Upper
+          format: zto
+          type: number
+
+    - name: effectsReading
+      title: Interpretation of the change
+      type: Text
+      visible: (showInterpretation && showEffects)
+
+    - name: guideEffects
+      title: How to read the size of the change
+      type: Text
+      visible: (showGuides && showEffects)
+
+    # Three rows per comparison: trend of the baseline, change of level and change of the trend.
+    # ES: Tres filas por comparación: tendencia de la línea base, cambio de nivel y cambio de la tendencia.
+    - name: regression
+      title: Regression by phases
+      type: Table
+      rows: 0
+      visible: (showRegression)
+      refs:
+        - scan_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - autocorrelation
+        - ciWidth
+      columns:
+        - name: person
+          title: Person
+          combineBelow: true
+          type: text
+        - name: compared
+          title: What is compared
+          combineBelow: true
+          type: text
+        - name: term
+          title: Term
+          type: text
+        - name: estimate
+          title: Estimate
+          format: zto
+          type: number
+        - name: se
+          title: SE
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+
+    - name: regressionReading
+      title: Interpretation of the regression
+      type: Text
+      visible: (showInterpretation && showRegression)
+
+    - name: guideRegression
+      title: How to read the regression by phases
+      type: Text
+      visible: (showGuides && showRegression)
+
+    - name: random
+      title: Randomisation test
+      type: Table
+      rows: 0
+      visible: (randomStart)
+      refs:
+        - scan_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - direction
+        - minPhase
+        - shuffles
+        - seed
+      columns:
+        - name: statistic
+          title: Statistic
+          type: text
+        - name: observed
+          title: Observed
+          format: zto
+          type: number
+        - name: arrangements
+          title: Possible draws
+          type: integer
+        - name: smallest
+          title: Smallest p possible
+          format: zto,pvalue
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+
+    - name: randomPlot
+      title: Difference in each draw
+      type: Image
+      width: 640
+      height: 360
+      renderFun: .plotRandom
+      visible: (randomStart && plotRandom)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - direction
+        - minPhase
+        - shuffles
+        - seed
+
+    - name: randomPlotReading
+      title: What the plot of the draws shows
+      type: Text
+      visible: (showInterpretation && randomStart && plotRandom)
+
+    - name: guideRandom
+      title: How to read the randomisation test
+      type: Text
+      visible: (showGuides && randomStart)
+
+    - name: words
+      title: Words that change most
+      type: Table
+      rows: 0
+      visible: (showWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - topWords
+      columns:
+        - name: term
+          title: Word
+          type: text
+        - name: before
+          title: Baseline
+          format: zto
+          superTitle: Per 1000 words
+          type: number
+        - name: after
+          title: After
+          format: zto
+          superTitle: Per 1000 words
+          type: number
+        - name: change
+          title: Change
+          format: zto
+          superTitle: Per 1000 words
+          type: number
+        - name: sessions_before
+          title: Baseline
+          superTitle: Sessions that say it
+          type: integer
+        - name: sessions_after
+          title: After
+          superTitle: Sessions that say it
+          type: integer
+        - name: same
+          title: People
+          type: text
+
+    - name: wordsPlot
+      title: Words that change most
+      type: Image
+      width: 640
+      height: 480
+      renderFun: .plotWords
+      visible: (plotWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - phase
+        - score
+        - measure
+        - categoryName
+        - categoryWords
+        - skipDenied
+        - window
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - topWords
+
+    - name: wordsPlotReading
+      title: What the plot of the words shows
+      type: Text
+      visible: (showInterpretation && plotWords)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+...

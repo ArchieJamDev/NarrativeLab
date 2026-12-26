@@ -55,6 +55,13 @@ const exampleConstructs = {
     ]
 };
 
+// The category of the example sessions: only Single Case has a place for it.
+// ES: La categoría de las sesiones de ejemplo: solo Caso único tiene dónde ponerla.
+const exampleCategory = {
+    es: { name: 'Malestar', words: 'agobi*, insomnio, ansiedad, angusti*, cansancio, agotamiento, tensión, llor*, lloré, miedo, preocup*, presión, irritable, desbord*' },
+    en: { name: 'Distress', words: 'overwhelm*, insomnia, anxi*, anguish, exhaust*, tension, cried, afraid, worry, pressure, irritable' }
+};
+
 const LIMIT = 900 * 1024;      // bytes; the rest of the message needs some room
 const PAUSE = 2000;            // milliseconds without typing before the text is written
 
@@ -293,6 +300,17 @@ const events = {
         if (state === undefined || ui.insertExample.value() !== true || state.editor.getValue().trim() !== '')
             return;
         let language = ui.language.value();
+        // Single Case takes sessions with their phase, and not interviews.
+        // ES: Caso único usa sesiones con su fase, y no entrevistas.
+        if (ui.phase !== undefined) {
+            fill(state, examples['sessions_' + language] || examples.sessions_es);
+            if (!(ui.categoryWords.value() || '').trim()) {
+                let example = exampleCategory[language] || exampleCategory.es;
+                ui.categoryName.setValue(example.name);
+                ui.categoryWords.setValue(example.words);
+            }
+            return;
+        }
         fill(state, examples[language] || examples.es);
         // The words of the user are never replaced.
         // ES: Las palabras del usuario nunca se sustituyen.

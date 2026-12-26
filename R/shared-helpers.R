@@ -128,7 +128,7 @@
 # -----------------------------------------------------------------------------
 .nl_guide_md <- function(items = character(), paragraphs = character(), pairs = list(), closing = list()) {
     with_heading <- function(pairs)
-        vapply(pairs, function(p) paste(.nl_md_strong(p[1]), .nl_md_escape(p[2])), character(1))
+        vapply(pairs, function(p) if (nzchar(p[1])) paste(.nl_md_strong(p[1]), .nl_md_escape(p[2])) else .nl_md_escape(p[2]), character(1))
     body <- c(
         .nl_md_escape(paragraphs),
         with_heading(pairs),
@@ -165,7 +165,9 @@
 # nombre se abre con él, en negrita.
 .nl_set_text <- function(item, paragraphs) {
     if (length(paragraphs) > 0 && !is.null(names(paragraphs)))
-        .nl_write(item, .nl_guide_md(pairs = Map(c, paste0(names(paragraphs), "."), paragraphs)))
+        # A paragraph without a name, among named ones, has no heading.
+        # ES: Un párrafo sin nombre, entre otros con nombre, no lleva encabezado.
+        .nl_write(item, .nl_guide_md(pairs = Map(c, ifelse(nzchar(names(paragraphs)), paste0(names(paragraphs), "."), ""), paragraphs)))
     else if (length(paragraphs) > 0) .nl_write(item, .nl_guide_md(paragraphs = paragraphs))
     else item$setVisible(FALSE)
 }

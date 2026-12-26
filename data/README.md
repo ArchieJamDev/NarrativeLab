@@ -7,7 +7,7 @@
 
 In Spanish: [Datos de ejemplo](../docs/ayuda/datos-de-ejemplo.md).
 
-Six files, three in Spanish and three in English, in jamovi's Data Library (**Open > Data
+Eight files, four in Spanish and four in English, in jamovi's Data Library (**Open > Data
 Library > NarrativeLab**). They are synthetic by their name and description there, and in the first
 column of every row (`origin` or `origen`).
 
@@ -16,6 +16,7 @@ column of every row (`origin` or `origen`).
 | Interviews | `narrativelab_entrevistas_es.csv` | `narrativelab_interviews_en.csv` | 64 answers of 8 people | 714 / 784 |
 | Open answers | `narrativelab_respuestas_es.csv` | `narrativelab_answers_en.csv` | 300 people, 4 without text | 50 / 54 |
 | Stories | `narrativelab_relatos_es.csv` | `narrativelab_stories_en.csv` | 120 people | 87 / 98 |
+| Sessions by phases | `narrativelab_sesiones_es.csv` | `narrativelab_sessions_en.csv` | 42 sessions of 3 people | 116 / 125 |
 
 ## How they were made
 
@@ -27,7 +28,7 @@ column of every row (`origin` or `origen`).
 - **Both languages have the same design.** Row 25 in Spanish and row 25 in English are the same
   invented person, with the same variables and the same sentences, translated. They are not two
   samples: do not put them together in one analysis or compare them as groups.
-- `Rscript data-raw/make_example_texts.R` writes the six files again, identical. Do not edit them by
+- `Rscript data-raw/make_example_texts.R` writes the eight files again, identical. Do not edit them by
   hand.
 
 ## Which one for each analysis
@@ -40,6 +41,7 @@ column of every row (`origin` or `origen`).
 | Topics and variables (stm) | Open answers |
 | Seeded constructs | Stories |
 | Emotions and categories | Stories |
+| Single case | Sessions by phases |
 
 ## Interviews: caring for a sick relative
 
@@ -104,6 +106,17 @@ Put in on purpose:
   moment". A count that ignores the negation takes it for the opposite.
 - **Wellbeing** = 2.7 + 1.2 if the story improves + 0.4 × `resource_sentences` + error (SD 0.6),
   limited to 1 to 7. It does not depend on which construct it is.
+
+## Sessions by phases: a workshop on stress
+
+Columns: `origin`, `case` (`C01` to `C03`), `week` (1 to 14), `phase` (A, the baseline; B, the workshop), `distress` (0 to 10, one decimal),
+`distress_sentences`, `diary`. In Spanish: `origen`, `caso`, `semana`, `fase`, `malestar`, `frases_malestar`, `diario`.
+
+Put in on purpose:
+
+- **A multiple baseline across people:** `C01` begins the workshop in week 6, `C02` in week 8 and `C03` in week 10.
+- **A clear change in two people and a small one in the third.** The sentences of distress of a diary are about 5, 4.5 and 4 before the workshop
+  and 1.5, 1.5 and 3 during it; the score follows them.
 
 ## What the libraries find
 

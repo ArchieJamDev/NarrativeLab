@@ -28,6 +28,12 @@ uses it, after it has been checked against its publisher or its CRAN page
   https://numdam.org/item/CAD_1983__8_2_187_0/
 - Reinert, M. (1990). Alceste une méthodologie d'analyse des données textuelles et une application : Aurelia de Gerard de Nerval. *Bulletin of Sociological Methodology / Bulletin de Méthodologie Sociologique, 26(1), 24-54*. https://doi.org/10.1177/075910639002600103
 
+- Parker, R. I., & Vannest, K. (2009). An improved effect size for single-case research: Nonoverlap of all pairs. *Behavior Therapy, 40*(4), 357-367. https://doi.org/10.1016/j.beth.2008.10.006
+- Pustejovsky, J. E. (2018). Using response ratios for meta-analyzing single-case designs with behavioral outcomes. *Journal of School Psychology, 68*, 99-112. https://doi.org/10.1016/j.jsp.2018.02.003
+- Pustejovsky, J. E., Chen, M., & Swan, D. M. (2026). *SingleCaseES: A calculator for single-case effect sizes* [R package]. https://doi.org/10.32614/CRAN.package.SingleCaseES
+- Tarlow, K. R. (2017). An improved rank correlation effect size statistic for single-case designs: Baseline corrected Tau. *Behavior Modification, 41*(4), 427-467. https://doi.org/10.1177/0145445516676750
+- Wilbert, J., & Lüke, T. (2026). *scan: Single-case data analyses for single and multiple baseline designs* [R package]. https://cran.r-project.org/package=scan
+
 Libraries of the *Installation Check*, before their own analyses are built:
 
 - Barnier, J. (2023). *rainette: The Reinert method for textual data clustering* [R package].

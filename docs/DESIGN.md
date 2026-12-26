@@ -18,7 +18,7 @@ data of the study.
 | 1. Describe | How large is the corpus, and what does it hold? | Built: Text Description and Words in Context |
 | 2. Compare groups | Which words tell the groups apart, and by how much? | Built: Compare Groups |
 | 3. Structure | Which lexical worlds or topics organise the texts? | Built: Lexical Worlds, Topics and Variables |
-| 4. Measure | How much of a construct does each participant express? | Built: Guided Constructs. Emotions pending |
+| 4. Measure | How much of a construct does each participant express? | Built: Guided Constructs, Emotions and Categories, and Single Case (change of one person) |
 | 5. Relate | Do the scores go with the other variables? | Built inside each analysis, and saved columns |
 
 ### Decided (2026-12-25)
@@ -119,6 +119,18 @@ data of the study.
 
 - **A Text carries its title as its first line**, in bold, because the export to PDF and Word leaves out the title of a Text.
 - **What is saved with a table names no word:** it uses the places of the words, so that the file never holds more than what is shown.
+
+### Decided in phase 5 (2026-12-26)
+
+- **Emotions and Categories uses only the dictionary of the user.** No emotion lexicon is inside the module or the repository until there is
+  written permission.
+- **Single Case leaves the calculations to SingleCaseES and scan**, and does not rewrite them. Its own part is putting the sessions in order,
+  choosing which baseline each phase is compared with, and saying what each design allows.
+- **The baseline is the phase of the first session of each person.** A baseline that comes back is the one of the phase after it.
+- **The randomisation test is off** until the user says that the start was drawn at random: without a draw its p means nothing.
+- **The regression takes the sessions as independent by default.** With autocorrelation it finds false changes, and the AR(1) correction is
+  worse in short series (`validation/single_case.R`). Both are said in the report.
+- **With one person nothing is attributed to the phase**, except with a design that allows it.
 
 ### Texts of the report (2026-12-26)
 
@@ -288,6 +300,10 @@ casi todo cae en una clase, un aviso da la causa probable.
 hallaría lo que el modelo puso. La prueba cuenta personas y no textos: unos 5 % de falsos positivos, frente a un 20 a 25 % de la habitual.
 Hay un solo modelo para todas las entrevistas. seededlda usa azar y a veces pierde un constructo, así que se ejecuta varias veces y se
 muestra la ejecución más parecida a las demás. Una palabra semilla siempre se cuenta. Cada constructo dice cuánto sigue a sus semillas.
+
+**Decidido en la fase 5.** Emociones y categorías usa solo el diccionario del usuario. Caso único deja los cálculos a SingleCaseES y scan.
+La línea base es la fase de la primera sesión de cada persona. La prueba de aleatorización está apagada hasta que el usuario diga que el inicio
+se sorteó. La regresión toma las sesiones como independientes: la corrección AR(1) se equivoca más en series cortas.
 
 **Tras las pruebas en jamovi.** Cada texto lleva su título dentro, porque al exportar a PDF jamovi lo deja fuera.
 
