@@ -55,7 +55,7 @@ test_that("without an identifier every row is a document and empty rows are coun
 
 test_that("the rows of a participant are joined in the order of the data", {
     d <- documents(c("b1", "a1", "b2", "", "a2"), c("B", "A", "B", "C", "A"))
-    expect_equal(unname(d$text), c("b1 b2", "a1 a2"))
+    expect_equal(unname(d$text), c("b1 \u00b6 b2", "a1 \u00b6 a2"))
     expect_equal(d$row_doc, c(1L, 2L, 1L, NA, 2L))
     expect_equal(d$empty, 1L)
 })
@@ -92,6 +92,11 @@ test_that("every language of the panel has stop words, and the user can change t
                     function(o) if (identical(o$name, "language")) paste(vapply(o$options, `[[`, "", "name"), collapse = " ") else "", "")
     for (l in strsplit(langs[nzchar(langs)], " ")[[1]])
         expect_gt(length(NarrativeLab:::.nl_stopwords(l)), 100)
+    for (l in names(NarrativeLab:::.nl_stopword_lists))
+        expect_equal(NarrativeLab:::.nl_stopword_lists[[l]], stopwords::stopwords(l, source = "snowball"), info = l)
+    expect_true(all(c("if", "each") %in% NarrativeLab:::.nl_stopwords("en")))
+    expect_true(all(c("si", "cada") %in% NarrativeLab:::.nl_stopwords("es")))
+    expect_false("si" %in% NarrativeLab:::.nl_stopwords("es", keep = "si"))
     words <- NarrativeLab:::.nl_stopwords("es", extra = "Bueno, pues", keep = "yo; no")
     expect_true(all(c("bueno", "pues") %in% words))
     expect_false(any(c("yo", "no") %in% words))

@@ -27,10 +27,49 @@ name: textdesc
 jus: '3.0'
 stage: 0
 compilerMode: tame
+events:
+  loaded: ./interviews-editor::loaded
+  update: ./interviews-editor::update
 children:
+  - type: LayoutBox
+    margin: large
+    stretchFactor: 1
+    children:
+      - type: ComboBox
+        name: source
+        events:
+          change: ./interviews-editor::onSourceChanged
+  - type: Label
+    label: 'Interviews (### and a code open each person; E: asks, P: answers)'
+    stretchFactor: 1
+    children:
+      - type: CustomControl
+        name: interviewsEditor
+        stretchFactor: 1
+        events:
+          creating: ./interviews-editor::creating
+      - type: LayoutBox
+        style: inline
+        children:
+          - type: ActionButton
+            name: insertExample
+            events:
+              change: ./interviews-editor::onInsertExample
+          - type: ActionButton
+            name: copyInterviews
+            events:
+              change: ./interviews-editor::onCopyInterviews
   - type: VariableSupplier
     persistentItems: false
     stretchFactor: 1
+    # jamovi does not take these types from the .a.yaml: without them, long texts (which
+    # it reads as ID) cannot be moved to their box.
+    # ES: jamovi no toma estos tipos del .a.yaml: sin ellos, los textos largos (que lee
+    # como ID) no se pueden pasar a su casilla.
+    permitted:
+      - factor
+      - numeric
+      - id
     children:
       - type: TargetLayoutBox
         label: Text
@@ -39,6 +78,7 @@ children:
             name: text
             maxItemCount: 1
             isTarget: true
+            enable: (source:column)
       - type: TargetLayoutBox
         label: Participant ID (Optional)
         children:
@@ -46,31 +86,121 @@ children:
             name: docId
             maxItemCount: 1
             isTarget: true
+      - type: TargetLayoutBox
+        label: Interview or Moment (Optional)
+        children:
+          - type: VariablesListBox
+            name: moment
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Group (Optional)
+        children:
+          - type: VariablesListBox
+            name: group
+            maxItemCount: 1
+            isTarget: true
   - type: CollapseBox
-    label: Text Preparation
+    label: Most Frequent Words
     collapsed: false
     stretchFactor: 1
     children:
       - type: LayoutBox
         margin: large
         children:
+          - type: CheckBox
+            name: showTerms
+          - type: CheckBox
+            name: plotTerms
+          - type: ComboBox
+            name: ngram
+          - type: TextBox
+            name: topTerms
+            format: number
+          - type: TextBox
+            name: minCount
+            format: number
+          - type: CheckBox
+            name: plotZipf
+  - type: CollapseBox
+    label: Vocabulary and Readability
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showVocab
+          - type: TextBox
+            name: window
+            format: number
+          - type: CheckBox
+            name: showReading
+          - type: CheckBox
+            name: perDoc
+            enable: (source:box)
+          - type: ComboBox
+            name: measure
+          - type: CheckBox
+            name: plotDocs
+          - type: CheckBox
+            name: plotChange
+            enable: (unit:interview)
+  - type: CollapseBox
+    label: Text Preparation
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: unit
           - type: ComboBox
             name: language
           - type: CheckBox
             name: removeNumbers
           - type: CheckBox
             name: removeStop
+            stretchFactor: 1
             children:
               - type: TextBox
                 name: extraStop
                 format: string
-                width: large
+                stretchFactor: 1
                 enable: (removeStop)
               - type: TextBox
                 name: keepWords
                 format: string
-                width: large
+                stretchFactor: 1
                 enable: (removeStop)
+  - type: CollapseBox
+    label: Who Speaks in the Interviews
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: interviewerLabels
+            format: string
+            stretchFactor: 1
+            enable: (source:box)
+          - type: TextBox
+            name: participantLabels
+            format: string
+            stretchFactor: 1
+            enable: (source:box)
+          - type: CheckBox
+            name: dropInterviewer
+            enable: (source:box)
+          - type: CheckBox
+            name: dropNotes
+            enable: (source:box)
   - type: CollapseBox
     label: Save to the Data Set
     collapsed: true
@@ -81,6 +211,14 @@ children:
         children:
           - type: Output
             name: wordsOV
+          - type: Output
+            name: mattrOV
+          - type: Output
+            name: mtldOV
+          - type: Output
+            name: entropyOV
+          - type: Output
+            name: readingOV
   - type: CollapseBox
     label: Report Content
     collapsed: true
@@ -92,9 +230,11 @@ children:
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox
-            name: showChoicesGuide
+            name: showInterpretation
           - type: CheckBox
             name: showGuides
+          - type: CheckBox
+            name: showMethod
           - type: CheckBox
             name: showRepro
 ...

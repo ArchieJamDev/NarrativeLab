@@ -170,8 +170,8 @@ Package-installed translations (`inst/i18n/`) and the plain-text `CITATION` file
 
 **data/ and data-raw/**
 
-Created with the first example dataset: `data/` for the files shown inside jamovi,
-`data-raw/` for the script that produces them.
+`data/` holds the synthetic example texts shown inside jamovi; `data-raw/`, the script
+and the sentences that produce them (`Rscript data-raw/make_example_texts.R`).
 
 **docs/**
 
@@ -876,14 +876,31 @@ marked (here) were observed while building this base.
   jamovi 28.21 (R 4.6) that copy is the Posit snapshot of 2026-05-11, and it has
   quanteda 4.4, quanteda.textstats 0.97.2, rainette 0.3.3, stm 1.3.8 and seededlda
   1.4.3, all with Windows binaries, so `--mirror` is not needed for them.
-- **Weight of the dependencies (here).** Packages that a .jmo has to carry, each
-  one included, because R and the dependencies of jmv do not already bring them:
-  quanteda 5, seededlda 7, quanteda.textstats 8, stm 12 and rainette 22, shiny
-  among them (30 for all of them together). The figure for quanteda matches the
-  .jmo built on 2026-12-25; the others are computed from the snapshot above.
-  Measure the .jmo when rainette goes into DESCRIPTION.
+- **Weight of the dependencies (here).** Measured on 2026-12-25 with jamovi 28.21: with every
+  library of the plan the .jmo weighs 14.6 MB and takes 31.9 MB once installed, with 26 packages
+  besides the module. rainette and what only it needs (shiny and httpuv the heaviest) are about
+  half of it. The estimate of the plan, 43 MB, was too high: jamovi already brings igraph,
+  ggplot2, data.table and others. `build-jmo.yml` writes the table of each build in the summary of
+  its run.
+- **jamovi removes the data of the packages (here).** The compiler leaves out the `data/`
+  folder of every package it puts in the .jmo. A function that reads the data of its own package loads and
+  then fails, only in jamovi. It happened with `stopwords::stopwords()`, and it will happen with
+  `nsyllable()` in English, hence with `textstat_readability()`. The module carries what it needs
+  in its own code (`R/stopword-lists.R`), and `test-audit.R` rejects those calls.
+- **Loading in jamovi (here).** `build-jmo.yml` loads every package of the .jmo with the R that
+  jamovi bundles and with jamovi's own library, and runs the Installation Check. It proves that the packages
+  load and calculate, not that the panel and the results look right: that is checked
+  by hand in jamovi.
+- **Versions of the tests (here).** `jamovi-check.yml` uses jamovi's copy of CRAN
+  (2026-05-11) on Linux and Windows. Change the date there when jamovi changes its copy.
+- **Licences (here).** A library enters DESCRIPTION together with its line in
+  `docs/LICENSES.md`; `test-audit.R` checks it.
+- **A new analysis** is added to `example_options()` in `tests/testthat/test-audit.R`, and from then on
+  every rule of jamovi's reviews is checked on it.
 - **Tables are filled in `.run()`.** `.init()` receives header-only data.
 - **`compilerMode: tame`** in every hand-written `.u.yaml`.
+- **`permitted` in every `VariableSupplier`**, with all the types its boxes accept. jamovi does not
+  take them from the `.a.yaml`, and long texts are of type ID: without `id` they cannot be moved.
 - **Ribbon icon and help in the .jmo.** jmvtools does not copy `jamovi/icons/`
   nor `jamovi/docs/`. `build-jmo.yml` adds both; after a local build run
   `Rscript tools/add_menu_icons.R NarrativeLab_<version>.jmo` for the icon.
@@ -899,8 +916,11 @@ editan a mano; `jmvtools::prepare()` necesita jamovi instalado o
 `--assume-app-version`; el .jmo se compila con la versión de R de jamovi; un
 paquete ausente de la copia de CRAN de jamovi se resuelve con `--mirror` (no hace falta
 para quanteda, quanteda.textstats, rainette, stm ni seededlda: están en la copia
-del 2026-05-11 que usa jamovi 28.21); rainette añade al .jmo unos 22 paquetes,
-shiny incluido, así que se mide el .jmo al añadirla; el icono y
+del 2026-05-11 que usa jamovi 28.21); con todas las librerías del
+plan, el .jmo pesa 14,6 MB y ocupa 31,9 MB instalado (medido el 2026-12-25 con jamovi 28.21);
+el compilador quita los datos de los paquetes que incluye,
+así que el módulo lleva dentro los que necesita (`R/stopword-lists.R`); `build-jmo.yml` carga cada paquete con el R de jamovi y ejecuta la Comprobación de la instalación;
+una librería entra en DESCRIPTION junto con su línea en `docs/LICENSES.md`; el icono y
 la ayuda se añaden al .jmo después de compilar; y hay que reiniciar jamovi tras
 instalar una versión nueva.
 

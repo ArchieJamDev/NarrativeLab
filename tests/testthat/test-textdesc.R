@@ -35,8 +35,8 @@ stories <- data.frame(
               "Yo no ten\u00eda miedo, ten\u00eda 8 a\u00f1os."),
     stringsAsFactors = FALSE)
 
-run <- function(data = stories, ...) {
-    opts <- NarrativeLab:::textdescOptions$new(...)
+run <- function(data = stories, ..., source = "column") {
+    opts <- NarrativeLab:::textdescOptions$new(..., source = source)
     a <- NarrativeLab:::textdescClass$new(options = opts, data = data)
     a$init()
     a$run()
@@ -74,31 +74,32 @@ test_that("a corpus made only of stop words gives a notice and a zero", {
     a <- run(data.frame(story = c("yo no", "de la")), text = "story")
     expect_equal(row1(a$results$corpus)$kept, 0)
     notices <- Filter(function(x) inherits(x, "Notice"), a$results$items)
-    expect_equal(length(notices), 1)
+    expect_equal(length(notices), 2)
+    expect_match(paste(vapply(notices, function(x) x$content, ""), collapse = " "), "Each of the 2 rows with text counts as a different person", fixed = TRUE)
 })
 
 test_that("one document has no standard deviation and does not fail", {
     a <- run(stories[1, ], text = "story")
-    expect_true(is.nan(row1(a$results$length)$sd))
+    expect_equal(a$results$length$getCell(rowNo = 1, col = "sd")$value, "")
 })
 
 test_that("nothing is computed until a column is chosen", {
     a <- run(data.frame())
-    expect_match(a$results$intro$content, "Choose a column")
+    expect_match(a$results$start$content, "Choose a column")
     expect_false(a$results$keySummary$visible)
     expect_equal(nrow(a$readDataset(TRUE)), 0)
 })
 
 test_that("the header without rows that jamovi sends to .init() does not fail", {
     a <- NarrativeLab:::textdescClass$new(
-        options = NarrativeLab:::textdescOptions$new(text = "story", docId = "id"), data = stories[0, ])
+        options = NarrativeLab:::textdescOptions$new(source = "column", text = "story", docId = "id"), data = stories[0, ])
     expect_no_error(a$init())
 })
 
 test_that("the number of words is saved once per participant, on the rows of the data", {
     data <- stories
     rownames(data) <- c(1, 2, 4, 5, 9)      # a filter leaves gaps in the row numbers
-    opts <- NarrativeLab:::textdescOptions$new(text = "story", docId = "id")
+    opts <- NarrativeLab:::textdescOptions$new(source = "column", text = "story", docId = "id")
     # jamovi switches an Output option on from the panel, not from the R constructor.
     # ES: jamovi activa una opción Output desde el panel, no desde el constructor de R.
     opts$.__enclos_env__$private$..wordsOV$value <- list(value = TRUE, synced = FALSE)
@@ -120,7 +121,7 @@ test_that("the equivalent R code gives the numbers of the table and holds no tex
     env <- new.env(parent = globalenv())
     env$data <- stories
     lines <- strsplit(code, "\n")[[1]]
-    lines <- lines[!grepl("^summary", lines)]
+    lines <- lines[seq_len(grep("^summary", lines) - 1)]
     counts <- eval(parse(text = lines), env)
     corpus <- row1(a$results$corpus)
     expect_equal(unname(counts), unname(unlist(corpus[c("docs", "words", "types", "kept", "keptTypes")])))

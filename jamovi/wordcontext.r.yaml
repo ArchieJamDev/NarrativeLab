@@ -1,0 +1,341 @@
+# -----------------------------------------------------------------------------
+name:  wordcontext
+title: Words in Context
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this analysis does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row per word written in the box: known before reading any text.
+    # ES: Una fila por palabra escrita en la casilla: se sabe antes de leer ningún texto.
+    - name: targets
+      title: Words you looked for
+      type: Table
+      rows: 0
+      refs:
+        - quanteda_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - search
+      columns:
+        - name: term
+          title: Looked for
+          type: text
+        - name: forms
+          title: Found as
+          type: text
+        - name: count
+          title: Times
+          type: integer
+        - name: rate
+          title: Per 1000 words
+          type: number
+        - name: docs
+          title: Documents
+          type: integer
+        - name: people
+          title: People
+          type: integer
+
+    - name: dispersionPlot
+      title: Where they appear in each document
+      type: Image
+      width: 620
+      height: 440
+      renderFun: .plotDispersion
+      visible: (plotDispersion)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - search
+
+    - name: dispersionPlotReading
+      title: What the plot of the uses shows
+      type: Text
+      visible: (showInterpretation && plotDispersion)
+
+    - name: passages
+      title: Passages
+      type: Table
+      rows: 0
+      visible: (showPassages)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - search
+        - window
+        - topPassages
+      columns:
+        - name: doc
+          title: Document
+          type: text
+        - name: before
+          title: Before
+          type: text
+        - name: term
+          title: Word
+          type: text
+        - name: after
+          title: After
+          type: text
+
+    - name: neighbours
+      title: Words near them
+      type: Table
+      rows: 0
+      visible: (showNeighbours)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - search
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - window
+        - neighbourBy
+        - minNear
+        - topNear
+      columns:
+        - name: term
+          title: Word
+          type: text
+        - name: together
+          title: Times near
+          type: integer
+        - name: expected
+          title: Expected
+          type: number
+        - name: strength
+          title: Strength
+          type: number
+        - name: total
+          title: Times in all
+          type: integer
+        - name: people
+          title: People
+          type: integer
+
+    - name: searchReading
+      title: Interpretation of the words you looked for
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideSearch
+      title: How to read the words you looked for
+      type: Text
+      visible: (showGuides)
+
+    - name: collocations
+      title: Words that go together
+      type: Table
+      rows: 0
+      visible: (showColloc)
+      refs:
+        - blaheta_johnson
+        - textstats_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - collocSize
+        - minColloc
+        - topColloc
+      columns:
+        - name: term
+          title: Words
+          type: text
+        - name: count
+          title: Times
+          type: integer
+        - name: people
+          title: People
+          type: integer
+        - name: lambda
+          title: Strength (lambda)
+          type: number
+        - name: z
+          title: Strength / error (z)
+          type: number
+
+    - name: networkPlot
+      title: Network of words
+      type: Image
+      width: 660
+      height: 540
+      renderFun: .plotNetwork
+      visible: (plotNetwork)
+      refs:
+        - igraph_pkg
+        - clauset
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - window
+        - netSize
+        - minLink
+
+    - name: networkPlotReading
+      title: What the network shows
+      type: Text
+      visible: (showInterpretation && (plotNetwork || showCentral))
+
+    - name: central
+      title: Position of each word in the network
+      type: Table
+      rows: 0
+      visible: (showCentral)
+      refs:
+        - igraph_pkg
+        - clauset
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - window
+        - netSize
+        - minLink
+      columns:
+        - name: term
+          title: Word
+          type: text
+        - name: community
+          title: Community
+          type: integer
+        - name: count
+          title: Times
+          type: integer
+        - name: links
+          title: Words joined to it
+          type: integer
+        - name: weight
+          title: Times near them
+          type: integer
+        - name: between
+          title: Bridge (0 to 1)
+          type: number
+          format: zto
+
+    - name: togetherReading
+      title: Interpretation of the words that go together
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideTogether
+      title: How to read the words that go together
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+...

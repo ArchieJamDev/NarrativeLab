@@ -1,0 +1,387 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name: singlecase
+title: Single Case
+menuGroup: Narrative Lab
+menuSubgroup: Follow-Up
+menuTitle: Single Case
+version: '0.6.0'
+jas: '1.2'
+
+description:
+    main: >
+      Follows one person, or a few, session after session: how what they say, or
+      a score, changes from a baseline to the phases that come after it. It gives
+      the size of the change with its interval, a regression by phases, the
+      randomisation test when the start was drawn at random, and the words that
+      change most, and it says what the design allows to conclude.
+
+options:
+    - name: data
+      type: Data
+
+    # The corpus: the same options, with the same names, open every analysis
+    # of the module (docs/DESIGN.md), so that the user prepares the texts once and
+    # the same way everywhere.
+    # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
+    # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
+    # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
+    - name: text
+      title: Text
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    # Optional: whose session each row is. Without it, all the rows are of one person.
+    # ES: Opcional: de quién es la sesión de cada fila. Sin él, todas las filas son de una persona.
+    - name: docId
+      title: Participant ID
+      type: Variable
+      default: null
+      suggested:
+        - id
+        - nominal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # Optional: the order of the sessions (1, 2, 3; a date). Without it, each row is a session, in the order of the data.
+    # ES: Opcional: el orden de las sesiones (1, 2, 3; una fecha). Sin él, cada fila es una sesión, en el orden de los datos.
+    - name: moment
+      title: Session
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # The phase of each session. The one of the first session is the baseline.
+    # ES: La fase de cada sesión. La de la primera sesión es la línea base.
+    - name: phase
+      title: Phase
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+
+    # A score of the data set, such as a scale or the saved columns of another analysis: it needs no texts.
+    # ES: Una puntuación de los datos, como una escala o las columnas guardadas de otro análisis: no necesita textos.
+    - name: score
+      title: Score of each session
+      type: Variable
+      default: null
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    # The language of the texts, independent of the language of jamovi: it only
+    # chooses the list of stop words.
+    # ES: El idioma de los textos, independiente del idioma de jamovi: solo elige la
+    # lista de palabras vacías.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    - name: removeStop
+      title: Leave out stop words
+      type: Bool
+      default: true
+
+    - name: removeNumbers
+      title: Leave out numbers
+      type: Bool
+      default: true
+
+    # Words to add to, or to keep from, the list of stop words, separated by commas
+    # or spaces.
+    # ES: Palabras que se añaden a la lista de palabras vacías o que se conservan,
+    # separadas por comas o espacios.
+    - name: extraStop
+      title: Also leave out
+      type: String
+      default: ""
+
+    - name: keepWords
+      title: Never leave out
+      type: String
+      default: ""
+
+    # One measure at a time: several would be several studies.
+    # ES: Una medida cada vez: varias serían varios estudios.
+    - name: measure
+      title: What is measured
+      type: List
+      options:
+        - title: Words of a category
+          name: category
+        - title: Number of words said
+          name: words
+        - title: Variety of the vocabulary (MATTR)
+          name: mattr
+        - title: A score of the data set
+          name: score
+      default: category
+
+    - name: categoryName
+      title: Name of the category
+      type: String
+      default: ""
+
+    # Read as a line of the dictionary of Emotions and Categories (R/dictionary.R).
+    # ES: Se lee como una línea del diccionario de Emociones y categorías.
+    - name: categoryWords
+      title: Its words (cry* finds crying)
+      type: String
+      default: ""
+
+    - name: skipDenied
+      title: Leave out denied words (not afraid)
+      type: Bool
+      default: true
+
+    - name: window
+      title: Words of the window of MATTR
+      type: Integer
+      min: 10
+      max: 500
+      default: 50
+
+    # It gives the overlap its direction: which side is the good one.
+    # ES: Da al solapamiento su dirección: cuál es el lado bueno.
+    - name: direction
+      title: What was expected
+      type: List
+      options:
+        - title: Nothing in particular
+          name: none
+        - title: That it goes up
+          name: up
+        - title: That it goes down
+          name: down
+      default: none
+
+    - name: plotEvolution
+      title: Plot of the evolution
+      type: Bool
+      default: true
+
+    - name: plotTrend
+      title: Trend of each phase in the plot
+      type: Bool
+      default: false
+
+    - name: plotPhases
+      title: Plot of the sessions by phase
+      type: Bool
+      default: true
+
+    - name: showSessions
+      title: Table of the sessions
+      type: Bool
+      default: false
+
+    - name: showEffects
+      title: Size of the change
+      type: Bool
+      default: true
+
+    - name: showRegression
+      title: Regression by phases
+      type: Bool
+      default: true
+
+    # An error AR(1) in the regression. In short series it finds more false changes, and not fewer (validation/single_case.R).
+    # ES: Un error AR(1) en la regresión. En series cortas da más cambios falsos, y no menos.
+    - name: autocorrelation
+      title: Neighbouring sessions resemble each other
+      type: Bool
+      default: false
+
+    - name: ciWidth
+      title: Confidence interval (%)
+      type: Number
+      min: 50
+      max: 99.9
+      default: 95
+
+    # The test only means something when the start was really drawn: the user has to say so.
+    # ES: La prueba solo significa algo si el inicio se sorteó de verdad: el usuario tiene que decirlo.
+    - name: randomStart
+      title: The start of the phase was drawn at random
+      type: Bool
+      default: false
+
+    - name: minPhase
+      title: Fewest sessions in each phase in the draw
+      type: Integer
+      min: 2
+      max: 50
+      default: 3
+
+    - name: plotRandom
+      title: Plot of the draws
+      type: Bool
+      default: true
+
+    - name: shuffles
+      title: Draws, when there are too many to try all
+      type: Integer
+      min: 199
+      max: 19999
+      default: 4999
+
+    - name: seed
+      title: Seed
+      type: Integer
+      min: 1
+      max: 999999
+      default: 1234
+
+    - name: showWords
+      title: Table of the words that change
+      type: Bool
+      default: true
+
+    - name: plotWords
+      title: Plot of the words that change
+      type: Bool
+      default: true
+
+    - name: topWords
+      title: How many words
+      type: Integer
+      min: 5
+      max: 50
+      default: 12
+
+    # Report content, the same box as in the other Lab modules.
+    # ES: Contenido del reporte, la misma caja que en los demás módulos Lab.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showInterpretation
+      title: Interpretation of your results
+      type: Bool
+      default: true
+
+    # Every text that never changes with the data. When jamovi has a help panel they go there.
+    # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
+    - name: showGuides
+      title: Helps
+      type: Bool
+      default: true
+
+    - name: showMethod
+      title: Method paragraph
+      type: Bool
+      default: true
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+...

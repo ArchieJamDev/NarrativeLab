@@ -1,0 +1,436 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name: constructs
+title: Guided Constructs
+menuGroup: Narrative Lab
+menuSubgroup: Topics
+menuTitle: Guided Constructs
+version: '0.6.0'
+jas: '1.2'
+
+description:
+    main: >
+      Measures how much each text speaks of the constructs that the user looks
+      for. Some seed words of each construct guide a topic model (seededlda),
+      which adds the words that go with them. It says which seeds were found,
+      how stable the measure is, which constructs go with the variables or with
+      time, and how they change from the start to the end of the texts.
+
+options:
+    - name: data
+      type: Data
+
+    # The corpus: the same options, with the same names, open every analysis
+    # of the module (docs/DESIGN.md), so that the user prepares the texts once and
+    # the same way everywhere.
+    # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
+    # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
+    # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
+    - name: text
+      title: Text
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    # Optional: the rows of one participant (the turns of an interview, several
+    # open answers) are joined, in the order of the data, into one document.
+    # ES: Opcional: las filas de un participante se unen, en el orden de los datos,
+    # en un solo documento.
+    - name: docId
+      title: Participant ID
+      type: Variable
+      default: null
+      suggested:
+        - id
+        - nominal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # Optional: which interview of the participant the row belongs to (1, 2; before, after).
+    # ES: Opcional: a qué entrevista del participante pertenece la fila (1, 2; antes, después).
+    - name: moment
+      title: Interview or Moment
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    - name: unit
+      title: A document is
+      type: List
+      options:
+        - title: A person (their interviews together)
+          name: person
+        - title: An interview
+          name: interview
+      default: person
+
+    # The language of the texts, independent of the language of jamovi: it only
+    # chooses the list of stop words.
+    # ES: El idioma de los textos, independiente del idioma de jamovi: solo elige la
+    # lista de palabras vacías.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    - name: removeStop
+      title: Leave out stop words
+      type: Bool
+      default: true
+
+    - name: removeNumbers
+      title: Leave out numbers
+      type: Bool
+      default: true
+
+    # Words to add to, or to keep from, the list of stop words, separated by commas
+    # or spaces.
+    # ES: Palabras que se añaden a la lista de palabras vacías o que se conservan,
+    # separadas por comas o espacios.
+    - name: extraStop
+      title: Also leave out
+      type: String
+      default: ""
+
+    - name: keepWords
+      title: Never leave out
+      type: String
+      default: ""
+
+    # Optional: the variables of the people. In the box they are read through the code.
+    # ES: Opcional: las variables de las personas. En la caja se leen a través del código.
+    - name: group
+      title: Group
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+    - name: covs
+      title: Other variables of the people
+      type: Variables
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+        - continuous
+      permitted:
+        - factor
+        - numeric
+
+    # The constructs: a name and its seed words, separated by commas. An asterisk stands for any ending.
+    # ES: Los constructos: un nombre y sus palabras semilla, separadas por comas. Un asterisco vale por cualquier
+    # terminación.
+    - name: constructs
+      title: Constructs and their seed words
+      type: Array
+      default:
+        - name: ''
+          words: ''
+        - name: ''
+          words: ''
+        - name: ''
+          words: ''
+      template:
+        type: Group
+        elements:
+          - name: name
+            type: String
+          - name: words
+            type: String
+
+    # Where the model puts what is not of any construct.
+    # ES: Donde el modelo pone lo que no es de ningún constructo.
+    - name: residual
+      title: Free topics for the rest
+      type: Integer
+      min: 0
+      max: 10
+      default: 1
+
+    - name: showSeeds
+      title: Table of the seed words
+      type: Bool
+      default: true
+
+    - name: showWords
+      title: Table of the words of each construct
+      type: Bool
+      default: true
+
+    - name: topWords
+      title: Words of each construct
+      type: Integer
+      min: 3
+      max: 50
+      default: 8
+
+    - name: plotWords
+      title: Plot of the words of each construct
+      type: Bool
+      default: true
+
+    # What the participants said: off until the user asks for it.
+    # ES: Lo que dijeron los participantes: apagado hasta que el usuario lo pida.
+    - name: showTexts
+      title: Typical texts (what participants said)
+      type: Bool
+      default: false
+
+    - name: topTexts
+      title: Texts of each construct
+      type: Integer
+      min: 1
+      max: 20
+      default: 3
+
+    - name: showPeople
+      title: Table of the constructs of each text
+      type: Bool
+      default: false
+
+    - name: topPeople
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 500
+      default: 20
+
+    - name: plotPeople
+      title: Plot of the constructs of each text or group
+      type: Bool
+      default: true
+
+    - name: showEffects
+      title: Constructs that go with variables or time
+      type: Bool
+      default: true
+
+    - name: plotEffects
+      title: Plot of the differences
+      type: Bool
+      default: true
+
+    # The group crossed with each of the other variables.
+    # ES: El grupo cruzado con cada una de las demás variables.
+    - name: interaction
+      title: Cross the group with the other variables
+      type: Bool
+      default: false
+
+    - name: ciWidth
+      title: Confidence interval (%)
+      type: Number
+      min: 50
+      max: 99.9
+      default: 95
+
+    - name: shuffles
+      title: Times the people are shuffled
+      type: Integer
+      min: 199
+      max: 19999
+      default: 4999
+
+    - name: seed
+      title: Seed
+      type: Integer
+      min: 1
+      max: 999999
+      default: 1234
+
+    # The start, the middle and the end of each text: it needs the texts cut into segments.
+    # ES: El principio, la mitad y el final de cada texto: necesita los textos cortados en segmentos.
+    - name: showWithin
+      title: Changes from start to end of the texts
+      type: Bool
+      default: false
+
+    # In a long interview everything is spoken about, and the topics cannot be told apart.
+    # ES: En una entrevista larga se habla de todo, y los temas no se pueden separar.
+    - name: cut
+      title: Cut long texts into segments
+      type: Bool
+      default: true
+
+    - name: segmentSize
+      title: Words of a segment (about)
+      type: Integer
+      min: 10
+      max: 1000
+      default: 60
+
+    # The sequential version of seededlda: a segment is likely to go on with what the one before was about.
+    # ES: La versión secuencial de seededlda: es probable que un segmento siga con lo del anterior.
+    - name: sequential
+      title: Take the previous segment into account
+      type: Bool
+      default: false
+
+    - name: carry
+      title: How much (0 to 1)
+      type: Number
+      min: 0.01
+      max: 1
+      default: 0.5
+
+    - name: minSegments
+      title: Words used in at least (texts or segments)
+      type: Integer
+      min: 1
+      max: 1000
+      default: 3
+
+    - name: seedWeight
+      title: Weight of the seed words (0.001 to 1)
+      type: Number
+      min: 0.001
+      max: 1
+      default: 0.01
+
+    # seededlda draws random numbers: how much of the result depends on them.
+    # ES: seededlda usa números al azar: cuánto del resultado depende de ellos.
+    - name: repeats
+      title: Repetitions with other random numbers
+      type: Integer
+      min: 0
+      max: 50
+      default: 10
+
+    # Report content, the same box as in the other Lab modules.
+    # ES: Contenido del reporte, la misma caja que en los demás módulos Lab.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showInterpretation
+      title: Interpretation of your results
+      type: Bool
+      default: true
+
+    # Every text that never changes with the data. When jamovi has a help panel they go there.
+    # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
+    - name: showGuides
+      title: Helps
+      type: Bool
+      default: true
+
+    - name: showMethod
+      title: Method paragraph
+      type: Bool
+      default: true
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+
+    # Saved columns: the way from the constructs to the rest of jamovi (ANOVA, regression, correlations).
+    # ES: Columnas guardadas: el paso de los constructos al resto de jamovi (ANOVA, regresión, correlaciones).
+    - name: sharesOV
+      title: Score in each construct (%)
+      type: Output
+...

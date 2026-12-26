@@ -27,25 +27,85 @@ title: Text Description
 menuGroup: Narrative Lab
 menuSubgroup: Describe
 menuTitle: Text Description
-version: '0.1.0'
+version: '0.6.0'
 jas: '1.2'
 
 description:
     main: >
-      Prepares the corpus from a text column, one document per row or per
-      participant, describes its size and the length of the documents, and
-      saves the number of words of each document in the data set.
+      Describes texts pasted in a box or held in a column: size, most frequent words
+      and groups of words, variety of the vocabulary and readability, by person, interview or
+      group. The values of each document can be saved in the data set.
 
 options:
     - name: data
       type: Data
 
-    # The corpus: the same three options, with the same names, open every analysis
+    # The corpus: the same options, with the same names, open every analysis
     # of the module (docs/DESIGN.md), so that the user prepares the texts once and
     # the same way everywhere.
     # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
     # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
     # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
     - name: text
       title: Text
       type: Variable
@@ -72,6 +132,30 @@ options:
         - factor
         - numeric
         - id
+
+    # Optional: which interview of the participant the row belongs to (1, 2; before, after).
+    # ES: Opcional: a qué entrevista del participante pertenece la fila (1, 2; antes, después).
+    - name: moment
+      title: Interview or Moment
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    - name: unit
+      title: A document is
+      type: List
+      options:
+        - title: A person (their interviews together)
+          name: person
+        - title: An interview
+          name: interview
+      default: person
 
     # The language of the texts, independent of the language of jamovi: it only
     # chooses the list of stop words.
@@ -111,22 +195,132 @@ options:
       type: String
       default: ""
 
+    # Optional: what the documents are compared by. In the box it is read through the code.
+    # ES: Opcional: por qué se separan los documentos. En la caja se lee a través del código.
+    - name: group
+      title: Group
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+    - name: showTerms
+      title: Table of frequencies
+      type: Bool
+      default: true
+
+    - name: ngram
+      title: Count
+      type: List
+      options:
+        - title: Single words
+          name: '1'
+        - title: Groups of two words
+          name: '2'
+        - title: Groups of three words
+          name: '3'
+      default: '1'
+
+    - name: topTerms
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 100
+      default: 20
+
+    - name: minCount
+      title: Used at least (times)
+      type: Integer
+      min: 1
+      default: 2
+
+    - name: plotTerms
+      title: Plot of frequencies
+      type: Bool
+      default: true
+
+    - name: plotZipf
+      title: Rank and frequency (Zipf)
+      type: Bool
+      default: false
+
+    - name: showVocab
+      title: Variety of the vocabulary
+      type: Bool
+      default: true
+
+    # The words of each window of MATTR.
+    # ES: Las palabras de cada ventana de MATTR.
+    - name: window
+      title: Words per window (MATTR)
+      type: Integer
+      min: 10
+      max: 1000
+      default: 50
+
+    - name: showReading
+      title: Readability
+      type: Bool
+      default: false
+
+    - name: perDoc
+      title: Table of each document
+      type: Bool
+      default: false
+
+    - name: measure
+      title: Measure to draw
+      type: List
+      options:
+        - title: Number of words
+          name: words
+        - title: Vocabulary (MATTR)
+          name: mattr
+        - title: Vocabulary (MTLD)
+          name: mtld
+        - title: Entropy
+          name: entropy
+        - title: Words per sentence
+          name: sentence_length
+        - title: Readability
+          name: readability
+      default: mattr
+
+    - name: plotDocs
+      title: Plot of the documents
+      type: Bool
+      default: false
+
+    - name: plotChange
+      title: Plot of the change between interviews
+      type: Bool
+      default: false
+
     # Report content, the same box as in the other Lab modules.
-    # ES: Contenido del informe, la misma caja que en los demás módulos Lab.
+    # ES: Contenido del reporte, la misma caja que en los demás módulos Lab.
     - name: showKeySummary
       title: Key findings
       type: Bool
       default: true
 
-    - name: showChoicesGuide
-      title: About your choices
+    - name: showInterpretation
+      title: Interpretation of your results
       type: Bool
-      default: false
+      default: true
 
+    # Every text that never changes with the data. When jamovi has a help panel they go there.
+    # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
     - name: showGuides
-      title: How to read each table
+      title: Helps
       type: Bool
-      default: false
+      default: true
+
+    - name: showMethod
+      title: Method paragraph
+      type: Bool
+      default: true
 
     - name: showRepro
       title: Reproducibility record
@@ -138,5 +332,21 @@ options:
     # ES: Columnas guardadas: el paso de los textos al resto de jamovi.
     - name: wordsOV
       title: Number of words
+      type: Output
+
+    - name: mattrOV
+      title: Vocabulary (MATTR)
+      type: Output
+
+    - name: mtldOV
+      title: Vocabulary (MTLD)
+      type: Output
+
+    - name: entropyOV
+      title: Entropy
+      type: Output
+
+    - name: readingOV
+      title: Readability
       type: Output
 ...

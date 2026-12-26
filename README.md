@@ -24,15 +24,24 @@
 | Step | Paso | Status / Estado |
 | --- | --- | --- |
 | Corpus: one document per row or participant | Corpus: un documento por fila o participante | Built / Hecho |
-| 1. Describe the texts | 1. Describir los textos | Size and length built / Tamaño y longitud, hechos |
-| 2. Compare groups | 2. Comparar grupos | Pending / Pendiente |
-| 3. Find the structure: Reinert, stm, seeded topics | 3. Encontrar la estructura: Reinert, stm, temas con semillas | Methods decided / Métodos decididos |
-| 4. Measure categories | 4. Medir categorías | Pending / Pendiente |
+| 1. Describe the texts | 1. Describir los textos | Built / Hecho |
+| 2. Compare groups and moments | 2. Comparar grupos y momentos | Built / Hecho |
+| 3. Find the structure: Reinert | 3. Encontrar la estructura: Reinert | Built / Hecho |
+| 3. Find the structure: topics (stm) | 3. Encontrar la estructura: temas (stm) | Built / Hecho |
+| 4. Measure constructs: seeded topics | 4. Medir constructos: temas con semillas | Built / Hecho |
+| 4. Measure emotions and categories | 4. Medir emociones y categorías | Built / Hecho |
+| Follow one person along their sessions | Seguir a una persona en sus sesiones | Built / Hecho |
 | 5. Relate the scores to the other variables | 5. Relacionar las puntuaciones con las demás variables | Saved columns built / Columnas guardadas, hechas |
 
 The module uses CRAN packages only, without Python, pretrained models or downloads, and no text leaves the computer.
 
 El módulo usa solo paquetes de CRAN, sin Python, modelos preentrenados ni descargas, y ningún texto sale del equipo.
+
+## Example texts / Textos de ejemplo
+
+The module comes with eight files of **synthetic** texts, four in Spanish and four in English, in jamovi's Data Library. An AI wrote them for this module; they come from no real person. [What they hold and how they were made](data/README.md).
+
+El módulo trae ocho archivos de textos **sintéticos**, cuatro en español y cuatro en inglés, en la biblioteca de datos de jamovi. Los escribió una IA para este módulo; no proceden de ninguna persona real. [Qué contienen y cómo se hicieron](docs/ayuda/datos-de-ejemplo.md).
 
 ## Documents / Documentos
 
@@ -42,6 +51,7 @@ El módulo usa solo paquetes de CRAN, sin Python, modelos preentrenados ni desca
 - [Code style / Estilo de código](CODE_STYLE.md)
 - [Contributing / Cómo contribuir](CONTRIBUTING.md)
 - [Help in Spanish / Ayuda en español](docs/ayuda/ayuda-es.md)
+- [Licences of the libraries / Licencias de las librerías](docs/LICENSES.md)
 - [Bibliography / Bibliografía](docs/Bibliography.md)
 - [Changes / Cambios](NEWS.md)
 

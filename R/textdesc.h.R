@@ -6,16 +6,41 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Options,
     public = list(
         initialize = function(
+            source = "box",
+            transcripts = "",
+            insertExample = FALSE,
+            copyInterviews = FALSE,
+            interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer",
+            participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante",
+            dropInterviewer = TRUE,
+            dropNotes = TRUE,
             text = NULL,
             docId = NULL,
+            moment = NULL,
+            unit = "person",
             language = "es",
             removeStop = TRUE,
             removeNumbers = TRUE,
             extraStop = "",
             keepWords = "",
+            group = NULL,
+            showTerms = TRUE,
+            ngram = "1",
+            topTerms = 20,
+            minCount = 2,
+            plotTerms = TRUE,
+            plotZipf = FALSE,
+            showVocab = TRUE,
+            window = 50,
+            showReading = FALSE,
+            perDoc = FALSE,
+            measure = "mattr",
+            plotDocs = FALSE,
+            plotChange = FALSE,
             showKeySummary = TRUE,
-            showChoicesGuide = FALSE,
-            showGuides = FALSE,
+            showInterpretation = TRUE,
+            showGuides = TRUE,
+            showMethod = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -24,6 +49,40 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 requiresData=TRUE,
                 ...)
 
+            private$..source <- jmvcore::OptionList$new(
+                "source",
+                source,
+                options=list(
+                    "box",
+                    "column"),
+                default="box")
+            private$..transcripts <- jmvcore::OptionString$new(
+                "transcripts",
+                transcripts,
+                hidden=TRUE,
+                default="")
+            private$..insertExample <- jmvcore::OptionAction$new(
+                "insertExample",
+                insertExample)
+            private$..copyInterviews <- jmvcore::OptionAction$new(
+                "copyInterviews",
+                copyInterviews)
+            private$..interviewerLabels <- jmvcore::OptionString$new(
+                "interviewerLabels",
+                interviewerLabels,
+                default="E, I, Q, Entrevistador, Entrevistadora, Interviewer")
+            private$..participantLabels <- jmvcore::OptionString$new(
+                "participantLabels",
+                participantLabels,
+                default="P, R, A, Entrevistado, Entrevistada, Participante")
+            private$..dropInterviewer <- jmvcore::OptionBool$new(
+                "dropInterviewer",
+                dropInterviewer,
+                default=TRUE)
+            private$..dropNotes <- jmvcore::OptionBool$new(
+                "dropNotes",
+                dropNotes,
+                default=TRUE)
             private$..text <- jmvcore::OptionVariable$new(
                 "text",
                 text,
@@ -45,6 +104,24 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "factor",
                     "numeric",
                     "id"))
+            private$..moment <- jmvcore::OptionVariable$new(
+                "moment",
+                moment,
+                default=NULL,
+                suggested=list(
+                    "nominal",
+                    "ordinal"),
+                permitted=list(
+                    "factor",
+                    "numeric",
+                    "id"))
+            private$..unit <- jmvcore::OptionList$new(
+                "unit",
+                unit,
+                options=list(
+                    "person",
+                    "interview"),
+                default="person")
             private$..language <- jmvcore::OptionList$new(
                 "language",
                 language,
@@ -68,79 +145,280 @@ textdescOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "keepWords",
                 keepWords,
                 default="")
+            private$..group <- jmvcore::OptionVariable$new(
+                "group",
+                group,
+                default=NULL,
+                suggested=list(
+                    "nominal"),
+                permitted=list(
+                    "factor"))
+            private$..showTerms <- jmvcore::OptionBool$new(
+                "showTerms",
+                showTerms,
+                default=TRUE)
+            private$..ngram <- jmvcore::OptionList$new(
+                "ngram",
+                ngram,
+                options=list(
+                    "1",
+                    "2",
+                    "3"),
+                default="1")
+            private$..topTerms <- jmvcore::OptionInteger$new(
+                "topTerms",
+                topTerms,
+                min=5,
+                max=100,
+                default=20)
+            private$..minCount <- jmvcore::OptionInteger$new(
+                "minCount",
+                minCount,
+                min=1,
+                default=2)
+            private$..plotTerms <- jmvcore::OptionBool$new(
+                "plotTerms",
+                plotTerms,
+                default=TRUE)
+            private$..plotZipf <- jmvcore::OptionBool$new(
+                "plotZipf",
+                plotZipf,
+                default=FALSE)
+            private$..showVocab <- jmvcore::OptionBool$new(
+                "showVocab",
+                showVocab,
+                default=TRUE)
+            private$..window <- jmvcore::OptionInteger$new(
+                "window",
+                window,
+                min=10,
+                max=1000,
+                default=50)
+            private$..showReading <- jmvcore::OptionBool$new(
+                "showReading",
+                showReading,
+                default=FALSE)
+            private$..perDoc <- jmvcore::OptionBool$new(
+                "perDoc",
+                perDoc,
+                default=FALSE)
+            private$..measure <- jmvcore::OptionList$new(
+                "measure",
+                measure,
+                options=list(
+                    "words",
+                    "mattr",
+                    "mtld",
+                    "entropy",
+                    "sentence_length",
+                    "readability"),
+                default="mattr")
+            private$..plotDocs <- jmvcore::OptionBool$new(
+                "plotDocs",
+                plotDocs,
+                default=FALSE)
+            private$..plotChange <- jmvcore::OptionBool$new(
+                "plotChange",
+                plotChange,
+                default=FALSE)
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
                 default=TRUE)
-            private$..showChoicesGuide <- jmvcore::OptionBool$new(
-                "showChoicesGuide",
-                showChoicesGuide,
-                default=FALSE)
+            private$..showInterpretation <- jmvcore::OptionBool$new(
+                "showInterpretation",
+                showInterpretation,
+                default=TRUE)
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=FALSE)
+                default=TRUE)
+            private$..showMethod <- jmvcore::OptionBool$new(
+                "showMethod",
+                showMethod,
+                default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
                 default=TRUE)
             private$..wordsOV <- jmvcore::OptionOutput$new(
                 "wordsOV")
+            private$..mattrOV <- jmvcore::OptionOutput$new(
+                "mattrOV")
+            private$..mtldOV <- jmvcore::OptionOutput$new(
+                "mtldOV")
+            private$..entropyOV <- jmvcore::OptionOutput$new(
+                "entropyOV")
+            private$..readingOV <- jmvcore::OptionOutput$new(
+                "readingOV")
 
+            self$.addOption(private$..source)
+            self$.addOption(private$..transcripts)
+            self$.addOption(private$..insertExample)
+            self$.addOption(private$..copyInterviews)
+            self$.addOption(private$..interviewerLabels)
+            self$.addOption(private$..participantLabels)
+            self$.addOption(private$..dropInterviewer)
+            self$.addOption(private$..dropNotes)
             self$.addOption(private$..text)
             self$.addOption(private$..docId)
+            self$.addOption(private$..moment)
+            self$.addOption(private$..unit)
             self$.addOption(private$..language)
             self$.addOption(private$..removeStop)
             self$.addOption(private$..removeNumbers)
             self$.addOption(private$..extraStop)
             self$.addOption(private$..keepWords)
+            self$.addOption(private$..group)
+            self$.addOption(private$..showTerms)
+            self$.addOption(private$..ngram)
+            self$.addOption(private$..topTerms)
+            self$.addOption(private$..minCount)
+            self$.addOption(private$..plotTerms)
+            self$.addOption(private$..plotZipf)
+            self$.addOption(private$..showVocab)
+            self$.addOption(private$..window)
+            self$.addOption(private$..showReading)
+            self$.addOption(private$..perDoc)
+            self$.addOption(private$..measure)
+            self$.addOption(private$..plotDocs)
+            self$.addOption(private$..plotChange)
             self$.addOption(private$..showKeySummary)
-            self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
+            self$.addOption(private$..showMethod)
             self$.addOption(private$..showRepro)
             self$.addOption(private$..wordsOV)
+            self$.addOption(private$..mattrOV)
+            self$.addOption(private$..mtldOV)
+            self$.addOption(private$..entropyOV)
+            self$.addOption(private$..readingOV)
         }),
     active = list(
+        source = function() private$..source$value,
+        transcripts = function() private$..transcripts$value,
+        insertExample = function() private$..insertExample$value,
+        copyInterviews = function() private$..copyInterviews$value,
+        interviewerLabels = function() private$..interviewerLabels$value,
+        participantLabels = function() private$..participantLabels$value,
+        dropInterviewer = function() private$..dropInterviewer$value,
+        dropNotes = function() private$..dropNotes$value,
         text = function() private$..text$value,
         docId = function() private$..docId$value,
+        moment = function() private$..moment$value,
+        unit = function() private$..unit$value,
         language = function() private$..language$value,
         removeStop = function() private$..removeStop$value,
         removeNumbers = function() private$..removeNumbers$value,
         extraStop = function() private$..extraStop$value,
         keepWords = function() private$..keepWords$value,
+        group = function() private$..group$value,
+        showTerms = function() private$..showTerms$value,
+        ngram = function() private$..ngram$value,
+        topTerms = function() private$..topTerms$value,
+        minCount = function() private$..minCount$value,
+        plotTerms = function() private$..plotTerms$value,
+        plotZipf = function() private$..plotZipf$value,
+        showVocab = function() private$..showVocab$value,
+        window = function() private$..window$value,
+        showReading = function() private$..showReading$value,
+        perDoc = function() private$..perDoc$value,
+        measure = function() private$..measure$value,
+        plotDocs = function() private$..plotDocs$value,
+        plotChange = function() private$..plotChange$value,
         showKeySummary = function() private$..showKeySummary$value,
-        showChoicesGuide = function() private$..showChoicesGuide$value,
+        showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
+        showMethod = function() private$..showMethod$value,
         showRepro = function() private$..showRepro$value,
-        wordsOV = function() private$..wordsOV$value),
+        wordsOV = function() private$..wordsOV$value,
+        mattrOV = function() private$..mattrOV$value,
+        mtldOV = function() private$..mtldOV$value,
+        entropyOV = function() private$..entropyOV$value,
+        readingOV = function() private$..readingOV$value),
     private = list(
+        ..source = NA,
+        ..transcripts = NA,
+        ..insertExample = NA,
+        ..copyInterviews = NA,
+        ..interviewerLabels = NA,
+        ..participantLabels = NA,
+        ..dropInterviewer = NA,
+        ..dropNotes = NA,
         ..text = NA,
         ..docId = NA,
+        ..moment = NA,
+        ..unit = NA,
         ..language = NA,
         ..removeStop = NA,
         ..removeNumbers = NA,
         ..extraStop = NA,
         ..keepWords = NA,
+        ..group = NA,
+        ..showTerms = NA,
+        ..ngram = NA,
+        ..topTerms = NA,
+        ..minCount = NA,
+        ..plotTerms = NA,
+        ..plotZipf = NA,
+        ..showVocab = NA,
+        ..window = NA,
+        ..showReading = NA,
+        ..perDoc = NA,
+        ..measure = NA,
+        ..plotDocs = NA,
+        ..plotChange = NA,
         ..showKeySummary = NA,
-        ..showChoicesGuide = NA,
+        ..showInterpretation = NA,
         ..showGuides = NA,
+        ..showMethod = NA,
         ..showRepro = NA,
-        ..wordsOV = NA)
+        ..wordsOV = NA,
+        ..mattrOV = NA,
+        ..mtldOV = NA,
+        ..entropyOV = NA,
+        ..readingOV = NA)
 )
 
 textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "textdescResults",
     inherit = jmvcore::Group,
     active = list(
+        start = function() private$.items[["start"]],
         intro = function() private$.items[["intro"]],
         keySummary = function() private$.items[["keySummary"]],
-        choicesGuide = function() private$.items[["choicesGuide"]],
-        guideCorpus = function() private$.items[["guideCorpus"]],
+        interviews = function() private$.items[["interviews"]],
+        speakers = function() private$.items[["speakers"]],
         corpus = function() private$.items[["corpus"]],
         length = function() private$.items[["length"]],
+        corpusReading = function() private$.items[["corpusReading"]],
+        guideCorpus = function() private$.items[["guideCorpus"]],
+        terms = function() private$.items[["terms"]],
+        termsPlot = function() private$.items[["termsPlot"]],
+        termsPlotReading = function() private$.items[["termsPlotReading"]],
+        zipfPlot = function() private$.items[["zipfPlot"]],
+        zipfPlotReading = function() private$.items[["zipfPlotReading"]],
+        termsReading = function() private$.items[["termsReading"]],
+        guideTerms = function() private$.items[["guideTerms"]],
+        measures = function() private$.items[["measures"]],
+        documents = function() private$.items[["documents"]],
+        documentsEase = function() private$.items[["documentsEase"]],
+        docsPlot = function() private$.items[["docsPlot"]],
+        docsPlotReading = function() private$.items[["docsPlotReading"]],
+        changePlot = function() private$.items[["changePlot"]],
+        changePlotReading = function() private$.items[["changePlotReading"]],
+        measuresReading = function() private$.items[["measuresReading"]],
+        guideMeasures = function() private$.items[["guideMeasures"]],
+        choicesGuide = function() private$.items[["choicesGuide"]],
+        conclusion = function() private$.items[["conclusion"]],
+        method = function() private$.items[["method"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]],
-        wordsOV = function() private$.items[["wordsOV"]]),
+        wordsOV = function() private$.items[["wordsOV"]],
+        mattrOV = function() private$.items[["mattrOV"]],
+        mtldOV = function() private$.items[["mtldOV"]],
+        entropyOV = function() private$.items[["entropyOV"]],
+        readingOV = function() private$.items[["readingOV"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -150,23 +428,86 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Text Description")
             self$add(jmvcore::Text$new(
                 options=options,
+                name="start",
+                title="To begin"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="intro",
-                title="What this analysis does"))
+                title="What this analysis does",
+                visible="(showGuides)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
-            self$add(jmvcore::Text$new(
+            self$add(jmvcore::Table$new(
                 options=options,
-                name="choicesGuide",
-                title="About your choices",
-                visible="(showChoicesGuide)"))
-            self$add(jmvcore::Text$new(
+                name="interviews",
+                title="Interviews recognised",
+                visible="(source:box)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropNotes",
+                    "removeNumbers"),
+                columns=list(
+                    list(
+                        `name`="person", 
+                        `title`="Person", 
+                        `type`="text"),
+                    list(
+                        `name`="moment", 
+                        `title`="Interview", 
+                        `type`="text"),
+                    list(
+                        `name`="phase", 
+                        `title`="Phase", 
+                        `type`="text"),
+                    list(
+                        `name`="askedTurns", 
+                        `title`="Turns", 
+                        `superTitle`="Interviewer", 
+                        `type`="integer"),
+                    list(
+                        `name`="askedWords", 
+                        `title`="Words", 
+                        `superTitle`="Interviewer", 
+                        `type`="integer"),
+                    list(
+                        `name`="saidTurns", 
+                        `title`="Turns", 
+                        `superTitle`="Participant", 
+                        `type`="integer"),
+                    list(
+                        `name`="saidWords", 
+                        `title`="Words", 
+                        `superTitle`="Participant", 
+                        `type`="integer"))))
+            self$add(jmvcore::Table$new(
                 options=options,
-                name="guideCorpus",
-                title="How to read the corpus tables",
-                visible="(showGuides)"))
+                name="speakers",
+                title="Labels found",
+                visible="(source:box)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels"),
+                columns=list(
+                    list(
+                        `name`="label", 
+                        `title`="Label", 
+                        `type`="text"),
+                    list(
+                        `name`="role", 
+                        `title`="Read as", 
+                        `type`="text"),
+                    list(
+                        `name`="turns", 
+                        `title`="Turns", 
+                        `type`="integer"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="corpus",
@@ -175,8 +516,16 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 refs=list(
                     "quanteda_pkg"),
                 clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
                     "text",
                     "docId",
+                    "moment",
+                    "unit",
                     "language",
                     "removeStop",
                     "removeNumbers",
@@ -213,8 +562,16 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Words per document",
                 rows=1,
                 clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
                     "text",
                     "docId",
+                    "moment",
+                    "unit",
                     "removeNumbers"),
                 columns=list(
                     list(
@@ -239,6 +596,377 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="integer"))))
             self$add(jmvcore::Text$new(
                 options=options,
+                name="corpusReading",
+                title="Interpretation of the corpus",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideCorpus",
+                title="How to read the corpus tables",
+                visible="(showGuides)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="terms",
+                title="Most frequent words",
+                rows=0,
+                visible="(showTerms)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "removeStop",
+                    "extraStop",
+                    "keepWords",
+                    "group",
+                    "ngram",
+                    "topTerms",
+                    "minCount"),
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Word", 
+                        `type`="text"),
+                    list(
+                        `name`="count", 
+                        `title`="Times", 
+                        `type`="integer"),
+                    list(
+                        `name`="rate", 
+                        `title`="Per 1000 words", 
+                        `type`="number"),
+                    list(
+                        `name`="people", 
+                        `title`="People", 
+                        `type`="integer", 
+                        `superTitle`="Who uses it"),
+                    list(
+                        `name`="share", 
+                        `title`="Largest part (%)", 
+                        `type`="number", 
+                        `superTitle`="Who uses it"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="termsPlot",
+                title="Most frequent words",
+                width=620,
+                height=480,
+                renderFun=".plotTerms",
+                visible="(plotTerms)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "removeStop",
+                    "extraStop",
+                    "keepWords",
+                    "group",
+                    "ngram",
+                    "topTerms",
+                    "minCount")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="termsPlotReading",
+                title="What the plot of the words shows",
+                visible="(showInterpretation && plotTerms)"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="zipfPlot",
+                title="Rank and frequency",
+                width=520,
+                height=420,
+                renderFun=".plotZipf",
+                visible="(plotZipf)",
+                refs=list(
+                    "zipf"),
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="zipfPlotReading",
+                title="What rank and frequency show",
+                visible="(showInterpretation && plotZipf)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="termsReading",
+                title="Interpretation of the words",
+                visible="(showInterpretation && (showTerms || plotTerms))"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideTerms",
+                title="How to read the frequencies",
+                visible="(showGuides)"))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="measures",
+                title="Vocabulary and readability",
+                rows=0,
+                visible="(showVocab || showReading)",
+                refs=list(
+                    "covington_mcfall",
+                    "mccarthy_jarvis",
+                    "szigriszt",
+                    "inflesz",
+                    "flesch"),
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "group",
+                    "window",
+                    "showVocab",
+                    "showReading"),
+                columns=list(
+                    list(
+                        `name`="measure", 
+                        `title`="Measure", 
+                        `type`="text"),
+                    list(
+                        `name`="group", 
+                        `title`="Group", 
+                        `type`="text"),
+                    list(
+                        `name`="docs", 
+                        `title`="Documents", 
+                        `type`="integer"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="median", 
+                        `title`="Median", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="sd", 
+                        `title`="SD", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="min", 
+                        `title`="Minimum", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="max", 
+                        `title`="Maximum", 
+                        `type`="number", 
+                        `format`="zto"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="documents",
+                title="Vocabulary of each document",
+                rows=0,
+                visible="(perDoc && source:box && showVocab)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "group",
+                    "window"),
+                columns=list(
+                    list(
+                        `name`="person", 
+                        `title`="Person", 
+                        `type`="text"),
+                    list(
+                        `name`="moment", 
+                        `title`="Interview", 
+                        `type`="text"),
+                    list(
+                        `name`="words", 
+                        `title`="Words", 
+                        `type`="integer"),
+                    list(
+                        `name`="types", 
+                        `title`="Distinct", 
+                        `type`="integer"),
+                    list(
+                        `name`="mattr", 
+                        `title`="Diversity (MATTR)", 
+                        `type`="number"),
+                    list(
+                        `name`="mtld", 
+                        `title`="Run (MTLD)", 
+                        `type`="number"),
+                    list(
+                        `name`="entropy", 
+                        `title`="Spread (entropy)", 
+                        `type`="number"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="documentsEase",
+                title="Readability of each document",
+                rows=0,
+                visible="(perDoc && source:box && showReading)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "group",
+                    "window"),
+                columns=list(
+                    list(
+                        `name`="person", 
+                        `title`="Person", 
+                        `type`="text"),
+                    list(
+                        `name`="moment", 
+                        `title`="Interview", 
+                        `type`="text"),
+                    list(
+                        `name`="sentences", 
+                        `title`="Sentences", 
+                        `type`="integer"),
+                    list(
+                        `name`="sentence_length", 
+                        `title`="Words per sentence", 
+                        `type`="number"),
+                    list(
+                        `name`="readability", 
+                        `title`="Readability", 
+                        `type`="number"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="docsPlot",
+                title="Values of the documents",
+                width=560,
+                height=440,
+                renderFun=".plotDocuments",
+                visible="(plotDocs)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "group",
+                    "window",
+                    "measure")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="docsPlotReading",
+                title="What the plot of the documents shows",
+                visible="(showInterpretation && plotDocs)"))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="changePlot",
+                title="Change between interviews",
+                width=560,
+                height=420,
+                renderFun=".plotChange",
+                visible="(plotChange)",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language",
+                    "group",
+                    "window",
+                    "measure")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="changePlotReading",
+                title="What the plot of the change shows",
+                visible="(showInterpretation && plotChange)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="measuresReading",
+                title="Interpretation of vocabulary and readability",
+                visible="(showInterpretation && (showVocab || showReading))"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideMeasures",
+                title="How to read vocabulary and readability",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="choicesGuide",
+                title="Your choices",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="conclusion",
+                title="Conclusion",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="method",
+                title="Method paragraph",
+                visible="(showMethod)"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="reproducibility",
                 title="Reproducibility record",
                 visible="(showRepro)"))
@@ -253,11 +981,102 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Number of words",
                 varTitle="Words",
                 varDescription="Number of words of the document",
+                initInRun=TRUE,
                 measureType="continuous",
                 clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
                     "text",
                     "docId",
-                    "removeNumbers")))}))
+                    "moment",
+                    "unit",
+                    "removeNumbers")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="mattrOV",
+                title="MATTR",
+                varTitle="MATTR",
+                varDescription="Moving-average type-token ratio of the document",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "window")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="mtldOV",
+                title="MTLD",
+                varTitle="MTLD",
+                varDescription="Measure of textual lexical diversity of the document",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="entropyOV",
+                title="Entropy",
+                varTitle="Entropy",
+                varDescription="Entropy of the words of the document, in bits",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="readingOV",
+                title="Readability",
+                varTitle="Readability",
+                varDescription="Readability of the document",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "source",
+                    "transcripts",
+                    "interviewerLabels",
+                    "participantLabels",
+                    "dropInterviewer",
+                    "dropNotes",
+                    "text",
+                    "docId",
+                    "moment",
+                    "unit",
+                    "removeNumbers",
+                    "language")))}))
 
 textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "textdescBase",
@@ -267,7 +1086,7 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "textdesc",
-                version = c(0,1,0),
+                version = c(0,6,0),
                 options = options,
                 results = textdescResults$new(options=options),
                 data = data,
@@ -282,54 +1101,131 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 
 #' Text Description
 #'
-#' Prepares the corpus from a text column, one document per row or per 
-#' participant, describes its size and the length of the documents, and saves 
-#' the number of words of each document in the data set.
+#' Describes texts pasted in a box or held in a column: size, most frequent 
+#' words and groups of words, variety of the vocabulary and readability, by 
+#' person, interview or group. The values of each document can be saved in the 
+#' data set.
 #' 
 #' @param data .
+#' @param source .
+#' @param transcripts .
+#' @param insertExample .
+#' @param copyInterviews .
+#' @param interviewerLabels .
+#' @param participantLabels .
+#' @param dropInterviewer .
+#' @param dropNotes .
 #' @param text .
 #' @param docId .
+#' @param moment .
+#' @param unit .
 #' @param language .
 #' @param removeStop .
 #' @param removeNumbers .
 #' @param extraStop .
 #' @param keepWords .
+#' @param group .
+#' @param showTerms .
+#' @param ngram .
+#' @param topTerms .
+#' @param minCount .
+#' @param plotTerms .
+#' @param plotZipf .
+#' @param showVocab .
+#' @param window .
+#' @param showReading .
+#' @param perDoc .
+#' @param measure .
+#' @param plotDocs .
+#' @param plotChange .
 #' @param showKeySummary .
-#' @param showChoicesGuide .
+#' @param showInterpretation .
 #' @param showGuides .
+#' @param showMethod .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
+#'   \code{results$start} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideCorpus} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$interviews} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$speakers} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$corpus} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$length} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$corpusReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideCorpus} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$terms} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$termsPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$termsPlotReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$zipfPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$zipfPlotReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$termsReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideTerms} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$measures} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$documents} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$documentsEase} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$docsPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$docsPlotReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$changePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$changePlotReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$measuresReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideMeasures} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$conclusion} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$method} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$wordsOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$mattrOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$mtldOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$entropyOV} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$readingOV} \tab \tab \tab \tab \tab an output \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
 #'
-#' \code{results$corpus$asDF}
+#' \code{results$interviews$asDF}
 #'
-#' \code{as.data.frame(results$corpus)}
+#' \code{as.data.frame(results$interviews)}
 #'
 #' @export
 textdesc <- function(
     data,
+    source = "box",
+    transcripts = "",
+    insertExample = FALSE,
+    copyInterviews = FALSE,
+    interviewerLabels = "E, I, Q, Entrevistador, Entrevistadora, Interviewer",
+    participantLabels = "P, R, A, Entrevistado, Entrevistada, Participante",
+    dropInterviewer = TRUE,
+    dropNotes = TRUE,
     text = NULL,
     docId = NULL,
+    moment = NULL,
+    unit = "person",
     language = "es",
     removeStop = TRUE,
     removeNumbers = TRUE,
     extraStop = "",
     keepWords = "",
+    group = NULL,
+    showTerms = TRUE,
+    ngram = "1",
+    topTerms = 20,
+    minCount = 2,
+    plotTerms = TRUE,
+    plotZipf = FALSE,
+    showVocab = TRUE,
+    window = 50,
+    showReading = FALSE,
+    perDoc = FALSE,
+    measure = "mattr",
+    plotDocs = FALSE,
+    plotChange = FALSE,
     showKeySummary = TRUE,
-    showChoicesGuide = FALSE,
-    showGuides = FALSE,
+    showInterpretation = TRUE,
+    showGuides = TRUE,
+    showMethod = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -337,24 +1233,54 @@ textdesc <- function(
 
     if ( ! missing(text)) text <- jmvcore::resolveQuo(jmvcore::enquo(text))
     if ( ! missing(docId)) docId <- jmvcore::resolveQuo(jmvcore::enquo(docId))
+    if ( ! missing(moment)) moment <- jmvcore::resolveQuo(jmvcore::enquo(moment))
+    if ( ! missing(group)) group <- jmvcore::resolveQuo(jmvcore::enquo(group))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(text), text, NULL),
-            `if`( ! missing(docId), docId, NULL))
+            `if`( ! missing(docId), docId, NULL),
+            `if`( ! missing(moment), moment, NULL),
+            `if`( ! missing(group), group, NULL))
 
+    for (v in group) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
 
     options <- textdescOptions$new(
+        source = source,
+        transcripts = transcripts,
+        insertExample = insertExample,
+        copyInterviews = copyInterviews,
+        interviewerLabels = interviewerLabels,
+        participantLabels = participantLabels,
+        dropInterviewer = dropInterviewer,
+        dropNotes = dropNotes,
         text = text,
         docId = docId,
+        moment = moment,
+        unit = unit,
         language = language,
         removeStop = removeStop,
         removeNumbers = removeNumbers,
         extraStop = extraStop,
         keepWords = keepWords,
+        group = group,
+        showTerms = showTerms,
+        ngram = ngram,
+        topTerms = topTerms,
+        minCount = minCount,
+        plotTerms = plotTerms,
+        plotZipf = plotZipf,
+        showVocab = showVocab,
+        window = window,
+        showReading = showReading,
+        perDoc = perDoc,
+        measure = measure,
+        plotDocs = plotDocs,
+        plotChange = plotChange,
         showKeySummary = showKeySummary,
-        showChoicesGuide = showChoicesGuide,
+        showInterpretation = showInterpretation,
         showGuides = showGuides,
+        showMethod = showMethod,
         showRepro = showRepro)
 
     analysis <- textdescClass$new(

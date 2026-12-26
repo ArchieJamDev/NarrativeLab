@@ -1,0 +1,70 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name: libcheck
+title: Installation Check
+menuGroup: Narrative Lab
+menuSubgroup: Development
+menuTitle: Installation Check
+version: '0.6.0'
+jas: '1.2'
+
+description:
+    main: >
+      Checks that every library of the module loads and calculates on this
+      computer, with invented texts. It does not use the data set.
+
+options:
+    - name: data
+      type: Data
+
+    # The language of the invented texts in the test plot: accents are the part of
+    # Spanish that fails first when a font or an export is wrong.
+    # ES: El idioma de los textos inventados del gráfico de prueba: las tildes son lo
+    # primero que falla cuando una fuente o una exportación no va bien.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    - name: showPlot
+      title: Test plot
+      type: Bool
+      default: true
+
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+...

@@ -226,7 +226,8 @@ NarrativeLab/
 Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.nl_*()`) duplicated identically across two or more analysis files —
 translation, Markdown, notices and guides. `R/corpus.R` prepares the texts,
-without jmvcore. A new duplicate belongs there,
+`R/measures.R`, `R/frequencies.R`, `R/context.R` and `R/compare.R` calculate and `R/plots.R`
+draws, all without jmvcore; `R/interpret.R`, `R/interpret-compare.R`, `R/interpret-plots.R` and `R/interpret-close.R` (conclusion and method) put the results into words, with `R/portrait.R` for what the words of a side say together. `R/dictionary.R` counts the categories of the user, `R/single-case.R` compares the phases of each person, `R/effects.R` tests by people what goes with a score, and `R/scores-output.R` holds what Topics and Variables and Guided Constructs share in jamovi (moments, differences, saved columns). A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
@@ -243,9 +244,11 @@ Package-installed resources: the translations (`inst/i18n/`) and the plain-text
 
 ### data/ and data-raw/
 
-Created with the first example dataset: `data/` for the files shown inside jamovi
-(registered under `datasets:` in `jamovi/0000.yaml`), `data-raw/` for the script
-that produces them.
+`data/` holds the synthetic example texts shown in jamovi's Data Library
+(registered under `datasets:` in `jamovi/0000.yaml`) and `data/README.md`, which
+says how they were made and what was put in them on purpose. `data-raw/` holds the
+script that writes them, `make_example_texts.R`, and its sentences
+(`example-texts/`). The files of `data/` are never edited by hand.
 
 ### docs/
 
@@ -345,7 +348,7 @@ Implements
 # 6. Data Flow
 
 ```
-Text column, and optionally a participant ID, a language and the lists of
+Interviews in the box or a text column, and optionally a participant ID, a language and the lists of
 words to leave out or keep (the same options, with the same names, in every
 analysis)
 
@@ -541,19 +544,20 @@ Toda interpretación debe responder
 
 # 10. Graphical Architecture
 
-The module has no plot yet. The rules are those of the suite and hold from the
-first one: every plot is built with ggplot on `+ ggtheme`, follows jamovi's
+The only plot so far is the test network of the Installation Check. The rules are
+those of the suite and `test-audit.R` checks them on every analysis: every plot is built with ggplot on `+ ggtheme`, follows jamovi's
 Theme/Palette, takes its series colours from `jmvcore::colorPalette()` and
 reads only `image$state`, which holds what is drawn (words, frequencies,
 coordinates) and never a text of a participant. There is no module palette
-option. The helpers for this (`.is_global_palette()`, `.is_caption()`,
-`.is_no_axes()`) are ported from ItemSemanticLab with the first plot.
+option. `.nl_global_palette()` and `.nl_no_axes()`, in `R/shared-helpers.R`, come
+from ItemSemanticLab.
 
 -------------------------------------------------------------------------------
 
 # Arquitectura gráfica
 
-El módulo aún no tiene gráficos. Rigen las reglas de la suite desde el primero:
+El único gráfico por ahora es la red de prueba de la Comprobación de la
+instalación. Rigen las reglas de la suite, que `test-audit.R` comprueba en cada análisis:
 ggplot sobre `+ ggtheme`, colores de la paleta de jamovi y solo lo dibujado en
 `image$state`, nunca un texto de un participante.
 
@@ -562,12 +566,22 @@ ggplot sobre `+ ggtheme`, colores de la paleta de jamovi y solo lo dibujado en
 # 11. Methodological Library
 
 Teaching lives inside every analysis rather than in a separate library
-analysis. "How to read each table" and "About your choices" are options of the
-Report Content box, off by default, and appear as native `Text` results titled
-"Guide: ...", clearly apart from the tables. The full explanation is in jamovi's
-help panel (`jamovi/docs/`), with a Spanish version in `docs/ayuda/`. All report
-text is in `R/texts.R`, wrapped in `.()` and translated through jamovi's catalog
-(§12).
+analysis, in two kinds of text that never mix:
+
+- **Fixed text, the helps** (`R/help-texts.R`): what the analysis is for, how to read
+  each table, why it matters, what to report and the explanation of the choices. It never
+  changes with the data. One option, *Helps*, shows or hides all of it. It
+  appears as native `Text` results titled "Guide: ...", after the results it explains. When
+  jamovi has a help panel, this file moves there and the option goes.
+- **Dynamic text** (`R/texts.R`, section `read`, written by the `R/interpret*.R` files): the
+  interpretations of each block and each plot, the conclusion, the sentences for a report and the Method paragraph. Each sentence carries a value of the data or is only
+  written when the data call for it. Four questions: what was found and in whom, what it means
+  here, how far it can be trusted, what to do next.
+
+A new analysis brings both. `test-audit.R` checks that hiding the helps leaves none of the
+fixed text, and `test-interpret.R`, that the interpretations change with the data. The full
+explanation is in `jamovi/docs/`, with a Spanish version in `docs/ayuda/`. All of it is
+wrapped in `.()` and translated through jamovi's catalog (§12).
 
 Per-analysis citations use jamovi's native mechanism (`jamovi/00refs.yaml` +
 `refs:` on each `Table`). The reference list in APA 7th edition lives in
@@ -577,9 +591,12 @@ Per-analysis citations use jamovi's native mechanism (`jamovi/00refs.yaml` +
 
 # Biblioteca metodológica
 
-La enseñanza vive dentro de cada análisis. «Cómo leer cada tabla» y «Acerca de
-sus elecciones» son opciones de la caja Contenido del informe, apagadas por
-defecto. La explicación completa está en el panel de ayuda (`jamovi/docs/`), con
+La enseñanza vive dentro de cada análisis, en dos clases de texto que no se mezclan. El
+**texto fijo, las ayudas** (`R/help-texts.R`), nunca cambia con los datos: una sola opción,
+«Ayudas», lo muestra o lo oculta entero, y pasará al panel de ayuda cuando jamovi
+lo tenga. El **texto dinámico** (`R/interpret.R`, con las frases de `R/texts.R`) son las
+interpretaciones y las frases para el informe: cada frase lleva un valor de los datos o solo se
+escribe cuando los datos la piden. La explicación completa está en el panel de ayuda (`jamovi/docs/`), con
 versión en español en `docs/ayuda/`. Las citas usan el mecanismo nativo de
 jamovi y la lista completa vive en `docs/Bibliography.md`.
 
@@ -699,11 +716,13 @@ What is decided, what is pending and why live in `docs/DESIGN.md`.
 
 | Step | Analysis | Engine | State |
 | --- | --- | --- | --- |
-| Corpus | shared preparation (`R/corpus.R`) | quanteda, stopwords | built |
-| 1. Describe | Text Description (`textdesc`) | quanteda | size of the corpus built; the rest pending |
-| 2. Compare groups | not fixed | not fixed | pending |
-| 3. Structure | three methods: Reinert, structural topic model, seeded topics | rainette, stm, seededlda | methods decided |
-| 4. Measure categories | not fixed | not fixed | pending |
+| Corpus | shared preparation (`R/corpus.R`) | quanteda | built |
+| 1. Describe | Text Description (`textdesc`), Words in Context (`wordcontext`) | quanteda, quanteda.textstats, igraph | built |
+| 2. Compare groups | Compare Groups (`comparegroups`) | own calculation (`R/compare.R`) | built |
+| 3. Structure | Lexical Worlds (`lexicalworlds`) | rainette (`R/reinert.R`) | built |
+| 3. Structure | Topics and Variables (`topics`) | stm (`R/topics.R`), test by people (`R/effects.R`) | built |
+| 4. Measure | Guided Constructs (`constructs`) | seededlda (`R/constructs.R`), test by people (`R/effects.R`) | built |
+| 4. Measure | emotions and categories | not fixed | pending |
 | 5. Relate to the data | saved columns in every analysis | jmvcore `Output` | mechanism built |
 
 quanteda is the internal engine, never an analysis by itself. A new analysis

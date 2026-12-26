@@ -1,0 +1,704 @@
+# -----------------------------------------------------------------------------
+name:  emotions
+title: Emotions and Categories
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this analysis does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row per category.
+    # ES: Una fila por categoría.
+    - name: categoryTable
+      title: Categories
+      type: Table
+      rows: 0
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+      columns:
+        - name: class
+          title: Category
+          type: text
+        - name: percent
+          title: '% of the words'
+          format: zto
+          type: number
+        - name: times
+          title: Uses
+          type: integer
+        - name: people
+          title: People
+          type: integer
+        - name: negated
+          title: Denied uses
+          type: integer
+        - name: wrote
+          title: Written
+          superTitle: Entries
+          type: integer
+        - name: found
+          title: Found
+          superTitle: Entries
+          type: integer
+        - name: top
+          title: Most used
+          superTitle: Most used entry
+          type: text
+        - name: top_share
+          title: '% of the uses'
+          format: zto
+          superTitle: Most used entry
+          type: number
+
+    - name: coverage
+      title: How much the dictionary recognises
+      type: Table
+      rows: 0
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+      columns:
+        - name: kind
+          title: Words
+          type: text
+        - name: said
+          title: Said
+          type: integer
+        - name: known
+          title: Recognised
+          type: integer
+        - name: percent
+          title: '% recognised'
+          format: zto
+          type: number
+
+    - name: missing
+      title: Frequent words that are not in the dictionary
+      type: Table
+      rows: 0
+      visible: (showMissing)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - topMissing
+      columns:
+        - name: term
+          title: Word
+          type: text
+        - name: times
+          title: Uses
+          type: integer
+        - name: people
+          title: People
+          type: integer
+
+    - name: categoryReading
+      title: Interpretation of the categories
+      type: Text
+      visible: (showInterpretation)
+
+    - name: words
+      title: Words of each category
+      type: Table
+      rows: 0
+      visible: (showWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - topWords
+      columns:
+        - name: class
+          title: Category
+          combineBelow: true
+          type: text
+        - name: term
+          title: Word
+          type: text
+        - name: times
+          title: Uses
+          type: integer
+        - name: percent
+          title: '% of the category'
+          format: zto
+          type: number
+        - name: people
+          title: People
+          type: integer
+
+    - name: wordsPlot
+      title: Words of each category
+      type: Image
+      width: 640
+      height: 480
+      renderFun: .plotWords
+      visible: (plotWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - topWords
+
+    - name: wordsPlotReading
+      title: What the plot of the words shows
+      type: Text
+      visible: (showInterpretation && plotWords)
+
+    - name: passages
+      title: Words in their passage
+      type: Table
+      rows: 0
+      visible: (showPassages)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - topPassages
+      columns:
+        - name: class
+          title: Category
+          combineBelow: true
+          type: text
+        - name: person
+          title: Text
+          type: text
+        - name: negated
+          title: Denied
+          type: text
+        - name: fragment
+          title: What was said
+          type: text
+
+    - name: guideCategories
+      title: How to read the categories
+      type: Text
+      visible: (showGuides)
+
+    # The columns are added in R, one per category.
+    # ES: Las columnas se añaden en R, una por categoría.
+    - name: people
+      title: Categories of each text
+      type: Table
+      rows: 0
+      visible: (showPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - topPeople
+      columns:
+        - name: person
+          title: Text
+          type: text
+
+    - name: peoplePlot
+      title: Categories in each group
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotPeople
+      visible: (plotPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - group
+
+    - name: peoplePlotReading
+      title: What the plot of the categories in each group shows
+      type: Text
+      visible: (showInterpretation && plotPeople)
+
+    # The rows come from the variables chosen and their levels.
+    # ES: Las filas salen de las variables elegidas y de sus niveles.
+    - name: effects
+      title: Categories and variables
+      type: Table
+      rows: 0
+      visible: (showEffects)
+      refs:
+        - freedman_lane
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - group
+        - covs
+        - interaction
+        - ciWidth
+        - shuffles
+        - seed
+      columns:
+        - name: variable
+          title: Variable
+          type: text
+        - name: contrast
+          title: What is compared
+          type: text
+        - name: class
+          title: Category
+          type: text
+        - name: estimate
+          title: Difference (points)
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+        - name: adjusted
+          title: Corrected p
+          format: zto,pvalue
+          type: number
+
+    - name: effectsPlot
+      title: Differences in each category
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotEffects
+      visible: (showEffects && plotEffects)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - group
+        - covs
+        - interaction
+        - ciWidth
+        - shuffles
+        - seed
+
+    - name: effectsPlotReading
+      title: What the plot of the differences shows
+      type: Text
+      visible: (showInterpretation && showEffects && plotEffects)
+
+    - name: peopleReading
+      title: Interpretation of the categories and the variables
+      type: Text
+      visible: (showInterpretation)
+
+    # One row per category.
+    # ES: Una fila por categoría.
+    - name: within
+      title: From the start to the end of the texts
+      type: Table
+      rows: 0
+      visible: (showWithin)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - ciWidth
+        - shuffles
+        - seed
+      columns:
+        - name: class
+          title: Category
+          type: text
+        - name: start
+          title: Start
+          format: zto
+          superTitle: '% of the words'
+          type: number
+        - name: middle
+          title: Middle
+          format: zto
+          superTitle: '% of the words'
+          type: number
+        - name: end
+          title: End
+          format: zto
+          superTitle: '% of the words'
+          type: number
+        - name: estimate
+          title: End − start (points)
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+        - name: adjusted
+          title: Corrected p
+          format: zto,pvalue
+          type: number
+
+    # One row per category and group after the first one.
+    # ES: Una fila por categoría y grupo después del primero.
+    - name: withinGroups
+      title: Change from start to end, by group
+      type: Table
+      rows: 0
+      visible: (showWithin)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - ciWidth
+        - shuffles
+        - seed
+        - group
+      columns:
+        - name: contrast
+          title: What is compared
+          type: text
+        - name: class
+          title: Category
+          type: text
+        - name: estimate
+          title: Difference of the change (points)
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+        - name: adjusted
+          title: Corrected p
+          format: zto,pvalue
+          type: number
+
+    - name: withinPlot
+      title: Categories from the start to the end
+      type: Image
+      width: 640
+      height: 420
+      renderFun: .plotWithin
+      visible: (showWithin)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+        - parts
+        - group
+
+    - name: withinPlotReading
+      title: What the changes inside the texts show
+      type: Text
+      visible: (showInterpretation && showWithin)
+
+    - name: guidePeople
+      title: How to read the categories and the variables
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+
+    # Aligned on jamovi's own row numbers. With one row per person and several interviews, one column per category and interview.
+    # ES: Alineada con los números de fila de jamovi. Con una fila por persona y varias entrevistas, una columna por categoría y entrevista.
+    - name: scoresOV
+      title: Categories, balance and coverage
+      type: Output
+      varTitle: Category
+      varDescription: Percentage of the words of the text
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - dictionary
+        - negation
+        - negationWindow
+        - extraNegators
+        - ignoreAccents
+...
