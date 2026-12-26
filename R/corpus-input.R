@@ -198,7 +198,12 @@
     version <- function(pkg) as.character(utils::packageVersion(pkg))
     .nl_guide_md(paragraphs = c(
         sprintf(txt("repro"), version("NarrativeLab"), version("quanteda"), R.version.string, format(Sys.Date())),
-        txt(if (o$source == "box") "repro_box" else "repro_code")))
+        txt(if (o$source == "box") "repro_box" else "repro_code"),
+        # In a PDF the code goes to the next page and jamovi cuts the foot of the line before it (seen in
+        # 28.21): the last line is an empty one, a space of no width.
+        # ES: En un PDF el código pasa a la página siguiente y jamovi corta el pie de la línea anterior (visto en
+        # la 28.21): la última línea es una vacía, un espacio sin ancho.
+        "\u200b"))
 }
 
 # -----------------------------------------------------------------------------
@@ -217,10 +222,14 @@
     if (nrow(values) == 0)
         values <- values[NA_integer_, , drop = FALSE]
     for (i in seq_len(nrow(values))) {
-        row <- as.list(values[i, , drop = FALSE])
+        row <- .nl_blank(as.list(values[i, , drop = FALSE]))
         if (shorter) table$addRow(rowKey = i, values = row) else table$setRow(rowNo = i, values = row)
     }
 }
+
+# What has no value is an empty cell: jamovi writes NaN for a missing number.
+# ES: Lo que no tiene valor es una celda vacía: jamovi escribe NaN si falta un número.
+.nl_blank <- function(values) lapply(values, function(x) if (is.na(x)) "" else x)
 
 # A row for each result asked for, so that the table has its shape before the calculation.
 # ES: Una fila por resultado pedido, para que la tabla tenga su forma antes del cálculo.

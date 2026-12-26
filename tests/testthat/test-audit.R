@@ -291,6 +291,12 @@ test_that("numbers go in numeric columns", {
                 # ES: Una columna que esta comparación no necesita está oculta.
                 if (is.null(cells))
                     next
+                # What has no value is blank: jamovi writes NaN for a missing number (test of 0.3.0).
+                # ES: Lo que no tiene valor va en blanco: jamovi escribe NaN si falta un número.
+                expect_false(any(is.nan(unlist(lapply(seq_along(cells), function(i)
+                    done$results[[table$name]]$getCell(rowNo = i, col = column$name)$value)))), info = info)
+                if (all(is.na(cells) | cells == ""))
+                    next
                 if (column$type == "text")
                     expect_false(all(grepl("^-?[0-9]+([.,][0-9]+)?$", cells)), info = info)
                 else
@@ -462,6 +468,15 @@ test_that("one option hides all the fixed text, and what speaks of the data stay
     # ES: Ningún otro archivo los lee.
     for (file in setdiff(names(r_code()), "help-texts.R"))
         expect_length(grep("nl_help\\(|nl_help_table", r_code()[[file]]), 0)
+})
+
+test_that("every text carries its own title, because jamovi leaves the title of a Text out of a PDF", {
+    for (name in setdiff(analyses(), "libcheck")) for (options in example_cases(name))
+        for (it in run_all(name, options)$results$items)
+            if (it$visible && inherits(it, "Text")) {
+                expect_match(it$content, "^\\*\\*[^\n]+\\*\\*\n\n", info = paste(name, it$name))
+                expect_equal(it$title, "", info = paste(name, it$name))
+            }
 })
 
 test_that("no text of the report is missing or half filled", {

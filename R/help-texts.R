@@ -180,7 +180,7 @@
 # -----------------------------------------------------------------------------
 .nl_show_guides <- function(results, lang, section, guides) {
     txt <- function(key) .nl_help(lang, section, key)
-    results$intro$setContent(.nl_guide_md(paragraphs = c(txt("intro"), txt("intro_when"), .nl_help(lang, "corpus", "two_kinds"))))
+    .nl_write(results$intro, .nl_guide_md(paragraphs = c(txt("intro"), txt("intro_when"), .nl_help(lang, "corpus", "two_kinds"))))
     for (name in names(guides))
         .nl_set_guide(results[[name]], txt(guides[[name]][1]), label = .nl_help(lang, "corpus", "guide"),
                       items = vapply(guides[[name]][-1], txt, "", USE.NAMES = FALSE))
