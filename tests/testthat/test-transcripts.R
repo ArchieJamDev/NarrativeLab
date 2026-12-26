@@ -12,8 +12,15 @@
 # -----------------------------------------------------------------------------
 defaults <- NarrativeLab:::textdescOptions$new()
 parse_box <- function(..., interviewer = defaults$interviewerLabels, participant = defaults$participantLabels,
-                      drop_notes = TRUE)
-    NarrativeLab:::.nl_transcripts(paste(c(...), collapse = "\n"), interviewer, participant, drop_notes)
+                      drop_notes = TRUE, marks = FALSE) {
+    box <- NarrativeLab:::.nl_transcripts(paste(c(...), collapse = "\n"), interviewer, participant, drop_notes)
+    # Most tests look at the words; the mark between turns has a test of its own.
+    # ES: Casi todas las pruebas miran las palabras; la marca entre turnos tiene la suya.
+    if (!marks)
+        for (side in c("said", "asked", "all"))
+            box$interviews[[side]] <- gsub(" \u00b6 ", " ", box$interviews[[side]], fixed = TRUE)
+    box
+}
 documents <- function(box, ...) NarrativeLab:::.nl_interview_documents(box$interviews, ...)
 box_analysis <- function(text, data = data.frame(), save = FALSE, ...) {
     opts <- NarrativeLab:::textdescOptions$new(source = "box", transcripts = paste(text, collapse = "\n"), ...)
@@ -217,10 +224,11 @@ test_that("an empty box says what to do", {
     expect_false(a$results$speakers$visible)
 })
 
-test_that("nothing that a participant said leaves the box, except in the box itself", {
+test_that("only single words of the texts reach the results, in the list of frequent words and its summary", {
     a <- box_analysis(c(two, "P: xilofonista", "Mar\u00eda: xilofonista", "Mar\u00eda: b", "Mar\u00eda: c", "# xilofonista"),
                       showGuides = TRUE, showChoicesGuide = TRUE)
-    texts <- c(vapply(a$results$items, function(x) paste(utils::capture.output(print(x)), collapse = " "), ""), a$asSource())
+    items <- Filter(function(x) !x$name %in% c("terms", "keySummary"), a$results$items)
+    texts <- c(vapply(items, function(x) paste(utils::capture.output(print(x)), collapse = " "), ""), a$asSource())
     expect_false(any(grepl("xilofonista|temporal", texts)))
     expect_match(a$asSource(), 'transcripts = "..."', fixed = TRUE)
 })
@@ -230,7 +238,8 @@ test_that("the equivalent R code gives the numbers of the table", {
     withr::with_dir(withr::local_tempdir(), {
         writeLines(enc2utf8(two), "interviews.txt", useBytes = TRUE)
         lines <- strsplit(a$results$reproducibilityCode$content, "\n")[[1]]
-        counts <- eval(parse(text = lines[!grepl("^summary", lines)]), new.env(parent = globalenv()))
+        lines <- lines[seq_len(grep("^summary", lines) - 1)]
+        counts <- eval(parse(text = lines), new.env(parent = globalenv()))
     })
     expect_equal(unname(counts), unname(unlist(a$results$corpus$asDF[1, c("docs", "words", "types", "kept", "keptTypes")])))
 })
@@ -242,7 +251,7 @@ test_that("the example of the box holds the same words as the example data", {
         start <- paste0("^    ", lang, ": ")
         text <- jsonlite::fromJSON(paste0("[", sub(",$", "", sub(start, "", grep(start, lines, value = TRUE))), "]"))
         data <- utils::read.csv(test_path("..", "..", "data", files[[lang]]), fileEncoding = "UTF-8-BOM", encoding = "UTF-8")
-        box <- parse_box(text)
+        box <- parse_box(text, marks = TRUE)
         expect_equal(nrow(box$interviews), 16)
         column <- NarrativeLab:::.nl_documents(data[[6]], data[[2]])
         expect_equal(documents(box)$text, column$text, info = lang)
@@ -264,4 +273,11 @@ test_that("whole words that can only be one side need not be in the boxes, and t
     expect_equal(read$interviews$asked, "How are you?")
     swapped <- NarrativeLab:::.nl_transcripts(text, "Respondent", "Moderator")
     expect_equal(swapped$interviews$asked, "Tired.")
+})
+
+test_that("a mark separates the turns, and never the lines of one turn", {
+    box <- parse_box("### P01", "E: Hola", "P: uno", "dos", "E: \u00bfY?", "P: tres", "### P02", "P: cuatro", marks = TRUE)
+    expect_equal(box$interviews$said, c("uno dos \u00b6 tres", "cuatro"))
+    expect_equal(box$interviews$all[1], "Hola \u00b6 uno dos \u00b6 \u00bfY? \u00b6 tres")
+    expect_equal(unname(quanteda::ntoken(NarrativeLab:::.nl_tokens(box$interviews$said))), c(3, 1))
 })

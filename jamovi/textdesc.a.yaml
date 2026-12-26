@@ -27,14 +27,14 @@ title: Text Description
 menuGroup: Narrative Lab
 menuSubgroup: Describe
 menuTitle: Text Description
-version: '0.1.3'
+version: '0.2.0'
 jas: '1.2'
 
 description:
     main: >
-      Prepares the corpus from interviews pasted in a box or from a text column,
-      one document per person, interview or row, describes its size and the length of the documents, and
-      saves the number of words of each document in the data set.
+      Describes texts pasted in a box or held in a column: size, most frequent words
+      and groups of words, variety of the vocabulary and readability, by person, interview or
+      group. The values of each document can be saved in the data set.
 
 options:
     - name: data
@@ -72,6 +72,14 @@ options:
     # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
     - name: insertExample
       title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
       type: Action
 
     # Who speaks. The user writes the labels because "P:" is the participant in some
@@ -187,6 +195,109 @@ options:
       type: String
       default: ""
 
+    # Optional: what the documents are compared by. In the box it is read through the code.
+    # ES: Opcional: por qué se separan los documentos. En la caja se lee a través del código.
+    - name: group
+      title: Group
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+    - name: showTerms
+      title: Table of frequencies
+      type: Bool
+      default: true
+
+    - name: ngram
+      title: Count
+      type: List
+      options:
+        - title: Single words
+          name: '1'
+        - title: Groups of two words
+          name: '2'
+        - title: Groups of three words
+          name: '3'
+      default: '1'
+
+    - name: topTerms
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 100
+      default: 20
+
+    - name: minCount
+      title: Used at least (times)
+      type: Integer
+      min: 1
+      default: 2
+
+    - name: plotTerms
+      title: Plot of frequencies
+      type: Bool
+      default: true
+
+    - name: plotZipf
+      title: Rank and frequency (Zipf)
+      type: Bool
+      default: false
+
+    - name: showVocab
+      title: Variety of the vocabulary
+      type: Bool
+      default: true
+
+    # The words of each window of MATTR.
+    # ES: Las palabras de cada ventana de MATTR.
+    - name: window
+      title: Words per window (MATTR)
+      type: Integer
+      min: 10
+      max: 1000
+      default: 50
+
+    - name: showReading
+      title: Readability
+      type: Bool
+      default: false
+
+    - name: perDoc
+      title: Table of each document
+      type: Bool
+      default: false
+
+    - name: measure
+      title: Measure to draw
+      type: List
+      options:
+        - title: Number of words
+          name: words
+        - title: Vocabulary (MATTR)
+          name: mattr
+        - title: Vocabulary (MTLD)
+          name: mtld
+        - title: Entropy
+          name: entropy
+        - title: Words per sentence
+          name: sentence_length
+        - title: Readability
+          name: readability
+      default: mattr
+
+    - name: plotDocs
+      title: Plot of the documents
+      type: Bool
+      default: false
+
+    - name: plotChange
+      title: Plot of the change between interviews
+      type: Bool
+      default: false
+
     # Report content, the same box as in the other Lab modules.
     # ES: Contenido del informe, la misma caja que en los demás módulos Lab.
     - name: showKeySummary
@@ -214,5 +325,21 @@ options:
     # ES: Columnas guardadas: el paso de los textos al resto de jamovi.
     - name: wordsOV
       title: Number of words
+      type: Output
+
+    - name: mattrOV
+      title: Vocabulary (MATTR)
+      type: Output
+
+    - name: mtldOV
+      title: Vocabulary (MTLD)
+      type: Output
+
+    - name: entropyOV
+      title: Entropy
+      type: Output
+
+    - name: readingOV
+      title: Readability
       type: Output
 ...

@@ -80,6 +80,14 @@
     trimws(gsub(" +", " ", x, perl = TRUE))
 }
 
+# The mark between two turns, or two rows, joined into one document. It is punctuation, so it
+# never counts as a word, and it keeps apart what was not said together: a group of words
+# or a sentence never goes from one turn to the next.
+# ES: La marca entre dos turnos, o dos filas, unidos en un documento. Es puntuación, así que
+# nunca cuenta como palabra, y separa lo que no se dijo junto: un grupo de palabras o una
+# frase nunca pasa de un turno al siguiente.
+.nl_turn <- "\u00b6"
+
 # -----------------------------------------------------------------------------
 # .nl_documents()
 #
@@ -122,7 +130,7 @@
     }
     group <- match(key, unique(key))
     joined <- vapply(split(text, factor(group, levels = seq_len(max(0L, group)))),
-                     function(x) paste(x[nzchar(x)], collapse = " "), character(1))
+                     function(x) paste(x[nzchar(x)], collapse = paste0(" ", .nl_turn, " ")), character(1))
     has_text <- unname(nzchar(joined))
     position <- rep(NA_integer_, length(joined))
     position[has_text] <- seq_len(sum(has_text))
@@ -137,16 +145,17 @@
 # -----------------------------------------------------------------------------
 # .nl_tokens()
 #
-# Input: docs - the texts of .nl_documents(); remove_numbers.
+# Input: docs - the texts of .nl_documents(); remove_numbers; padding - leave a gap where
+#   something was removed, for what depends on which words are next to each other.
 # Output: a quanteda tokens object in lower case, without punctuation, symbols or
 #   web addresses. It is the only place where the module splits a text into words, so
 #   that a word is the same thing in every analysis.
 # ES: Es el único lugar donde el módulo divide un texto en palabras, para que una
 # palabra sea lo mismo en todos los análisis.
 # -----------------------------------------------------------------------------
-.nl_tokens <- function(docs, remove_numbers = TRUE) {
+.nl_tokens <- function(docs, remove_numbers = TRUE, padding = FALSE) {
     toks <- quanteda::tokens(docs, remove_punct = TRUE, remove_symbols = TRUE,
-                             remove_url = TRUE, remove_numbers = remove_numbers)
+                             remove_url = TRUE, remove_numbers = remove_numbers, padding = padding)
     quanteda::tokens_tolower(toks)
 }
 

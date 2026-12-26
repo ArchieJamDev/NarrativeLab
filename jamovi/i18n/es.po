@@ -12,6 +12,10 @@ msgid "{size} KB of {limit} KB"
 msgstr "{size} KB de {limit} KB"
 
 #: R/texts.R
+msgid "%1$d document(s) have fewer than %2$d words and have no MATTR."
+msgstr "%1$d documento(s) tienen menos de %2$d palabras y no tienen MATTR."
+
+#: R/texts.R
 msgid ""
 "%1$d interviews come from %2$d people. Interviews of one person are not "
 "independent: do not compare them as if they were different people."
@@ -20,12 +24,32 @@ msgstr ""
 "no son independientes: no las compare como si fueran de personas distintas."
 
 #: R/texts.R
+msgid "%1$d of the %2$d in the table are used by one person only: %3$s."
+msgstr "%1$d de las %2$d de la tabla las usa una sola persona: %3$s."
+
+#: R/texts.R
 msgid "%1$d of the %2$d libraries do not work on this computer: %3$s."
 msgstr "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
 
 #: R/texts.R
+msgid "%1$d of the %2$d, taken at equal steps along the corpus."
+msgstr "%1$d de los %2$d, tomados a pasos iguales a lo largo del corpus."
+
+#: R/texts.R
+msgid ""
+"%1$d of the most used words are left out because they are not within %2$d "
+"words of another at least %3$d times."
+msgstr ""
+"%1$d de las palabras más usadas quedan fuera porque no están a %2$d palabras "
+"o menos de otra al menos %3$d veces."
+
+#: R/texts.R
 msgid "%1$s and %2$d more"
 msgstr "%1$s y %2$d más"
+
+#: R/texts.R
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
 
 #: R/texts.R
 msgid ""
@@ -36,8 +60,28 @@ msgstr ""
 "ellos es inestable."
 
 #: R/texts.R
+msgid ""
+"%d document(s) have fewer than 100 words and have no MTLD, which was not "
+"tested on shorter texts."
+msgstr ""
+"%d documento(s) tienen menos de 100 palabras y no tienen MTLD, que no se "
+"probó en textos más cortos."
+
+#: R/texts.R
+msgid "%d document(s) have no group: they count in the whole corpus and in no group."
+msgstr ""
+"%d documento(s) no tienen grupo: cuentan en el corpus completo y en ningún "
+"grupo."
+
+#: R/texts.R
 msgid "%d document(s) have no text and are left out."
 msgstr "%d documento(s) no tienen texto y quedan fuera."
+
+#: R/texts.R
+msgid ""
+"%d document(s) join rows of more than one group and are counted in the first "
+"one."
+msgstr "%d documento(s) unen filas de más de un grupo y cuentan en el primero."
 
 #: R/texts.R
 msgid ""
@@ -57,10 +101,30 @@ msgstr ""
 "un participante."
 
 #: textdesc/options/source/column.title
+#: wordcontext/options/source/column.title
 msgid "A column of the data set"
 msgstr "Una columna de los datos"
 
+#: R/texts.R
+msgid ""
+"A common mistake: a community of words is not a topic that the participants "
+"chose. It is a group of words that are said close together, and you give it "
+"a meaning after reading the passages."
+msgstr ""
+"Un error frecuente: una comunidad de palabras no es un tema que eligieron "
+"los participantes. Es un grupo de palabras que se dicen cerca, y el "
+"significado se lo da usted después de leer los pasajes."
+
+#: R/texts.R
+msgid ""
+"A common mistake: a frequent word is not an important one. Look at how it is "
+"used, in Words in Context, before giving it a meaning."
+msgstr ""
+"Un error frecuente: una palabra frecuente no es una palabra importante. Mire "
+"cómo se usa, en Palabras en contexto, antes de darle un significado."
+
 #: textdesc/options/unit.title
+#: wordcontext/options/unit.title
 msgid "A document is"
 msgstr "Un documento es"
 
@@ -76,13 +140,20 @@ msgstr ""
 "persona."
 
 #: textdesc/options/unit/person.title
+#: wordcontext/options/unit/person.title
 msgid "A person (their interviews together)"
 msgstr "Una persona (sus entrevistas juntas)"
 
 #: textdesc/options/showChoicesGuide.title
 #: textdesc/results/choicesGuide.title
+#: wordcontext/options/showChoicesGuide.title
+#: wordcontext/results/choicesGuide.title
 msgid "About your choices"
 msgstr "Acerca de sus elecciones"
+
+#: wordcontext/results/passages.columns.title
+msgid "After"
+msgstr "Después"
 
 #: R/texts.R
 msgid ""
@@ -93,10 +164,12 @@ msgstr ""
 "para comparar personas o relacionar los textos con sus otras variables."
 
 #: textdesc/options/extraStop.title
+#: wordcontext/options/extraStop.title
 msgid "Also leave out"
 msgstr "Omitir también"
 
 #: textdesc/options/unit/interview.title
+#: wordcontext/options/unit/interview.title
 msgid "An interview"
 msgstr "Una entrevista"
 
@@ -107,6 +180,18 @@ msgid ""
 msgstr ""
 "Los artículos, las preposiciones y los pronombres se quedan en el corpus. "
 "Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
+
+#: wordcontext/results/passages.columns.title
+msgid "Before"
+msgstr "Antes"
+
+#: wordcontext/results/central.columns.title
+msgid "Bridge (0 to 1)"
+msgstr "Puente (0 a 1)"
+
+#: textdesc/results/changePlot.title
+msgid "Change between interviews"
+msgstr "Cambio entre entrevistas"
 
 #: package/analyses/libcheck.description
 #: libcheck/options.description.main
@@ -131,6 +216,10 @@ msgstr ""
 msgid "Choose a column with the texts to begin."
 msgstr "Elija una columna con los textos para empezar."
 
+#: wordcontext/results/central.columns.title
+msgid "Community"
+msgstr "Comunidad"
+
 #: R/texts.R
 msgid "Constructs guided by seed words"
 msgstr "Constructos guiados por palabras semilla"
@@ -139,23 +228,78 @@ msgstr "Constructos guiados por palabras semilla"
 msgid "Corpus"
 msgstr "Corpus"
 
+#: textdesc/options/ngram.title
+msgid "Count"
+msgstr "Contar"
+
+#: R/texts.R
+msgid "Dashed line: Zipf's law"
+msgstr "Línea discontinua: ley de Zipf"
+
 #: package/analyses/textdesc.menuSubgroup
+#: package/analyses/wordcontext.menuSubgroup
 #: textdesc/options.menuSubgroup
+#: wordcontext/options.menuSubgroup
 msgid "Describe"
 msgstr "Describir"
+
+#: package/analyses/textdesc.description
+#: textdesc/options.description.main
+msgid ""
+"Describes texts pasted in a box or held in a column: size, most frequent "
+"words and groups of words, variety of the vocabulary and readability, by "
+"person, interview or group. The values of each document can be saved in the "
+"data set."
+msgstr ""
+"Describe textos pegados en una caja o puestos en una columna: tamaño, "
+"palabras y grupos de palabras más frecuentes, variedad del vocabulario y "
+"legibilidad, por persona, entrevista o grupo. Los valores de cada documento "
+"se pueden guardar en los datos."
+
+#: R/texts.R
+msgid ""
+"Describes the texts: their size, the words they use most, how varied their "
+"vocabulary is and how easy they are to read. It describes and does not test: "
+"a difference seen here may be chance."
+msgstr ""
+"Describe los textos: su tamaño, las palabras que más usan, lo variado de su "
+"vocabulario y lo fácil que es leerlos. Describe y no prueba: una diferencia "
+"que se vea aquí puede ser casual."
 
 #: package/analyses/libcheck.menuSubgroup
 #: libcheck/options.menuSubgroup
 msgid "Development"
 msgstr "Desarrollo"
 
+#: R/texts.R
+msgid "difficult, on Flesch's scale"
+msgstr "difícil, en la escala de Flesch"
+
+#: R/texts.R
 #: textdesc/results/corpus.columns.title
+#: textdesc/results/documents.columns.title
 msgid "Distinct words"
 msgstr "Palabras distintas"
+
+#: R/texts.R
+msgid "Distinct words / words (TTR)"
+msgstr "Palabras distintas / palabras (TTR)"
+
+#: R/texts.R
+msgid ""
+"Distinct words / words (TTR) falls as a text grows, because words come back. "
+"Do not compare it between texts of different length."
+msgstr ""
+"Palabras distintas / palabras (TTR) baja cuando el texto crece, porque las "
+"palabras vuelven. No lo compare entre textos de distinta longitud."
 
 #: textdesc/results/corpus.columns.title
 msgid "Distinct words kept"
 msgstr "Palabras distintas conservadas"
+
+#: wordcontext/results/passages.columns.title
+msgid "Document"
+msgstr "Documento"
 
 #: R/texts.R
 msgid "Document: one per interview."
@@ -174,6 +318,8 @@ msgid "Document: one per row."
 msgstr "Documento: uno por fila."
 
 #: textdesc/results/corpus.columns.title
+#: textdesc/results/measures.columns.title
+#: wordcontext/results/targets.columns.title
 msgid "Documents"
 msgstr "Documentos"
 
@@ -190,6 +336,7 @@ msgid "Does not work"
 msgstr "No funciona"
 
 #: textdesc/options/interviewerLabels.default
+#: wordcontext/options/interviewerLabels.default
 msgid "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
 msgstr "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
 
@@ -204,12 +351,39 @@ msgstr ""
 "persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen "
 "los documentos como independientes."
 
+#: R/texts.R
+msgid "easy, on Flesch's scale"
+msgstr "fácil, en la escala de Flesch"
+
 #: libcheck/options/language/en.title
 #: textdesc/options/language/en.title
+#: wordcontext/options/language/en.title
 msgid "English"
 msgstr "Inglés"
 
+#: R/texts.R
+#: textdesc/options/measure/entropy.title
+#: textdesc/options/entropyOV.title
+#: textdesc/results/documents.columns.title
+#: textdesc/results/entropyOV.title
+msgid "Entropy"
+msgstr "Entropía"
+
+#: R/texts.R
+msgid "Entropy (bits)"
+msgstr "Entropía (bits)"
+
+#: R/texts.R
+msgid ""
+"Entropy is higher when the use is spread over many words, and lower when a "
+"few take most of it. It also grows with the length of the text."
+msgstr ""
+"La entropía es mayor cuando el uso se reparte entre muchas palabras y menor "
+"cuando unas pocas se llevan casi todo. También crece con la longitud del "
+"texto."
+
 #: textdesc/results/reproducibilityCode.title
+#: wordcontext/results/reproducibilityCode.title
 msgid "Equivalent R code"
 msgstr "Código R equivalente"
 
@@ -234,11 +408,81 @@ msgstr ""
 "no se conserva ninguna. Escriba las que necesite en «No omitir nunca» o "
 "desmarque «Omitir palabras vacías»."
 
+#: wordcontext/results/neighbours.columns.title
+msgid "Expected"
+msgstr "Esperadas"
+
+#: R/texts.R
+msgid "fairly difficult, on Flesch's scale"
+msgstr "algo difícil, en la escala de Flesch"
+
+#: R/texts.R
+msgid "fairly easy, on Flesch's scale"
+msgstr "bastante fácil, en la escala de Flesch"
+
+#: R/texts.R
+msgid "fairly easy, on the INFLESZ scale"
+msgstr "bastante fácil, en la escala INFLESZ"
+
+#: wordcontext/options/neighbourBy.title
+msgid "First show"
+msgstr "Mostrar primero"
+
+#: wordcontext/results/targets.columns.title
+msgid "Found as"
+msgstr "Encontrada como"
+
+#: R/texts.R
+msgid ""
+"Found as shows the forms that each entry found. With an asterisk, check that "
+"none is another word: cas* finds casa, but also castigo."
+msgstr ""
+"Encontrada como muestra las formas que halló cada búsqueda. Con un "
+"asterisco, compruebe que ninguna es otra palabra: cas* encuentra casa, pero "
+"también castigo."
+
+#: textdesc/options/group.title
+#: textdesc/results/measures.columns.title
+msgid "Group"
+msgstr "Grupo"
+
+#: textdesc/ui[2][3].label
+msgid "Group (Optional)"
+msgstr "Grupo (opcional)"
+
+#: R/texts.R
+msgid "Group: %s."
+msgstr "Grupo: %s."
+
+#: wordcontext/options/collocSize.title
+msgid "Groups of"
+msgstr "Grupos de"
+
+#: textdesc/options/ngram/3.title
+msgid "Groups of three words"
+msgstr "Grupos de tres palabras"
+
+#: textdesc/options/ngram/2.title
+msgid "Groups of two words"
+msgstr "Grupos de dos palabras"
+
+#: R/texts.R
+msgid "Groups of words: formed on everything that was said."
+msgstr "Grupos de palabras: formados con todo lo que se dijo."
+
 #: R/texts.R
 msgid "Guide: %s"
 msgstr "Guía: %s"
 
+#: textdesc/options/topTerms.title
+#: wordcontext/options/topNear.title
+#: wordcontext/options/topPassages.title
+#: wordcontext/options/topColloc.title
+msgid "How many to show"
+msgstr "Cuántas mostrar"
+
 #: textdesc/options/showGuides.title
+#: wordcontext/options/showGuides.title
 msgid "How to read each table"
 msgstr "Cómo leer cada tabla"
 
@@ -247,7 +491,50 @@ msgstr "Cómo leer cada tabla"
 msgid "How to read the corpus tables"
 msgstr "Cómo leer las tablas del corpus"
 
+#: R/texts.R
+#: textdesc/results/guideTerms.title
+msgid "How to read the frequencies"
+msgstr "Cómo leer las frecuencias"
+
+#: R/texts.R
+#: wordcontext/results/guideTogether.title
+msgid "How to read the words that go together"
+msgstr "Cómo leer las palabras que van juntas"
+
+#: R/texts.R
+#: wordcontext/results/guideSearch.title
+msgid "How to read the words you looked for"
+msgstr "Cómo leer las palabras buscadas"
+
+#: R/texts.R
+#: textdesc/results/guideMeasures.title
+msgid "How to read vocabulary and readability"
+msgstr "Cómo leer el vocabulario y la legibilidad"
+
+#: R/texts.R
+msgid ""
+"In a transcript, the full stops were written by whoever transcribed. "
+"Readability and Words per sentence depend on them, so compare only texts "
+"transcribed in the same way. A varied vocabulary or an easy text is not "
+"better: it is a description."
+msgstr ""
+"En una transcripción, los puntos los puso quien transcribió. La legibilidad "
+"y las palabras por frase dependen de ellos, así que compare solo textos "
+"transcritos de la misma manera. Un vocabulario variado o un texto fácil no "
+"es mejor: es una descripción."
+
+#: R/texts.R
+msgid ""
+"In the network, two words are joined when they are said close to each other. "
+"Size: how much the word is used. Width: times that the two are close. "
+"Colour: community. The distance on the paper measures nothing."
+msgstr ""
+"En la red, dos palabras se unen cuando se dicen cerca. Tamaño: cuánto se usa "
+"la palabra. Grosor: veces que las dos están cerca. Color: comunidad. La "
+"distancia en el papel no mide nada."
+
 #: textdesc/options/insertExample.title
+#: wordcontext/options/insertExample.title
 msgid "Insert example interviews"
 msgstr "Insertar entrevistas de ejemplo"
 
@@ -261,6 +548,7 @@ msgid "Installation Check"
 msgstr "Comprobación de la instalación"
 
 #: textdesc/results/interviews.columns.title
+#: textdesc/results/documents.columns.title
 msgid "Interview"
 msgstr "Entrevista"
 
@@ -269,10 +557,16 @@ msgid "Interview %d"
 msgstr "Entrevista %d"
 
 #: textdesc/options/moment.title
+#: wordcontext/options/moment.title
 msgid "Interview or Moment"
 msgstr "Entrevista o momento"
 
+#: R/texts.R
+msgid "Interview or moment"
+msgstr "Entrevista o momento"
+
 #: textdesc/ui[2][2].label
+#: wordcontext/ui[2][2].label
 msgid "Interview or Moment (Optional)"
 msgstr "Entrevista o momento (opcional)"
 
@@ -290,14 +584,17 @@ msgid "Interviewer: left out."
 msgstr "Entrevistador: se excluye."
 
 #: textdesc/options/transcripts.title
+#: wordcontext/options/transcripts.title
 msgid "Interviews"
 msgstr "Entrevistas"
 
 #: textdesc/ui[1].label
+#: wordcontext/ui[1].label
 msgid "Interviews (### and a code open each person; E: asks, P: answers)"
 msgstr "Entrevistas (### y código: persona; E: pregunta, P: responde)"
 
 #: textdesc/options/source/box.title
+#: wordcontext/options/source/box.title
 msgid "Interviews pasted in the box"
 msgstr "Entrevistas pegadas en la caja"
 
@@ -319,6 +616,8 @@ msgstr ""
 #: libcheck/results/keySummary.title
 #: textdesc/options/showKeySummary.title
 #: textdesc/results/keySummary.title
+#: wordcontext/options/showKeySummary.title
+#: wordcontext/results/keySummary.title
 msgid "Key findings"
 msgstr "Hallazgos clave"
 
@@ -331,31 +630,54 @@ msgid "Labels found"
 msgstr "Etiquetas encontradas"
 
 #: textdesc/options/interviewerLabels.title
+#: wordcontext/options/interviewerLabels.title
 msgid "Labels of the interviewer"
 msgstr "Etiquetas del entrevistador"
 
 #: textdesc/options/participantLabels.title
+#: wordcontext/options/participantLabels.title
 msgid "Labels of the participant"
 msgstr "Etiquetas del participante"
 
+#: wordcontext/results/collocations.columns.title
+msgid "Lambda"
+msgstr "Lambda"
+
+#: R/texts.R
+msgid ""
+"Lambda is the strength of the association, and z divides it by its error: a "
+"large z needs both strength and enough uses."
+msgstr ""
+"Lambda es la fuerza de la asociación, y z la divide entre su error: una z "
+"grande necesita fuerza y también usos suficientes."
+
 #: libcheck/options/language.title
 #: textdesc/options/language.title
+#: wordcontext/options/language.title
 msgid "Language of the texts"
 msgstr "Idioma de los textos"
 
+#: textdesc/results/terms.columns.title
+msgid "Largest part (%)"
+msgstr "Parte mayor (%)"
+
 #: textdesc/options/dropNotes.title
+#: wordcontext/options/dropNotes.title
 msgid "Leave out notes in square brackets"
 msgstr "Omitir las notas entre corchetes"
 
 #: textdesc/options/removeNumbers.title
+#: wordcontext/options/removeNumbers.title
 msgid "Leave out numbers"
 msgstr "Omitir números"
 
 #: textdesc/options/removeStop.title
+#: wordcontext/options/removeStop.title
 msgid "Leave out stop words"
 msgstr "Omitir palabras vacías"
 
 #: textdesc/options/dropInterviewer.title
+#: wordcontext/options/dropInterviewer.title
 msgid "Leave out the interviewer"
 msgstr "Omitir al entrevistador"
 
@@ -371,27 +693,92 @@ msgstr "Librerías"
 msgid "Library"
 msgstr "Librería"
 
+#: wordcontext/results/targets.columns.title
+msgid "Looked for"
+msgstr "Buscada"
+
+#: R/texts.R
+#: textdesc/results/documents.columns.title
+#: textdesc/results/mattrOV.title
+msgid "MATTR"
+msgstr "MATTR"
+
+#: R/texts.R
+msgid ""
+"MATTR is the mean of that ratio in windows of the same number of words, so "
+"it does compare texts of different length. From 0 to 1: higher, fewer "
+"repetitions."
+msgstr ""
+"MATTR es la media de esa proporción en ventanas con el mismo número de "
+"palabras, así que sí compara textos de distinta longitud. De 0 a 1: cuanto "
+"mayor, menos repeticiones."
+
 #: textdesc/results/length.columns.title
+#: textdesc/results/measures.columns.title
 msgid "Maximum"
 msgstr "Máximo"
 
 #: textdesc/results/length.columns.title
+#: textdesc/results/measures.columns.title
 msgid "Mean"
 msgstr "Media"
 
+#: textdesc/results/measures.columns.title
+msgid "Measure"
+msgstr "Medida"
+
+#: textdesc/options/measure.title
+msgid "Measure to draw"
+msgstr "Medida que se dibuja"
+
 #: textdesc/results/length.columns.title
+#: textdesc/results/measures.columns.title
 msgid "Median"
 msgstr "Mediana"
 
 #: textdesc/results/length.columns.title
+#: textdesc/results/measures.columns.title
 msgid "Minimum"
 msgstr "Mínimo"
 
+#: textdesc/ui[3].label
+msgid "Most Frequent Words"
+msgstr "Palabras más frecuentes"
+
+#: textdesc/results/terms.title
+#: textdesc/results/termsPlot.title
+msgid "Most frequent words"
+msgstr "Palabras más frecuentes"
+
+#: wordcontext/options/netSize.title
+msgid "Most used words to include"
+msgstr "Palabras más usadas que se incluyen"
+
+#: R/texts.R
+msgid "Most used: %s."
+msgstr "Las más usadas: %s."
+
+#: R/texts.R
+#: textdesc/results/documents.columns.title
+#: textdesc/results/mtldOV.title
+msgid "MTLD"
+msgstr "MTLD"
+
+#: R/texts.R
+msgid ""
+"MTLD is how many words in a row, on average, a person says before repeating "
+"enough for the ratio to fall below 0.72. Higher, more varied."
+msgstr ""
+"MTLD es cuántas palabras seguidas, de media, dice una persona antes de "
+"repetir tanto que la proporción baje de 0,72. Cuanto mayor, más variado."
+
 #: package.title
 #: package/analyses/textdesc.menuGroup
+#: package/analyses/wordcontext.menuGroup
 #: package/analyses/libcheck.menuGroup
 #: libcheck/options.menuGroup
 #: textdesc/options.menuGroup
+#: wordcontext/options.menuGroup
 msgid "Narrative Lab"
 msgstr "Narrative Lab"
 
@@ -407,24 +794,48 @@ msgstr "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
 msgid ""
 "NarrativeLab turns texts (open answers, interviews, narratives) into "
 "measurable variables and relates them to the rest of the data. In "
-"development: this version prepares the corpus from a text column, describes "
-"its size and saves the number of words of each document in the data set. It "
-"uses no pretrained model, downloads nothing, and no text leaves the computer."
+"development: this version describes the texts (frequencies, vocabulary, "
+"readability) and the use of words in their context. It uses no pretrained "
+"model, downloads nothing, and no text leaves the computer."
 msgstr ""
 "NarrativeLab convierte textos (respuestas abiertas, entrevistas, "
-"narraciones) en variables medibles y los relaciona con el resto de los "
-"datos. En desarrollo: esta versión prepara el corpus a partir de una columna "
-"de texto, describe su tamaño y guarda en los datos el número de palabras de "
-"cada documento. No usa modelos preentrenados, no descarga nada y ningún "
-"texto sale del equipo."
+"narraciones) en variables medibles y las relaciona con el resto de los "
+"datos. En desarrollo: esta versión describe los textos (frecuencias, "
+"vocabulario, legibilidad) y el uso de las palabras en su contexto. No usa "
+"ningún modelo preentrenado, no descarga nada y ningún texto sale del equipo."
+
+#: wordcontext/options/minLink.title
+msgid "Near each other at least (times)"
+msgstr "Cerca una de otra al menos (veces)"
+
+#: R/texts.R
+msgid "Near them: %s."
+msgstr "Cerca de ellas: %s."
+
+#: R/texts.R
+msgid "Near: up to %d words at each side."
+msgstr "Cerca: hasta %d palabras a cada lado."
+
+#: wordcontext/ui[5].label
+msgid "Network of Words"
+msgstr "Red de palabras"
+
+#: wordcontext/results/networkPlot.title
+msgid "Network of words"
+msgstr "Red de palabras"
 
 #: R/texts.R
 msgid "Networks of words"
 msgstr "Redes de palabras"
 
 #: textdesc/options/keepWords.title
+#: wordcontext/options/keepWords.title
 msgid "Never leave out"
 msgstr "No omitir nunca"
+
+#: R/texts.R
+msgid "No group of words is said at least %d times."
+msgstr "Ningún grupo de palabras se dice al menos %d veces."
 
 #: R/texts.R
 msgid ""
@@ -437,6 +848,10 @@ msgstr ""
 #: R/texts.R
 msgid "no mark"
 msgstr "sin marca"
+
+#: R/texts.R
+msgid "No word appears within %1$d words of them at least %2$d times."
+msgstr "Ninguna palabra aparece a %1$d palabras o menos de ellas al menos %2$d veces."
 
 #: R/texts.R
 msgid ""
@@ -465,17 +880,31 @@ msgstr ""
 "«Quién habla en las entrevistas»."
 
 #: R/texts.R
+msgid ""
+"None of the words you looked for is in the texts. Check the accents, or use "
+"an asterisk: work*."
+msgstr ""
+"Ninguna de las palabras buscadas está en los textos. Revise las tildes o use "
+"un asterisco: trabaj*."
+
+#: R/texts.R
+msgid "normal, on the INFLESZ scale"
+msgstr "normal, en la escala INFLESZ"
+
+#: R/texts.R
+msgid "not found"
+msgstr "no aparece"
+
+#: R/texts.R
 msgid "Notes in square brackets: left out."
 msgstr "Notas entre corchetes: se excluyen."
 
+#: R/texts.R
+#: textdesc/options/measure/words.title
 #: textdesc/options/wordsOV.title
 #: textdesc/results/wordsOV.title
 msgid "Number of words"
 msgstr "Número de palabras"
-
-#: R/texts.R
-msgid "Number of words of the document"
-msgstr "Número de palabras del documento"
 
 #: R/texts.R
 msgid "Numbers: kept."
@@ -486,6 +915,10 @@ msgid "Numbers: left out."
 msgstr "Números: se omiten."
 
 #: R/texts.R
+msgid "Only %1$d are used at least %2$d times."
+msgstr "Solo %1$d se usan al menos %2$d veces."
+
+#: R/texts.R
 msgid ""
 "Only what the participant said is counted. The questions repeat the same "
 "words in every interview and would hide those of the participants."
@@ -494,6 +927,7 @@ msgstr ""
 "palabras en todas las entrevistas y taparían las de los participantes."
 
 #: textdesc/options/participantLabels.default
+#: wordcontext/options/participantLabels.default
 msgid "P, R, A, Entrevistado, Entrevistada, Participante"
 msgstr "P, R, A, Entrevistado, Entrevistada, Participante"
 
@@ -503,12 +937,26 @@ msgid "Participant"
 msgstr "Participante"
 
 #: textdesc/options/docId.title
+#: wordcontext/options/docId.title
 msgid "Participant ID"
 msgstr "ID del participante"
 
 #: textdesc/ui[2][1].label
+#: wordcontext/ui[2][1].label
 msgid "Participant ID (Optional)"
 msgstr "ID del participante (opcional)"
+
+#: wordcontext/results/passages.title
+msgid "Passages"
+msgstr "Pasajes"
+
+#: wordcontext/options/showPassages.title
+msgid "Passages (what participants said)"
+msgstr "Pasajes (lo que dijeron los participantes)"
+
+#: R/texts.R
+msgid "Passages: shown."
+msgstr "Pasajes: se muestran."
 
 #: R/texts.R
 msgid ""
@@ -520,7 +968,52 @@ msgstr ""
 "de ejemplo» para ver cómo se escriben. Si sus textos son respuestas en una "
 "columna, cambie «Dónde están los textos»."
 
+#: textdesc/results/terms.columns.title
+#: wordcontext/results/targets.columns.title
+#: wordcontext/results/neighbours.columns.title
+#: wordcontext/results/collocations.columns.title
+msgid "People"
+msgstr "Personas"
+
+#: R/texts.R
+msgid ""
+"People is how many say the word there. With one person, the association "
+"belongs to that person."
+msgstr ""
+"Personas es cuántas dicen la palabra ahí. Con una sola, la asociación es de "
+"esa persona."
+
+#: R/texts.R
+msgid ""
+"People is how many use the word, and Largest part, how much of its use comes "
+"from the person who says it most. A word with one person, or with a large "
+"part, describes that person and not the group."
+msgstr ""
+"Personas es cuántas usan la palabra, y Parte mayor, cuánto de su uso viene "
+"de quien más la dice. Una palabra de una sola persona, o con una parte "
+"grande, describe a esa persona y no al grupo."
+
+#: textdesc/results/terms.columns.title
+#: wordcontext/results/targets.columns.title
+msgid "Per 1000 words"
+msgstr "Por 1000 palabras"
+
+#: R/texts.R
+msgid ""
+"Per 1000 words divides the times by all the words said, stop words included. "
+"It is the value to compare texts or groups that did not speak the same "
+"amount."
+msgstr ""
+"Por 1000 palabras divide las veces entre todas las palabras dichas, "
+"incluidas las vacías. Es el valor para comparar textos o grupos que no "
+"hablaron lo mismo."
+
+#: R/texts.R
+msgid "Per 1000 words in"
+msgstr "Por 1000 palabras en"
+
 #: textdesc/results/interviews.columns.title
+#: textdesc/results/documents.columns.title
 msgid "Person"
 msgstr "Persona"
 
@@ -528,41 +1021,110 @@ msgstr "Persona"
 msgid "Phase"
 msgstr "Fase"
 
+#: textdesc/options/plotTerms.title
+msgid "Plot of frequencies"
+msgstr "Gráfico de frecuencias"
+
+#: textdesc/options/plotChange.title
+msgid "Plot of the change between interviews"
+msgstr "Gráfico del cambio entre entrevistas"
+
+#: textdesc/options/plotDocs.title
+msgid "Plot of the documents"
+msgstr "Gráfico de los documentos"
+
+#: wordcontext/options/plotNetwork.title
+msgid "Plot of the network"
+msgstr "Gráfico de la red"
+
 #: R/texts.R
 msgid "Plots"
 msgstr "Gráficos"
 
-#: package/analyses/textdesc.description
-#: textdesc/options.description.main
-msgid ""
-"Prepares the corpus from interviews pasted in a box or from a text column, "
-"one document per person, interview or row, describes its size and the length "
-"of the documents, and saves the number of words of each document in the data "
-"set."
-msgstr ""
-"Prepara el corpus a partir de entrevistas pegadas en una caja o de una "
-"columna de texto, con un documento por persona, entrevista o fila; describe "
-"su tamaño y la longitud de los documentos, y guarda en los datos el número "
-"de palabras de cada documento."
+#: R/texts.R
+msgid "Position in the document (from its start to its end)"
+msgstr "Posición en el documento (de su inicio a su final)"
+
+#: wordcontext/options/showCentral.title
+msgid "Position of each word"
+msgstr "Posición de cada palabra"
+
+#: wordcontext/results/central.title
+msgid "Position of each word in the network"
+msgstr "Posición de cada palabra en la red"
+
+#: textdesc/results/zipfPlot.title
+msgid "Rank and frequency"
+msgstr "Rango y frecuencia"
+
+#: textdesc/options/plotZipf.title
+msgid "Rank and frequency (Zipf)"
+msgstr "Rango y frecuencia (Zipf)"
 
 #: R/texts.R
 msgid ""
-"Prepares the texts and describes the size of the corpus. Development "
-"version: the analyses of the texts are not available yet."
+"Rank and frequency: in almost any text the points fall near a straight line, "
+"few words used often and many used once. It is a property of language, not a "
+"finding about your participants."
 msgstr ""
-"Prepara los textos y describe el tamaño del corpus. Versión en desarrollo: "
-"los análisis de los textos aún no están disponibles."
+"Rango y frecuencia: en casi cualquier texto los puntos caen cerca de una "
+"recta, con pocas palabras muy usadas y muchas usadas una vez. Es una "
+"propiedad del lenguaje, no un hallazgo sobre sus participantes."
+
+#: R/texts.R
+msgid "Rank of the word (logarithmic)"
+msgstr "Rango de la palabra (logarítmico)"
 
 #: textdesc/results/speakers.columns.title
 msgid "Read as"
 msgstr "Se lee como"
 
 #: R/texts.R
+#: textdesc/options/showReading.title
+#: textdesc/options/measure/readability.title
+#: textdesc/options/readingOV.title
+#: textdesc/results/documents.columns.title
+#: textdesc/results/readingOV.title
+msgid "Readability"
+msgstr "Legibilidad"
+
+#: R/texts.R
+msgid ""
+"Readability goes up when the text is easier: 60 to 70 is standard English, "
+"below 30 very hard and above 90 very easy."
+msgstr ""
+"La legibilidad sube cuando el texto es más fácil: de 60 a 70 es inglés "
+"estándar, por debajo de 30 muy difícil y por encima de 90 muy fácil."
+
+#: R/texts.R
+msgid ""
+"Readability goes up when the text is easier. INFLESZ scale: below 40, very "
+"hard; 40 to 55, somewhat hard; 55 to 65, normal; 65 to 80, fairly easy; "
+"above 80, very easy."
+msgstr ""
+"La legibilidad sube cuando el texto es más fácil. Escala INFLESZ: menos de "
+"40, muy difícil; de 40 a 55, algo difícil; de 55 a 65, normal; de 65 a 80, "
+"bastante fácil; más de 80, muy fácil."
+
+#: R/texts.R
+msgid ""
+"Readability: Flesch's reading ease. The syllables are estimated from the "
+"spelling."
+msgstr ""
+"Legibilidad: facilidad de lectura de Flesch. Las sílabas se estiman a partir "
+"de la ortografía."
+
+#: R/texts.R
+msgid "Readability: Szigriszt-Pazos' formula, read with the INFLESZ scale."
+msgstr "Legibilidad: fórmula de Szigriszt-Pazos, que se lee con la escala INFLESZ."
+
+#: R/texts.R
 msgid "Reinert's lexical worlds"
 msgstr "Mundos léxicos de Reinert"
 
 #: libcheck/ui[1].label
-#: textdesc/ui[6].label
+#: textdesc/ui[8].label
+#: wordcontext/ui[8].label
 msgid "Report Content"
 msgstr "Contenido del informe"
 
@@ -570,6 +1132,8 @@ msgstr "Contenido del informe"
 #: libcheck/results/reproducibility.title
 #: textdesc/options/showRepro.title
 #: textdesc/results/reproducibility.title
+#: wordcontext/options/showRepro.title
+#: wordcontext/results/reproducibility.title
 msgid "Reproducibility record"
 msgstr "Registro de reproducibilidad"
 
@@ -577,11 +1141,20 @@ msgstr "Registro de reproducibilidad"
 msgid "Result"
 msgstr "Resultado"
 
-#: textdesc/ui[5].label
+#: R/texts.R
+msgid "Row %s"
+msgstr "Fila %s"
+
+#: wordcontext/options/minColloc.title
+msgid "Said at least (times)"
+msgstr "Dichos al menos (veces)"
+
+#: textdesc/ui[7].label
 msgid "Save to the Data Set"
 msgstr "Guardar en los datos"
 
 #: textdesc/results/length.columns.title
+#: textdesc/results/measures.columns.title
 msgid "SD"
 msgstr "DE"
 
@@ -593,8 +1166,40 @@ msgstr "Segundos"
 msgid "Send this report, with the notes of the table, to the authors of the module."
 msgstr "Envíe este informe, con las notas de la tabla, a los autores del módulo."
 
+#: textdesc/results/documents.columns.title
+msgid "Sentences"
+msgstr "Frases"
+
+#: R/texts.R
+msgid ""
+"Shows how a word is used and which words go with it, and which words go "
+"together in the whole corpus."
+msgstr ""
+"Muestra cómo se usa una palabra y cuáles la acompañan, y qué palabras van "
+"juntas en todo el corpus."
+
+#: package/analyses/wordcontext.description
+#: wordcontext/options.description.main
+msgid ""
+"Shows how a word is used and which words go with it: where it appears, the "
+"passages around it, the words near it, the words that go together in the "
+"whole corpus, and their network."
+msgstr ""
+"Muestra cómo se usa una palabra y cuáles la acompañan: dónde aparece, los "
+"pasajes que la rodean, las palabras cercanas, las que van juntas en todo el "
+"corpus y su red."
+
+#: textdesc/options/ngram/1.title
+msgid "Single words"
+msgstr "Palabras sueltas"
+
+#: R/texts.R
+msgid "somewhat hard, on the INFLESZ scale"
+msgstr "algo difícil, en la escala INFLESZ"
+
 #: libcheck/options/language/es.title
 #: textdesc/options/language/es.title
+#: wordcontext/options/language/es.title
 msgid "Spanish"
 msgstr "Español"
 
@@ -603,12 +1208,30 @@ msgid "Splitting texts into words"
 msgstr "División de los textos en palabras"
 
 #: R/texts.R
+msgid "standard, on Flesch's scale"
+msgstr "estándar, en la escala de Flesch"
+
+#: R/texts.R
 msgid "Stop words: %d words on the list are left out."
 msgstr "Palabras vacías: se omiten las %d palabras de la lista."
 
 #: R/texts.R
 msgid "Stop words: all kept."
 msgstr "Palabras vacías: se conservan todas."
+
+#: wordcontext/results/neighbours.columns.title
+msgid "Strength"
+msgstr "Fuerza"
+
+#: R/texts.R
+msgid ""
+"Strength compares the times a word is near with the times expected by "
+"chance: 1 is double, 2 is four times, 0 is what chance gives. With two or "
+"three uses it is very unstable."
+msgstr ""
+"La fuerza compara las veces que una palabra está cerca con las que se "
+"esperan por azar: 1 es el doble, 2 es cuatro veces y 0 es lo que da el azar. "
+"Con dos o tres usos es muy inestable."
 
 #: package/datasets/Syntheticinterviewswithcaregivers,inEnglish(8people).name
 msgid "Synthetic interviews with caregivers, in English (8 people)"
@@ -634,6 +1257,18 @@ msgstr "Relatos sintéticos de una mudanza a otra ciudad, en inglés (n=120)"
 msgid "Synthetic stories of moving to a new city, in Spanish (n=120)"
 msgstr "Relatos sintéticos de una mudanza a otra ciudad, en español (n=120)"
 
+#: textdesc/options/perDoc.title
+msgid "Table of each document"
+msgstr "Tabla de cada documento"
+
+#: textdesc/options/showTerms.title
+msgid "Table of frequencies"
+msgstr "Tabla de frecuencias"
+
+#: wordcontext/options/showColloc.title
+msgid "Table of words that go together"
+msgstr "Tabla de palabras que van juntas"
+
 #: libcheck/options/showPlot.title
 msgid "Test plot"
 msgstr "Gráfico de prueba"
@@ -644,6 +1279,8 @@ msgstr "Gráfico de prueba"
 
 #: textdesc/options/text.title
 #: textdesc/ui[2][0].label
+#: wordcontext/options/text.title
+#: wordcontext/ui[2][0].label
 msgid "Text"
 msgstr "Texto"
 
@@ -668,7 +1305,8 @@ msgstr ""
 msgid "Text Description"
 msgstr "Descripción de los textos"
 
-#: textdesc/ui[3].label
+#: textdesc/ui[5].label
+#: wordcontext/ui[6].label
 msgid "Text Preparation"
 msgstr "Preparación de los textos"
 
@@ -745,6 +1383,14 @@ msgstr ""
 "por participante; véase data/README.md"
 
 #: R/texts.R
+msgid ""
+"Texts with fewer words have no value, instead of shortening the window for "
+"all of them. Use the same number to compare with another study."
+msgstr ""
+"Los textos con menos palabras no tienen valor, en vez de acortar la ventana "
+"para todos. Use el mismo número para comparar con otro estudio."
+
+#: R/texts.R
 msgid "The %d libraries load and give the expected result."
 msgstr "Las %d librerías cargan y dan el resultado esperado."
 
@@ -788,7 +1434,15 @@ msgstr ""
 "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son "
 "distintas."
 
-#: jamovi/js/interviews-editor.js:177
+#: R/texts.R
+msgid ""
+"The distance is the one of the text: stop words and punctuation count as "
+"places. A small number shows set phrases; a large one, subjects."
+msgstr ""
+"La distancia es la del texto: las palabras vacías y la puntuación ocupan su "
+"lugar. Un número pequeño muestra expresiones hechas; uno grande, asuntos."
+
+#: jamovi/js/interviews-editor.js:212
 msgid ""
 "The interviews are saved inside the .omv file, and whoever receives it can "
 "read them. Use codes, not names."
@@ -804,6 +1458,35 @@ msgstr "La librería se ejecuta, pero su resultado no es el esperado."
 msgid "The library stopped with this message: %s"
 msgstr "La librería se detuvo con este mensaje: %s"
 
+#: wordcontext/options/neighbourBy/count.title
+msgid "The most frequent"
+msgstr "Las más frecuentes"
+
+#: wordcontext/options/neighbourBy/strength.title
+msgid "The most typical"
+msgstr "Las más típicas"
+
+#: R/texts.R
+msgid "The network joins %1$d words in %2$d communities."
+msgstr "La red une %1$d palabras en %2$d comunidades."
+
+#: R/texts.R
+msgid ""
+"The ones that start or end with a stop word are left out, so 'bank of "
+"England' stays and 'of the' does not. No group joins two sentences or two "
+"turns."
+msgstr ""
+"Se quitan los que empiezan o acaban en palabra vacía: «madre de familia» "
+"queda y «de la» no. Ningún grupo une dos frases ni dos turnos."
+
+#: R/texts.R
+msgid ""
+"The passages show what the participants said. Before sharing the report, "
+"check that nobody can be recognised."
+msgstr ""
+"Los pasajes muestran lo que dijeron los participantes. Antes de compartir el "
+"informe, compruebe que no se puede reconocer a nadie."
+
 #: R/texts.R
 msgid ""
 "The questions count as words of the document. The most frequent words may be "
@@ -811,6 +1494,27 @@ msgid ""
 msgstr ""
 "Las preguntas cuentan como palabras del documento. Las palabras más "
 "frecuentes pueden ser las del guion de la entrevista."
+
+#: R/texts.R
+msgid ""
+"The rates of each group are divided by the words of that group. Differences "
+"are described, not tested: a few talkative people can create them."
+msgstr ""
+"Las tasas de cada grupo se dividen entre las palabras de ese grupo. Las "
+"diferencias se describen, no se prueban: unas pocas personas habladoras "
+"pueden crearlas."
+
+#: R/texts.R
+msgid "The readability of the middle document is %1$.0f: %2$s."
+msgstr "La legibilidad del documento central es %1$.0f: %2$s."
+
+#: R/texts.R
+msgid ""
+"The results, and the file that is saved, hold sentences of the participants. "
+"Untick the option before sharing them."
+msgstr ""
+"Los resultados, y el archivo que se guarda, contienen frases de los "
+"participantes. Desmarque la opción antes de compartirlos."
 
 #: R/texts.R
 msgid ""
@@ -824,12 +1528,62 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The sentences have %.0f words in the middle document. The transcripts may "
+"have few full stops, and then the readability is not reliable."
+msgstr ""
+"Las frases tienen %.0f palabras en el documento central. Puede que las "
+"transcripciones tengan pocos puntos, y entonces la legibilidad no es fiable."
+
+#: R/texts.R
+msgid ""
 "The turns read as the interviewer have more words than those of the "
 "participants. Check in 'Labels found' that the two sides are not exchanged."
 msgstr ""
 "Los turnos leídos como del entrevistador tienen más texto que los de los "
 "participantes. Compruebe en «Etiquetas encontradas» que las dos partes no "
 "estén intercambiadas."
+
+#: R/texts.R
+msgid ""
+"The value of z orders the table and is not a test: the words of one person "
+"are not independent."
+msgstr ""
+"El valor de z ordena la tabla y no es una prueba: las palabras de una "
+"persona no son independientes."
+
+#: R/texts.R
+msgid "The word that most often links the others is '%s'."
+msgstr "La palabra que más enlaza a las demás es «%s»."
+
+#: R/texts.R
+msgid "The words you looked for appear %1$d times, in %2$d of the %3$d documents."
+msgstr "Las palabras buscadas aparecen %1$d veces, en %2$d de los %3$d documentos."
+
+#: R/texts.R
+msgid ""
+"There is no network: no pair of the most used words is within %1$d words at "
+"least %2$d times."
+msgstr ""
+"No hay red: ningún par de las palabras más usadas está a %1$d palabras o "
+"menos al menos %2$d veces."
+
+#: R/texts.R
+msgid ""
+"There is no plot of the change: it needs values of at least two interviews. "
+"Choose 'An interview' in 'A document is', and say in the box or in Interview "
+"or Moment which one each text is."
+msgstr ""
+"No hay gráfico del cambio: necesita valores de al menos dos entrevistas. "
+"Elija «Una entrevista» en «Un documento es», y diga en la caja o en "
+"Entrevista o momento cuál es cada texto."
+
+#: R/texts.R
+msgid ""
+"There is no plot of the documents: none has a value of %s. The texts may be "
+"too short for this measure."
+msgstr ""
+"No hay gráfico de los documentos: ninguno tiene un valor de %s. Puede que "
+"los textos sean demasiado cortos para esta medida."
 
 #: R/texts.R
 msgid ""
@@ -879,6 +1633,10 @@ msgstr ""
 "número de palabras, las palabras distintas y la longitud de los documentos "
 "cuentan siempre todas las palabras."
 
+#: R/texts.R
+msgid "Thick line: median. Thin lines: one per person."
+msgstr "Línea gruesa: mediana. Líneas finas: una por persona."
+
 #: jamovi/js/interviews-editor.js:74
 msgid ""
 "This text is too long for jamovi and has not been read: {size} KB of {limit} "
@@ -887,6 +1645,37 @@ msgstr ""
 "Este texto es demasiado largo para jamovi y no se ha leído: {size} KB de "
 "{limit} KB. Pegue menos entrevistas o use una columna de los datos."
 
+#: wordcontext/options/collocSize/3.title
+msgid "Three words"
+msgstr "Tres palabras"
+
+#: textdesc/results/terms.columns.title
+#: wordcontext/results/targets.columns.title
+#: wordcontext/results/collocations.columns.title
+#: wordcontext/results/central.columns.title
+msgid "Times"
+msgstr "Veces"
+
+#: wordcontext/results/neighbours.columns.title
+msgid "Times in all"
+msgstr "Veces en total"
+
+#: wordcontext/results/neighbours.columns.title
+msgid "Times near"
+msgstr "Veces cerca"
+
+#: wordcontext/results/central.columns.title
+msgid "Times near them"
+msgstr "Veces cerca de ellas"
+
+#: R/texts.R
+msgid "Times per 1000 words"
+msgstr "Veces por 1000 palabras"
+
+#: R/texts.R
+msgid "Times used (logarithmic)"
+msgstr "Veces que se usa (logarítmico)"
+
 #: R/texts.R
 msgid ""
 "To save values from the interviews, move the column with the codes of the "
@@ -894,6 +1683,18 @@ msgid ""
 msgstr ""
 "Para guardar valores de las entrevistas, pase la columna con los códigos de "
 "las personas (P01, P02...) a ID del participante."
+
+#: R/texts.R
+msgid ""
+"To separate the interviews by group, move the column with the codes of the "
+"people (P01, P02...) to Participant ID."
+msgstr ""
+"Para separar las entrevistas por grupo, pase la columna con los códigos de "
+"las personas (P01, P02...) a ID del participante."
+
+#: wordcontext/options/minNear.title
+msgid "Together at least (times)"
+msgstr "Juntas al menos (veces)"
 
 #: R/texts.R
 msgid "Tokens made only of digits (ages, dates, amounts) count as words."
@@ -916,9 +1717,70 @@ msgstr "Temas y variables"
 msgid "Turns"
 msgstr "Turnos"
 
+#: wordcontext/options/collocSize/2.title
+msgid "Two words"
+msgstr "Dos palabras"
+
+#: textdesc/options/copyInterviews.title
+#: wordcontext/options/copyInterviews.title
+msgid "Use the ones of the other analysis"
+msgstr "Usar las del otro análisis"
+
+#: textdesc/options/minCount.title
+msgid "Used at least (times)"
+msgstr "Usadas al menos (veces)"
+
+#: textdesc/results/documents.title
+msgid "Values of each document"
+msgstr "Valores de cada documento"
+
+#: textdesc/results/docsPlot.title
+msgid "Values of the documents"
+msgstr "Valores de los documentos"
+
+#: textdesc/options/showVocab.title
+msgid "Variety of the vocabulary"
+msgstr "Variedad del vocabulario"
+
 #: libcheck/results/libraries.columns.title
 msgid "Version"
 msgstr "Versión"
+
+#: R/texts.R
+msgid "very difficult, on Flesch's scale"
+msgstr "muy difícil, en la escala de Flesch"
+
+#: R/texts.R
+msgid "very easy, on Flesch's scale"
+msgstr "muy fácil, en la escala de Flesch"
+
+#: R/texts.R
+msgid "very easy, on the INFLESZ scale"
+msgstr "muy fácil, en la escala INFLESZ"
+
+#: R/texts.R
+msgid "very hard, on the INFLESZ scale"
+msgstr "muy difícil, en la escala INFLESZ"
+
+#: R/texts.R
+#: textdesc/options/measure/mattr.title
+#: textdesc/options/mattrOV.title
+msgid "Vocabulary (MATTR)"
+msgstr "Vocabulario (MATTR)"
+
+#: R/texts.R
+#: textdesc/options/measure/mtld.title
+#: textdesc/options/mtldOV.title
+msgid "Vocabulary (MTLD)"
+msgstr "Vocabulario (MTLD)"
+
+#: textdesc/ui[4].label
+msgid "Vocabulary and Readability"
+msgstr "Vocabulario y legibilidad"
+
+#: textdesc/results/measures.title
+msgid "Vocabulary and readability"
+msgstr "Vocabulario y legibilidad"
 
 #: libcheck/results/libraries.columns.title
 msgid "What the module uses it for"
@@ -936,26 +1798,75 @@ msgstr ""
 
 #: libcheck/results/intro.title
 #: textdesc/results/intro.title
+#: wordcontext/results/intro.title
 msgid "What this analysis does"
 msgstr "Qué hace este análisis"
 
 #: textdesc/options/source.title
+#: wordcontext/options/source.title
 msgid "Where the texts are"
 msgstr "Dónde están los textos"
 
-#: textdesc/ui[4].label
+#: wordcontext/options/plotDispersion.title
+#: wordcontext/results/dispersionPlot.title
+msgid "Where they appear in each document"
+msgstr "Dónde aparecen en cada documento"
+
+#: R/texts.R
+msgid ""
+"Where they appear: each line is a document from its start to its end, and "
+"each mark, one use. Marks close together show a moment in which the person "
+"speaks about it."
+msgstr ""
+"Dónde aparecen: cada línea es un documento, de su inicio a su final, y cada "
+"marca, un uso. Las marcas juntas señalan un momento en que la persona habla "
+"de ello."
+
+#: textdesc/ui[6].label
+#: wordcontext/ui[7].label
 msgid "Who Speaks in the Interviews"
 msgstr "Quién habla en las entrevistas"
+
+#: textdesc/results/terms.columns.superTitle
+msgid "Who uses it"
+msgstr "Quién la usa"
+
+#: R/texts.R
+msgid "Windows of %d words for MATTR."
+msgstr "Ventanas de %d palabras para MATTR."
+
+#: R/texts.R
+msgid ""
+"Within %d words. Expected: the times that would fall there if the word were "
+"spread evenly along the corpus. Strength: how many times that value is "
+"doubled."
+msgstr ""
+"A %d palabras o menos. Esperadas: las veces que caerían ahí si la palabra "
+"estuviera repartida por igual en el corpus. Fuerza: cuántas veces se duplica "
+"ese valor."
 
 #: textdesc/results/corpus.columns.title
 msgid "Without text"
 msgstr "Sin texto"
 
+#: textdesc/results/terms.columns.title
+#: wordcontext/results/passages.columns.title
+#: wordcontext/results/neighbours.columns.title
+#: wordcontext/results/central.columns.title
+msgid "Word"
+msgstr "Palabra"
+
 #: R/texts.R
 #: textdesc/results/interviews.columns.title
 #: textdesc/results/corpus.columns.title
+#: textdesc/results/documents.columns.title
+#: wordcontext/results/collocations.columns.title
 msgid "Words"
 msgstr "Palabras"
+
+#: wordcontext/options/window.title
+msgid "Words at each side"
+msgstr "Palabras a cada lado"
 
 #: R/texts.R
 msgid ""
@@ -968,6 +1879,29 @@ msgstr ""
 "así que no sirven para comparar el vocabulario de textos de distinta "
 "longitud."
 
+#: package/analyses/wordcontext.title
+#: package/analyses/wordcontext.menuTitle
+#: wordcontext/options.title
+#: wordcontext/options.menuTitle
+#: wordcontext/ui.title
+#: wordcontext/results.title
+msgid "Words in Context"
+msgstr "Palabras en contexto"
+
+#: wordcontext/results/central.columns.title
+msgid "Words joined to it"
+msgstr "Palabras unidas a ella"
+
+#: R/texts.R
+msgid ""
+"Words joined to it is with how many a word appears. Bridge is how often it "
+"lies on the shortest path between others: a word can be little used and "
+"still link two subjects."
+msgstr ""
+"Palabras unidas a ella es con cuántas aparece una palabra. Puente es cuántas "
+"veces queda en el camino más corto entre otras: una palabra puede usarse "
+"poco y aun así enlazar dos asuntos."
+
 #: textdesc/results/corpus.columns.title
 msgid "Words kept"
 msgstr "Palabras conservadas"
@@ -979,6 +1913,11 @@ msgid ""
 msgstr ""
 "Palabras conservadas es lo que queda sin las palabras vacías. Ningún valor "
 "es correcto o incorrecto: depende del idioma y del tipo de texto."
+
+#: wordcontext/options/showNeighbours.title
+#: wordcontext/results/neighbours.title
+msgid "Words near them"
+msgstr "Palabras cercanas"
 
 #: textdesc/results/length.title
 msgid "Words per document"
@@ -993,17 +1932,66 @@ msgstr ""
 "parecidas. Cuando no es así, las frecuencias brutas favorecen a los largos: "
 "compare tasas."
 
+#: R/texts.R
+#: textdesc/options/measure/sentence_length.title
+#: textdesc/results/documents.columns.title
+msgid "Words per sentence"
+msgstr "Palabras por frase"
+
+#: textdesc/options/window.title
+msgid "Words per window (MATTR)"
+msgstr "Palabras por ventana (MATTR)"
+
 #: libcheck/results/plot.title
 msgid "Words that appear in the same text"
 msgstr "Palabras que aparecen en el mismo texto"
 
+#: wordcontext/ui[4].label
+msgid "Words That Go Together"
+msgstr "Palabras que van juntas"
+
+#: wordcontext/results/collocations.title
+msgid "Words that go together"
+msgstr "Palabras que van juntas"
+
 #: R/texts.R
-msgid "Words: %s"
-msgstr "Palabras: %s"
+msgid ""
+"Words that go together are said one after the other more often than their "
+"separate frequencies explain: names, set phrases, ideas that people express "
+"in the same way."
+msgstr ""
+"Las palabras que van juntas se dicen una tras otra más de lo que explican "
+"sus frecuencias por separado: nombres, expresiones hechas, ideas que las "
+"personas expresan igual."
+
+#: R/texts.R
+msgid "Words that go together most clearly: %s."
+msgstr "Las palabras que van juntas con más claridad: %s."
+
+#: wordcontext/options/search.title
+msgid "Words to look for"
+msgstr "Palabras que se buscan"
+
+#: wordcontext/ui[3].label
+msgid "Words to Look For"
+msgstr "Palabras que se buscan"
+
+#: wordcontext/results/targets.title
+msgid "Words you looked for"
+msgstr "Palabras buscadas"
 
 #: R/texts.R
 msgid "Works"
 msgstr "Funciona"
+
+#: R/texts.R
+msgid ""
+"Write the words you want to follow in 'Words to look for', separated by "
+"commas. With an asterisk, work* also finds works and working."
+msgstr ""
+"Escriba las palabras que quiere seguir en «Palabras que se buscan», "
+"separadas por comas. Con un asterisco, trabaj* encuentra también trabajo y "
+"trabajaba."
 
 #: R/texts.R
 msgid ""

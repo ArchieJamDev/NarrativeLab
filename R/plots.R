@@ -1,0 +1,184 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+# This file is part of NarrativeLab; see the GNU General Public License v3.0 or
+# later in the LICENSE file.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# The plots of the module.
+# ES: Los gráficos del módulo.
+#
+# One pattern for all of them: `.run()` saves in the image a small list with the numbers, the names
+# to show and the translated labels, and never a passage; the render function of the
+# analysis passes that list to one function of this file. So a plot is drawn again, exactly
+# the same, when it is exported or when the file is opened, without the texts.
+#
+# The theme and the colours are the ones jamovi sends (`ggtheme`, `theme`). Legends are hidden with
+# guides(), never in the scale: the theme of jamovi brings its own scale, which replaces it.
+#
+# ES: Un solo patrón: `.run()` guarda en la imagen una lista pequeña con los números, los
+# nombres que se muestran y los rótulos ya traducidos, y nunca un pasaje; la función de
+# render pasa esa lista a una función de este archivo. Así un gráfico se dibuja igual al
+# exportarlo o al abrir el archivo, sin los textos. El tema y los colores son los que envía
+# jamovi. Las leyendas se ocultan con guides(), nunca en la escala.
+# -----------------------------------------------------------------------------
+
+# Long names are cut in the drawing, never in the tables.
+# ES: Los nombres largos se recortan en el dibujo, nunca en las tablas.
+.nl_short <- function(x, most = 28) ifelse(nchar(x) > most, paste0(substr(x, 1, most - 1), "\u2026"), x)
+
+# Names on the vertical axis, the first one at the top. Two cut names may look the same, so
+# the position is a number and the name only its label.
+# ES: Nombres en el eje vertical, el primero arriba. Dos nombres recortados pueden verse
+# iguales: la posición es un número y el nombre, solo su rótulo.
+.nl_names_axis <- function(names) ggplot2::scale_y_continuous(
+    breaks = seq_along(names), labels = .nl_short(names), transform = "reverse",
+    expand = ggplot2::expansion(add = 0.6))
+
+.nl_grid <- function(axis = "x") {
+    line <- ggplot2::element_line(colour = "grey88", linewidth = 0.3)
+    if (axis == "x") ggplot2::theme(panel.grid.major.x = line) else ggplot2::theme(panel.grid.major.y = line)
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_terms()
+# How often each word is used per 1000 words, one panel per group: the rate and not the
+# count, because the groups did not speak the same amount.
+# ES: Uso de cada palabra por 1000 dichas, un panel por grupo: la tasa y no el recuento,
+# porque los grupos no hablaron lo mismo.
+# -----------------------------------------------------------------------------
+.nl_plot_terms <- function(state, ggtheme, theme) {
+    p <- ggplot2::ggplot(state$bars, ggplot2::aes(x = .data$rate, y = .data$place)) +
+        ggplot2::geom_col(ggplot2::aes(fill = .data$panel), orientation = "y", width = 0.7, colour = theme$color[1],
+                          linewidth = 0.3) +
+        .nl_names_axis(state$terms) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(c(0, 0.05))) +
+        ggplot2::labs(x = state$labels$rate, y = NULL) + ggtheme + .nl_grid("x") +
+        ggplot2::guides(fill = "none")
+    if (nlevels(state$bars$panel) > 1)
+        p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$panel), nrow = 1)
+    p
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_documents()
+# One value per document. With few of them, each one has its name and its line; with many, a
+# box with every point, one box per group.
+# ES: Un valor por documento. Si son pocos, cada uno lleva su nombre; si son muchos, una caja
+# con todos los puntos, una por grupo.
+# -----------------------------------------------------------------------------
+.nl_plot_documents <- function(state, ggtheme, theme) {
+    d <- state$values
+    grouped <- nlevels(d$group) > 1
+    if (state$named) {
+        d <- d[order(as.integer(d$group), -d$value), ]
+        d$place <- seq_len(nrow(d))
+        middle <- stats::median(d$value)
+        return(ggplot2::ggplot(d, ggplot2::aes(x = .data$value, y = .data$place)) +
+            ggplot2::geom_vline(xintercept = middle, linetype = "dashed", colour = "grey55") +
+            ggplot2::geom_segment(ggplot2::aes(x = middle, xend = .data$value, yend = .data$place), colour = "grey70") +
+            ggplot2::geom_point(ggplot2::aes(fill = .data$group), shape = 21, size = 3.2, colour = theme$color[1]) +
+            .nl_names_axis(d$name) +
+            ggplot2::labs(x = state$labels$measure, y = NULL, fill = state$labels$group) + ggtheme + .nl_grid("y") +
+            (if (!grouped) ggplot2::guides(fill = "none")))
+    }
+    # The sideways shift only separates the points; it is fixed, so the drawing never changes.
+    # ES: El desplazamiento lateral solo separa los puntos; es fijo, así el dibujo no cambia.
+    d$place <- as.integer(d$group) + .nl_with_seed(1, stats::runif(nrow(d), -0.16, 0.16))
+    ggplot2::ggplot(d, ggplot2::aes(x = as.integer(.data$group), y = .data$value, group = .data$group)) +
+        ggplot2::geom_boxplot(ggplot2::aes(fill = .data$group), width = 0.55, outlier.shape = NA, colour = theme$color[1]) +
+        ggplot2::geom_point(ggplot2::aes(x = .data$place), size = 1.4, alpha = 0.45, colour = theme$color[1]) +
+        ggplot2::scale_x_continuous(breaks = seq_len(nlevels(d$group)), labels = .nl_short(levels(d$group)),
+                                    expand = ggplot2::expansion(add = 0.6)) +
+        ggplot2::labs(x = state$labels$group, y = state$labels$measure) + ggtheme + .nl_grid("y") +
+        ggplot2::guides(fill = "none")
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_change()
+# One line per person along their interviews, and the median of each moment. It describes:
+# two or three interviews of one person are not a test of change.
+# ES: Una línea por persona a lo largo de sus entrevistas, y la mediana de cada momento.
+# Describe: dos o tres entrevistas de una persona no prueban un cambio.
+# -----------------------------------------------------------------------------
+.nl_plot_change <- function(state, ggtheme, theme) {
+    d <- state$values
+    middle <- stats::aggregate(value ~ place, d, stats::median)
+    last <- d[order(d$place), ]
+    last <- last[!duplicated(last$person, fromLast = TRUE), ]
+    few <- length(unique(d$person)) <= 12
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$place, y = .data$value)) +
+        ggplot2::geom_line(ggplot2::aes(group = .data$person), colour = "grey60", linewidth = 0.5) +
+        ggplot2::geom_point(colour = "grey45", size = 1.8) +
+        ggplot2::geom_line(data = middle, colour = theme$color[1], linewidth = 1.3) +
+        ggplot2::geom_point(data = middle, shape = 21, fill = theme$fill[2], colour = theme$color[1], size = 3.6) +
+        (if (few) ggplot2::geom_text(data = last, ggplot2::aes(label = .nl_short(.data$person, 12)), hjust = -0.25,
+                                     size = 3.3, colour = "grey35", check_overlap = TRUE)) +
+        ggplot2::scale_x_continuous(breaks = seq_along(state$moments), labels = .nl_short(state$moments),
+                                    expand = ggplot2::expansion(c(0.08, if (few) 0.2 else 0.08))) +
+        ggplot2::labs(x = state$labels$moment, y = state$labels$measure, caption = state$labels$median) + ggtheme +
+        .nl_grid("y")
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_zipf()
+# Rank and frequency on logarithmic scales, with the line of Zipf's law: the second word used
+# half as much as the first, the third a third.
+# ES: Rango y frecuencia en escala logarítmica, con la recta de la ley de Zipf: la segunda
+# palabra se usa la mitad que la primera; la tercera, un tercio.
+# -----------------------------------------------------------------------------
+.nl_plot_zipf <- function(state, ggtheme, theme) {
+    d <- state$curve
+    law <- data.frame(rank = c(1, max(d$count)), count = c(max(d$count), 1))
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$rank, y = .data$count)) +
+        ggplot2::geom_line(data = law, linetype = "dashed", colour = "grey55") +
+        ggplot2::geom_point(shape = 21, size = 2.4, fill = theme$fill[2], colour = theme$color[1]) +
+        ggplot2::scale_x_log10() + ggplot2::scale_y_log10() +
+        ggplot2::labs(x = state$labels$rank, y = state$labels$count, caption = state$labels$law) + ggtheme
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_dispersion()
+# Where the searched words appear along each document, from its start (0 %) to its end.
+# ES: Dónde aparecen las palabras buscadas en cada documento, de su inicio (0 %) a su final.
+# -----------------------------------------------------------------------------
+.nl_plot_dispersion <- function(state, ggtheme, theme) {
+    ggplot2::ggplot(state$marks, ggplot2::aes(x = .data$position)) +
+        ggplot2::geom_segment(data = data.frame(place = seq_along(state$names)), linewidth = 0.4, colour = "grey80",
+                              mapping = ggplot2::aes(x = 0, xend = 100, y = .data$place, yend = .data$place)) +
+        ggplot2::geom_segment(ggplot2::aes(xend = .data$position, y = .data$place - 0.36, yend = .data$place + 0.36),
+                              linewidth = 0.8, colour = theme$color[1]) +
+        .nl_names_axis(state$names) +
+        ggplot2::scale_x_continuous(limits = c(0, 100), labels = function(x) paste0(x, "%"),
+                                    expand = ggplot2::expansion(0.01)) +
+        ggplot2::labs(x = state$labels$position, y = NULL) + ggtheme
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_network()
+# Size: how much the word is used. Width of a line: times that two words are close. Colour:
+# community. The distance on the paper only helps to read; it measures nothing.
+# ES: Tamaño: cuánto se usa la palabra. Grosor de la línea: veces que dos palabras están cerca.
+# Color: comunidad. La distancia en el papel solo ayuda a leer; no mide nada.
+# -----------------------------------------------------------------------------
+.nl_plot_network <- function(state, ggtheme, theme) {
+    nodes <- state$nodes
+    links <- state$links
+    links$x <- nodes$x[links$from]
+    links$y <- nodes$y[links$from]
+    links$xend <- nodes$x[links$to]
+    links$yend <- nodes$y[links$to]
+    ggplot2::ggplot(nodes, ggplot2::aes(x = .data$x, y = .data$y)) +
+        ggplot2::geom_segment(data = links, colour = "grey72",
+                              mapping = ggplot2::aes(xend = .data$xend, yend = .data$yend, linewidth = .data$weight)) +
+        ggplot2::geom_point(ggplot2::aes(size = .data$count, fill = factor(.data$community)), shape = 21,
+                            colour = theme$color[1]) +
+        ggplot2::geom_text(ggplot2::aes(label = .data$term, vjust = -0.8 - 1.2 * sqrt(.data$count / max(.data$count))),
+                           size = 3.9, colour = theme$color[1]) +
+        ggplot2::scale_linewidth(range = c(0.3, 2.2)) + ggplot2::scale_size_area(max_size = 9) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.1)) +
+        ggplot2::scale_y_continuous(expand = ggplot2::expansion(0.1)) + ggtheme + .nl_no_axes() +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(max(nodes$community), theme)) +
+        ggplot2::guides(fill = "none", size = "none", linewidth = "none")
+}

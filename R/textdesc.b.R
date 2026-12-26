@@ -26,21 +26,25 @@
 # Text Description analysis.
 # ES: Análisis de Descripción de los textos.
 #
-# First step of the module: it takes the texts (a box or a column) through the whole path that the
-# other analyses will follow (corpus, tables, report text, saved columns).
+# How these texts are: their size, the words and groups of words they use, how varied their
+# vocabulary is and how easy they are to read; by person, interview or group. It describes
+# and never tests: comparing groups or moments is the work of other analyses.
 #
-# ES: Primer paso del módulo: lleva los textos (de una caja o una columna) por todo el recorrido que
-# seguirán los demás análisis (corpus, tablas, texto del informe, columnas guardadas).
+# ES: Cómo son estos textos: su tamaño, las palabras y grupos de palabras que usan, lo variado
+# de su vocabulario y lo fácil que es leerlos; por persona, entrevista o grupo. Describe y
+# nunca prueba: comparar grupos o momentos es tarea de otros análisis.
 #
 # Workflow
-# 1. Read the texts and validate them (R/corpus-input.R)
-# 2. Prepare the corpus (R/corpus.R)
-# 3. Fill the tables
-# 4. Save the columns
-# 5. Write the report text and the reproducibility record
+# 1. Lay out the tables from the options and the box
+# 2. Read and prepare the corpus (R/corpus-input.R), and the group of each document
+# 3. Count the words (R/frequencies.R)
+# 4. Measure the vocabulary and the readability (R/measures.R)
+# 5. Save the columns
+# 6. Write the report text and the reproducibility record
 #
-# ES: Flujo: validar la columna, preparar el corpus, llenar las tablas, guardar las
-# columnas y escribir el texto del informe y el registro de reproducibilidad.
+# ES: Flujo: disponer las tablas; leer y preparar el corpus y el grupo de cada documento;
+# contar las palabras; medir el vocabulario y la legibilidad; guardar las columnas; y
+# escribir el texto del informe y el registro de reproducibilidad.
 # -----------------------------------------------------------------------------
 textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
     "textdescClass",
@@ -75,43 +79,50 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .nl_text(lang, "textdesc", key)
             intro <- txt("intro")
             box <- self$options$source == "box"
-            private$.layOutInterviews(lang)
-            if (!private$.hasTexts()) {
-                intro <- c(intro, txt(if (box) "choose_box" else "choose"))
+            if (.nl_has_texts(self$options)) {
+                private$.layOutInterviews(lang)
+                private$.layOutTables(lang)
+            } else {
+                intro <- c(intro, .nl_text(lang, "corpus", if (box) "choose_box" else "choose"))
                 # Sections with nothing to say yet: R only hides, it never shows what an
                 # option hides (docs/DESIGN.md).
                 # ES: Secciones que aún no tienen nada que decir: R solo oculta, nunca
                 # muestra lo que oculta una opción.
-                for (name in c("interviews", "speakers", "keySummary", "choicesGuide", "reproducibility", "reproducibilityCode"))
+                for (name in c("interviews", "speakers", "keySummary", "choicesGuide", "terms", "termsPlot", "zipfPlot",
+                               "measures", "documents", "docsPlot", "changePlot", "reproducibility", "reproducibilityCode"))
                     self$results[[name]]$setVisible(FALSE)
             }
             self$results$intro$setContent(.nl_guide_md(paragraphs = intro))
-            .nl_set_guide(self$results$guideCorpus, txt("guide_title"),
-                          items = c(if (box) txt("guide_box"), txt("guide_docs"), txt("guide_words"), txt("guide_kept"), txt("guide_length")),
-                          label = txt("guide"))
+            private$.fillGuides(txt)
         },
 
         .run = function() {
-            if (!private$.hasTexts())
+            if (!.nl_has_texts(self$options))
                 return()
-            lang <- .nl_lang(self$options)
-            corpus <- private$.prepareCorpus(lang)
+            o <- self$options
+            lang <- .nl_lang(o)
+            corpus <- .nl_prepare_corpus(o, self$data, lang, private$.readBox(lang))
+            corpus$group <- private$.groupOf(lang, corpus)
+            corpus$notices <- c(corpus$notices, corpus$group$notices)
             private$.fillInterviews(corpus)
-            private$.fillTables(corpus)
-            private$.saveWords(lang, corpus)
-            .nl_insert_notices(self$results, self$options, corpus$notices)
+            private$.fillCorpus(corpus)
+            private$.checkpoint()
+            corpus$terms <- private$.fillTerms(lang, corpus)
+            private$.checkpoint()
+            corpus$measures <- .nl_measures(corpus$docs$text, corpus$toks, o$language, o$window)
+            private$.fillMeasures(lang, corpus)
+            corpus$notices <- c(corpus$notices, private$.drawMeasure(lang, corpus))
+            saving <- private$.saveColumns(lang, corpus)
+            .nl_insert_notices(self$results, o, c(corpus$notices, saving))
             private$.fillReport(lang, corpus)
         },
 
-        .hasTexts = function() {
-            if (self$options$source == "box") nzchar(trimws(self$options$transcripts))
-            else !is.null(self$options$text)
-        },
-
-        # The interviews of the box, read once per run.
-        # ES: Las entrevistas de la caja, leídas una vez por ejecución.
+        # The interviews of the box, read once per run; NULL when the texts are a column.
+        # ES: Las entrevistas de la caja, leídas una vez por ejecución; NULL con una columna.
         .box = NULL,
         .readBox = function(lang) {
+            if (self$options$source != "box")
+                return(NULL)
             if (is.null(private$.box))
                 private$.box <- .nl_read_box(self$options, lang)
             private$.box
@@ -124,7 +135,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # disponen aquí y conservan su forma mientras corre el análisis.
         # ---------------------------------------------------------------------
         .layOutInterviews = function(lang) {
-            if (self$options$source != "box" || !private$.hasTexts())
+            if (self$options$source != "box")
                 return()
             box <- private$.readBox(lang)
             for (i in seq_len(nrow(box$interviews)))
@@ -157,141 +168,297 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         },
 
         # ---------------------------------------------------------------------
-        # The corpus of this run. Texts that are missing or have no words stop the analysis
-        # (Category A); what can be read in more than one way only gives a notice.
-        # ES: El corpus de esta ejecución. Si no hay textos o no tienen palabras, el análisis se
-        # detiene (Categoría A); lo que se puede leer de más de un modo solo da un aviso.
+        # The other tables: the words asked for, one row per measure (and group), and one per
+        # document of the box.
+        # ES: Las demás tablas: las palabras pedidas, una fila por medida (y grupo), y una por
+        # documento de la caja.
         # ---------------------------------------------------------------------
-        .prepareCorpus = function(lang) {
-            txt <- function(key) .nl_text(lang, "corpus", key)
+        .layOutTables = function(lang) {
             o <- self$options
-            input <- .nl_read_corpus(o, self$data, lang, if (o$source == "box") private$.readBox(lang))
-            docs <- input$docs
-            toks <- .nl_tokens(docs$text, o$removeNumbers)
-            words <- unname(quanteda::ntoken(toks))
-            if (sum(words) == 0)
-                jmvcore::reject(if (o$source == "box") txt("box_no_words") else sprintf(txt("no_words"), o$text))
-            stop_words <- if (isTRUE(o$removeStop)) .nl_stopwords(o$language, o$extraStop, o$keepWords) else character()
-            kept <- .nl_drop_stop(toks, stop_words)
-            notices <- input$notices
-            if (isTRUE(self$results$wordsOV$enabled) && is.null(input$rows))
-                notices <- c(notices, txt("save_id"))
-            if (sum(quanteda::ntoken(kept)) == 0)
-                notices <- c(notices, txt("none_kept"))
-            list(input = input, docs = docs, words = words, stop_words = stop_words, notices = notices,
-                 n_types = length(quanteda::types(toks)),
-                 n_kept = sum(quanteda::ntoken(kept)), n_kept_types = length(quanteda::types(kept)))
+            txt <- function(key) .nl_text(lang, "textdesc", key)
+            groups <- private$.groupLevels()
+            terms <- self$results$terms
+            for (g in seq_along(groups))
+                terms$addColumn(name = paste0("rate_", g), title = groups[g], superTitle = txt("rate_in"), type = "number")
+            .nl_lay_rows(terms, o$topTerms)
+            table <- self$results$measures
+            if (is.null(groups))
+                table$getColumn("group")$setVisible(FALSE)
+            for (measure in private$.measuresShown())
+                for (group in if (is.null(groups)) "" else groups)
+                    table$addRow(rowKey = paste(measure, group), values = list(
+                        measure = txt(paste0("m_", measure)), group = group))
+            box <- private$.readBox(lang)
+            if (is.null(box) || !isTRUE(o$perDoc))
+                return()
+            docs <- .nl_interview_documents(box$interviews, o$unit, isTRUE(o$dropInterviewer))
+            for (i in seq_along(docs$text))
+                self$results$documents$addRow(rowKey = i, values = list(person = docs$person[i], moment = docs$moment[i]))
+            self$results$documents$getColumn("moment")$setVisible(any(nzchar(docs$moment)))
         },
 
-        .fillTables = function(corpus) {
+        .measuresShown = function() c(
+            if (isTRUE(self$options$showVocab)) c("types", "ttr", "mattr", "mtld", "entropy"),
+            if (isTRUE(self$options$showReading)) c("sentence_length", "readability")),
+
+        # The groups, known from the header of the data before any calculation.
+        # ES: Los grupos, que se conocen por la cabecera de los datos antes de calcular.
+        .groupLevels = function() {
+            o <- self$options
+            if (is.null(o$group) || (o$source == "box" && is.null(o$docId)))
+                return(NULL)
+            levels(as.factor(self$data[[o$group]]))
+        },
+
+        # The group of each document: factor or NULL, with the notices.
+        # ES: El grupo de cada documento, con los avisos.
+        .groupOf = function(lang, corpus) {
+            txt <- function(key) .nl_text(lang, "textdesc", key)
+            o <- self$options
+            if (is.null(o$group))
+                return(list())
+            if (is.null(corpus$input$rows))
+                return(list(notices = txt("group_needs_id")))
+            found <- .nl_doc_groups(self$data[[o$group]], corpus$input$rows, length(corpus$words))
+            all <- private$.groupLevels()
+            list(group = factor(as.character(found$group), all), notices = c(
+                if (found$mixed > 0) sprintf(txt("group_mixed"), found$mixed),
+                if (anyNA(found$group)) sprintf(txt("group_none"), sum(is.na(found$group)))))
+        },
+
+        .fillCorpus = function(corpus) {
             w <- corpus$words
+            kept <- .nl_drop_stop(corpus$toks, corpus$stop_words)
             self$results$corpus$setRow(rowNo = 1, values = list(
-                docs = length(w), empty = corpus$docs$empty, words = sum(w), types = corpus$n_types,
-                kept = corpus$n_kept, keptTypes = corpus$n_kept_types))
+                docs = length(w), empty = corpus$docs$empty, words = sum(w), types = length(quanteda::types(corpus$toks)),
+                kept = sum(quanteda::ntoken(kept)), keptTypes = length(quanteda::types(kept))))
             self$results$length$setRow(rowNo = 1, values = list(
                 mean = mean(w), median = stats::median(w), sd = if (length(w) > 1) stats::sd(w) else NaN,
                 min = min(w), max = max(w)))
         },
 
         # ---------------------------------------------------------------------
-        # The columns of the data set, aligned on jamovi's own row numbers: one, or one per
-        # interview of each person (R/corpus-input.R).
-        # ES: Las columnas de los datos, alineadas con los números de fila de jamovi: una, o una
-        # por entrevista de cada persona.
+        # The words, or groups of words, and their two plots.
+        # ES: Las palabras, o grupos de palabras, y sus dos gráficos.
         # ---------------------------------------------------------------------
-        .saveWords = function(lang, corpus) {
-            output <- self$results$wordsOV
-            input <- corpus$input
-            if (is.null(input$rows) || !isTRUE(output$enabled) || !output$isNotFilled())
-                return()
+        .fillTerms = function(lang, corpus) {
             txt <- function(key) .nl_text(lang, "textdesc", key)
+            o <- self$options
+            group <- corpus$group$group
+            found <- .nl_frequencies(.nl_ngrams(corpus$padded, o$ngram, corpus$stop_words), corpus$words, corpus$people,
+                                     group, min_count = o$minCount, top = o$topTerms)
+            table <- self$results$terms
+            .nl_fill_rows(table, found)
+            if (nrow(found) < o$topTerms)
+                table$setNote("few", sprintf(txt("few_terms"), nrow(found), o$minCount))
+            if (nrow(found) > 0 && isTRUE(o$plotTerms)) {
+                # More than 25 names do not fit in the height of the plot.
+                # ES: Más de 25 nombres no caben en la altura del gráfico.
+                shown <- utils::head(found, 25)
+                panels <- if (is.null(group)) "" else levels(group)
+                bars <- do.call(rbind, lapply(seq_along(panels), function(g) data.frame(
+                    place = seq_len(nrow(shown)),
+                    rate = if (is.null(group)) shown$rate else shown[[paste0("rate_", g)]],
+                    panel = factor(panels[g], panels))))
+                self$results$termsPlot$setState(list(
+                    terms = shown$term, bars = bars[!is.na(bars$rate), ], labels = list(rate = txt("axis_rate"))))
+            }
+            if (isTRUE(o$plotZipf))
+                self$results$zipfPlot$setState(list(
+                    curve = .nl_rank_frequency(corpus$toks),
+                    labels = list(rank = txt("axis_rank"), count = txt("axis_count"), law = txt("zipf_law"))))
+            found
+        },
+
+        # ---------------------------------------------------------------------
+        # The measures: their distribution, by group if there is one, and the value of each
+        # document of the box.
+        # ES: Las medidas: su distribución, por grupo si lo hay, y el valor de cada documento
+        # de la caja.
+        # ---------------------------------------------------------------------
+        .fillMeasures = function(lang, corpus) {
+            o <- self$options
+            txt <- function(key) .nl_text(lang, "textdesc", key)
+            values <- corpus$measures
+            group <- corpus$group$group
+            levels <- private$.groupLevels()
+            table <- self$results$measures
+            for (measure in private$.measuresShown())
+                for (g in if (is.null(levels)) "" else levels) {
+                    x <- values[[measure]][if (is.null(levels)) TRUE else group %in% g]
+                    x <- x[!is.na(x)]
+                    n <- length(x)
+                    table$setRow(rowKey = paste(measure, g), values = list(
+                        docs = n, mean = if (n > 0) mean(x) else NaN, median = if (n > 0) stats::median(x) else NaN,
+                        sd = if (n > 1) stats::sd(x) else NaN, min = if (n > 0) min(x) else NaN,
+                        max = if (n > 0) max(x) else NaN))
+                }
+            short <- c(if (any(corpus$words < o$window)) sprintf(txt("short_mattr"), sum(corpus$words < o$window), o$window),
+                       if (any(corpus$words < 100)) sprintf(txt("short_mtld"), sum(corpus$words < 100)))
+            if (isTRUE(o$showVocab))
+                for (k in seq_along(short))
+                    table$setNote(paste0("short", k), short[k])
+            if (isTRUE(o$showReading))
+                table$setNote("formula", txt(paste0("formula_", o$language)))
+            if (o$source == "box" && isTRUE(o$perDoc)) {
+                shown <- values
+                shown$moment <- corpus$docs$moment
+                shown$person <- corpus$docs$person
+                shown[is.na(shown)] <- NaN
+                .nl_fill_rows(self$results$documents, shown)
+            }
+        },
+
+        # The two plots of the chosen measure. A plot with nothing to draw is hidden, and the
+        # notice that is returned says why.
+        # ES: Los dos gráficos de la medida elegida. Un gráfico sin nada que dibujar se oculta, y
+        # el aviso que se devuelve dice por qué.
+        .drawMeasure = function(lang, corpus) {
+            o <- self$options
+            txt <- function(key) .nl_text(lang, "textdesc", key)
+            value <- corpus$measures[[o$measure]]
+            title <- txt(paste0("m_", o$measure))
+            here <- !is.na(value)
+            notices <- NULL
+            if (isTRUE(o$plotDocs)) {
+                group <- corpus$group$group
+                if (!is.null(group))
+                    here <- here & !is.na(group)
+                else
+                    group <- factor(rep("", length(value)))
+                d <- data.frame(name = .nl_doc_names(corpus$input, self$data, lang), value = value, group = group)[here, ]
+                if (nrow(d) > 0) {
+                    d$group <- droplevels(d$group)
+                    # Up to 30 documents each one can be named; above that, only their distribution.
+                    # ES: Hasta 30 documentos se puede nombrar cada uno; más allá, su distribución.
+                    named <- nrow(d) <= 30
+                    if (!named)
+                        d$name <- NULL
+                    self$results$docsPlot$setState(list(named = named, values = d, labels = list(measure = title, group = o$group)))
+                } else {
+                    self$results$docsPlot$setVisible(FALSE)
+                    notices <- sprintf(txt("no_docs_plot"), title)
+                }
+            }
+            if (isTRUE(o$plotChange)) {
+                moments <- .nl_moment_order(corpus$docs$moment)
+                here <- !is.na(value) & !is.na(corpus$docs$person)
+                d <- data.frame(person = corpus$docs$person, place = match(corpus$docs$moment, moments), value = value)[here, ]
+                if (length(unique(d$place)) < 2) {
+                    self$results$changePlot$setVisible(FALSE)
+                    notices <- c(notices, txt("no_change_plot"))
+                } else
+                    self$results$changePlot$setState(list(
+                        moments = ifelse(nzchar(moments), moments, txt("words_unmarked")), values = d,
+                        labels = list(moment = txt("axis_moment"), measure = title, median = txt("thick_line"))))
+            }
+            notices
+        },
+
+        # ---------------------------------------------------------------------
+        # The columns of the data set, aligned on jamovi's own row numbers: one per measure, or
+        # one per interview of each person (R/corpus-input.R). Returns the notice, if any.
+        # ES: Las columnas de los datos, alineadas con los números de fila de jamovi: una por
+        # medida, o una por entrevista de cada persona. Devuelve el aviso, si lo hay.
+        # ---------------------------------------------------------------------
+        .saveColumns = function(lang, corpus) {
+            txt <- function(key) .nl_text(lang, "textdesc", key)
+            input <- corpus$input
+            outputs <- c(words = "wordsOV", mattr = "mattrOV", mtld = "mtldOV", entropy = "entropyOV", readability = "readingOV")
+            wanted <- Filter(function(name) isTRUE(self$results[[name]]$enabled), outputs)
+            if (length(wanted) > 0 && is.null(input$rows))
+                return(.nl_text(lang, "corpus", "save_id"))
             named <- ifelse(nzchar(input$columns), input$columns, txt("words_unmarked"))
-            titles <- if (length(named) == 1) txt("words_title") else sprintf(txt("words_title_of"), named)
-            n <- length(titles)
-            output$set(as.list(seq_len(n)), titles, rep(txt("words_desc"), n), rep("continuous", n))
-            output$setRowNums(rownames(self$data))
-            for (i in seq_len(n))
-                output$setValues(index = i, .nl_to_rows(corpus$words, input$rows[[i]]))
+            for (measure in names(wanted)) {
+                output <- self$results[[wanted[[measure]]]]
+                if (!output$isNotFilled())
+                    next
+                title <- txt(paste0("save_", measure))
+                titles <- if (length(named) == 1) title else sprintf(txt("save_of"), title, named)
+                n <- length(titles)
+                output$set(as.list(seq_len(n)), titles, rep(txt(paste0("m_", measure)), n), rep("continuous", n))
+                output$setRowNums(rownames(self$data))
+                for (i in seq_len(n))
+                    output$setValues(index = i, .nl_to_rows(corpus$measures[[measure]], input$rows[[i]]))
+            }
+            NULL
         },
 
         .fillReport = function(lang, corpus) {
+            o <- self$options
             txt <- function(key) .nl_text(lang, "textdesc", key)
             res <- self$results
             w <- corpus$words
-            findings <- sprintf(txt("key_size"), length(w), sum(w), corpus$n_types)
-            if (corpus$docs$empty > 0)
-                findings <- c(findings, sprintf(txt("key_empty"), corpus$docs$empty))
-            if (any(w < 10))
-                findings <- c(findings, sprintf(txt("key_short"), sum(w < 10)))
+            terms <- corpus$terms
+            people <- length(unique(corpus$people))
+            one_voice <- terms$term[terms$people == 1]
+            reading <- stats::median(corpus$measures$readability, na.rm = TRUE)
+            pauses <- stats::median(corpus$measures$sentence_length, na.rm = TRUE)
+            level <- .nl_reading_level(reading, o$language)
+            findings <- c(
+                sprintf(txt("key_size"), length(w), sum(w), length(quanteda::types(corpus$toks))),
+                if (corpus$docs$empty > 0) sprintf(txt("key_empty"), corpus$docs$empty),
+                if (any(w < 10)) sprintf(txt("key_short"), sum(w < 10)),
+                if (nrow(terms) > 0) sprintf(txt("key_terms"), paste(utils::head(terms$term, 5), collapse = ", ")),
+                if (people > 1 && length(one_voice) > 0)
+                    sprintf(txt("key_one_voice"), length(one_voice), nrow(terms), .nl_enumerate(one_voice, lang, 5L)),
+                if (isTRUE(o$showReading) && !is.na(reading))
+                    sprintf(txt("key_reading"), reading, txt(paste0("level_", o$language, "_", level))),
+                if (isTRUE(o$showReading) && !is.na(pauses) && pauses > 40) sprintf(txt("key_pauses"), pauses))
             res$keySummary$setContent(.nl_guide_md(items = findings))
-            res$choicesGuide$setContent(.nl_guide_md(pairs = private$.choices(lang, corpus)))
-            version <- function(pkg) as.character(utils::packageVersion(pkg))
-            res$reproducibility$setContent(.nl_guide_md(paragraphs = c(
-                sprintf(txt("repro"), version("NarrativeLab"), version("quanteda"), R.version.string,
-                        format(Sys.Date())),
-                txt(if (self$options$source == "box") "repro_box" else "repro_code"))))
+            res$choicesGuide$setContent(.nl_guide_md(pairs = c(
+                .nl_corpus_choices(o, corpus, lang),
+                if (o$ngram != "1") list(c(txt("h_groups"), txt("groups"))),
+                if (!is.null(corpus$group$group)) list(c(sprintf(txt("h_group"), o$group), txt("group"))),
+                if (isTRUE(o$showVocab)) list(c(sprintf(txt("h_window"), o$window), txt("window"))))))
+            res$reproducibility$setContent(.nl_versions(o, lang))
             res$reproducibilityCode$setContent(private$.code())
         },
 
-        # One paragraph per decision currently selected.
-        # ES: Un párrafo por cada decisión seleccionada.
-        .choices = function(lang, corpus) {
-            txt <- function(key) .nl_text(lang, "corpus", key)
-            o <- self$options
-            Filter(Negate(is.null), list(
-                if (corpus$docs$unit == "interview") c(txt("h_interview"), txt("interview"))
-                else if (o$source == "box") c(txt("h_box_person"), txt("box_person"))
-                else if (is.null(o$docId)) c(txt("h_unit_row"), txt("unit_row"))
-                else c(sprintf(txt("h_unit_id"), o$docId), txt("unit_id")),
-                if (o$source == "box") {
-                    if (isTRUE(o$dropInterviewer)) c(txt("h_drop_asked"), txt("drop_asked"))
-                    else c(txt("h_keep_asked"), txt("keep_asked"))
-                },
-                if (o$source == "box" && isTRUE(o$dropNotes)) c(txt("h_drop_notes"), txt("drop_notes")),
-                if (isTRUE(o$removeStop)) c(sprintf(txt("h_stop"), length(corpus$stop_words)), txt("stop"))
-                else c(txt("h_nostop"), txt("nostop")),
-                if (isTRUE(o$removeNumbers)) c(txt("h_numbers"), txt("numbers"))
-                else c(txt("h_nonumbers"), txt("nonumbers"))))
+        .fillGuides = function(txt) {
+            res <- self$results
+            label <- txt("guide")
+            box <- self$options$source == "box"
+            .nl_set_guide(res$guideCorpus, txt("guide_title"), label = label, items = c(
+                if (box) txt("guide_box"), txt("guide_docs"), txt("guide_words"), txt("guide_kept"), txt("guide_length")))
+            .nl_set_guide(res$guideTerms, txt("guide_terms_title"), label = label, items = c(
+                txt("guide_rate"), txt("guide_people"), txt("guide_mistake"), if (isTRUE(self$options$plotZipf)) txt("guide_zipf")))
+            .nl_set_guide(res$guideMeasures, txt("guide_measures_title"), label = label, items = c(
+                txt("guide_ttr"), txt("guide_mattr"), txt("guide_mtld"), txt("guide_entropy"),
+                txt(paste0("guide_reading_", self$options$language)), txt("guide_transcript")))
         },
 
-        # ---------------------------------------------------------------------
-        # The equivalent R code. It names the columns and never holds a text: the
-        # answers of the participants stay in the data set.
-        # ES: El código R equivalente. Nombra las columnas y nunca contiene un texto: las
-        # respuestas de los participantes se quedan en los datos.
-        # ---------------------------------------------------------------------
         .code = function() {
             o <- self$options
-            q <- function(x) encodeString(x, quote = "\"")
-            column <- function(x) if (is.null(x)) "NULL" else sprintf("data[[%s]]", q(x))
-            read <- if (o$source == "box") c(
-                "# interviews.txt: the content of the box, saved as UTF-8",
-                "box <- readLines(\"interviews.txt\", encoding = \"UTF-8\")",
-                sprintf("box <- NarrativeLab:::.nl_transcripts(\n  box,\n  interviewer = %s,\n  participant = %s,\n  drop_notes = %s)",
-                        q(o$interviewerLabels), q(o$participantLabels), isTRUE(o$dropNotes)),
-                sprintf("docs <- NarrativeLab:::.nl_interview_documents(\n  box$interviews, unit = %s, drop_interviewer = %s)",
-                        q(o$unit), isTRUE(o$dropInterviewer)))
-            else c(
-                "# data: the data set, with the columns of this analysis",
-                sprintf("docs <- NarrativeLab:::.nl_documents(\n  data[[%s]], id = %s, moment = %s, unit = %s)",
-                        q(o$text), column(o$docId), column(o$moment), q(o$unit)))
-            code <- c(
-                read,
-                sprintf("words <- quanteda::tokens(\n  docs$text, remove_punct = TRUE, remove_symbols = TRUE,\n  remove_url = TRUE, remove_numbers = %s)",
-                        isTRUE(o$removeNumbers)),
-                "words <- quanteda::tokens_tolower(words)",
-                "n_words <- quanteda::ntoken(words)")
-            if (isTRUE(o$removeStop))
-                code <- c(code,
-                    sprintf("stop_words <- NarrativeLab:::.nl_stopwords(%s, extra = %s, keep = %s)",
-                            q(o$language), q(o$extraStop), q(o$keepWords)),
-                    "kept <- quanteda::tokens_remove(words, stop_words, valuetype = \"fixed\")")
-            else
-                code <- c(code, "kept <- words")
-            paste(c(code,
-                "c(documents = length(n_words), words = sum(n_words), distinct = length(quanteda::types(words)),",
-                "  kept = sum(quanteda::ntoken(kept)), distinct_kept = length(quanteda::types(kept)))",
-                "summary(n_words)"), collapse = "\n")
+            paste(c(
+                .nl_corpus_code(o),
+                "kept <- quanteda::tokens_remove(words, stop_words, valuetype = \"fixed\")",
+                "c(documents = length(n_words), words = sum(n_words),",
+                "  distinct = length(quanteda::types(words)), kept = sum(quanteda::ntoken(kept)),",
+                "  distinct_kept = length(quanteda::types(kept)))",
+                "summary(n_words)",
+                .nl_padded_code(o),
+                sprintf("terms <- NarrativeLab:::.nl_ngrams(padded, size = %s, stop_words)", o$ngram),
+                sprintf("NarrativeLab:::.nl_frequencies(\n  terms, n_words, people, min_count = %d, top = %d)", o$minCount, o$topTerms),
+                sprintf("NarrativeLab:::.nl_measures(docs$text, words, %s, window = %d)", .nl_quote(o$language), o$window)),
+                collapse = "\n")
+        },
+
+        .plotTerms = function(image, ggtheme, theme, ...) {
+            if (is.null(image$state)) return(FALSE)
+            .nl_plot_terms(image$state, ggtheme, theme)
+        },
+        .plotZipf = function(image, ggtheme, theme, ...) {
+            if (is.null(image$state)) return(FALSE)
+            .nl_plot_zipf(image$state, ggtheme, theme)
+        },
+        .plotDocuments = function(image, ggtheme, theme, ...) {
+            if (is.null(image$state)) return(FALSE)
+            .nl_plot_documents(image$state, ggtheme, theme)
+        },
+        .plotChange = function(image, ggtheme, theme, ...) {
+            if (is.null(image$state)) return(FALSE)
+            .nl_plot_change(image$state, ggtheme, theme)
         }
     )
 )

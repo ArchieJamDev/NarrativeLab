@@ -55,7 +55,7 @@ test_that("without an identifier every row is a document and empty rows are coun
 
 test_that("the rows of a participant are joined in the order of the data", {
     d <- documents(c("b1", "a1", "b2", "", "a2"), c("B", "A", "B", "C", "A"))
-    expect_equal(unname(d$text), c("b1 b2", "a1 a2"))
+    expect_equal(unname(d$text), c("b1 \u00b6 b2", "a1 \u00b6 a2"))
     expect_equal(d$row_doc, c(1L, 2L, 1L, NA, 2L))
     expect_equal(d$empty, 1L)
 })

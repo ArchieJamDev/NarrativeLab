@@ -225,9 +225,14 @@
 
     n <- length(code)
     of <- function(who) {
-        here <- filled & speaker %in% who
-        vapply(split(rest[here], factor(interview[here], levels = seq_len(n))), paste, "",
-               collapse = " ", USE.NAMES = FALSE)
+        here <- which(filled & speaker %in% who)
+        # The lines of one turn are one text; between two turns goes the mark.
+        # ES: Las líneas de un turno son un solo texto; entre dos turnos va la marca.
+        turn <- cumsum(turn_start)[here]
+        opens <- c(FALSE, diff(turn) > 0)[seq_along(here)]
+        vapply(split(paste0(ifelse(opens, paste0(.nl_turn, " "), ""), rest[here], recycle0 = TRUE),
+                     factor(interview[here], levels = seq_len(n))),
+               function(x) sub(paste0("^", .nl_turn, " "), "", paste(x, collapse = " ")), "", USE.NAMES = FALSE)
     }
     turns <- function(who) tabulate(interview[turn_start & speaker %in% who], n)
     said <- of("participant")
@@ -303,12 +308,7 @@
                                    paste(code, norm(interviews$moment), sep = "|"))])
         columns <- ""
     } else {
-        # In the order of the box or, when they are numbers, in theirs: 2 goes before 10.
-        # ES: En el orden de la caja o, si son números, en el suyo: el 2 va antes que el 10.
-        columns <- unique(interviews$moment)
-        numbers <- suppressWarnings(as.numeric(sub(",", ".", columns, fixed = TRUE)))
-        if (!anyNA(numbers))
-            columns <- columns[order(numbers)]
+        columns <- .nl_moment_order(interviews$moment)
         rows <- lapply(columns, function(m) {
             here <- interviews$moment == m
             docs$of[here][match(row, code[here])]
@@ -317,4 +317,12 @@
     list(rows = rows, columns = columns,
          no_row = unique(interviews$code[!code %in% row]),
          no_text = unique(as.character(id)[nzchar(row) & !row %in% code]))
+}
+
+# The moments in the order of the texts or, when they are numbers, in theirs: 2 goes before 10.
+# ES: Los momentos en el orden de los textos o, si son números, en el suyo: el 2 antes que el 10.
+.nl_moment_order <- function(moment) {
+    moment <- unique(moment)
+    numbers <- suppressWarnings(as.numeric(sub(",", ".", moment, fixed = TRUE)))
+    if (anyNA(numbers)) moment else moment[order(numbers)]
 }

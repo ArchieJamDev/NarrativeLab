@@ -48,10 +48,17 @@ children:
         stretchFactor: 1
         events:
           creating: ./interviews-editor::creating
-      - type: ActionButton
-        name: insertExample
-        events:
-          change: ./interviews-editor::onInsertExample
+      - type: LayoutBox
+        style: inline
+        children:
+          - type: ActionButton
+            name: insertExample
+            events:
+              change: ./interviews-editor::onInsertExample
+          - type: ActionButton
+            name: copyInterviews
+            events:
+              change: ./interviews-editor::onCopyInterviews
   - type: VariableSupplier
     persistentItems: false
     stretchFactor: 1
@@ -86,9 +93,63 @@ children:
             name: moment
             maxItemCount: 1
             isTarget: true
+      - type: TargetLayoutBox
+        label: Group (Optional)
+        children:
+          - type: VariablesListBox
+            name: group
+            maxItemCount: 1
+            isTarget: true
+  - type: CollapseBox
+    label: Most Frequent Words
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showTerms
+          - type: CheckBox
+            name: plotTerms
+          - type: ComboBox
+            name: ngram
+          - type: TextBox
+            name: topTerms
+            format: number
+          - type: TextBox
+            name: minCount
+            format: number
+          - type: CheckBox
+            name: plotZipf
+  - type: CollapseBox
+    label: Vocabulary and Readability
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showVocab
+          - type: TextBox
+            name: window
+            format: number
+          - type: CheckBox
+            name: showReading
+          - type: CheckBox
+            name: perDoc
+            enable: (source:box)
+          - type: ComboBox
+            name: measure
+          - type: CheckBox
+            name: plotDocs
+          - type: CheckBox
+            name: plotChange
+            enable: (unit:interview)
   - type: CollapseBox
     label: Text Preparation
-    collapsed: false
+    collapsed: true
     stretchFactor: 1
     children:
       - type: LayoutBox
@@ -150,6 +211,14 @@ children:
         children:
           - type: Output
             name: wordsOV
+          - type: Output
+            name: mattrOV
+          - type: Output
+            name: mtldOV
+          - type: Output
+            name: entropyOV
+          - type: Output
+            name: readingOV
   - type: CollapseBox
     label: Report Content
     collapsed: true

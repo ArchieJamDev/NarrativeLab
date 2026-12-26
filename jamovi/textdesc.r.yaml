@@ -46,6 +46,16 @@ items:
       type: Text
       visible: (showGuides)
 
+    - name: guideTerms
+      title: How to read the frequencies
+      type: Text
+      visible: (showGuides)
+
+    - name: guideMeasures
+      title: How to read vocabulary and readability
+      type: Text
+      visible: (showGuides)
+
     # What was read in the box, one row per interview: the user checks it before trusting
     # anything else. The rows are laid out in .init(), from the text of the option.
     # ES: Lo que se leyó en la caja, una fila por entrevista: el usuario lo comprueba antes de
@@ -185,6 +195,262 @@ items:
           title: Maximum
           type: integer
 
+    # Laid out with the rows asked for. A small corpus may have fewer words, and then the
+    # table is shortened when it is filled.
+    # ES: Dispuesta con las filas pedidas. Un corpus pequeño puede tener menos palabras, y
+    # entonces la tabla se acorta al llenarla.
+    - name: terms
+      title: Most frequent words
+      type: Table
+      rows: 0
+      visible: (showTerms)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - group
+        - ngram
+        - topTerms
+        - minCount
+      columns:
+        - name: term
+          title: Word
+          type: text
+        - name: count
+          title: Times
+          type: integer
+        - name: rate
+          title: Per 1000 words
+          type: number
+        - name: people
+          title: People
+          type: integer
+          superTitle: Who uses it
+        - name: share
+          title: Largest part (%)
+          type: number
+          superTitle: Who uses it
+
+    - name: termsPlot
+      title: Most frequent words
+      type: Image
+      width: 620
+      height: 480
+      renderFun: .plotTerms
+      visible: (plotTerms)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - group
+        - ngram
+        - topTerms
+        - minCount
+
+    - name: zipfPlot
+      title: Rank and frequency
+      type: Image
+      width: 520
+      height: 420
+      renderFun: .plotZipf
+      visible: (plotZipf)
+      refs:
+        - zipf
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+
+    - name: measures
+      title: Vocabulary and readability
+      type: Table
+      rows: 0
+      visible: (showVocab || showReading)
+      refs:
+        - covington_mcfall
+        - mccarthy_jarvis
+        - szigriszt
+        - inflesz
+        - flesch
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - group
+        - window
+        - showVocab
+        - showReading
+      columns:
+        - name: measure
+          title: Measure
+          type: text
+        - name: group
+          title: Group
+          type: text
+        - name: docs
+          title: Documents
+          type: integer
+        - name: mean
+          title: Mean
+          type: number
+        - name: median
+          title: Median
+          type: number
+        - name: sd
+          title: SD
+          type: number
+        - name: min
+          title: Minimum
+          type: number
+        - name: max
+          title: Maximum
+          type: number
+
+    # One row per document of the box, known from its text. With a column the values are saved
+    # in the data, where each document already has its row.
+    # ES: Una fila por documento de la caja, que se sabe por su texto. Con una columna los
+    # valores se guardan en los datos, donde cada documento ya tiene su fila.
+    - name: documents
+      title: Values of each document
+      type: Table
+      rows: 0
+      visible: (perDoc && source:box)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - group
+        - window
+      columns:
+        - name: person
+          title: Person
+          type: text
+        - name: moment
+          title: Interview
+          type: text
+        - name: words
+          title: Words
+          type: integer
+        - name: types
+          title: Distinct words
+          type: integer
+        - name: mattr
+          title: MATTR
+          type: number
+        - name: mtld
+          title: MTLD
+          type: number
+        - name: entropy
+          title: Entropy
+          type: number
+        - name: sentences
+          title: Sentences
+          type: integer
+        - name: sentence_length
+          title: Words per sentence
+          type: number
+        - name: readability
+          title: Readability
+          type: number
+
+    - name: docsPlot
+      title: Values of the documents
+      type: Image
+      width: 560
+      height: 440
+      renderFun: .plotDocuments
+      visible: (plotDocs)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - group
+        - window
+        - measure
+
+    - name: changePlot
+      title: Change between interviews
+      type: Image
+      width: 560
+      height: 420
+      renderFun: .plotChange
+      visible: (plotChange)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - group
+        - window
+        - measure
+
     - name: reproducibility
       title: Reproducibility record
       type: Text
@@ -216,4 +482,86 @@ items:
         - moment
         - unit
         - removeNumbers
+
+    - name: mattrOV
+      title: MATTR
+      type: Output
+      varTitle: MATTR
+      varDescription: Moving-average type-token ratio of the document
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - window
+
+    - name: mtldOV
+      title: MTLD
+      type: Output
+      varTitle: MTLD
+      varDescription: Measure of textual lexical diversity of the document
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+
+    - name: entropyOV
+      title: Entropy
+      type: Output
+      varTitle: Entropy
+      varDescription: Entropy of the words of the document, in bits
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+
+    - name: readingOV
+      title: Readability
+      type: Output
+      varTitle: Readability
+      varDescription: Readability of the document
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
 ...

@@ -120,7 +120,7 @@ test_that("the equivalent R code gives the numbers of the table and holds no tex
     env <- new.env(parent = globalenv())
     env$data <- stories
     lines <- strsplit(code, "\n")[[1]]
-    lines <- lines[!grepl("^summary", lines)]
+    lines <- lines[seq_len(grep("^summary", lines) - 1)]
     counts <- eval(parse(text = lines), env)
     corpus <- row1(a$results$corpus)
     expect_equal(unname(counts), unname(unlist(corpus[c("docs", "words", "types", "kept", "keptTypes")])))

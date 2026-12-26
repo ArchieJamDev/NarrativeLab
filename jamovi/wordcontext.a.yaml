@@ -1,0 +1,309 @@
+# -----------------------------------------------------------------------------
+name: wordcontext
+title: Words in Context
+menuGroup: Narrative Lab
+menuSubgroup: Describe
+menuTitle: Words in Context
+version: '0.2.0'
+jas: '1.2'
+
+description:
+    main: >
+      Shows how a word is used and which words go with it: where it appears, the
+      passages around it, the words near it, the words that go together in the
+      whole corpus, and their network.
+
+options:
+    - name: data
+      type: Data
+
+    # The corpus: the same options, with the same names, open every analysis
+    # of the module (docs/DESIGN.md), so that the user prepares the texts once and
+    # the same way everywhere.
+    # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
+    # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
+    # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
+    - name: text
+      title: Text
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    # Optional: the rows of one participant (the turns of an interview, several
+    # open answers) are joined, in the order of the data, into one document.
+    # ES: Opcional: las filas de un participante se unen, en el orden de los datos,
+    # en un solo documento.
+    - name: docId
+      title: Participant ID
+      type: Variable
+      default: null
+      suggested:
+        - id
+        - nominal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # Optional: which interview of the participant the row belongs to (1, 2; before, after).
+    # ES: Opcional: a qué entrevista del participante pertenece la fila (1, 2; antes, después).
+    - name: moment
+      title: Interview or Moment
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    - name: unit
+      title: A document is
+      type: List
+      options:
+        - title: A person (their interviews together)
+          name: person
+        - title: An interview
+          name: interview
+      default: person
+
+    # The language of the texts, independent of the language of jamovi: it only
+    # chooses the list of stop words.
+    # ES: El idioma de los textos, independiente del idioma de jamovi: solo elige la
+    # lista de palabras vacías.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    - name: removeStop
+      title: Leave out stop words
+      type: Bool
+      default: true
+
+    - name: removeNumbers
+      title: Leave out numbers
+      type: Bool
+      default: true
+
+    # Words to add to, or to keep from, the list of stop words, separated by commas
+    # or spaces.
+    # ES: Palabras que se añaden a la lista de palabras vacías o que se conservan,
+    # separadas por comas o espacios.
+    - name: extraStop
+      title: Also leave out
+      type: String
+      default: ""
+
+    - name: keepWords
+      title: Never leave out
+      type: String
+      default: ""
+
+    # The words to look for. An asterisk stands for any ending.
+    # ES: Las palabras que se buscan. Un asterisco vale por cualquier terminación.
+    - name: search
+      title: Words to look for
+      type: String
+      default: ""
+
+    - name: window
+      title: Words at each side
+      type: Integer
+      min: 1
+      max: 30
+      default: 5
+
+    - name: showNeighbours
+      title: Words near them
+      type: Bool
+      default: true
+
+    - name: neighbourBy
+      title: First show
+      type: List
+      options:
+        - title: The most typical
+          name: strength
+        - title: The most frequent
+          name: count
+      default: strength
+
+    - name: minNear
+      title: Together at least (times)
+      type: Integer
+      min: 1
+      default: 2
+
+    - name: topNear
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 100
+      default: 20
+
+    - name: plotDispersion
+      title: Where they appear in each document
+      type: Bool
+      default: true
+
+    # Off by default: it is the only table of the module that shows what a participant said.
+    # ES: Desactivada por defecto: es la única tabla del módulo que muestra lo que dijo un
+    # participante.
+    - name: showPassages
+      title: Passages (what participants said)
+      type: Bool
+      default: false
+
+    - name: topPassages
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 200
+      default: 20
+
+    - name: showColloc
+      title: Table of words that go together
+      type: Bool
+      default: true
+
+    - name: collocSize
+      title: Groups of
+      type: List
+      options:
+        - title: Two words
+          name: '2'
+        - title: Three words
+          name: '3'
+      default: '2'
+
+    - name: minColloc
+      title: Said at least (times)
+      type: Integer
+      min: 2
+      default: 2
+
+    - name: topColloc
+      title: How many to show
+      type: Integer
+      min: 5
+      max: 100
+      default: 20
+
+    - name: plotNetwork
+      title: Plot of the network
+      type: Bool
+      default: true
+
+    - name: showCentral
+      title: Position of each word
+      type: Bool
+      default: false
+
+    - name: netSize
+      title: Most used words to include
+      type: Integer
+      min: 5
+      max: 100
+      default: 40
+
+    - name: minLink
+      title: Near each other at least (times)
+      type: Integer
+      min: 1
+      default: 2
+
+    # Report content, the same box as in the other Lab modules.
+    # ES: Contenido del informe, la misma caja que en los demás módulos Lab.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showChoicesGuide
+      title: About your choices
+      type: Bool
+      default: false
+
+    - name: showGuides
+      title: How to read each table
+      type: Bool
+      default: false
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+...

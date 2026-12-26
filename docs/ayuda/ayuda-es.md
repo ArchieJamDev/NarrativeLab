@@ -18,8 +18,9 @@ Para probar la Descripción de los textos con las entrevistas, ponga `respuesta`
 
 ## Descripción de los textos
 
-Prepara los textos, desde entrevistas pegadas en una caja o desde una columna, y describe el tamaño
-del corpus y la longitud de los documentos.
+Prepara los textos, desde entrevistas pegadas en una caja o desde una columna, y los describe: su tamaño,
+las palabras más usadas, la variedad del vocabulario y la facilidad de lectura. Describe y no pone a prueba:
+una diferencia entre grupos puede ser azar. Para ver cómo se usa una palabra, abra **Palabras en contexto**.
 
 ### Entrevistas pegadas en la caja
 
@@ -46,6 +47,8 @@ P: ...
   Las transcripciones varían (*P:* puede ser la pregunta): escriba las suyas en **Quién habla en las
   entrevistas**.
 - **Omitir al entrevistador** y **Omitir las notas entre corchetes**, como [risas], vienen marcadas.
+- **Usar las del otro análisis** copia las entrevistas que ya pegó en otro análisis del módulo, para no
+  pegarlas dos veces.
 - **Insertar entrevistas de ejemplo** llena la caja vacía con unas sintéticas.
 
 Mire primero **Entrevistas reconocidas** y **Etiquetas encontradas**: muestran lo que se leyó. Las líneas
@@ -92,14 +95,89 @@ Las mayúsculas, la puntuación, los símbolos y las direcciones web nunca cuent
   textos, así que no sirven para comparar el vocabulario de textos de distinta longitud.
 - **Palabras por documento:** media, mediana, desviación estándar, mínimo y máximo, contando
   todas las palabras.
+
+#### Palabras más frecuentes
+
+- **Palabras sueltas**, o **grupos de dos o tres palabras** formados con todo lo que se dijo: un grupo nunca
+  cruza un punto ni el turno de otra persona.
+- **Por 1000 palabras** permite comparar textos y grupos que no hablaron lo mismo.
+- **Personas** y **Parte mayor** dicen si la palabra es del grupo o de una sola persona que habla mucho.
+- **Grupo (opcional)** da la tasa en cada grupo. Si un documento es una entrevista, use una columna con un
+  valor por entrevista.
+- **Rango y frecuencia (Zipf)** dibuja todas las palabras, de la más usada a la menos usada. En la mayoría
+  de los textos los puntos siguen una línea.
+
+#### Vocabulario y legibilidad
+
+- **Palabras distintas / palabras (TTR)** baja cuando el texto crece: no la compare entre textos de distinta
+  longitud.
+- **MATTR** es la media de esa proporción en ventanas con el mismo número de palabras (50 si no lo cambia).
+  Los textos más cortos que la ventana no tienen valor.
+- **MTLD** es cuántas palabras se dicen, en promedio, antes de que el vocabulario se repita bastante.
+  Necesita al menos 100 palabras.
+- **Entropía** es mayor cuando el uso se reparte entre muchas palabras. También crece con la longitud.
+- **Legibilidad** es la fórmula de Szigriszt-Pazos con la escala INFLESZ en español, y la facilidad de lectura
+  de Flesch en inglés. Más alta es más fácil. Los puntos de una transcripción los puso quien transcribió:
+  compare solo textos transcritos de la misma manera.
+- **Tabla de cada documento**, **Gráfico de los documentos** y **Gráfico del cambio entre entrevistas** muestran
+  los valores uno a uno. El último necesita *Una entrevista* en **Un documento es**, y dibuja una línea por persona.
+
+#### Informe
+
 - **Registro de reproducibilidad:** versiones y código R equivalente. El código nombra sus
   columnas y no contiene ninguno de los textos.
 
 ### Guardar en los datos
 
-**Número de palabras** añade una columna que pueden usar los demás análisis de jamovi. Si un
+**Número de palabras**, **Vocabulario (MATTR)**, **Vocabulario (MTLD)**, **Entropía** y **Legibilidad** añaden columnas
+que pueden usar los demás análisis de jamovi. Si un
 participante tiene varias filas, el valor va en la primera y las demás quedan vacías, para que la
 persona cuente una sola vez.
+
+## Palabras en contexto
+
+Muestra cómo se usa una palabra, qué palabras aparecen cerca y cuáles van juntas en todo el corpus.
+Úselo después de la Descripción de los textos, antes de dar un significado a una palabra frecuente.
+
+Los textos, el participante y la preparación funcionan como en la Descripción de los textos. **Usar las del
+otro análisis** llena la caja vacía con las entrevistas que ya pegó allí.
+
+### Palabras que se buscan
+
+Escriba las palabras separadas por comas. Un asterisco vale por cualquier final: *cuid\** encuentra *cuido*,
+*cuidar* y *cuidadora*. Dos o tres palabras juntas, como *mi madre*, se buscan como una frase. Las mayúsculas no
+importan; las tildes sí.
+
+- **Palabras buscadas:** las formas encontradas, cuántas veces, la tasa por 1000 palabras, y en cuántos
+  documentos y personas. Mire **Encontrada como**: un asterisco puede traer palabras que no quería.
+- **Dónde aparecen en cada documento:** una marca por cada uso, del inicio del documento a su final.
+- **Palabras cercanas:** las que están a la distancia que elija. **Esperadas** es cuántas veces caería allí la
+  palabra si estuviera repartida por igual en el corpus, y **Fuerza**, cuántas veces se duplica ese valor: 1 es
+  el doble y 2 es el cuádruple. Con pocos usos la fuerza es inestable; mire también **Veces cerca**.
+- **Pasajes:** las palabras de antes y de después de cada uso. Son lo que dijeron los participantes, por eso no
+  vienen marcados. Si hay más de los que pide, se toman a pasos iguales a lo largo del corpus, no los primeros.
+
+**Privacidad:** los pasajes se guardan en el archivo .omv y salen en cualquier informe que exporte. Pueden
+identificar a una persona aunque no digan su nombre.
+
+### Palabras que van juntas
+
+Dos o tres palabras que se dicen seguidas más de lo que daría el azar. **Lambda** es la fuerza y **z** tiene en
+cuenta el número de usos; la tabla se ordena por z. No es una prueba de significación, porque las palabras
+de una misma persona no son independientes. Un grupo de palabras que dice una sola persona es un hábito suyo.
+
+### Red de palabras
+
+Une las palabras más usadas cuando se dicen cerca. El tamaño del círculo es cuántas veces se usa la
+palabra, y el ancho de la línea, cuántas veces están cerca las dos. Los colores son comunidades: palabras más
+unidas entre sí que con el resto.
+
+- **Posición de cada palabra:** **Puente** dice con qué frecuencia una palabra está en el camino más corto entre
+  otras dos, de 0 a 1.
+- La distancia entre los círculos no tiene un significado exacto. El dibujo no cambia al repetir el análisis.
+- Las palabras que no llegan al mínimo quedan fuera, y una nota dice cuántas.
+
+Una comunidad es un grupo de palabras para leer, no un tema ya encontrado.
 
 ## Comprobación de la instalación
 

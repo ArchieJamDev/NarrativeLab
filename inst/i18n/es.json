@@ -11,20 +11,44 @@
             "{size} KB of {limit} KB": [
                 "{size} KB de {limit} KB"
             ],
+            "%1$d document(s) have fewer than %2$d words and have no MATTR.": [
+                "%1$d documento(s) tienen menos de %2$d palabras y no tienen MATTR."
+            ],
             "%1$d interviews come from %2$d people. Interviews of one person are not independent: do not compare them as if they were different people.": [
                 "%1$d entrevistas son de %2$d personas. Las entrevistas de una misma persona no son independientes: no las compare como si fueran de personas distintas."
+            ],
+            "%1$d of the %2$d in the table are used by one person only: %3$s.": [
+                "%1$d de las %2$d de la tabla las usa una sola persona: %3$s."
             ],
             "%1$d of the %2$d libraries do not work on this computer: %3$s.": [
                 "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
             ],
+            "%1$d of the %2$d, taken at equal steps along the corpus.": [
+                "%1$d de los %2$d, tomados a pasos iguales a lo largo del corpus."
+            ],
+            "%1$d of the most used words are left out because they are not within %2$d words of another at least %3$d times.": [
+                "%1$d de las palabras más usadas quedan fuera porque no están a %2$d palabras o menos de otra al menos %3$d veces."
+            ],
             "%1$s and %2$d more": [
                 "%1$s y %2$d más"
+            ],
+            "%1$s: %2$s": [
+                "%1$s: %2$s"
             ],
             "%d document(s) have fewer than 10 words: any rate computed from them is unstable.": [
                 "%d documento(s) tienen menos de 10 palabras: cualquier tasa calculada con ellos es inestable."
             ],
+            "%d document(s) have fewer than 100 words and have no MTLD, which was not tested on shorter texts.": [
+                "%d documento(s) tienen menos de 100 palabras y no tienen MTLD, que no se probó en textos más cortos."
+            ],
+            "%d document(s) have no group: they count in the whole corpus and in no group.": [
+                "%d documento(s) no tienen grupo: cuentan en el corpus completo y en ningún grupo."
+            ],
             "%d document(s) have no text and are left out.": [
                 "%d documento(s) no tienen texto y quedan fuera."
+            ],
+            "%d document(s) join rows of more than one group and are counted in the first one.": [
+                "%d documento(s) unen filas de más de un grupo y cuentan en el primero."
             ],
             "%d interview(s) have no code after ### and are named by their position. Write the code to link them with the data.": [
                 "%d entrevista(s) no tienen código después de ### y se nombran por su posición. Escriba el código para unirlas con los datos."
@@ -34,6 +58,12 @@
             ],
             "A column of the data set": [
                 "Una columna de los datos"
+            ],
+            "A common mistake: a community of words is not a topic that the participants chose. It is a group of words that are said close together, and you give it a meaning after reading the passages.": [
+                "Un error frecuente: una comunidad de palabras no es un tema que eligieron los participantes. Es un grupo de palabras que se dicen cerca, y el significado se lo da usted después de leer los pasajes."
+            ],
+            "A common mistake: a frequent word is not an important one. Look at how it is used, in Words in Context, before giving it a meaning.": [
+                "Un error frecuente: una palabra frecuente no es una palabra importante. Mire cómo se usa, en Palabras en contexto, antes de darle un significado."
             ],
             "A document is": [
                 "Un documento es"
@@ -47,6 +77,9 @@
             "About your choices": [
                 "Acerca de sus elecciones"
             ],
+            "After": [
+                "Después"
+            ],
             "All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables.": [
                 "Todas las entrevistas de una persona se unen en un documento. Es la unidad para comparar personas o relacionar los textos con sus otras variables."
             ],
@@ -59,6 +92,15 @@
             "Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic.": [
                 "Los artículos, las preposiciones y los pronombres se quedan en el corpus. Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
             ],
+            "Before": [
+                "Antes"
+            ],
+            "Bridge (0 to 1)": [
+                "Puente (0 a 1)"
+            ],
+            "Change between interviews": [
+                "Cambio entre entrevistas"
+            ],
             "Checks that every library of the module loads and calculates on this computer, with invented texts. It does not use the data set.": [
                 "Comprueba que cada librería del módulo carga y calcula en este equipo, con textos inventados. No usa los datos."
             ],
@@ -68,23 +110,50 @@
             "Choose a column with the texts to begin.": [
                 "Elija una columna con los textos para empezar."
             ],
+            "Community": [
+                "Comunidad"
+            ],
             "Constructs guided by seed words": [
                 "Constructos guiados por palabras semilla"
             ],
             "Corpus": [
                 "Corpus"
             ],
+            "Count": [
+                "Contar"
+            ],
+            "Dashed line: Zipf's law": [
+                "Línea discontinua: ley de Zipf"
+            ],
             "Describe": [
                 "Describir"
+            ],
+            "Describes texts pasted in a box or held in a column: size, most frequent words and groups of words, variety of the vocabulary and readability, by person, interview or group. The values of each document can be saved in the data set.": [
+                "Describe textos pegados en una caja o puestos en una columna: tamaño, palabras y grupos de palabras más frecuentes, variedad del vocabulario y legibilidad, por persona, entrevista o grupo. Los valores de cada documento se pueden guardar en los datos."
+            ],
+            "Describes the texts: their size, the words they use most, how varied their vocabulary is and how easy they are to read. It describes and does not test: a difference seen here may be chance.": [
+                "Describe los textos: su tamaño, las palabras que más usan, lo variado de su vocabulario y lo fácil que es leerlos. Describe y no prueba: una diferencia que se vea aquí puede ser casual."
             ],
             "Development": [
                 "Desarrollo"
             ],
+            "difficult, on Flesch's scale": [
+                "difícil, en la escala de Flesch"
+            ],
             "Distinct words": [
                 "Palabras distintas"
             ],
+            "Distinct words / words (TTR)": [
+                "Palabras distintas / palabras (TTR)"
+            ],
+            "Distinct words / words (TTR) falls as a text grows, because words come back. Do not compare it between texts of different length.": [
+                "Palabras distintas / palabras (TTR) baja cuando el texto crece, porque las palabras vuelven. No lo compare entre textos de distinta longitud."
+            ],
             "Distinct words kept": [
                 "Palabras distintas conservadas"
+            ],
+            "Document": [
+                "Documento"
             ],
             "Document: one per interview.": [
                 "Documento: uno por entrevista."
@@ -113,8 +182,20 @@
             "Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply.": [
                 "Cada entrevista es un documento, también cuando una persona tiene varias. Es la unidad para ver cambios entre momentos. Las entrevistas de una misma persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen los documentos como independientes."
             ],
+            "easy, on Flesch's scale": [
+                "fácil, en la escala de Flesch"
+            ],
             "English": [
                 "Inglés"
+            ],
+            "Entropy": [
+                "Entropía"
+            ],
+            "Entropy (bits)": [
+                "Entropía (bits)"
+            ],
+            "Entropy is higher when the use is spread over many words, and lower when a few take most of it. It also grows with the length of the text.": [
+                "La entropía es mayor cuando el uso se reparte entre muchas palabras y menor cuando unas pocas se llevan casi todo. También crece con la longitud del texto."
             ],
             "Equivalent R code": [
                 "Código R equivalente"
@@ -125,14 +206,77 @@
             "Every word of the corpus is on the list of stop words, so no word is kept. Write the words you need in 'Never leave out', or untick 'Leave out stop words'.": [
                 "Todas las palabras del corpus están en la lista de palabras vacías, así que no se conserva ninguna. Escriba las que necesite en «No omitir nunca» o desmarque «Omitir palabras vacías»."
             ],
+            "Expected": [
+                "Esperadas"
+            ],
+            "fairly difficult, on Flesch's scale": [
+                "algo difícil, en la escala de Flesch"
+            ],
+            "fairly easy, on Flesch's scale": [
+                "bastante fácil, en la escala de Flesch"
+            ],
+            "fairly easy, on the INFLESZ scale": [
+                "bastante fácil, en la escala INFLESZ"
+            ],
+            "First show": [
+                "Mostrar primero"
+            ],
+            "Found as": [
+                "Encontrada como"
+            ],
+            "Found as shows the forms that each entry found. With an asterisk, check that none is another word: cas* finds casa, but also castigo.": [
+                "Encontrada como muestra las formas que halló cada búsqueda. Con un asterisco, compruebe que ninguna es otra palabra: cas* encuentra casa, pero también castigo."
+            ],
+            "Group": [
+                "Grupo"
+            ],
+            "Group (Optional)": [
+                "Grupo (opcional)"
+            ],
+            "Group: %s.": [
+                "Grupo: %s."
+            ],
+            "Groups of": [
+                "Grupos de"
+            ],
+            "Groups of three words": [
+                "Grupos de tres palabras"
+            ],
+            "Groups of two words": [
+                "Grupos de dos palabras"
+            ],
+            "Groups of words: formed on everything that was said.": [
+                "Grupos de palabras: formados con todo lo que se dijo."
+            ],
             "Guide: %s": [
                 "Guía: %s"
+            ],
+            "How many to show": [
+                "Cuántas mostrar"
             ],
             "How to read each table": [
                 "Cómo leer cada tabla"
             ],
             "How to read the corpus tables": [
                 "Cómo leer las tablas del corpus"
+            ],
+            "How to read the frequencies": [
+                "Cómo leer las frecuencias"
+            ],
+            "How to read the words that go together": [
+                "Cómo leer las palabras que van juntas"
+            ],
+            "How to read the words you looked for": [
+                "Cómo leer las palabras buscadas"
+            ],
+            "How to read vocabulary and readability": [
+                "Cómo leer el vocabulario y la legibilidad"
+            ],
+            "In a transcript, the full stops were written by whoever transcribed. Readability and Words per sentence depend on them, so compare only texts transcribed in the same way. A varied vocabulary or an easy text is not better: it is a description.": [
+                "En una transcripción, los puntos los puso quien transcribió. La legibilidad y las palabras por frase dependen de ellos, así que compare solo textos transcritos de la misma manera. Un vocabulario variado o un texto fácil no es mejor: es una descripción."
+            ],
+            "In the network, two words are joined when they are said close to each other. Size: how much the word is used. Width: times that the two are close. Colour: community. The distance on the paper measures nothing.": [
+                "En la red, dos palabras se unen cuando se dicen cerca. Tamaño: cuánto se usa la palabra. Grosor: veces que las dos están cerca. Color: comunidad. La distancia en el papel no mide nada."
             ],
             "Insert example interviews": [
                 "Insertar entrevistas de ejemplo"
@@ -147,6 +291,9 @@
                 "Entrevista %d"
             ],
             "Interview or Moment": [
+                "Entrevista o momento"
+            ],
+            "Interview or moment": [
                 "Entrevista o momento"
             ],
             "Interview or Moment (Optional)": [
@@ -191,8 +338,17 @@
             "Labels of the participant": [
                 "Etiquetas del participante"
             ],
+            "Lambda": [
+                "Lambda"
+            ],
+            "Lambda is the strength of the association, and z divides it by its error: a large z needs both strength and enough uses.": [
+                "Lambda es la fuerza de la asociación, y z la divide entre su error: una z grande necesita fuerza y también usos suficientes."
+            ],
             "Language of the texts": [
                 "Idioma de los textos"
+            ],
+            "Largest part (%)": [
+                "Parte mayor (%)"
             ],
             "Leave out notes in square brackets": [
                 "Omitir las notas entre corchetes"
@@ -215,17 +371,50 @@
             "Library": [
                 "Librería"
             ],
+            "Looked for": [
+                "Buscada"
+            ],
+            "MATTR": [
+                "MATTR"
+            ],
+            "MATTR is the mean of that ratio in windows of the same number of words, so it does compare texts of different length. From 0 to 1: higher, fewer repetitions.": [
+                "MATTR es la media de esa proporción en ventanas con el mismo número de palabras, así que sí compara textos de distinta longitud. De 0 a 1: cuanto mayor, menos repeticiones."
+            ],
             "Maximum": [
                 "Máximo"
             ],
             "Mean": [
                 "Media"
             ],
+            "Measure": [
+                "Medida"
+            ],
+            "Measure to draw": [
+                "Medida que se dibuja"
+            ],
             "Median": [
                 "Mediana"
             ],
             "Minimum": [
                 "Mínimo"
+            ],
+            "Most Frequent Words": [
+                "Palabras más frecuentes"
+            ],
+            "Most frequent words": [
+                "Palabras más frecuentes"
+            ],
+            "Most used words to include": [
+                "Palabras más usadas que se incluyen"
+            ],
+            "Most used: %s.": [
+                "Las más usadas: %s."
+            ],
+            "MTLD": [
+                "MTLD"
+            ],
+            "MTLD is how many words in a row, on average, a person says before repeating enough for the ratio to fall below 0.72. Higher, more varied.": [
+                "MTLD es cuántas palabras seguidas, de media, dice una persona antes de repetir tanto que la proporción baje de 0,72. Cuanto mayor, más variado."
             ],
             "Narrative Lab": [
                 "Narrative Lab"
@@ -236,8 +425,23 @@
             "NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s.": [
                 "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
             ],
-            "NarrativeLab turns texts (open answers, interviews, narratives) into measurable variables and relates them to the rest of the data. In development: this version prepares the corpus from a text column, describes its size and saves the number of words of each document in the data set. It uses no pretrained model, downloads nothing, and no text leaves the computer.": [
-                "NarrativeLab convierte textos (respuestas abiertas, entrevistas, narraciones) en variables medibles y los relaciona con el resto de los datos. En desarrollo: esta versión prepara el corpus a partir de una columna de texto, describe su tamaño y guarda en los datos el número de palabras de cada documento. No usa modelos preentrenados, no descarga nada y ningún texto sale del equipo."
+            "NarrativeLab turns texts (open answers, interviews, narratives) into measurable variables and relates them to the rest of the data. In development: this version describes the texts (frequencies, vocabulary, readability) and the use of words in their context. It uses no pretrained model, downloads nothing, and no text leaves the computer.": [
+                "NarrativeLab convierte textos (respuestas abiertas, entrevistas, narraciones) en variables medibles y las relaciona con el resto de los datos. En desarrollo: esta versión describe los textos (frecuencias, vocabulario, legibilidad) y el uso de las palabras en su contexto. No usa ningún modelo preentrenado, no descarga nada y ningún texto sale del equipo."
+            ],
+            "Near each other at least (times)": [
+                "Cerca una de otra al menos (veces)"
+            ],
+            "Near them: %s.": [
+                "Cerca de ellas: %s."
+            ],
+            "Near: up to %d words at each side.": [
+                "Cerca: hasta %d palabras a cada lado."
+            ],
+            "Network of Words": [
+                "Red de palabras"
+            ],
+            "Network of words": [
+                "Red de palabras"
             ],
             "Networks of words": [
                 "Redes de palabras"
@@ -245,11 +449,17 @@
             "Never leave out": [
                 "No omitir nunca"
             ],
+            "No group of words is said at least %d times.": [
+                "Ningún grupo de palabras se dice al menos %d veces."
+            ],
             "No line starts with ###, so the whole box is read as one interview. Write ### and a code before each person.": [
                 "Ninguna línea empieza con ###, así que toda la caja se lee como una sola entrevista. Escriba ### y un código antes de cada persona."
             ],
             "no mark": [
                 "sin marca"
+            ],
+            "No word appears within %1$d words of them at least %2$d times.": [
+                "Ninguna palabra aparece a %1$d palabras o menos de ellas al menos %2$d veces."
             ],
             "No words are left after splitting the interviews: they hold only numbers, symbols or punctuation. Check the box, or untick 'Leave out numbers'.": [
                 "No quedan palabras al dividir las entrevistas: solo contienen números, símbolos o puntuación. Revise la caja o desmarque «Omitir números»."
@@ -260,20 +470,29 @@
             "No words of the participant were found in: %s. Check the labels in 'Who Speaks in the Interviews'.": [
                 "No se encontraron palabras del participante en: %s. Revise las etiquetas en «Quién habla en las entrevistas»."
             ],
+            "None of the words you looked for is in the texts. Check the accents, or use an asterisk: work*.": [
+                "Ninguna de las palabras buscadas está en los textos. Revise las tildes o use un asterisco: trabaj*."
+            ],
+            "normal, on the INFLESZ scale": [
+                "normal, en la escala INFLESZ"
+            ],
+            "not found": [
+                "no aparece"
+            ],
             "Notes in square brackets: left out.": [
                 "Notas entre corchetes: se excluyen."
             ],
             "Number of words": [
                 "Número de palabras"
             ],
-            "Number of words of the document": [
-                "Número de palabras del documento"
-            ],
             "Numbers: kept.": [
                 "Números: se conservan."
             ],
             "Numbers: left out.": [
                 "Números: se omiten."
+            ],
+            "Only %1$d are used at least %2$d times.": [
+                "Solo %1$d se usan al menos %2$d veces."
             ],
             "Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants.": [
                 "Solo se cuenta lo que dijo el participante. Las preguntas repiten las mismas palabras en todas las entrevistas y taparían las de los participantes."
@@ -290,8 +509,35 @@
             "Participant ID (Optional)": [
                 "ID del participante (opcional)"
             ],
+            "Passages": [
+                "Pasajes"
+            ],
+            "Passages (what participants said)": [
+                "Pasajes (lo que dijeron los participantes)"
+            ],
+            "Passages: shown.": [
+                "Pasajes: se muestran."
+            ],
             "Paste your interviews in the box to begin, or press 'Insert example interviews' to see how they are written. If your texts are answers in a column, change 'Where the texts are'.": [
                 "Pegue sus entrevistas en la caja para empezar, o pulse «Insertar entrevistas de ejemplo» para ver cómo se escriben. Si sus textos son respuestas en una columna, cambie «Dónde están los textos»."
+            ],
+            "People": [
+                "Personas"
+            ],
+            "People is how many say the word there. With one person, the association belongs to that person.": [
+                "Personas es cuántas dicen la palabra ahí. Con una sola, la asociación es de esa persona."
+            ],
+            "People is how many use the word, and Largest part, how much of its use comes from the person who says it most. A word with one person, or with a large part, describes that person and not the group.": [
+                "Personas es cuántas usan la palabra, y Parte mayor, cuánto de su uso viene de quien más la dice. Una palabra de una sola persona, o con una parte grande, describe a esa persona y no al grupo."
+            ],
+            "Per 1000 words": [
+                "Por 1000 palabras"
+            ],
+            "Per 1000 words divides the times by all the words said, stop words included. It is the value to compare texts or groups that did not speak the same amount.": [
+                "Por 1000 palabras divide las veces entre todas las palabras dichas, incluidas las vacías. Es el valor para comparar textos o grupos que no hablaron lo mismo."
+            ],
+            "Per 1000 words in": [
+                "Por 1000 palabras en"
             ],
             "Person": [
                 "Persona"
@@ -299,17 +545,59 @@
             "Phase": [
                 "Fase"
             ],
+            "Plot of frequencies": [
+                "Gráfico de frecuencias"
+            ],
+            "Plot of the change between interviews": [
+                "Gráfico del cambio entre entrevistas"
+            ],
+            "Plot of the documents": [
+                "Gráfico de los documentos"
+            ],
+            "Plot of the network": [
+                "Gráfico de la red"
+            ],
             "Plots": [
                 "Gráficos"
             ],
-            "Prepares the corpus from interviews pasted in a box or from a text column, one document per person, interview or row, describes its size and the length of the documents, and saves the number of words of each document in the data set.": [
-                "Prepara el corpus a partir de entrevistas pegadas en una caja o de una columna de texto, con un documento por persona, entrevista o fila; describe su tamaño y la longitud de los documentos, y guarda en los datos el número de palabras de cada documento."
+            "Position in the document (from its start to its end)": [
+                "Posición en el documento (de su inicio a su final)"
             ],
-            "Prepares the texts and describes the size of the corpus. Development version: the analyses of the texts are not available yet.": [
-                "Prepara los textos y describe el tamaño del corpus. Versión en desarrollo: los análisis de los textos aún no están disponibles."
+            "Position of each word": [
+                "Posición de cada palabra"
+            ],
+            "Position of each word in the network": [
+                "Posición de cada palabra en la red"
+            ],
+            "Rank and frequency": [
+                "Rango y frecuencia"
+            ],
+            "Rank and frequency (Zipf)": [
+                "Rango y frecuencia (Zipf)"
+            ],
+            "Rank and frequency: in almost any text the points fall near a straight line, few words used often and many used once. It is a property of language, not a finding about your participants.": [
+                "Rango y frecuencia: en casi cualquier texto los puntos caen cerca de una recta, con pocas palabras muy usadas y muchas usadas una vez. Es una propiedad del lenguaje, no un hallazgo sobre sus participantes."
+            ],
+            "Rank of the word (logarithmic)": [
+                "Rango de la palabra (logarítmico)"
             ],
             "Read as": [
                 "Se lee como"
+            ],
+            "Readability": [
+                "Legibilidad"
+            ],
+            "Readability goes up when the text is easier: 60 to 70 is standard English, below 30 very hard and above 90 very easy.": [
+                "La legibilidad sube cuando el texto es más fácil: de 60 a 70 es inglés estándar, por debajo de 30 muy difícil y por encima de 90 muy fácil."
+            ],
+            "Readability goes up when the text is easier. INFLESZ scale: below 40, very hard; 40 to 55, somewhat hard; 55 to 65, normal; 65 to 80, fairly easy; above 80, very easy.": [
+                "La legibilidad sube cuando el texto es más fácil. Escala INFLESZ: menos de 40, muy difícil; de 40 a 55, algo difícil; de 55 a 65, normal; de 65 a 80, bastante fácil; más de 80, muy fácil."
+            ],
+            "Readability: Flesch's reading ease. The syllables are estimated from the spelling.": [
+                "Legibilidad: facilidad de lectura de Flesch. Las sílabas se estiman a partir de la ortografía."
+            ],
+            "Readability: Szigriszt-Pazos' formula, read with the INFLESZ scale.": [
+                "Legibilidad: fórmula de Szigriszt-Pazos, que se lee con la escala INFLESZ."
             ],
             "Reinert's lexical worlds": [
                 "Mundos léxicos de Reinert"
@@ -323,6 +611,12 @@
             "Result": [
                 "Resultado"
             ],
+            "Row %s": [
+                "Fila %s"
+            ],
+            "Said at least (times)": [
+                "Dichos al menos (veces)"
+            ],
             "Save to the Data Set": [
                 "Guardar en los datos"
             ],
@@ -335,17 +629,41 @@
             "Send this report, with the notes of the table, to the authors of the module.": [
                 "Envíe este informe, con las notas de la tabla, a los autores del módulo."
             ],
+            "Sentences": [
+                "Frases"
+            ],
+            "Shows how a word is used and which words go with it, and which words go together in the whole corpus.": [
+                "Muestra cómo se usa una palabra y cuáles la acompañan, y qué palabras van juntas en todo el corpus."
+            ],
+            "Shows how a word is used and which words go with it: where it appears, the passages around it, the words near it, the words that go together in the whole corpus, and their network.": [
+                "Muestra cómo se usa una palabra y cuáles la acompañan: dónde aparece, los pasajes que la rodean, las palabras cercanas, las que van juntas en todo el corpus y su red."
+            ],
+            "Single words": [
+                "Palabras sueltas"
+            ],
+            "somewhat hard, on the INFLESZ scale": [
+                "algo difícil, en la escala INFLESZ"
+            ],
             "Spanish": [
                 "Español"
             ],
             "Splitting texts into words": [
                 "División de los textos en palabras"
             ],
+            "standard, on Flesch's scale": [
+                "estándar, en la escala de Flesch"
+            ],
             "Stop words: %d words on the list are left out.": [
                 "Palabras vacías: se omiten las %d palabras de la lista."
             ],
             "Stop words: all kept.": [
                 "Palabras vacías: se conservan todas."
+            ],
+            "Strength": [
+                "Fuerza"
+            ],
+            "Strength compares the times a word is near with the times expected by chance: 1 is double, 2 is four times, 0 is what chance gives. With two or three uses it is very unstable.": [
+                "La fuerza compara las veces que una palabra está cerca con las que se esperan por azar: 1 es el doble, 2 es cuatro veces y 0 es lo que da el azar. Con dos o tres usos es muy inestable."
             ],
             "Synthetic interviews with caregivers, in English (8 people)": [
                 "Entrevistas sintéticas a cuidadores, en inglés (8 personas)"
@@ -364,6 +682,15 @@
             ],
             "Synthetic stories of moving to a new city, in Spanish (n=120)": [
                 "Relatos sintéticos de una mudanza a otra ciudad, en español (n=120)"
+            ],
+            "Table of each document": [
+                "Tabla de cada documento"
+            ],
+            "Table of frequencies": [
+                "Tabla de frecuencias"
+            ],
+            "Table of words that go together": [
+                "Tabla de palabras que van juntas"
             ],
             "Test plot": [
                 "Gráfico de prueba"
@@ -404,6 +731,9 @@
             "Texts in Spanish. SYNTHETIC TEXTS, written by an AI; no real person. Eight interviews on caring for a relative, 64 answers in four known lexical worlds, for Reinert's method and for joining rows by participant - see data/README.md": [
                 "Textos en español. TEXTOS SINTÉTICOS, escritos por una IA; ninguna persona real. Ocho entrevistas sobre el cuidado de un familiar, 64 respuestas en cuatro mundos léxicos conocidos, para el método de Reinert y para unir filas por participante; véase data/README.md"
             ],
+            "Texts with fewer words have no value, instead of shortening the window for all of them. Use the same number to compare with another study.": [
+                "Los textos con menos palabras no tienen valor, en vez de acortar la ventana para todos. Use el mismo número para comparar con otro estudio."
+            ],
             "The %d libraries load and give the expected result.": [
                 "Las %d librerías cargan y dan el resultado esperado."
             ],
@@ -422,6 +752,9 @@
             "The corpus has %1$d document(s) and %2$d words, %3$d of them distinct.": [
                 "El corpus tiene %1$d documento(s) y %2$d palabras, de las cuales %3$d son distintas."
             ],
+            "The distance is the one of the text: stop words and punctuation count as places. A small number shows set phrases; a large one, subjects.": [
+                "La distancia es la del texto: las palabras vacías y la puntuación ocupan su lugar. Un número pequeño muestra expresiones hechas; uno grande, asuntos."
+            ],
             "The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.": [
                 "Las entrevistas se guardan dentro del archivo .omv y quien lo reciba puede leerlas. Use códigos, no nombres."
             ],
@@ -431,14 +764,59 @@
             "The library stopped with this message: %s": [
                 "La librería se detuvo con este mensaje: %s"
             ],
+            "The most frequent": [
+                "Las más frecuentes"
+            ],
+            "The most typical": [
+                "Las más típicas"
+            ],
+            "The network joins %1$d words in %2$d communities.": [
+                "La red une %1$d palabras en %2$d comunidades."
+            ],
+            "The ones that start or end with a stop word are left out, so 'bank of England' stays and 'of the' does not. No group joins two sentences or two turns.": [
+                "Se quitan los que empiezan o acaban en palabra vacía: «madre de familia» queda y «de la» no. Ningún grupo une dos frases ni dos turnos."
+            ],
+            "The passages show what the participants said. Before sharing the report, check that nobody can be recognised.": [
+                "Los pasajes muestran lo que dijeron los participantes. Antes de compartir el informe, compruebe que no se puede reconocer a nadie."
+            ],
             "The questions count as words of the document. The most frequent words may be those of the interview guide.": [
                 "Las preguntas cuentan como palabras del documento. Las palabras más frecuentes pueden ser las del guion de la entrevista."
+            ],
+            "The rates of each group are divided by the words of that group. Differences are described, not tested: a few talkative people can create them.": [
+                "Las tasas de cada grupo se dividen entre las palabras de ese grupo. Las diferencias se describen, no se prueban: unas pocas personas habladoras pueden crearlas."
+            ],
+            "The readability of the middle document is %1$.0f: %2$s.": [
+                "La legibilidad del documento central es %1$.0f: %2$s."
+            ],
+            "The results, and the file that is saved, hold sentences of the participants. Untick the option before sharing them.": [
+                "Los resultados, y el archivo que se guarda, contienen frases de los participantes. Desmarque la opción antes de compartirlos."
             ],
             "The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words.": [
                 "Las filas con el mismo identificador se unen, en el orden de los datos, en un solo documento. Compruebe que la columna contiene solo lo que dijo el participante: las preguntas del entrevistador contarían como palabras suyas."
             ],
+            "The sentences have %.0f words in the middle document. The transcripts may have few full stops, and then the readability is not reliable.": [
+                "Las frases tienen %.0f palabras en el documento central. Puede que las transcripciones tengan pocos puntos, y entonces la legibilidad no es fiable."
+            ],
             "The turns read as the interviewer have more words than those of the participants. Check in 'Labels found' that the two sides are not exchanged.": [
                 "Los turnos leídos como del entrevistador tienen más texto que los de los participantes. Compruebe en «Etiquetas encontradas» que las dos partes no estén intercambiadas."
+            ],
+            "The value of z orders the table and is not a test: the words of one person are not independent.": [
+                "El valor de z ordena la tabla y no es una prueba: las palabras de una persona no son independientes."
+            ],
+            "The word that most often links the others is '%s'.": [
+                "La palabra que más enlaza a las demás es «%s»."
+            ],
+            "The words you looked for appear %1$d times, in %2$d of the %3$d documents.": [
+                "Las palabras buscadas aparecen %1$d veces, en %2$d de los %3$d documentos."
+            ],
+            "There is no network: no pair of the most used words is within %1$d words at least %2$d times.": [
+                "No hay red: ningún par de las palabras más usadas está a %1$d palabras o menos al menos %2$d veces."
+            ],
+            "There is no plot of the change: it needs values of at least two interviews. Choose 'An interview' in 'A document is', and say in the box or in Interview or Moment which one each text is.": [
+                "No hay gráfico del cambio: necesita valores de al menos dos entrevistas. Elija «Una entrevista» en «Un documento es», y diga en la caja o en Entrevista o momento cuál es cada texto."
+            ],
+            "There is no plot of the documents: none has a value of %s. The texts may be too short for this measure.": [
+                "No hay gráfico de los documentos: ninguno tiene un valor de %s. Puede que los textos sean demasiado cortos para esta medida."
             ],
             "These codes of the interviews are in no row of Participant ID, so their values cannot be saved: %s.": [
                 "Estos códigos de las entrevistas no están en ninguna fila de Identificador del participante, así que sus valores no se pueden guardar: %s."
@@ -458,11 +836,41 @@
             "They are the Snowball list of the language, with your changes. The list holds pronouns and negations (I, me, not), which may be what a study of narratives looks at: write them in 'Never leave out' to keep them. The number of words, the distinct words and the length of the documents always count every word.": [
                 "Son la lista Snowball del idioma, con sus cambios. La lista incluye pronombres y negaciones (yo, me, no), que pueden ser justo lo que mira un estudio de narrativas: escríbalos en «No omitir nunca» para conservarlos. El número de palabras, las palabras distintas y la longitud de los documentos cuentan siempre todas las palabras."
             ],
+            "Thick line: median. Thin lines: one per person.": [
+                "Línea gruesa: mediana. Líneas finas: una por persona."
+            ],
             "This text is too long for jamovi and has not been read: {size} KB of {limit} KB. Paste fewer interviews, or use a column of the data set.": [
                 "Este texto es demasiado largo para jamovi y no se ha leído: {size} KB de {limit} KB. Pegue menos entrevistas o use una columna de los datos."
             ],
+            "Three words": [
+                "Tres palabras"
+            ],
+            "Times": [
+                "Veces"
+            ],
+            "Times in all": [
+                "Veces en total"
+            ],
+            "Times near": [
+                "Veces cerca"
+            ],
+            "Times near them": [
+                "Veces cerca de ellas"
+            ],
+            "Times per 1000 words": [
+                "Veces por 1000 palabras"
+            ],
+            "Times used (logarithmic)": [
+                "Veces que se usa (logarítmico)"
+            ],
             "To save values from the interviews, move the column with the codes of the people (P01, P02...) to Participant ID.": [
                 "Para guardar valores de las entrevistas, pase la columna con los códigos de las personas (P01, P02...) a ID del participante."
+            ],
+            "To separate the interviews by group, move the column with the codes of the people (P01, P02...) to Participant ID.": [
+                "Para separar las entrevistas por grupo, pase la columna con los códigos de las personas (P01, P02...) a ID del participante."
+            ],
+            "Together at least (times)": [
+                "Juntas al menos (veces)"
             ],
             "Tokens made only of digits (ages, dates, amounts) count as words.": [
                 "Los elementos formados solo por cifras (edades, fechas, cantidades) cuentan como palabras."
@@ -476,8 +884,50 @@
             "Turns": [
                 "Turnos"
             ],
+            "Two words": [
+                "Dos palabras"
+            ],
+            "Use the ones of the other analysis": [
+                "Usar las del otro análisis"
+            ],
+            "Used at least (times)": [
+                "Usadas al menos (veces)"
+            ],
+            "Values of each document": [
+                "Valores de cada documento"
+            ],
+            "Values of the documents": [
+                "Valores de los documentos"
+            ],
+            "Variety of the vocabulary": [
+                "Variedad del vocabulario"
+            ],
             "Version": [
                 "Versión"
+            ],
+            "very difficult, on Flesch's scale": [
+                "muy difícil, en la escala de Flesch"
+            ],
+            "very easy, on Flesch's scale": [
+                "muy fácil, en la escala de Flesch"
+            ],
+            "very easy, on the INFLESZ scale": [
+                "muy fácil, en la escala INFLESZ"
+            ],
+            "very hard, on the INFLESZ scale": [
+                "muy difícil, en la escala INFLESZ"
+            ],
+            "Vocabulary (MATTR)": [
+                "Vocabulario (MATTR)"
+            ],
+            "Vocabulary (MTLD)": [
+                "Vocabulario (MTLD)"
+            ],
+            "Vocabulary and Readability": [
+                "Vocabulario y legibilidad"
+            ],
+            "Vocabulary and readability": [
+                "Vocabulario y legibilidad"
             ],
             "What the module uses it for": [
                 "Para qué la usa el módulo"
@@ -491,17 +941,47 @@
             "Where the texts are": [
                 "Dónde están los textos"
             ],
+            "Where they appear in each document": [
+                "Dónde aparecen en cada documento"
+            ],
+            "Where they appear: each line is a document from its start to its end, and each mark, one use. Marks close together show a moment in which the person speaks about it.": [
+                "Dónde aparecen: cada línea es un documento, de su inicio a su final, y cada marca, un uso. Las marcas juntas señalan un momento en que la persona habla de ello."
+            ],
             "Who Speaks in the Interviews": [
                 "Quién habla en las entrevistas"
+            ],
+            "Who uses it": [
+                "Quién la usa"
+            ],
+            "Windows of %d words for MATTR.": [
+                "Ventanas de %d palabras para MATTR."
+            ],
+            "Within %d words. Expected: the times that would fall there if the word were spread evenly along the corpus. Strength: how many times that value is doubled.": [
+                "A %d palabras o menos. Esperadas: las veces que caerían ahí si la palabra estuviera repartida por igual en el corpus. Fuerza: cuántas veces se duplica ese valor."
             ],
             "Without text": [
                 "Sin texto"
             ],
+            "Word": [
+                "Palabra"
+            ],
             "Words": [
                 "Palabras"
             ],
+            "Words at each side": [
+                "Palabras a cada lado"
+            ],
             "Words counts every word, repeated or not; Distinct words counts each one once. Distinct words grows with the length of the texts, so it does not compare the vocabulary of texts of different length.": [
                 "Palabras cuenta todas, repetidas o no; Palabras distintas cuenta cada una una sola vez. Las palabras distintas crecen con la longitud de los textos, así que no sirven para comparar el vocabulario de textos de distinta longitud."
+            ],
+            "Words in Context": [
+                "Palabras en contexto"
+            ],
+            "Words joined to it": [
+                "Palabras unidas a ella"
+            ],
+            "Words joined to it is with how many a word appears. Bridge is how often it lies on the shortest path between others: a word can be little used and still link two subjects.": [
+                "Palabras unidas a ella es con cuántas aparece una palabra. Puente es cuántas veces queda en el camino más corto entre otras: una palabra puede usarse poco y aun así enlazar dos asuntos."
             ],
             "Words kept": [
                 "Palabras conservadas"
@@ -509,20 +989,50 @@
             "Words kept is what remains without the stop words. No value is right or wrong: it depends on the language and on the kind of text.": [
                 "Palabras conservadas es lo que queda sin las palabras vacías. Ningún valor es correcto o incorrecto: depende del idioma y del tipo de texto."
             ],
+            "Words near them": [
+                "Palabras cercanas"
+            ],
             "Words per document": [
                 "Palabras por documento"
             ],
             "Words per document shows whether the documents are of similar length. When they are not, raw frequencies favour the long ones: compare rates instead.": [
                 "Palabras por documento muestra si los documentos tienen longitudes parecidas. Cuando no es así, las frecuencias brutas favorecen a los largos: compare tasas."
             ],
+            "Words per sentence": [
+                "Palabras por frase"
+            ],
+            "Words per window (MATTR)": [
+                "Palabras por ventana (MATTR)"
+            ],
             "Words that appear in the same text": [
                 "Palabras que aparecen en el mismo texto"
             ],
-            "Words: %s": [
-                "Palabras: %s"
+            "Words That Go Together": [
+                "Palabras que van juntas"
+            ],
+            "Words that go together": [
+                "Palabras que van juntas"
+            ],
+            "Words that go together are said one after the other more often than their separate frequencies explain: names, set phrases, ideas that people express in the same way.": [
+                "Las palabras que van juntas se dicen una tras otra más de lo que explican sus frecuencias por separado: nombres, expresiones hechas, ideas que las personas expresan igual."
+            ],
+            "Words that go together most clearly: %s.": [
+                "Las palabras que van juntas con más claridad: %s."
+            ],
+            "Words to look for": [
+                "Palabras que se buscan"
+            ],
+            "Words to Look For": [
+                "Palabras que se buscan"
+            ],
+            "Words you looked for": [
+                "Palabras buscadas"
             ],
             "Works": [
                 "Funciona"
+            ],
+            "Write the words you want to follow in 'Words to look for', separated by commas. With an asterisk, work* also finds works and working.": [
+                "Escriba las palabras que quiere seguir en «Palabras que se buscan», separadas por comas. Con un asterisco, trabaj* encuentra también trabajo y trabajaba."
             ],
             "Written more than once: %s. The texts were joined; if one was pasted twice, delete the copy. If they are different interviews of one person, name each one: ### P01 | 1 and ### P01 | 2.": [
                 "Aparece más de una vez: %s. Los textos se unieron; si uno se pegó dos veces, borre la copia. Si son entrevistas distintas de una misma persona, dé nombre a cada una: ### P01 | 1 y ### P01 | 2."
