@@ -226,7 +226,7 @@ NarrativeLab/
 Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.nl_*()`) duplicated identically across two or more analysis files —
 translation, Markdown, notices and guides. `R/corpus.R` prepares the texts,
-`R/measures.R`, `R/frequencies.R` and `R/context.R` calculate and `R/plots.R`
+`R/measures.R`, `R/frequencies.R`, `R/context.R` and `R/compare.R` calculate and `R/plots.R`
 draws, all without jmvcore. A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
@@ -705,7 +705,7 @@ What is decided, what is pending and why live in `docs/DESIGN.md`.
 | --- | --- | --- | --- |
 | Corpus | shared preparation (`R/corpus.R`) | quanteda | built |
 | 1. Describe | Text Description (`textdesc`), Words in Context (`wordcontext`) | quanteda, quanteda.textstats, igraph | built |
-| 2. Compare groups | not fixed | not fixed | pending |
+| 2. Compare groups | Compare Groups (`comparegroups`) | own calculation (`R/compare.R`) | built |
 | 3. Structure | three methods: Reinert, structural topic model, seeded topics | rainette, stm, seededlda | methods decided |
 | 4. Measure categories | not fixed | not fixed | pending |
 | 5. Relate to the data | saved columns in every analysis | jmvcore `Output` | mechanism built |

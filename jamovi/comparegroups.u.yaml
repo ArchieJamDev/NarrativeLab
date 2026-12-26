@@ -1,0 +1,236 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+title: Compare Groups
+name: comparegroups
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  loaded: ./interviews-editor::loaded
+  update: ./interviews-editor::update
+children:
+  - type: LayoutBox
+    margin: large
+    stretchFactor: 1
+    children:
+      - type: ComboBox
+        name: source
+        events:
+          change: ./interviews-editor::onSourceChanged
+  - type: LayoutBox
+    margin: large
+    stretchFactor: 1
+    children:
+      - type: ComboBox
+        name: compare
+  - type: Label
+    label: 'Interviews (### and a code open each person; E: asks, P: answers)'
+    stretchFactor: 1
+    children:
+      - type: CustomControl
+        name: interviewsEditor
+        stretchFactor: 1
+        events:
+          creating: ./interviews-editor::creating
+      - type: LayoutBox
+        style: inline
+        children:
+          - type: ActionButton
+            name: insertExample
+            events:
+              change: ./interviews-editor::onInsertExample
+          - type: ActionButton
+            name: copyInterviews
+            events:
+              change: ./interviews-editor::onCopyInterviews
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    # jamovi does not take these types from the .a.yaml: without them, long texts (which
+    # it reads as ID) cannot be moved to their box.
+    # ES: jamovi no toma estos tipos del .a.yaml: sin ellos, los textos largos (que lee
+    # como ID) no se pueden pasar a su casilla.
+    permitted:
+      - factor
+      - numeric
+      - id
+    children:
+      - type: TargetLayoutBox
+        label: Text
+        children:
+          - type: VariablesListBox
+            name: text
+            maxItemCount: 1
+            isTarget: true
+            enable: (source:column)
+      - type: TargetLayoutBox
+        label: Participant ID (Optional)
+        children:
+          - type: VariablesListBox
+            name: docId
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Interview or Moment (Optional)
+        children:
+          - type: VariablesListBox
+            name: moment
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Group
+        children:
+          - type: VariablesListBox
+            name: group
+            maxItemCount: 1
+            isTarget: true
+            enable: (compare:groups)
+  - type: CollapseBox
+    label: Words That Differ
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showWords
+          - type: TextBox
+            name: topWords
+            format: number
+          - type: ComboBox
+            name: ngram
+          - type: TextBox
+            name: minCount
+            format: number
+          - type: TextBox
+            name: minPeople
+            format: number
+          - type: CheckBox
+            name: plotRatio
+          - type: CheckBox
+            name: plotEffect
+          - type: CheckBox
+            name: showKeyness
+  - type: CollapseBox
+    label: Test
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: adjust
+          - type: TextBox
+            name: ciWidth
+            format: number
+          - type: TextBox
+            name: shuffles
+            format: number
+          - type: TextBox
+            name: seed
+            format: number
+  - type: CollapseBox
+    label: Similarity Between Groups
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showSimilarity
+          - type: CheckBox
+            name: plotSimilarity
+  - type: CollapseBox
+    label: Text Preparation
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: language
+          - type: CheckBox
+            name: removeNumbers
+          - type: CheckBox
+            name: removeStop
+            stretchFactor: 1
+            children:
+              - type: TextBox
+                name: extraStop
+                format: string
+                stretchFactor: 1
+                enable: (removeStop)
+              - type: TextBox
+                name: keepWords
+                format: string
+                stretchFactor: 1
+                enable: (removeStop)
+  - type: CollapseBox
+    label: Who Speaks in the Interviews
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: interviewerLabels
+            format: string
+            stretchFactor: 1
+            enable: (source:box)
+          - type: TextBox
+            name: participantLabels
+            format: string
+            stretchFactor: 1
+            enable: (source:box)
+          - type: CheckBox
+            name: dropInterviewer
+            enable: (source:box)
+          - type: CheckBox
+            name: dropNotes
+            enable: (source:box)
+  - type: CollapseBox
+    label: Report Content
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showChoicesGuide
+          - type: CheckBox
+            name: showGuides
+          - type: CheckBox
+            name: showRepro
+...

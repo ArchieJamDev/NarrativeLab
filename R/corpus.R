@@ -165,19 +165,22 @@
 # The stop words are the Snowball list of the language, plus the words the user adds,
 # minus the words the user keeps. Snowball lists hold pronouns and negations (yo, me,
 # no), which can be the object of study in a narrative: hence the box to keep them.
+# In Spanish the list lacks "si" and "cada", whose English pairs (if, each) are in its own.
 #
 # ES: Las palabras vacías son la lista Snowball del idioma, más las que añade el
 # usuario, menos las que conserva. Esas listas incluyen pronombres y negaciones (yo,
 # me, no), que pueden ser el objeto de estudio de una narración: de ahí la caja para
-# conservarlas.
+# conservarlas. En español faltan «si» y «cada», cuyas parejas en inglés (if, each) sí están.
 # -----------------------------------------------------------------------------
 .nl_word_list <- function(x) {
     words <- unlist(strsplit(tolower(.nl_clean_text(x)), "[,;[:space:]]+"))
     unique(words[nzchar(words)])
 }
 
+.nl_more_stopwords <- list(es = c("si", "cada"))
+
 .nl_stopwords <- function(language, extra = "", keep = "") {
-    words <- union(.nl_stopword_lists[[language]], .nl_word_list(extra))
+    words <- unique(c(.nl_stopword_lists[[language]], .nl_more_stopwords[[language]], .nl_word_list(extra)))
     setdiff(words, .nl_word_list(keep))
 }
 

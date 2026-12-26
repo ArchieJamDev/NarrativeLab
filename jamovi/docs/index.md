@@ -9,6 +9,8 @@ Analyses ribbon:
   these values in the data set.
 - [Words in Context](wordcontext.md) shows how a word is used, the words near it,
   the words that go together and their network.
+- [Compare Groups](comparegroups.md) finds the words that tell groups of people, or the
+  interviews of the same people, apart.
 
 [Installation Check](libcheck.md) shows
 whether the libraries of the module work on your computer.

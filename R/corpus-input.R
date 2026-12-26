@@ -33,7 +33,7 @@
 # .nl_read_corpus()
 #
 # Input: o - self$options; data - self$data; lang - .nl_lang(); box - .nl_read_box(), or NULL
-#   when the texts are a column.
+#   when the texts are a column; paired - the analysis compares within each person.
 # Output: list(docs, box, rows, columns, notices). `rows` holds, for each column that can be
 #   saved, the document of every row of the data (NULL when nothing can be saved);
 #   `columns`, the interview of each one. Notices name lines and codes, never what a
@@ -42,7 +42,7 @@
 # el documento de cada fila; y los avisos, que nombran líneas y códigos, nunca lo que dijo
 # un participante.
 # -----------------------------------------------------------------------------
-.nl_read_corpus <- function(o, data, lang, box = NULL) {
+.nl_read_corpus <- function(o, data, lang, box = NULL, paired = FALSE) {
     txt <- function(key) .nl_text(lang, "corpus", key)
     notices <- character()
     note <- function(key, x) if (length(x) > 0)
@@ -90,7 +90,9 @@
         }
     }
     people <- docs$person[!is.na(docs$person)]
-    if (docs$unit == "interview" && anyDuplicated(tolower(people)) > 0)
+    # Compare Groups compares the interviews within each person: there it needs no warning.
+    # ES: Comparar grupos compara las entrevistas dentro de cada persona: ahí no hace falta el aviso.
+    if (docs$unit == "interview" && !paired && anyDuplicated(tolower(people)) > 0)
         notices <- c(notices, sprintf(txt("dependent"), length(people), length(unique(tolower(people)))))
     list(docs = docs, box = box, rows = rows, columns = columns, notices = notices)
 }
@@ -112,9 +114,9 @@
 # ES: El punto de partida de todos los análisis. Si no hay textos o no tienen palabras, el
 # análisis se detiene (Categoría A); lo que se puede leer de más de un modo solo da un aviso.
 # -----------------------------------------------------------------------------
-.nl_prepare_corpus <- function(o, data, lang, box = NULL) {
+.nl_prepare_corpus <- function(o, data, lang, box = NULL, paired = FALSE) {
     txt <- function(key) .nl_text(lang, "corpus", key)
-    input <- .nl_read_corpus(o, data, lang, box)
+    input <- .nl_read_corpus(o, data, lang, box, paired)
     docs <- input$docs
     toks <- .nl_tokens(docs$text, o$removeNumbers)
     words <- unname(quanteda::ntoken(toks))

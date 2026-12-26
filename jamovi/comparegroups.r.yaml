@@ -1,0 +1,298 @@
+# -----------------------------------------------------------------------------
+name:  comparegroups
+title: Compare Groups
+jrs:   '1.1'
+
+items:
+    - name: intro
+      title: What this analysis does
+      type: Text
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    - name: choicesGuide
+      title: About your choices
+      type: Text
+      visible: (showChoicesGuide)
+
+    - name: guideWords
+      title: How to read the words that differ
+      type: Text
+      visible: (showGuides)
+
+    - name: guideSimilarity
+      title: How to read the similarity
+      type: Text
+      visible: (showGuides)
+
+    # One row per group or moment, known from the options and the header of the data.
+    # ES: Una fila por grupo o momento, que se conoce por las opciones y la cabecera de los datos.
+    - name: groups
+      title: What is compared
+      type: Table
+      rows: 0
+      refs:
+        - quanteda_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+      columns:
+        - name: group
+          title: Group
+          type: text
+        - name: people
+          title: People
+          type: integer
+        - name: words
+          title: Words
+          type: integer
+        - name: median
+          title: Words per person (median)
+          type: number
+
+    # Laid out with the rows asked for; shortened when fewer words are compared.
+    # ES: Dispuesta con las filas pedidas; se acorta si se comparan menos palabras.
+    - name: words
+      title: Words that differ
+      type: Table
+      rows: 0
+      visible: (showWords)
+      refs:
+        - mildenberger
+        - chung_romano
+        - hardie
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - ngram
+        - minCount
+        - minPeople
+        - adjust
+        - ciWidth
+        - shuffles
+        - seed
+        - topWords
+      columns:
+        - name: contrast
+          title: Group
+          type: text
+        - name: term
+          title: Word
+          type: text
+        - name: rate_a
+          title: In the group
+          superTitle: Per 1000 words
+          type: number
+        - name: rate_b
+          title: In the rest
+          superTitle: Per 1000 words
+          type: number
+        - name: people_a
+          title: In the group
+          superTitle: People who use it
+          type: integer
+        - name: people_b
+          title: In the rest
+          superTitle: People who use it
+          type: integer
+        - name: ratio
+          title: Log-ratio
+          type: number
+        - name: lower
+          title: Lower
+          superTitle: Confidence interval
+          type: number
+        - name: upper
+          title: Upper
+          superTitle: Confidence interval
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: adjusted
+          title: Corrected p
+          type: number
+          format: zto,pvalue
+        - name: g2
+          title: G²
+          superTitle: Without a test
+          type: number
+          visible: (showKeyness)
+        - name: chi2
+          title: χ²
+          superTitle: Without a test
+          type: number
+          visible: (showKeyness)
+
+    - name: ratioPlot
+      title: Size of the differences
+      type: Image
+      width: 640
+      height: 520
+      renderFun: .plotRatio
+      visible: (plotRatio)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - ngram
+        - minCount
+        - minPeople
+        - adjust
+        - ciWidth
+        - shuffles
+        - seed
+        - topWords
+
+    - name: effectPlot
+      title: Difference and frequency
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotEffect
+      visible: (plotEffect)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - ngram
+        - minCount
+        - minPeople
+        - adjust
+        - ciWidth
+        - shuffles
+        - seed
+
+    - name: similarity
+      title: Similarity between groups
+      type: Table
+      rows: 0
+      visible: (showSimilarity)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - ngram
+        - shuffles
+        - seed
+      columns:
+        - name: one
+          title: Group
+          type: text
+        - name: two
+          title: Compared with
+          type: text
+        - name: cosine
+          title: Similarity (0 to 1)
+          type: number
+        - name: shuffled
+          title: With the people shuffled
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: similarityPlot
+      title: Map of similarity
+      type: Image
+      width: 560
+      height: 460
+      renderFun: .plotSimilarity
+      visible: (plotSimilarity)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - compare
+        - group
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - ngram
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+...

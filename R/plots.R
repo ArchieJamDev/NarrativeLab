@@ -36,6 +36,21 @@
     breaks = seq_along(names), labels = .nl_short(names), transform = "reverse",
     expand = ggplot2::expansion(add = 0.6))
 
+# Moves apart the labels that would fall on each other, as little as possible.
+# ES: Separa lo justo los rótulos que caerían uno sobre otro.
+.nl_apart <- function(x, gap) {
+    order <- order(x)
+    y <- x[order]
+    if (gap > 0) for (i in seq_len(200)) {
+        short <- gap - diff(y)
+        if (all(short < gap / 100)) break
+        push <- pmax(short, 0) / 2
+        y <- y - c(push, 0) + c(0, push)
+    }
+    x[order] <- y
+    x
+}
+
 .nl_grid <- function(axis = "x") {
     line <- ggplot2::element_line(colour = "grey88", linewidth = 0.3)
     if (axis == "x") ggplot2::theme(panel.grid.major.x = line) else ggplot2::theme(panel.grid.major.y = line)
@@ -108,13 +123,14 @@
     last <- d[order(d$place), ]
     last <- last[!duplicated(last$person, fromLast = TRUE), ]
     few <- length(unique(d$person)) <= 12
+    last$at <- .nl_apart(last$value, 0.045 * diff(range(d$value)))
     ggplot2::ggplot(d, ggplot2::aes(x = .data$place, y = .data$value)) +
         ggplot2::geom_line(ggplot2::aes(group = .data$person), colour = "grey60", linewidth = 0.5) +
         ggplot2::geom_point(colour = "grey45", size = 1.8) +
         ggplot2::geom_line(data = middle, colour = theme$color[1], linewidth = 1.3) +
         ggplot2::geom_point(data = middle, shape = 21, fill = theme$fill[2], colour = theme$color[1], size = 3.6) +
-        (if (few) ggplot2::geom_text(data = last, ggplot2::aes(label = .nl_short(.data$person, 12)), hjust = -0.25,
-                                     size = 3.3, colour = "grey35", check_overlap = TRUE)) +
+        (if (few) ggplot2::geom_text(data = last, ggplot2::aes(y = .data$at, label = .nl_short(.data$person, 12)),
+                                     hjust = -0.25, size = 3.3, colour = "grey35")) +
         ggplot2::scale_x_continuous(breaks = seq_along(state$moments), labels = .nl_short(state$moments),
                                     expand = ggplot2::expansion(c(0.08, if (few) 0.2 else 0.08))) +
         ggplot2::labs(x = state$labels$moment, y = state$labels$measure, caption = state$labels$median) + ggtheme +
@@ -178,7 +194,72 @@
                            size = 3.9, colour = theme$color[1]) +
         ggplot2::scale_linewidth(range = c(0.3, 2.2)) + ggplot2::scale_size_area(max_size = 9) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.1)) +
-        ggplot2::scale_y_continuous(expand = ggplot2::expansion(0.1)) + ggtheme + .nl_no_axes() +
+        ggplot2::scale_y_continuous(expand = ggplot2::expansion(c(0.08, 0.18))) + ggtheme + .nl_no_axes() +
         ggplot2::scale_fill_manual(values = .nl_global_palette(max(nodes$community), theme)) +
         ggplot2::guides(fill = "none", size = "none", linewidth = "none")
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_ratio()
+# The size of each difference with its interval, one panel per comparison. The filled points are
+# the words that differ after the correction. A very wide interval is cut at the edge.
+# ES: El tamaño de cada diferencia con su intervalo, un panel por comparación. Los puntos llenos son
+# las palabras que difieren tras la corrección. Un intervalo muy ancho se corta en el borde.
+# -----------------------------------------------------------------------------
+.nl_verdict_scale <- function(theme) ggplot2::scale_fill_manual(values = c(theme$fill[2], "white"), drop = FALSE, name = NULL)
+
+.nl_plot_ratio <- function(state, ggtheme, theme) {
+    d <- state$words
+    d$place <- seq_len(nrow(d))
+    far <- 1.3 * max(abs(d$ratio)) + 1
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$ratio, y = .data$place)) +
+        ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey55") +
+        ggplot2::geom_segment(data = d[!is.na(d$lower), ],
+                              ggplot2::aes(x = pmax(.data$lower, -far), xend = pmin(.data$upper, far), yend = .data$place),
+                              colour = "grey45", linewidth = 0.6) +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$verdict), shape = 21, size = 3, colour = theme$color[1], show.legend = TRUE) +
+        .nl_names_axis(d$term) +
+        ggplot2::labs(x = state$labels$ratio, y = NULL) + ggtheme + .nl_grid("x") + .nl_verdict_scale(theme) +
+        ggplot2::theme(legend.position = "bottom", axis.title.x = ggplot2::element_text(size = 13))
+    if (nlevels(d$panel) > 1)
+        p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$panel), scales = "free_y", ncol = 2)
+    p
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_effect()
+# Difference against frequency: rare words have large differences by chance, so a point far from
+# zero on the left says little. The names are those of the words that differ.
+# ES: Diferencia frente a frecuencia: las palabras raras tienen diferencias grandes por azar, así que
+# un punto lejos de cero a la izquierda dice poco. Los nombres son los de las que difieren.
+# -----------------------------------------------------------------------------
+.nl_plot_effect <- function(state, ggtheme, theme) {
+    d <- state$words
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$rate, y = .data$ratio)) +
+        ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey55") +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$verdict), shape = 21, size = 2.6, colour = theme$color[1], show.legend = TRUE) +
+        ggplot2::geom_text(ggplot2::aes(label = .nl_short(.data$name, 18)), vjust = -0.9, size = 3.6, check_overlap = TRUE) +
+        ggplot2::scale_x_log10() + ggplot2::scale_y_continuous(expand = ggplot2::expansion(0.1)) +
+        ggplot2::labs(x = state$labels$rate, y = state$labels$ratio) + ggtheme + .nl_grid("y") + .nl_verdict_scale(theme) +
+        ggplot2::theme(legend.position = "bottom", axis.title.y = ggplot2::element_text(size = 13))
+    if (nlevels(d$panel) > 1)
+        p <- p + ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = 2)
+    p
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_similarity()
+# A cell per pair of groups, with its number: the colour alone cannot be read exactly.
+# ES: Una celda por par de grupos, con su número: el color solo no se lee con exactitud.
+# -----------------------------------------------------------------------------
+.nl_plot_similarity <- function(state, ggtheme, theme) {
+    d <- state$cells
+    d <- rbind(d, data.frame(one = d$two, two = d$one, cosine = d$cosine))
+    names <- .nl_short(state$names, 16)
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$one, y = .data$two)) +
+        ggplot2::geom_tile(ggplot2::aes(fill = .data$cosine), colour = "white", linewidth = 1) +
+        ggplot2::geom_text(ggplot2::aes(label = formatC(.data$cosine, digits = 2, format = "f")), size = 4.5) +
+        ggplot2::scale_x_continuous(breaks = seq_along(names), labels = names) + .nl_names_axis(names) +
+        ggplot2::labs(x = NULL, y = NULL) + ggtheme +
+        ggplot2::scale_fill_gradient(low = "white", high = theme$fill[2], name = state$labels$cosine)
 }

@@ -16,7 +16,7 @@ data of the study.
 | --- | --- | --- |
 | Corpus | What is a document, what is a word, what is left out? | Built |
 | 1. Describe | How large is the corpus, and what does it hold? | Built: Text Description and Words in Context |
-| 2. Compare groups | Which words tell the groups apart, and by how much? | Method pending |
+| 2. Compare groups | Which words tell the groups apart, and by how much? | Built: Compare Groups |
 | 3. Structure | Which lexical worlds or topics organise the texts? | Methods decided |
 | 4. Measure categories | How much of a construct does each participant express? | Method pending |
 | 5. Relate | Do the scores go with the other variables? | Saved columns built |
@@ -65,6 +65,23 @@ data of the study.
   because the words of one person are not independent. For the same reason z is not offered as a test.
 - **Turns are separated by a mark** (`.nl_turn`), so that no group of words or sentence joins two turns.
 - **Passages are off** until the user asks for them, with a notice that they are saved in the .omv.
+
+### Decided in phase 2 (2026-12-26)
+
+- **The unit of the test is the person.** Groups: whole people are shuffled. Moments: the interviews within each
+  person. The statistic is the difference of the pooled rates divided by its error between people, so it holds also
+  when the groups speak different amounts (Chung and Romano, 2013). `keyperm` (CRAN) shuffles documents too, but does
+  not divide by the error nor compare within people, so the calculation is ours.
+- **The interval is a jackknife over people.** In the simulations it holds the true value 94 to 96 % of the times; the
+  linear approximation, 90 to 96 %.
+- **G² and chi-square have no p.** They equal quanteda.textstats, and a note tells how many words they would mark.
+- **The words are chosen on the whole corpus**, never by looking at the groups.
+- **More than two groups:** each one against the rest, in one correction.
+- **What is compared decides the document,** so the analysis does not ask for *A document is*.
+- **`si` and `cada` join the Spanish stop words**: Snowball has their English pairs (*if*, *each*). Numbers (*dos*) stay,
+  because they can mean something; the user can add them.
+- Not built: whether a change differs between groups (group by moment).
+- Keyness was not found in any module of jamovi (search of 2026-12-26).
 
 ### Pending
 
@@ -199,6 +216,10 @@ cómo se usa una palabra. Los cálculos se comparan con quanteda en las pruebas.
 reglas propias, comprobadas con una lista revisada a mano, porque jamovi deja fuera el diccionario de
 quanteda. Las tablas dicen cuántas personas usan cada palabra. Una marca separa los turnos, para que ningún
 grupo de palabras una dos. Los pasajes solo salen si el usuario los pide.
+
+**Decidido en la fase 2.** La unidad de la prueba es la persona: entre grupos se barajan personas completas y entre
+momentos, las entrevistas de cada persona. El intervalo sale de la variación entre personas. G² y chi-cuadrado se
+muestran sin p. «si» y «cada» pasan a ser palabras vacías; los números, no.
 
 **Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel.
 

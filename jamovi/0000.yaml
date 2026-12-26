@@ -1,7 +1,7 @@
 ---
 name: NarrativeLab
 title: Narrative Lab
-version: 0.2.0
+version: 0.3.0
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -9,9 +9,9 @@ maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
   NarrativeLab turns texts (open answers, interviews, narratives) into
   measurable variables and relates them to the rest of the data. In development:
-  this version describes the texts (frequencies, vocabulary, readability) and
-  the use of words in their context. It uses no pretrained model, downloads
-  nothing, and no text leaves the computer.
+  this version describes the texts (frequencies, vocabulary, readability), shows
+  the use of words in their context and compares groups and moments. It uses no
+  pretrained model, downloads nothing, and no text leaves the computer.
 usesNative: false
 minApp: 28.14.0
 menuIcons:
@@ -39,6 +39,17 @@ analyses:
       Shows how a word is used and which words go with it: where it appears, the
       passages around it, the words near it, the words that go together in the
       whole corpus, and their network.
+    category: analyses
+  - title: Compare Groups
+    name: comparegroups
+    ns: NarrativeLab
+    menuGroup: Narrative Lab
+    menuSubgroup: Compare
+    menuTitle: Compare Groups
+    description: >
+      Finds the words that tell groups of people apart, or the interviews of the
+      same people, and by how much. The test shuffles whole people, so that one
+      talkative person does not make a difference.
     category: analyses
   - title: Installation Check
     name: libcheck

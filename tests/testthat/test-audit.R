@@ -58,15 +58,24 @@ example_options <- function(name) switch(name,
                     showChoicesGuide = TRUE, showGuides = TRUE),
     wordcontext = list(source = "column", text = "story", docId = "id", search = "mi, el*", minNear = 1, topNear = 5,
                        minLink = 1, topColloc = 5, showCentral = TRUE, showChoicesGuide = TRUE, showGuides = TRUE),
+    comparegroups = list(source = "column", text = "story", group = "place", minCount = 1, minPeople = 1, topWords = 5,
+                         showKeyness = TRUE, plotEffect = TRUE, showChoicesGuide = TRUE, showGuides = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
 # ES: Lo mismo, para cada forma de usar un análisis: la caja es otra entrada.
-example_cases <- function(name) c(list(example_options(name)), if (name != "libcheck") list(c(list(
+example_cases <- function(name) c(list(example_options(name)), if (name != "libcheck") list(utils::modifyList(list(
     source = "box", docId = "id", unit = "interview", showChoicesGuide = TRUE, showGuides = TRUE,
     transcripts = paste("### A | antes | base", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
                         paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo en el mercado.", sep = "\n")),
     switch(name,
+        comparegroups = list(compare = "moments", unit = NULL, minCount = 1, minPeople = 1, topWords = 5, plotEffect = TRUE,
+                             showKeyness = TRUE, transcripts = paste(
+            "### A | antes", "P: Antes el mercado era grande.", "### B | antes", paste("P: El mercado y", secret),
+            "### C | antes", "P: Casa grande y mercado.", "### A | despu\u00e9s", "P: Ya no hay mercado, casa sola.",
+            "### B | despu\u00e9s", "P: Casa sola.", "### C | despu\u00e9s", "P: Escuela y casa.",
+            "### A | hoy", "P: Escuela grande.", "### B | hoy", "P: Mercado y escuela.", "### C | hoy", "P: Casa y escuela.", sep = "\n"),
+            plotSimilarity = TRUE),
         textdesc = list(group = "place", perDoc = TRUE, showReading = TRUE, plotChange = TRUE, measure = "words", topTerms = 5),
         wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
 build <- function(name, options = example_options(name), data = example_data) {
@@ -245,7 +254,7 @@ test_that("every plot is drawn again from its saved state when it is exported", 
             # la del gráfico (y a su guide = "none").
             plot <- fresh[[image$renderFun]](list(state = state), jmvcore::theme_default(16, "discrete", "jmv"), theme)
             if (inherits(plot, "ggplot")) {
-                drawn <- drawn_text(ggplot2::ggplotGrob(plot))
+                drawn <- unname(drawn_text(ggplot2::ggplotGrob(plot)))
                 expect_equal(grep("factor\\(|\\.data|\\$", drawn, value = TRUE), character(), info = image$name)
                 columns <- unlist(lapply(state, function(x) if (is.data.frame(x)) names(x)))
                 expect_equal(intersect(drawn, columns), character(), info = image$name)
@@ -279,6 +288,10 @@ test_that("numbers go in numeric columns", {
                 info <- paste(name, table$name, column$name)
                 expect_true(column$type %in% c("integer", "number", "text"), info = info)
                 cells <- values[[column$name]]
+                # A column that this comparison does not need is hidden.
+                # ES: Una columna que esta comparación no necesita está oculta.
+                if (is.null(cells))
+                    next
                 if (column$type == "text")
                     expect_false(all(grepl("^-?[0-9]+([.,][0-9]+)?$", cells)), info = info)
                 else
@@ -291,7 +304,7 @@ test_that("numbers go in numeric columns", {
 test_that("the rows are laid out before the calculation, with the header of the data only", {
     # Lists of words of a length that the user asks for: a small corpus may have fewer.
     # ES: Listas de palabras de la longitud que pide el usuario: un corpus pequeño puede tener menos.
-    lists <- c("terms", "passages", "neighbours", "collocations", "central")
+    lists <- c("words", "terms", "passages", "neighbours", "collocations", "central")
     for (name in analyses()) for (options in example_cases(name)) {
         before <- build(name, options, data = example_data[0, ])
         before$init()
@@ -535,7 +548,7 @@ test_that("every library has its licence answered, and the NRC lexicon is not in
     imports <- read.dcf(repo_file("DESCRIPTION"), fields = "Imports")[[1]]
     imports <- trimws(sub("\\(.*", "", strsplit(imports, ",")[[1]]))
     answered <- sub("^\\| ([A-Za-z0-9.]+) \\|.*", "\\1", grep("^\\| ", read_text("docs", "LICENSES.md"), value = TRUE))
-    expect_equal(setdiff(imports, c(answered, "stats", "utils")), character())
+    expect_equal(setdiff(imports, c(answered, "methods", "stats", "utils")), character())
     expect_false(any(c("syuzhet", "textdata") %in% imports))
     expect_equal(list.files(c(repo_file("inst"), repo_file("data")), pattern = "nrc", recursive = TRUE, ignore.case = TRUE),
                  character())
@@ -566,4 +579,7 @@ test_that("the options that prepare the texts are the same in every analysis", {
         found[shared]
     }
     expect_equal(options_of("wordcontext"), options_of("textdesc"))
+    # What is compared decides what a document is, so this analysis does not ask.
+    # ES: Lo que se compara decide qué es un documento, así que este análisis no lo pregunta.
+    expect_equal(options_of("comparegroups")[shared != "unit"], options_of("textdesc")[shared != "unit"])
 })

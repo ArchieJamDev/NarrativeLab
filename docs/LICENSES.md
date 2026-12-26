@@ -16,6 +16,7 @@ legal advice.
 | ggplot2 | 4.0.3 | MIT | Yes; jamovi already brings it |
 | igraph | 2.3.1 | GPL (>= 2) | Yes; jamovi already brings it |
 | jmvcore | brought by jamovi | GPL (>= 2) | Yes; jamovi already brings it |
+| Matrix | brought by R | GPL (>= 2) | Yes; it comes with R, and quanteda already uses it |
 | quanteda | 4.4 | GPL-3 | Yes |
 | quanteda.textstats | 0.97.2 | GPL-3 | Yes |
 | R6 | brought by jamovi | MIT | Yes; jamovi already brings it |

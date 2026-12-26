@@ -98,3 +98,12 @@ test_that("readability follows the published formulas and the INFLESZ scale", {
     expect_equal(NarrativeLab:::.nl_reading_level(c(39, 40, 54, 60, 79, 81), "es"), c(1, 2, 2, 3, 4, 5))
     expect_equal(NarrativeLab:::.nl_reading_level(c(10, 65, 95), "en"), c(1, 4, 7))
 })
+
+test_that("labels that would hide each other are moved apart, in their order and only when needed", {
+    apart <- NarrativeLab:::.nl_apart
+    expect_equal(apart(c(1, 5, 9), 1), c(1, 5, 9))
+    moved <- apart(c(3, 1, 3.01, 2.99), 0.5)
+    expect_true(all(diff(sort(moved)) > 0.49))
+    expect_equal(order(moved), order(c(3, 1, 3.01, 2.99)))
+    expect_equal(apart(c(2, 2), 0), c(2, 2))
+})
