@@ -1,0 +1,18 @@
+name: Temporary look at jamovi's engine
+on:
+  pull_request:
+    paths:
+      - .github/workflows/tmp-engine.yml
+jobs:
+  look:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          winget install --id Jamovi.Desktop.Current --exact --silent --scope machine --accept-package-agreements --accept-source-agreements --disable-interactivity
+          python -m pip install -q pefile capstone
+          $exe = Get-ChildItem 'C:\Program Files\jamovi*' -Recurse -Filter jamovi-engine.exe | Select-Object -First 1
+          Write-Host $exe.FullName
+          $env:PYTHONIOENCODING = 'utf-8'
+          python .github/scripts/tmp-engine.py $exe.FullName
