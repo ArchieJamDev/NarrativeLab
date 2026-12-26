@@ -25,7 +25,7 @@ test_that("every library gives its known answer", {
     expect_equal(table$status, rep("Works", nrow(table)),
                  info = paste(utils::capture.output(print(a$results$libraries)), collapse = "\n"))
     expect_true(all(nzchar(table$version)))
-    expect_match(a$results$keySummary$content, "7 libraries load")
+    expect_match(a$results$keySummary$content, "9 libraries load")
 })
 
 test_that("a library that fails keeps its row, with the reason", {

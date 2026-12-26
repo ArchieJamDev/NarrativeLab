@@ -21,7 +21,9 @@ legal advice.
 | quanteda.textstats | 0.97.2 | GPL-3 | Yes |
 | R6 | brought by jamovi | MIT | Yes; jamovi already brings it |
 | rainette | 0.3.3 | GPL (>= 3) | Yes |
+| scan | 0.68 | GPL (>= 3) | Yes |
 | seededlda | 1.4.3 | GPL-3 | Yes |
+| SingleCaseES | 0.7 | GPL-3 | Yes |
 | stm | 1.3.8 | MIT | Yes |
 
 ## Libraries that they bring with them
