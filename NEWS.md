@@ -1,3 +1,23 @@
+# NarrativeLab 0.3.1 (development)
+
+The texts of the report, with the depth of AssumptionsLab.
+
+* **Interpretation of your results:** under each block of results, a text written with your data: what was
+  found and in how many people, what it means here, how far it can be trusted and what to look at next. It
+  changes with the data and can be turned off.
+* **For your report:** sentences with the numbers, ready to be adapted, in *Text Description* and *Compare Groups*.
+* **Helps (fixed text):** one option shows or hides everything that never changes with the data: what the analysis is
+  for, how to read each table, why it matters, what to report and the explanation of your choices. It replaces
+  *About your choices* and *How to read each table*, and it is on until jamovi has a panel for these texts.
+* The guides go after the results they explain, and no longer before all of them.
+* A warning when the texts seem to be in the other language: the stop words and the readability would be wrong.
+* **Corrected:** in *Words in Context*, one word that was not in the texts stopped the analysis.
+
+## Internal changes
+
+* `R/help-texts.R` holds the fixed text and `R/interpret.R` writes the interpretations, with the texts of
+  `R/texts.R`. `test-interpret.R` checks each sentence with data whose answer is known.
+
 # NarrativeLab 0.3.0 (development)
 
 Phase 2, Compare.

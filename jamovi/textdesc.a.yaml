@@ -27,7 +27,7 @@ title: Text Description
 menuGroup: Narrative Lab
 menuSubgroup: Describe
 menuTitle: Text Description
-version: '0.3.0'
+version: '0.3.1'
 jas: '1.2'
 
 description:
@@ -305,15 +305,17 @@ options:
       type: Bool
       default: true
 
-    - name: showChoicesGuide
-      title: About your choices
+    - name: showInterpretation
+      title: Interpretation of your results
       type: Bool
-      default: false
+      default: true
 
+    # Every text that never changes with the data. When jamovi has a help panel they go there.
+    # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
     - name: showGuides
-      title: How to read each table
+      title: Helps (fixed text)
       type: Bool
-      default: false
+      default: true
 
     - name: showRepro
       title: Reproducibility record

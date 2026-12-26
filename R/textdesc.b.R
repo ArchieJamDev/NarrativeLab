@@ -40,11 +40,12 @@
 # 3. Count the words (R/frequencies.R)
 # 4. Measure the vocabulary and the readability (R/measures.R)
 # 5. Save the columns
-# 6. Write the report text and the reproducibility record
+# 6. Interpret the results (R/interpret.R)
+# 7. Write the report text and the reproducibility record
 #
 # ES: Flujo: disponer las tablas; leer y preparar el corpus y el grupo de cada documento;
-# contar las palabras; medir el vocabulario y la legibilidad; guardar las columnas; y
-# escribir el texto del informe y el registro de reproducibilidad.
+# contar las palabras; medir el vocabulario y la legibilidad; guardar las columnas;
+# interpretar los resultados; y escribir el texto del informe y el registro de reproducibilidad.
 # -----------------------------------------------------------------------------
 textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
     "textdescClass",
@@ -76,24 +77,24 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .init = function() {
             lang <- .nl_lang(self$options)
-            txt <- function(key) .nl_text(lang, "textdesc", key)
-            intro <- txt("intro")
             box <- self$options$source == "box"
             if (.nl_has_texts(self$options)) {
                 private$.layOutInterviews(lang)
                 private$.layOutTables(lang)
+                self$results$start$setVisible(FALSE)
             } else {
-                intro <- c(intro, .nl_text(lang, "corpus", if (box) "choose_box" else "choose"))
+                .nl_set_text(self$results$start, .nl_text(lang, "corpus", if (box) "choose_box" else "choose"))
                 # Sections with nothing to say yet: R only hides, it never shows what an
                 # option hides (docs/DESIGN.md).
                 # ES: Secciones que aún no tienen nada que decir: R solo oculta, nunca
                 # muestra lo que oculta una opción.
-                for (name in c("interviews", "speakers", "keySummary", "choicesGuide", "terms", "termsPlot", "zipfPlot",
-                               "measures", "documents", "docsPlot", "changePlot", "reproducibility", "reproducibilityCode"))
+                for (name in c("guideCorpus", "guideTerms", "guideMeasures", "interviews", "speakers", "keySummary",
+                               "choicesGuide", "corpusReading", "terms", "termsPlot", "zipfPlot", "termsReading",
+                               "measuresReading", "measures", "documents", "docsPlot", "changePlot",
+                               "reproducibility", "reproducibilityCode"))
                     self$results[[name]]$setVisible(FALSE)
             }
-            self$results$intro$setContent(.nl_guide_md(paragraphs = intro))
-            private$.fillGuides(txt)
+            private$.fillGuides(lang)
         },
 
         .run = function() {
@@ -114,6 +115,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             corpus$notices <- c(corpus$notices, private$.drawMeasure(lang, corpus))
             saving <- private$.saveColumns(lang, corpus)
             .nl_insert_notices(self$results, o, c(corpus$notices, saving))
+            private$.fillInterpretation(lang, corpus)
             private$.fillReport(lang, corpus)
         },
 
@@ -384,48 +386,73 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             NULL
         },
 
+        # ---------------------------------------------------------------------
+        # What these results mean, block by block (R/interpret.R).
+        # ES: Qué significan estos resultados, bloque a bloque (R/interpret.R).
+        # ---------------------------------------------------------------------
+        .fillInterpretation = function(lang, corpus) {
+            o <- self$options
+            res <- self$results
+            if (!isTRUE(o$showInterpretation))
+                return()
+            say <- .nl_say(lang)
+            names <- .nl_doc_names(corpus$input, self$data, lang)
+            persons <- .nl_person_names(corpus, names)
+            kept <- if (isTRUE(o$removeStop))
+                quanteda::colSums(quanteda::dfm(.nl_drop_stop(corpus$toks, corpus$stop_words), tolower = FALSE))
+            box <- corpus$input$box$interviews
+            count <- function(x) unname(quanteda::ntoken(.nl_tokens(x, o$removeNumbers)))
+            .nl_set_text(res$corpusReading, .nl_read_size(
+                say, lang, corpus$words, corpus$people, names, persons, kept,
+                if (!is.null(box)) count(box$asked), if (!is.null(box)) count(box$said), box$code))
+            .nl_set_text(res$termsReading, .nl_read_terms(
+                say, lang, corpus$terms, length(unique(corpus$people)), levels(corpus$group$group)))
+            .nl_set_text(res$measuresReading, .nl_read_measures(
+                say, corpus$measures, names, corpus$people, corpus$docs$moment, corpus$group$group, o$window,
+                private$.levelOf(lang), private$.measureTitles(lang), isTRUE(o$showVocab), isTRUE(o$showReading)))
+        },
+
+        # The words for a value of readability, on the scale of its language.
+        # ES: Las palabras para un valor de legibilidad, en la escala de su idioma.
+        .levelOf = function(lang) function(value) .nl_text(
+            lang, "textdesc", paste0("level_", self$options$language, "_", .nl_reading_level(value, self$options$language))),
+
+        .measureTitles = function(lang) list(
+            mattr = .nl_text(lang, "textdesc", "save_mattr"), readability = .nl_text(lang, "textdesc", "m_readability")),
+
         .fillReport = function(lang, corpus) {
             o <- self$options
             txt <- function(key) .nl_text(lang, "textdesc", key)
+            say <- .nl_say(lang)
             res <- self$results
             w <- corpus$words
             terms <- corpus$terms
-            people <- length(unique(corpus$people))
-            one_voice <- terms$term[terms$people == 1]
+            level <- private$.levelOf(lang)
             reading <- stats::median(corpus$measures$readability, na.rm = TRUE)
-            pauses <- stats::median(corpus$measures$sentence_length, na.rm = TRUE)
-            level <- .nl_reading_level(reading, o$language)
             findings <- c(
                 sprintf(txt("key_size"), length(w), sum(w), length(quanteda::types(corpus$toks))),
                 if (corpus$docs$empty > 0) sprintf(txt("key_empty"), corpus$docs$empty),
                 if (any(w < 10)) sprintf(txt("key_short"), sum(w < 10)),
                 if (nrow(terms) > 0) sprintf(txt("key_terms"), paste(utils::head(terms$term, 5), collapse = ", ")),
-                if (people > 1 && length(one_voice) > 0)
-                    sprintf(txt("key_one_voice"), length(one_voice), nrow(terms), .nl_enumerate(one_voice, lang, 5L)),
-                if (isTRUE(o$showReading) && !is.na(reading))
-                    sprintf(txt("key_reading"), reading, txt(paste0("level_", o$language, "_", level))),
-                if (isTRUE(o$showReading) && !is.na(pauses) && pauses > 40) sprintf(txt("key_pauses"), pauses))
-            res$keySummary$setContent(.nl_guide_md(items = findings))
-            res$choicesGuide$setContent(.nl_guide_md(pairs = c(
-                .nl_corpus_choices(o, corpus, lang),
-                if (o$ngram != "1") list(c(txt("h_groups"), txt("groups"))),
-                if (!is.null(corpus$group$group)) list(c(sprintf(txt("h_group"), o$group), txt("group"))),
-                if (isTRUE(o$showVocab)) list(c(sprintf(txt("h_window"), o$window), txt("window"))))))
+                if (isTRUE(o$showReading) && !is.na(reading)) sprintf(txt("key_reading"), reading, level(reading)))
+            res$keySummary$setContent(.nl_guide_md(items = findings, closing = list(c(say("report"), .nl_report_corpus(
+                say, corpus$measures, corpus$people, o$window, o$language, level, isTRUE(o$showVocab), isTRUE(o$showReading))))))
+            .nl_show_choices(res, lang, .nl_textdesc_choices(o, corpus, lang))
             res$reproducibility$setContent(.nl_versions(o, lang))
             res$reproducibilityCode$setContent(private$.code())
         },
 
-        .fillGuides = function(txt) {
-            res <- self$results
-            label <- txt("guide")
-            box <- self$options$source == "box"
-            .nl_set_guide(res$guideCorpus, txt("guide_title"), label = label, items = c(
-                if (box) txt("guide_box"), txt("guide_docs"), txt("guide_words"), txt("guide_kept"), txt("guide_length")))
-            .nl_set_guide(res$guideTerms, txt("guide_terms_title"), label = label, items = c(
-                txt("guide_rate"), txt("guide_people"), txt("guide_mistake"), if (isTRUE(self$options$plotZipf)) txt("guide_zipf")))
-            .nl_set_guide(res$guideMeasures, txt("guide_measures_title"), label = label, items = c(
-                txt("guide_ttr"), txt("guide_mattr"), txt("guide_mtld"), txt("guide_entropy"),
-                txt(paste0("guide_reading_", self$options$language)), txt("guide_transcript")))
+        .fillGuides = function(lang) {
+            o <- self$options
+            .nl_show_guides(self$results, lang, "textdesc", list(
+                guideCorpus = c("guide_title", if (o$source == "box") "guide_box", "guide_docs", "guide_words", "guide_kept",
+                                "guide_length", "guide_once", "guide_corpus_matter"),
+                guideTerms = c("guide_terms_title", "guide_rate", "guide_people", if (isTRUE(o$plotZipf)) "guide_zipf",
+                               "guide_mistake", "guide_terms_matter", "guide_terms_report"),
+                guideMeasures = c("guide_measures_title",
+                    if (isTRUE(o$showVocab)) c("guide_ttr", "guide_mattr", "guide_mtld", "guide_entropy"),
+                    if (isTRUE(o$showReading)) c(paste0("guide_reading_", o$language), "guide_transcript"),
+                    "guide_measures_report")))
         },
 
         .code = function() {

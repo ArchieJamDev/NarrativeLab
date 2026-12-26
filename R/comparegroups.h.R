@@ -39,8 +39,8 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             showSimilarity = TRUE,
             plotSimilarity = FALSE,
             showKeySummary = TRUE,
-            showChoicesGuide = FALSE,
-            showGuides = FALSE,
+            showInterpretation = TRUE,
+            showGuides = TRUE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -231,14 +231,14 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 "showKeySummary",
                 showKeySummary,
                 default=TRUE)
-            private$..showChoicesGuide <- jmvcore::OptionBool$new(
-                "showChoicesGuide",
-                showChoicesGuide,
-                default=FALSE)
+            private$..showInterpretation <- jmvcore::OptionBool$new(
+                "showInterpretation",
+                showInterpretation,
+                default=TRUE)
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=FALSE)
+                default=TRUE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -277,7 +277,7 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             self$.addOption(private$..showSimilarity)
             self$.addOption(private$..plotSimilarity)
             self$.addOption(private$..showKeySummary)
-            self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showInterpretation)
             self$.addOption(private$..showGuides)
             self$.addOption(private$..showRepro)
         }),
@@ -315,7 +315,7 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         showSimilarity = function() private$..showSimilarity$value,
         plotSimilarity = function() private$..plotSimilarity$value,
         showKeySummary = function() private$..showKeySummary$value,
-        showChoicesGuide = function() private$..showChoicesGuide$value,
+        showInterpretation = function() private$..showInterpretation$value,
         showGuides = function() private$..showGuides$value,
         showRepro = function() private$..showRepro$value),
     private = list(
@@ -352,7 +352,7 @@ comparegroupsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
         ..showSimilarity = NA,
         ..plotSimilarity = NA,
         ..showKeySummary = NA,
-        ..showChoicesGuide = NA,
+        ..showInterpretation = NA,
         ..showGuides = NA,
         ..showRepro = NA)
 )
@@ -361,17 +361,20 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
     "comparegroupsResults",
     inherit = jmvcore::Group,
     active = list(
+        start = function() private$.items[["start"]],
         intro = function() private$.items[["intro"]],
         keySummary = function() private$.items[["keySummary"]],
-        choicesGuide = function() private$.items[["choicesGuide"]],
-        guideWords = function() private$.items[["guideWords"]],
-        guideSimilarity = function() private$.items[["guideSimilarity"]],
         groups = function() private$.items[["groups"]],
         words = function() private$.items[["words"]],
         ratioPlot = function() private$.items[["ratioPlot"]],
         effectPlot = function() private$.items[["effectPlot"]],
+        wordsReading = function() private$.items[["wordsReading"]],
+        guideWords = function() private$.items[["guideWords"]],
         similarity = function() private$.items[["similarity"]],
         similarityPlot = function() private$.items[["similarityPlot"]],
+        similarityReading = function() private$.items[["similarityReading"]],
+        guideSimilarity = function() private$.items[["guideSimilarity"]],
+        choicesGuide = function() private$.items[["choicesGuide"]],
         reproducibility = function() private$.items[["reproducibility"]],
         reproducibilityCode = function() private$.items[["reproducibilityCode"]]),
     private = list(),
@@ -383,28 +386,18 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                 title="Compare Groups")
             self$add(jmvcore::Text$new(
                 options=options,
+                name="start",
+                title="To begin"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="intro",
-                title="What this analysis does"))
+                title="What this analysis does",
+                visible="(showGuides)"))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="choicesGuide",
-                title="About your choices",
-                visible="(showChoicesGuide)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideWords",
-                title="How to read the words that differ",
-                visible="(showGuides)"))
-            self$add(jmvcore::Text$new(
-                options=options,
-                name="guideSimilarity",
-                title="How to read the similarity",
-                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groups",
@@ -607,6 +600,16 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "ciWidth",
                     "shuffles",
                     "seed")))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="wordsReading",
+                title="Interpretation of the differences",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideWords",
+                title="How to read the words that differ",
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="similarity",
@@ -683,6 +686,21 @@ comparegroupsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                     "ngram")))
             self$add(jmvcore::Text$new(
                 options=options,
+                name="similarityReading",
+                title="Interpretation of the similarity",
+                visible="(showInterpretation)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="guideSimilarity",
+                title="How to read the similarity",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
+                name="choicesGuide",
+                title="Your choices",
+                visible="(showGuides)"))
+            self$add(jmvcore::Text$new(
+                options=options,
                 name="reproducibility",
                 title="Reproducibility record",
                 visible="(showRepro)"))
@@ -700,7 +718,7 @@ comparegroupsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "comparegroups",
-                version = c(0,3,0),
+                version = c(0,3,1),
                 options = options,
                 results = comparegroupsResults$new(options=options),
                 data = data,
@@ -753,22 +771,25 @@ comparegroupsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showSimilarity .
 #' @param plotSimilarity .
 #' @param showKeySummary .
-#' @param showChoicesGuide .
+#' @param showInterpretation .
 #' @param showGuides .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
+#'   \code{results$start} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideWords} \tab \tab \tab \tab \tab a text \cr
-#'   \code{results$guideSimilarity} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$groups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$words} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ratioPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$effectPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$wordsReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideWords} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$similarity} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$similarityPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$similarityReading} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$guideSimilarity} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
@@ -815,8 +836,8 @@ comparegroups <- function(
     showSimilarity = TRUE,
     plotSimilarity = FALSE,
     showKeySummary = TRUE,
-    showChoicesGuide = FALSE,
-    showGuides = FALSE,
+    showInterpretation = TRUE,
+    showGuides = TRUE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -870,7 +891,7 @@ comparegroups <- function(
         showSimilarity = showSimilarity,
         plotSimilarity = plotSimilarity,
         showKeySummary = showKeySummary,
-        showChoicesGuide = showChoicesGuide,
+        showInterpretation = showInterpretation,
         showGuides = showGuides,
         showRepro = showRepro)
 

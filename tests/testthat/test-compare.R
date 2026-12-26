@@ -221,7 +221,7 @@ test_that("what is missing is asked for, and what cannot be compared is explaine
     intro <- function(..., data = answers) {
         a <- NarrativeLab:::comparegroupsClass$new(options = NarrativeLab:::comparegroupsOptions$new(...), data = data)
         a$init()
-        a$results$intro$content
+        a$results$start$content
     }
     expect_match(intro(data = data.frame()), "Paste your interviews")
     expect_match(intro(source = "column", text = "text"), "to Group")

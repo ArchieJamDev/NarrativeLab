@@ -110,7 +110,7 @@
 # Input: item - a Text result of the guides; title - the heading of the block;
 #   items - the points of the guide (plain text); paragraphs - plain text shown as
 #   paragraphs before the points; pairs - list of c(heading, body) shown as
-#   paragraphs with a bold heading; label - the translated template of the
+#   paragraphs with a bold heading; closing - the same, after the points; label - the translated template of the
 #   heading ("Guide: %s").
 # Output: the guide as a native jamovi Text result (Markdown), without HTML or
 #   inline styles, as jamovi asked AssumptionsLab (second review) and PLSsemLab
@@ -126,12 +126,15 @@
 # tablas y gráficos. Si las guías van al informe lo decide el usuario. Todo texto
 # se escapa para Markdown.
 # -----------------------------------------------------------------------------
-.nl_guide_md <- function(items = character(), paragraphs = character(), pairs = list()) {
+.nl_guide_md <- function(items = character(), paragraphs = character(), pairs = list(), closing = list()) {
+    with_heading <- function(pairs)
+        vapply(pairs, function(p) paste(.nl_md_strong(p[1]), .nl_md_escape(p[2])), character(1))
     body <- c(
         .nl_md_escape(paragraphs),
-        vapply(pairs, function(p) paste(.nl_md_strong(p[1]), .nl_md_escape(p[2])), character(1)),
+        with_heading(pairs),
         if (length(items) > 0)
-            paste0("- ", .nl_md_escape(items), collapse = "\n"))
+            paste0("- ", .nl_md_escape(items), collapse = "\n"),
+        with_heading(closing))
     paste(body, collapse = "\n\n")
 }
 
@@ -141,6 +144,17 @@
     item$setContent(.nl_guide_md(items, paragraphs, pairs))
     invisible(item)
 }
+
+# Writes a block of the report, or hides it when these data give it nothing to say.
+# ES: Escribe un bloque del informe, o lo oculta si estos datos no le dan nada que decir.
+.nl_set_text <- function(item, paragraphs) {
+    if (length(paragraphs) > 0) item$setContent(.nl_guide_md(paragraphs = paragraphs))
+    else item$setVisible(FALSE)
+}
+
+# The person of each document in a sentence: their code, or the row when nobody is named.
+# ES: La persona de cada documento en una frase: su código, o la fila si no se nombra a nadie.
+.nl_person_names <- function(corpus, names) ifelse(is.na(corpus$docs$person), names, corpus$docs$person)
 
 # -----------------------------------------------------------------------------
 # .nl_with_seed()

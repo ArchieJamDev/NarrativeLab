@@ -1,0 +1,242 @@
+# -----------------------------------------------------------------------------
+# NarrativeLab
+# A jamovi module for the quantitative analysis of texts as a research
+# strategy.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of NarrativeLab.
+#
+# NarrativeLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# NarrativeLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with NarrativeLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# Fixed text: the helps.
+# ES: Texto fijo: las ayudas.
+#
+# Everything here explains the method or the option chosen, and never changes with the data.
+# What speaks of the data is in R/texts.R and is written by R/interpret.R. The two are kept in
+# different files on purpose: when jamovi has a help panel, this file moves there and the report
+# keeps only the dynamic text. Until then one option, 'Helps (fixed text)', shows or hides
+# all of it. Nothing outside this file reads these texts.
+#
+# ES: Todo lo de aquí explica el método o la opción elegida, y nunca cambia con los datos. Lo que
+# habla de los datos está en R/texts.R y lo escribe R/interpret.R. Van en archivos distintos a
+# propósito: cuando jamovi tenga un panel de ayuda, este archivo pasa allí y el informe se queda
+# solo con el texto dinámico. Hasta entonces una opción, «Ayudas (texto fijo)», lo muestra o lo
+# oculta entero. Nada fuera de este archivo lee estos textos.
+# -----------------------------------------------------------------------------
+.nl_help_table <- function(.) list(
+
+    corpus = list(
+        guide = .("Guide: %s"),
+        choices_title = .("Your choices"),
+        two_kinds = .("The blocks called Interpretation speak of your data and change with them. The guides are fixed text: untick 'Helps (fixed text)' in Report Content to hide them."),
+        h_box_person = .("Document: one per person."),
+        box_person = .("All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables."),
+        h_interview = .("Document: one per interview."),
+        interview = .("Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply."),
+        h_drop_asked = .("Interviewer: left out."),
+        drop_asked = .("Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants."),
+        h_keep_asked = .("Interviewer: counted."),
+        keep_asked = .("The questions count as words of the document. The most frequent words may be those of the interview guide."),
+        h_drop_notes = .("Notes in square brackets: left out."),
+        drop_notes = .("What the transcriber wrote, as [laughs] or [pause], is not counted as words of anyone. If your transcripts mark speech with square brackets, untick the option."),
+        h_unit_row = .("Document: one per row."),
+        unit_row = .("Every row of the data is one document. If a participant has several rows (the turns of an interview, several open answers), put their identifier in Participant ID so that the rows are joined into one document."),
+        h_unit_id = .("Document: one per participant (%s)."),
+        unit_id = .("The rows with the same identifier are joined, in the order of the data, into one document. Check that the column holds only what the participant said: the questions of the interviewer would count as their words."),
+        h_stop = .("Stop words: %d words on the list are left out."),
+        stop = .("They are the Snowball list of the language, plus two words in Spanish (si, cada), with your changes. The list holds pronouns and negations (I, me, not), which may be what a study of narratives looks at: write them in 'Never leave out' to keep them. The number of words, the distinct words and the length of the documents always count every word."),
+        h_nostop = .("Stop words: all kept."),
+        nostop = .("Articles, prepositions and pronouns stay in the corpus. They are usually the most frequent words, and they say more about the style than about the topic."),
+        h_numbers = .("Numbers: left out."),
+        numbers = .("Tokens made only of digits (ages, dates, amounts) do not count as words."),
+        h_nonumbers = .("Numbers: kept."),
+        nonumbers = .("Tokens made only of digits (ages, dates, amounts) count as words.")
+    ),
+
+    textdesc = list(
+        intro = .("Describes the texts: their size, the words they use most, how varied their vocabulary is and how easy they are to read. It describes and does not test: a difference seen here may be chance."),
+        intro_when = .("Use it first, before comparing or classifying. It shows whether there is enough text, whether one person speaks for the rest and which words deserve a closer look."),
+        guide_title = .("How to read the corpus tables"),
+        guide_box = .("Interviews recognised shows what was read in the box. Check that no one is missing and that the turns match your transcript; Labels found shows who was taken as interviewer and as participant."),
+        guide_docs = .("Documents is the number of texts analysed; Without text counts the empty ones, which are left out of every calculation."),
+        guide_words = .("Words counts every word, repeated or not; Distinct words counts each one once. Distinct words grows with the length of the texts, so it does not compare the vocabulary of texts of different length."),
+        guide_kept = .("Words kept is what remains without the stop words. No value is right or wrong: it depends on the language and on the kind of text."),
+        guide_length = .("Words per document shows whether the documents are of similar length. When they are not, raw frequencies favour the long ones: compare rates instead."),
+        guide_once = .("In a corpus, many of the distinct words appear only once. They say how varied the texts are, but no pattern can be read in them."),
+        guide_corpus_matter = .("Why it matters: everything that follows is counted on these texts. A word said once weighs much more in a text of 30 words than in one of 3000, and the longest texts decide what is frequent in the whole."),
+        guide_terms_title = .("How to read the frequencies"),
+        guide_rate = .("Per 1000 words divides the times by all the words said, stop words included. It is the value to compare texts or groups that did not speak the same amount."),
+        guide_people = .("People is how many use the word, and Largest part, how much of its use comes from the person who says it most. A word with one person, or with a large part, describes that person and not the group."),
+        guide_terms_matter = .("Why it matters: words are counted, but people are studied. A hundred uses by one person are one case, and ten uses by ten people are ten."),
+        guide_mistake = .("A common mistake: a frequent word is not an important one. Look at how it is used, in Words in Context, before giving it a meaning."),
+        guide_zipf = .("Rank and frequency: in almost any text the points fall near a straight line, few words used often and many used once. It is a property of language, not a finding about your participants."),
+        guide_terms_report = .("In your report, give the rate and the number of people of each word, and say which words were left out."),
+        guide_measures_title = .("How to read vocabulary and readability"),
+        guide_ttr = .("Distinct words / words (TTR) falls as a text grows, because words come back. Do not compare it between texts of different length."),
+        guide_mattr = .("MATTR is the mean of that ratio in windows of the same number of words, so it does compare texts of different length. From 0 to 1: higher, fewer repetitions."),
+        guide_mtld = .("MTLD is how many words in a row, on average, a person says before repeating enough for the ratio to fall below 0.72. Higher, more varied."),
+        guide_entropy = .("Entropy is higher when the use is spread over many words, and lower when a few take most of it. It also grows with the length of the text."),
+        guide_reading_es = .("Readability goes up when the text is easier. INFLESZ scale: below 40, very hard; 40 to 55, somewhat hard; 55 to 65, normal; 65 to 80, fairly easy; above 80, very easy."),
+        guide_reading_en = .("Readability goes up when the text is easier: 60 to 70 is standard English, below 30 very hard and above 90 very easy."),
+        guide_transcript = .("In a transcript, the full stops were written by whoever transcribed. Readability and Words per sentence depend on them, so compare only texts transcribed in the same way. A varied vocabulary or an easy text is not better: it is a description."),
+        guide_measures_report = .("In your report, name the measure and its window, the number of documents that have a value and, for readability, the formula and the language."),
+        h_groups = .("Groups of words: formed on everything that was said."),
+        groups = .("The ones that start or end with a stop word are left out, so 'bank of England' stays and 'of the' does not. No group joins two sentences or two turns."),
+        h_group = .("Group: %s."),
+        group = .("The rates of each group are divided by the words of that group. Differences are described, not tested: a few talkative people can create them."),
+        h_window = .("Windows of %d words for MATTR."),
+        window = .("Texts with fewer words have no value, instead of shortening the window for all of them. Use the same number to compare with another study.")
+    ),
+
+    context = list(
+        intro = .("Shows how a word is used and which words go with it, and which words go together in the whole corpus."),
+        intro_when = .("Use it when you already know which words matter, from Text Description or from your own question, and before giving them a meaning: the same word can be a complaint in one person and a memory in another."),
+        guide_search_title = .("How to read the words you looked for"),
+        guide_targets = .("Found as shows the forms that each entry found. With an asterisk, check that none is another word: cas* finds casa, but also castigo."),
+        guide_place = .("Where they appear: each line is a document from its start to its end, and each mark, one use. Marks close together show a moment in which the person speaks about it."),
+        guide_strength = .("Strength compares the times a word is near with the times expected by chance: 1 is double, 2 is four times, 0 is what chance gives. With two or three uses it is very unstable."),
+        guide_near_people = .("People is how many say the word there. With one person, the association belongs to that person."),
+        guide_search_matter = .("Why it matters: a frequency says that a word is there, not what is said with it. The words around it, and then the passages, are what supports an interpretation."),
+        guide_passages = .("The passages show what the participants said. Before sharing the report, check that nobody can be recognised."),
+        guide_search_report = .("In your report, give the number of words at each side, the times each word appears and how many people say it. Quote passages only with the consent of the participants."),
+        guide_together_title = .("How to read the words that go together"),
+        guide_colloc = .("Words that go together are said one after the other more often than their separate frequencies explain: names, set phrases, ideas that people express in the same way."),
+        guide_z = .("Lambda is the strength of the association, and z divides it by its error: a large z needs both strength and enough uses."),
+        guide_network = .("In the network, two words are joined when they are said close to each other. Size: how much the word is used. Width: times that the two are close. Colour: community. The distance on the paper measures nothing."),
+        guide_central = .("Words joined to it is with how many a word appears. Bridge is how often it lies on the shortest path between others: a word can be little used and still link two subjects."),
+        guide_mistake = .("A common mistake: a community of words is not a topic that the participants chose. It is a group of words that are said close together, and you give it a meaning after reading the passages."),
+        guide_together_report = .("In your report, give the window, the number of words of the network and the times asked for to join two of them: with other values the communities change."),
+        h_window = .("Near: up to %d words at each side."),
+        window = .("The distance is the one of the text: stop words and punctuation count as places. A small number shows set phrases; a large one, subjects."),
+        h_passages = .("Passages: shown."),
+        passages = .("The results, and the file that is saved, hold sentences of the participants. Untick the option before sharing them.")
+    ),
+
+    compare = list(
+        intro = .("Finds the words that one group says more than another, or that change between the interviews of the same people, and by how much. The test counts people and not words, so one talkative person does not make a difference."),
+        intro_when = .("Use it when the groups or the moments were decided before looking at the words. The groups must be made of different people; to follow the same people, compare moments."),
+        guide_words_title = .("How to read the words that differ"),
+        guide_ratio = .("The log-ratio is the size of the difference: 0 is the same use, 1 is twice as much, 2 is four times and -1 is half. Look at it before p: a small difference can be significant with many people."),
+        guide_interval = .("The interval comes from how much people differ within each side. When it is wide, the size of the difference is not known well; when it holds 0, neither is its direction."),
+        guide_p = .("p is how often a difference as clear as this one appears when the people are shuffled. The corrected p takes into account that many words are compared at once: without it, 1 in 20 words would look different by chance."),
+        guide_people = .("People who use it says whether a word belongs to the group. A word of three people out of thirty is not how the group talks."),
+        guide_keyness = .("G² and chi-square are the usual keyness. They are shown to compare with other studies, without p: in our simulations without any difference, their p called 21 to 34 of every 100 words different."),
+        guide_mistake = .("A common mistake: a word that differs is not an explanation. Look at how each group uses it, in Words in Context."),
+        guide_words_matter = .("Why it matters: the words of one person resemble each other. A test that counts words takes a talkative person for many people, and finds differences that another sample would not repeat."),
+        guide_words_report = .("In your report, give the people of each group, the words compared, the log-ratio with its interval, the corrected p and which correction was used. Say also how many words were compared and did not differ."),
+        guide_similarity_title = .("How to read the similarity"),
+        guide_cosine = .("The similarity compares all the words at once: 1 is the same words in the same proportions, 0 is no word in common."),
+        guide_shuffled = .("It is lower in short texts, also without any difference. That is why it is read next to the value with the people shuffled: only a clearly lower one means that the groups talk in another way."),
+        guide_similarity_report = .("In your report, give the similarity together with the value of the people shuffled: alone, it cannot be compared with the one of another study."),
+        h_groups = .("Groups: %s."),
+        groups = .("Each person counts once, with all their interviews together. If people chose their group or were not assigned at random, a difference in words may come from anything else that separates the groups."),
+        h_moments = .("Moments: compared within each person."),
+        moments = .("Each person is compared with themselves, so what makes a person talk in their own way does not count as a difference. Without a control group, a change may also come from the time that has passed or from being interviewed again."),
+        h_tested = .("Words compared: used at least %1$d times and by %2$d people."),
+        why_tested = .("They are chosen on all the texts together, without looking at the groups. Lower limits compare more words, and then each one needs a clearer difference to survive the correction."),
+        h_bh = .("Correction: share of false findings (Benjamini-Hochberg)."),
+        why_bh = .("Of the words marked as different, about 5 in 100 may be false. It is the usual choice to explore a vocabulary."),
+        h_max = .("Correction: any false finding (Westfall-Young)."),
+        why_max = .("The probability that even one of the marked words is false is 5 in 100. It is stricter, for when each word supports a conclusion."),
+        h_none = .("Correction: none."),
+        why_none = .("About 5 of every 100 words will look different by chance. Use it only for a few words chosen before seeing the data."),
+        h_shuffles = .("Shuffles: %1$d, with seed %2$d."),
+        shuffles = .("The same seed gives the same p. With another seed, p changes a little; more shuffles make that change smaller."),
+        h_exact = .("Test: exact."),
+        exact = .("The people are few enough to go through every possible arrangement, so the seed does not matter.")
+    )
+)
+
+.nl_help <- function(lang, section, key) {
+    if (is.null(lang$helps))
+        lang$helps <- .nl_help_table(lang$tr)
+    value <- lang$helps[[section]][[key]]
+    if (is.null(value)) paste0("[missing help: ", section, ".", key, "]") else value
+}
+
+# -----------------------------------------------------------------------------
+# .nl_show_guides() / .nl_show_choices()
+#
+# The guides of an analysis, written before any calculation, and the explanation of the
+# choices, which also depends only on the options. `guides` names, for each Text result, its
+# title and its points; the first result, `intro`, says what the analysis is for.
+# ES: Las guías de un análisis, escritas antes de calcular, y la explicación de las elecciones,
+# que también depende solo de las opciones.
+# -----------------------------------------------------------------------------
+.nl_show_guides <- function(results, lang, section, guides) {
+    txt <- function(key) .nl_help(lang, section, key)
+    results$intro$setContent(.nl_guide_md(paragraphs = c(txt("intro"), txt("intro_when"), .nl_help(lang, "corpus", "two_kinds"))))
+    for (name in names(guides))
+        .nl_set_guide(results[[name]], txt(guides[[name]][1]), label = .nl_help(lang, "corpus", "guide"),
+                      items = vapply(guides[[name]][-1], txt, "", USE.NAMES = FALSE))
+}
+
+.nl_show_choices <- function(results, lang, pairs)
+    .nl_set_guide(results$choicesGuide, .nl_help(lang, "corpus", "choices_title"), pairs = pairs,
+                  label = .nl_help(lang, "corpus", "guide"))
+
+# -----------------------------------------------------------------------------
+# .nl_corpus_choices()
+# One paragraph per decision about the texts, for the guide of the choices.
+# ES: Un párrafo por cada decisión sobre los textos.
+# -----------------------------------------------------------------------------
+.nl_corpus_choices <- function(o, corpus, lang) {
+    txt <- function(key) .nl_help(lang, "corpus", key)
+    Filter(Negate(is.null), list(
+        if (corpus$docs$unit == "interview") c(txt("h_interview"), txt("interview"))
+        else if (o$source == "box") c(txt("h_box_person"), txt("box_person"))
+        else if (is.null(o$docId)) c(txt("h_unit_row"), txt("unit_row"))
+        else c(sprintf(txt("h_unit_id"), o$docId), txt("unit_id")),
+        if (o$source == "box") {
+            if (isTRUE(o$dropInterviewer)) c(txt("h_drop_asked"), txt("drop_asked"))
+            else c(txt("h_keep_asked"), txt("keep_asked"))
+        },
+        if (o$source == "box" && isTRUE(o$dropNotes)) c(txt("h_drop_notes"), txt("drop_notes")),
+        if (isTRUE(o$removeStop)) c(sprintf(txt("h_stop"), length(corpus$stop_words)), txt("stop"))
+        else c(txt("h_nostop"), txt("nostop")),
+        if (isTRUE(o$removeNumbers)) c(txt("h_numbers"), txt("numbers"))
+        else c(txt("h_nonumbers"), txt("nonumbers"))))
+}
+
+# The choices of each analysis, after the ones about the texts.
+# ES: Las elecciones de cada análisis, tras las de los textos.
+.nl_textdesc_choices <- function(o, corpus, lang) {
+    txt <- function(key) .nl_help(lang, "textdesc", key)
+    c(.nl_corpus_choices(o, corpus, lang),
+      if (o$ngram != "1") list(c(txt("h_groups"), txt("groups"))),
+      if (!is.null(corpus$group$group)) list(c(sprintf(txt("h_group"), o$group), txt("group"))),
+      if (isTRUE(o$showVocab)) list(c(sprintf(txt("h_window"), o$window), txt("window"))))
+}
+
+.nl_context_choices <- function(o, corpus, lang) {
+    txt <- function(key) .nl_help(lang, "context", key)
+    c(.nl_corpus_choices(o, corpus, lang), list(c(sprintf(txt("h_window"), o$window), txt("window"))),
+      if (isTRUE(o$showPassages)) list(c(txt("h_passages"), txt("passages"))))
+}
+
+# `corpus_options` are the ones of the comparison, which sets the document by itself.
+# ES: `corpus_options` son las de la comparación, que fija por sí misma el documento.
+.nl_compare_choices <- function(o, corpus_options, corpus, exact, lang) {
+    txt <- function(key) .nl_help(lang, "compare", key)
+    c(list(if (o$compare == "moments") c(txt("h_moments"), txt("moments")) else c(sprintf(txt("h_groups"), o$group), txt("groups"))),
+      .nl_corpus_choices(corpus_options, corpus, lang),
+      list(c(sprintf(txt("h_tested"), o$minCount, o$minPeople), txt("why_tested")),
+           c(txt(paste0("h_", o$adjust)), txt(paste0("why_", o$adjust))),
+           if (exact) c(txt("h_exact"), txt("exact"))
+           else c(sprintf(txt("h_shuffles"), o$shuffles, o$seed), txt("shuffles"))))
+}

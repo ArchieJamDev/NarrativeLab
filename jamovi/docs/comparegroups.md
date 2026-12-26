@@ -46,6 +46,14 @@ Compares all the words at once: 1 is the same words in the same proportions and 
 short texts, so read it next to the value **with the people shuffled**. Only a clearly lower one means that the
 groups talk in another way.
 
+## Report
+
+- **Interpretation of your results:** under each block, a text written with your data. It says what was found and in
+  how many people, what it means here, how far it can be trusted and what to look at next.
+- **For your report**, in Key findings: sentences with your numbers, to adapt.
+- **Helps (fixed text):** what the analysis is for, how to read each table, what to report and your choices. These texts
+  never change with the data; untick the option for a short report.
+
 ## References
 
 Chung, E., & Romano, J. P. (2013). Exact and asymptotically robust permutation tests. *The Annals of Statistics,

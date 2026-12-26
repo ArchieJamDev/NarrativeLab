@@ -227,7 +227,7 @@ Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.nl_*()`) duplicated identically across two or more analysis files —
 translation, Markdown, notices and guides. `R/corpus.R` prepares the texts,
 `R/measures.R`, `R/frequencies.R`, `R/context.R` and `R/compare.R` calculate and `R/plots.R`
-draws, all without jmvcore. A new duplicate belongs there,
+draws, all without jmvcore; `R/interpret.R` puts the results into words. A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
@@ -566,12 +566,22 @@ ggplot sobre `+ ggtheme`, colores de la paleta de jamovi y solo lo dibujado en
 # 11. Methodological Library
 
 Teaching lives inside every analysis rather than in a separate library
-analysis. "How to read each table" and "About your choices" are options of the
-Report Content box, off by default, and appear as native `Text` results titled
-"Guide: ...", clearly apart from the tables. The full explanation is in jamovi's
-help panel (`jamovi/docs/`), with a Spanish version in `docs/ayuda/`. All report
-text is in `R/texts.R`, wrapped in `.()` and translated through jamovi's catalog
-(§12).
+analysis, in two kinds of text that never mix:
+
+- **Fixed text, the helps** (`R/help-texts.R`): what the analysis is for, how to read
+  each table, why it matters, what to report and the explanation of the choices. It never
+  changes with the data. One option, *Helps (fixed text)*, shows or hides all of it. It
+  appears as native `Text` results titled "Guide: ...", after the results it explains. When
+  jamovi has a help panel, this file moves there and the option goes.
+- **Dynamic text** (`R/texts.R`, section `read`, written by `R/interpret.R`): the
+  interpretations and the sentences for a report. Each sentence carries a value of the data or is only
+  written when the data call for it. Four questions: what was found and in whom, what it means
+  here, how far it can be trusted, what to do next.
+
+A new analysis brings both. `test-audit.R` checks that hiding the helps leaves none of the
+fixed text, and `test-interpret.R`, that the interpretations change with the data. The full
+explanation is in `jamovi/docs/`, with a Spanish version in `docs/ayuda/`. All of it is
+wrapped in `.()` and translated through jamovi's catalog (§12).
 
 Per-analysis citations use jamovi's native mechanism (`jamovi/00refs.yaml` +
 `refs:` on each `Table`). The reference list in APA 7th edition lives in
@@ -581,9 +591,12 @@ Per-analysis citations use jamovi's native mechanism (`jamovi/00refs.yaml` +
 
 # Biblioteca metodológica
 
-La enseñanza vive dentro de cada análisis. «Cómo leer cada tabla» y «Acerca de
-sus elecciones» son opciones de la caja Contenido del informe, apagadas por
-defecto. La explicación completa está en el panel de ayuda (`jamovi/docs/`), con
+La enseñanza vive dentro de cada análisis, en dos clases de texto que no se mezclan. El
+**texto fijo, las ayudas** (`R/help-texts.R`), nunca cambia con los datos: una sola opción,
+«Ayudas (texto fijo)», lo muestra o lo oculta entero, y pasará al panel de ayuda cuando jamovi
+lo tenga. El **texto dinámico** (`R/interpret.R`, con las frases de `R/texts.R`) son las
+interpretaciones y las frases para el informe: cada frase lleva un valor de los datos o solo se
+escribe cuando los datos la piden. La explicación completa está en el panel de ayuda (`jamovi/docs/`), con
 versión en español en `docs/ayuda/`. Las citas usan el mecanismo nativo de
 jamovi y la lista completa vive en `docs/Bibliography.md`.
 
