@@ -899,6 +899,8 @@ marked (here) were observed while building this base.
   every rule of jamovi's reviews is checked on it.
 - **Tables are filled in `.run()`.** `.init()` receives header-only data.
 - **`compilerMode: tame`** in every hand-written `.u.yaml`.
+- **`permitted` in every `VariableSupplier`**, with all the types its boxes accept. jamovi does not
+  take them from the `.a.yaml`, and long texts are of type ID: without `id` they cannot be moved.
 - **Ribbon icon and help in the .jmo.** jmvtools does not copy `jamovi/icons/`
   nor `jamovi/docs/`. `build-jmo.yml` adds both; after a local build run
   `Rscript tools/add_menu_icons.R NarrativeLab_<version>.jmo` for the icon.

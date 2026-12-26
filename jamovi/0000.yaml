@@ -1,7 +1,7 @@
 ---
 name: NarrativeLab
 title: Narrative Lab
-version: 0.1.0
+version: 0.1.1
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -42,44 +42,44 @@ datasets:
   - name: Synthetic interviews with caregivers, in Spanish (8 people)
     path: narrativelab_entrevistas_es.csv
     description: >-
-      Texts in Spanish. SYNTHETIC TEXTS, written by an AI; no real person.
-      Eight interviews on caring for a relative, 64 answers in four known
-      lexical worlds, for Reinert's method and for joining rows by
-      participant - see data/README.md
+      Texts in Spanish. SYNTHETIC TEXTS, written by an AI; no real person. Eight
+      interviews on caring for a relative, 64 answers in four known lexical
+      worlds, for Reinert's method and for joining rows by participant - see
+      data/README.md
   - name: Synthetic open answers on working from home, in Spanish (n=300)
     path: narrativelab_respuestas_es.csv
     description: >-
-      Texts in Spanish. SYNTHETIC TEXTS, assembled from sentences written
-      by an AI; no real person. Five topics that depend on work mode,
-      children and age, with satisfaction, for topics with variables and
-      to compare groups - see data/README.md
+      Texts in Spanish. SYNTHETIC TEXTS, assembled from sentences written by an
+      AI; no real person. Five topics that depend on work mode, children and
+      age, with satisfaction, for topics with variables and to compare groups -
+      see data/README.md
   - name: Synthetic stories of moving to a new city, in Spanish (n=120)
     path: narrativelab_relatos_es.csv
     description: >-
-      Texts in Spanish. SYNTHETIC TEXTS, assembled from sentences written
-      by an AI; no real person. Stories that improve or worsen, with three
-      constructs, negated emotions and wellbeing, for seeded constructs
-      and emotions - see data/README.md
+      Texts in Spanish. SYNTHETIC TEXTS, assembled from sentences written by an
+      AI; no real person. Stories that improve or worsen, with three constructs,
+      negated emotions and wellbeing, for seeded constructs and emotions - see
+      data/README.md
   - name: Synthetic interviews with caregivers, in English (8 people)
     path: narrativelab_interviews_en.csv
     description: >-
-      Texts in English. SYNTHETIC TEXTS, written by an AI; no real person.
-      Eight interviews on caring for a relative, 64 answers in four known
-      lexical worlds, for Reinert's method and for joining rows by
-      participant - see data/README.md
+      Texts in English. SYNTHETIC TEXTS, written by an AI; no real person. Eight
+      interviews on caring for a relative, 64 answers in four known lexical
+      worlds, for Reinert's method and for joining rows by participant - see
+      data/README.md
   - name: Synthetic open answers on working from home, in English (n=300)
     path: narrativelab_answers_en.csv
     description: >-
-      Texts in English. SYNTHETIC TEXTS, assembled from sentences written
-      by an AI; no real person. Five topics that depend on work mode,
-      children and age, with satisfaction, for topics with variables and
-      to compare groups - see data/README.md
+      Texts in English. SYNTHETIC TEXTS, assembled from sentences written by an
+      AI; no real person. Five topics that depend on work mode, children and
+      age, with satisfaction, for topics with variables and to compare groups -
+      see data/README.md
   - name: Synthetic stories of moving to a new city, in English (n=120)
     path: narrativelab_stories_en.csv
     description: >-
-      Texts in English. SYNTHETIC TEXTS, assembled from sentences written
-      by an AI; no real person. Stories that improve or worsen, with three
-      constructs, negated emotions and wellbeing, for seeded constructs
-      and emotions - see data/README.md
+      Texts in English. SYNTHETIC TEXTS, assembled from sentences written by an
+      AI; no real person. Stories that improve or worsen, with three constructs,
+      negated emotions and wellbeing, for seeded constructs and emotions - see
+      data/README.md
 
 ...

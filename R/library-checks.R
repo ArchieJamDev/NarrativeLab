@@ -177,5 +177,8 @@
         ggplot2::geom_text(ggplot2::aes(label = .data$word), vjust = -1.1, size = 4) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.12)) +
         ggplot2::scale_y_continuous(expand = ggplot2::expansion(0.12)) +
-        ggplot2::scale_fill_manual(values = colours, guide = "none")
+        ggplot2::scale_fill_manual(values = colours) +
+        # Not in the scale: jamovi's theme brings its own fill scale, which replaces this one.
+        # ES: No va en la escala: el tema de jamovi trae la suya, que sustituye a esta.
+        ggplot2::guides(fill = "none")
 }

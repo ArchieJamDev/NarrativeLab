@@ -143,6 +143,35 @@ test_that("the report follows the language of jamovi, with no option of its own"
 })
 
 # -----------------------------------------------------------------------------
+# Variable boxes (test of 0.1.0 in jamovi 28.21)
+# ES: Casillas de variables (prueba de la 0.1.0 en jamovi 28.21)
+# -----------------------------------------------------------------------------
+
+test_that("the list of variables lets through every type that its boxes accept", {
+    # jamovi does not read the types of the .a.yaml for the list: without `permitted` it only
+    # lets factor and numeric through, and long texts, which jamovi reads as ID, stay out.
+    # ES: jamovi no lee los tipos del .a.yaml para la lista: sin `permitted` solo deja pasar
+    # factor y numeric, y los textos largos, que jamovi lee como ID, se quedan fuera.
+    for (name in analyses()) {
+        options <- read_yaml("jamovi", paste0(name, ".a.yaml"))$options
+        names(options) <- vapply(options, `[[`, "", "name")
+        variables <- names(Filter(function(o) o$type %in% c("Variable", "Variables"), options))
+        suppliers <- Filter(function(n) identical(n$type, "VariableSupplier"),
+                            nodes_with(read_yaml("jamovi", paste0(name, ".u.yaml")), "type"))
+        seen <- character()
+        for (supplier in suppliers) {
+            boxes <- intersect(vapply(nodes_with(supplier$children, "name"), `[[`, "", "name"), variables)
+            accepted <- unique(unlist(lapply(options[boxes], `[[`, "permitted")))
+            expect_equal(setdiff(accepted, supplier$permitted), character(), info = name)
+            seen <- c(seen, boxes)
+        }
+        expect_setequal(seen, variables)
+        if ("text" %in% variables)
+            expect_true(all(c("factor", "id") %in% options$text$permitted), info = name)
+    }
+})
+
+# -----------------------------------------------------------------------------
 # Plots (MokkenLab 1.0.0, FiabilityLab 1.5.0)
 # ES: Gráficos
 # -----------------------------------------------------------------------------
@@ -165,6 +194,12 @@ test_that("every plot uses the theme of jamovi and draws only from its state", {
     }
 })
 
+# Every text that a drawing shows: titles, legends, axes and labels.
+# ES: Todos los textos que muestra un dibujo: títulos, leyendas, ejes y etiquetas.
+drawn_text <- function(grob) c(
+    if (inherits(grob, "text")) as.character(grob$label),
+    unlist(lapply(c(unname(as.list(grob$children)), grob$grobs), drawn_text)))
+
 test_that("every plot is drawn again from its saved state when it is exported", {
     theme <- list(palette = "jmv", color = c("#333333", "#333333"), fill = c("#FFFFFF", "#9F9F9F"))
     devices <- list(png = function(f) grDevices::png(f, 560, 400), pdf = function(f) grDevices::cairo_pdf(f),
@@ -177,7 +212,17 @@ test_that("every plot is drawn again from its saved state when it is exported", 
             state <- unserialize(serialize(done$results[[image$name]]$state, NULL))
             expect_false(is.null(state), info = image$name)
             fresh <- build(name)$.__enclos_env__$private
-            plot <- fresh[[image$renderFun]](list(state = state), ggplot2::theme_classic(), theme)
+            # The theme that jamovi itself sends: it also carries a fill scale, which replaces
+            # the one of the plot (and its guide = "none").
+            # ES: El tema que envía jamovi: trae también una escala de relleno, que sustituye a
+            # la del gráfico (y a su guide = "none").
+            plot <- fresh[[image$renderFun]](list(state = state), jmvcore::theme_default(16, "discrete", "jmv"), theme)
+            if (inherits(plot, "ggplot")) {
+                drawn <- drawn_text(ggplot2::ggplotGrob(plot))
+                expect_equal(grep("factor\\(|\\.data|\\$", drawn, value = TRUE), character(), info = image$name)
+                columns <- unlist(lapply(state, function(x) if (is.data.frame(x)) names(x)))
+                expect_equal(intersect(drawn, columns), character(), info = image$name)
+            }
             for (device in names(devices)) {
                 file <- withr::local_tempfile(fileext = paste0(".", device))
                 devices[[device]](file)
