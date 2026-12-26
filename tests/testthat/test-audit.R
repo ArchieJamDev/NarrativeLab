@@ -218,6 +218,15 @@ test_that("every plot is drawn again from its saved state when it is exported", 
     theme <- list(palette = "jmv", color = c("#333333", "#333333"), fill = c("#FFFFFF", "#9F9F9F"))
     devices <- list(png = function(f) grDevices::png(f, 560, 400), pdf = function(f) grDevices::cairo_pdf(f),
                     svg = function(f) grDevices::svg(f))
+    # An empty page, to know that a drawing is there: its size changes with the system and the device.
+    # ES: Una página vacía, para saber que hay un dibujo: su tamaño cambia con el sistema y el formato.
+    empty_page <- vapply(devices, function(device) {
+        file <- withr::local_tempfile()
+        device(file)
+        grid::grid.newpage()
+        grDevices::dev.off()
+        file.size(file)
+    }, 0)
     drawn_once <- character()
     for (name in analyses()) for (options in example_cases(name)) {
         done <- run_all(name, options)
@@ -246,7 +255,7 @@ test_that("every plot is drawn again from its saved state when it is exported", 
                 devices[[device]](file)
                 if (inherits(plot, "ggplot")) print(plot)
                 grDevices::dev.off()
-                expect_gt(file.size(file), 3000, label = paste(name, image$name, device))
+                expect_gt(file.size(file), empty_page[[device]] + 1000, label = paste(name, image$name, device))
             }
         }
     }
