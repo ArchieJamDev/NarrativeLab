@@ -529,6 +529,8 @@ emotionsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="categoryTable",
                 title="Categories",
                 rows=0,
+                refs=list(
+                    "quanteda_pkg"),
                 clearWith=list(
                     "source",
                     "transcripts",
@@ -1253,7 +1255,7 @@ emotionsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "emotions",
-                version = c(0,6,0),
+                version = c(0,9,0),
                 options = options,
                 results = emotionsResults$new(options=options),
                 data = data,

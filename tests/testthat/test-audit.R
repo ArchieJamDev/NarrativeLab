@@ -96,6 +96,7 @@ example_options <- function(name) switch(name,
                     showPeople = TRUE, showPassages = TRUE),
     singlecase = list(source = "column", text = "story", docId = "person", phase = "phase", moment = "session", categoryName = "x",
                       categoryWords = "cama, agua, sueldo, deuda, banco", showSessions = TRUE, randomStart = TRUE, minPhase = 2, showWords = TRUE),
+    methodguide = list(source = "column", text = "story", docId = "id", question = "topics"),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
@@ -121,6 +122,7 @@ example_cases <- function(name) c(list(example_options(name)), if (name != "libc
         emotions = list(dictionary = worlds_dictionary, topWords = 5, shuffles = 199, showPassages = TRUE, transcripts = worlds_box),
         singlecase = list(docId = NULL, unit = NULL, transcripts = case_box, categoryWords = "cama, agua, sueldo, deuda, banco", randomStart = TRUE,
                           minPhase = 2, showSessions = TRUE),
+        methodguide = list(docId = NULL, unit = NULL, question = "followup", follow = "person"),
         wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
 build <- function(name, options = example_options(name), data = example_data_of(name)) {
     ns <- asNamespace("NarrativeLab")
@@ -314,7 +316,8 @@ test_that("every plot is drawn again from its saved state when it is exported", 
             }
         }
     }
-    every <- unlist(lapply(analyses(), function(name) paste(name, vapply(results_of_type(name, "Image"), `[[`, "", "name"))))
+    every <- unlist(lapply(analyses(), function(name) if (length(results_of_type(name, "Image")) > 0)
+        paste(name, vapply(results_of_type(name, "Image"), `[[`, "", "name"))))
     expect_setequal(drawn_once, every)
 })
 
@@ -384,9 +387,10 @@ test_that("every plot has its interpretation, and every analysis closes with a c
     for (name in setdiff(analyses(), "libcheck")) {
         names <- vapply(results_of(name), `[[`, "", "name")
         plots <- vapply(results_of_type(name, "Image"), `[[`, "", "name")
-        expect_true(all(paste0(plots, "Reading") %in% names), info = name)
+        expect_true(all(sprintf("%sReading", plots) %in% names), info = name)
         expect_true(all(c("conclusion", "method") %in% names), info = name)
-        expect_gt(match("conclusion", names), max(match(plots, names)))
+        if (length(plots) > 0)
+            expect_gt(match("conclusion", names), max(match(plots, names)))
     }
 })
 

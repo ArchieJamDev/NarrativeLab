@@ -98,7 +98,11 @@
         if (!is.na(e$percent[k]) && way[k] != "same") say("change_percent", abs(e$percent[k])), "."), "")
     nap <- which(!is.na(e$nap))
     side <- if (case$direction == "down") "down" else "up"
-    overlap <- vapply(utils::head(nap, 8), function(k) say(paste0("overlap_", side), e$person[k], 100 * e$nap[k], e$phase[k], e$base[k]), "")
+    # With no direction said, the side where most pairs go is the one told.
+    # ES: Sin dirección dicha, se cuenta el lado al que va la mayoría de los pares.
+    fell <- case$direction == "none" & !is.na(e$nap) & e$nap < 0.5
+    overlap <- vapply(utils::head(nap, 8), function(k)
+        say(if (fell[k]) "overlap_lower" else paste0("overlap_", side), e$person[k], 100 * (if (fell[k]) 1 - e$nap[k] else e$nap[k]), e$phase[k], e$base[k]), "")
     trend <- which(!is.na(e$tau) & !is.na(e$nap) & abs(2 * e$nap - 1) >= 0.5 & abs(e$tau) < 0.7 * abs(2 * e$nap - 1))
     alike <- case$alike[!is.na(case$alike)]
     fewest <- min(e$na, e$nb)
@@ -106,7 +110,7 @@
     .nl_paragraphs(say,
         list("p_change", c(say("change_what", .nl_capital(case$name)), said, if (any(expected %in% FALSE)) say("change_not_expected", say(paste0("evo_", case$direction)), .nl_and(say, unique(e$person[expected %in% FALSE]))))),
         list("p_overlap", c(overlap, if (length(trend) > 0) say("overlap_trend", .nl_and(say, unique(e$person[trend])), e$tau[trend[1]]),
-                            if (length(nap) > 0) { k <- nap[which.max(abs(e$nap[nap] - 0.5))]; say(if (abs(e$nap[k] - 0.5) >= 0.43) "overlap_large" else if (abs(e$nap[k] - 0.5) >= 0.16) "overlap_medium" else "overlap_small", e$nap[k]) })),
+                            if (length(nap) > 0) { k <- nap[which.max(abs(e$nap[nap] - 0.5))]; say(if (abs(e$nap[k] - 0.5) >= 0.43) "overlap_large" else if (abs(e$nap[k] - 0.5) >= 0.16) "overlap_medium" else "overlap_small", e$nap[k]) }, if (any(fell)) say("overlap_zero_note"))),
         list("p_case_trust", c(
             if (fewest < 5) say("trust_few", as.integer(fewest)),
             if (length(alike) > 0) { k <- which.max(alike); say(if (alike[k] >= 0.2) "trust_alike" else "trust_not_alike", alike[k], names(alike)[k]) },
@@ -189,6 +193,8 @@
     apart <- which(!is.na(e$nap) & abs(e$nap - 0.5) >= 0.43)
     level <- if (!is.null(case$regression)) case$regression[case$regression$term == "level", ]
     c(.nl_join(if (people == 1) say(paste0("close_one_", way[1]), .nl_capital(case$name), show(p$mean[e$i[1]]), e$base[1], show(p$mean[e$j[1]]), e$phase[1])
+               else if (tally[["down"]] == people) say("close_all_down", .nl_capital(case$name), people)
+               else if (tally[["up"]] == people) say("close_all_up", .nl_capital(case$name), people)
                else say("close_tally", .nl_capital(case$name), tally[["up"]], tally[["down"]], tally[["same"]], people),
                if (length(apart) > 0) if (nrow(e) == 1) say("close_apart_one") else say("close_apart", length(apart), nrow(e)) else if (any(!is.na(e$nap))) say("close_overlap")),
       .nl_join(if (!is.null(level)) if (nrow(level) == 1) say(if (level$p <= 0.05) "close_level_one" else "close_level_none_one", .nl_p(level$p, say)) else say("close_level", sum(level$p <= 0.05), nrow(level)),

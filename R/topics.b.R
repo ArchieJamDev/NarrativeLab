@@ -153,7 +153,7 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (name in c("effects", "effectsPlot", "effectsPlotReading"))
                     res[[name]]$setVisible(FALSE)
             .nl_lay_rows(res$effects, k * rows)
-            res$wordsPlot$setSize(640, private$.wordsHeight(k))
+            res$wordsPlot$setSize(640, .nl_page_height(private$.wordsHeight(k)))
         },
         .wordsHeight = function(k) 60 + ceiling(k / 2) * (54 + 21 * self$options$topWords),
 
@@ -280,6 +280,7 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key, ...) sprintf(.nl_text(lang, "topics", key), ...)
             spoken <- sum(found$size > 0)
             c(if (spoken < 10 * found$k) txt("few_texts", spoken, found$k),
+              if (sum(found$size) < 500 * found$k) txt("few_words", as.integer(sum(found$size)), found$k),
               if (!isTRUE(self$options$cut) && stats::median(corpus$words) > 300) txt("long_texts", stats::median(corpus$words)),
               if (!found$settled) txt("not_settled", as.integer(found$steps)))
         },

@@ -118,6 +118,13 @@ test_that("the code of the record gives the effects of the report", {
     expect_equal(out$difference, a$results$changeTable$asDF$difference)
 })
 
+test_that("a long list of words is cut into lines that give the same words", {
+    long <- paste(sprintf("palabra%02d*", 1:30), collapse = ", ")
+    cut <- ns$.nl_code_text(long)
+    expect_true(all(nchar(strsplit(cut, "\n")[[1]]) <= 90))
+    expect_equal(eval(parse(text = cut)), long)
+})
+
 test_that("a score of the data set needs no texts, and one person changes once", {
     a <- analysis(measure = "score", score = "malestar", text = NULL, data = data[data$caso == "C01", ], docId = NULL)
     expect_false(a$results$words$visible)

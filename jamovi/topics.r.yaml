@@ -108,6 +108,7 @@ items:
       type: Table
       rows: 0
       refs:
+        - quanteda_pkg
         - stm_pkg
       clearWith:
         - source

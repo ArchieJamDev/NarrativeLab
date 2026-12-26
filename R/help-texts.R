@@ -40,6 +40,17 @@
 # -----------------------------------------------------------------------------
 .nl_help_table <- function(.) list(
 
+    guide = list(
+        intro = .("Helps to choose the analysis before analysing: what each one answers, what it needs and, with your texts in front, whether they are enough."),
+        intro_when = .("Use it at the start of a study, or when you are not sure that a method suits your data. It does not analyse the content of the texts."),
+        guide_title = .("How to choose a method"),
+        guide_question = .("Start with the question, not with the technique: write in one sentence what you want to know and about whom."),
+        guide_design = .("Ask first about the design. Many people with a few interviews each lead to conclusions about the group. One person with many sessions leads to conclusions about that person: use Single Case."),
+        guide_repeat = .("Interviews of the same person resemble each other. Never count two interviews as two people."),
+        guide_length = .("Then look at how many texts there are and how long. Few long interviews suit Lexical Worlds; many answers suit Topics and Variables."),
+        guide_limits = .("The limits of this guide come from simulations with made texts whose topics are clearly different. Real texts are harder: take them as a minimum."),
+        guide_read = .("'Enough' means that the method can work with those texts, not that it will find something.")
+    ),
     corpus = list(
         guide = .("Guide: %s"),
         choices_title = .("Your choices"),
@@ -497,7 +508,7 @@
            if (isTRUE(o$ignoreAccents)) c(txt("h_no_accents"), txt("why_no_accents")) else c(txt("h_accents"), txt("why_accents"))),
       if (isTRUE(o$showEffects) && length(names) > 0)
           list(c(sprintf(.nl_help(lang, "topics", "h_variables"), .nl_enumerate(names, lang)), txt("why_variables"))),
-      if (isTRUE(o$showPassages)) list(c(.nl_help(lang, "topics", "h_texts"), .nl_help(lang, "topics", "why_texts"))))
+      if (isTRUE(o$showPassages)) list(c(.nl_help(lang, "context", "h_passages"), .nl_help(lang, "topics", "why_texts"))))
 }
 
 .nl_singlecase_choices <- function(o, corpus, lang) {

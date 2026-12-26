@@ -4,6 +4,7 @@ Narrative Lab studies texts (open answers, interviews, narratives) from a
 quantitative approach. It is in development. It is under Narrative Lab in the
 Analyses ribbon:
 
+- [Method Guide](methodguide.md): which analysis suits your question and your texts.
 - [Text Description](textdesc.md) prepares the texts and describes their size, the
   words used most, the variety of the vocabulary and the readability. It can save
   these values in the data set.
@@ -37,3 +38,5 @@ To try Text Description with the interviews, put `answer` in Text and `participa
 in Participant ID: the 64 rows become 8 documents.
 
 No text leaves your computer, and nothing is downloaded.
+
+Solved cases with the example data: [manual](manual-en.md) · [manual en español](manual-es.md).

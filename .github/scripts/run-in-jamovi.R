@@ -67,6 +67,7 @@ cases <- list(
                           list(name = "Competencia", words = "aprend*, logr*, practi*, habilidad"))))),
     emotions = list("narrativelab_relatos_es.csv", utils::modifyList(answers, list(text = "relato", group = "trayectoria", showPassages = TRUE,
         showPeople = TRUE, dictionary = "Tristeza (-): tristeza, llor*, pena\nMiedo (-): miedo*, angusti*\nAlegr\u00eda (+): alegr*, felic*"))),
+    methodguide = list("narrativelab_respuestas_es.csv", list(source = "column", text = "respuesta", docId = "id", language = "es", question = "topics")),
     singlecase = list("narrativelab_sesiones_es.csv", list(source = "column", text = "diario", docId = "caso", moment = "semana", phase = "fase",
         language = "es", categoryName = "Malestar", categoryWords = "agobi*, insomnio, ansiedad, angusti*, cansancio, miedo", direction = "down",
         randomStart = TRUE, showSessions = TRUE, plotTrend = TRUE)))
@@ -102,5 +103,6 @@ for (turn in c("first run", "with the saved state")) {
     stopifnot(file.size(file.path(folder, "state")) > 0)
     step(paste0(turn, ": saved"))
 }
-stopifnot(length(list.files(folder, "png$")) > 0)
+if (name != "methodguide")  # the guide draws nothing
+    stopifnot(length(list.files(folder, "png$")) > 0)
 cat(name, "works, with", length(list.files(folder, "png$")), "plots.\n")

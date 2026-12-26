@@ -264,7 +264,7 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             paste(c(
                 .nl_corpus_code(o), .nl_padded_code(o),
                 if (length(.nl_search_terms(o$search)) > 0) c(
-                    sprintf("terms <- NarrativeLab:::.nl_search_terms(%s)", .nl_quote(o$search)),
+                    sprintf("terms <- NarrativeLab:::.nl_search_terms(%s)", .nl_code_text(o$search)),
                     "hits <- NarrativeLab:::.nl_find(padded, terms)",
                     sprintf("near <- NarrativeLab:::.nl_neighbours(\n  padded, hits, people, window = %d, stop_words,\n  min_count = %d, top = %d, by = %s)",
                             o$window, o$minNear, o$topNear, .nl_quote(o$neighbourBy)),

@@ -625,6 +625,7 @@ topicsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Topics",
                 rows=0,
                 refs=list(
+                    "quanteda_pkg",
                     "stm_pkg"),
                 clearWith=list(
                     "source",
@@ -1148,7 +1149,7 @@ topicsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "topics",
-                version = c(0,6,0),
+                version = c(0,9,0),
                 options = options,
                 results = topicsResults$new(options=options),
                 data = data,

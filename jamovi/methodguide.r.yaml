@@ -1,0 +1,137 @@
+# -----------------------------------------------------------------------------
+name:  methodguide
+title: Method Guide
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this guide does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    - name: facts
+      title: Your texts
+      type: Table
+      rows: 0
+      visible: (showFacts)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - language
+        - question
+        - follow
+      columns:
+        - name: item
+          title: What is counted
+          type: text
+        - name: value
+          title: Value
+          type: integer
+
+    - name: advice
+      title: Which analysis suits your question
+      type: Text
+      visible: (showInterpretation)
+
+    - name: map
+      title: Map of the analyses
+      type: Table
+      rows: 0
+      visible: (showMap)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - language
+        - question
+        - follow
+      columns:
+        - name: analysis
+          title: Analysis
+          type: text
+        - name: answers
+          title: Answers
+          type: text
+        - name: needs
+          title: Needs
+          type: text
+        - name: verdict
+          title: With your texts
+          type: text
+
+    - name: guideChoose
+      title: How to choose a method
+      type: Text
+      visible: (showGuides)
+
+    - name: mistakes
+      title: Common reading mistakes
+      type: Table
+      rows: 0
+      visible: (showMistakes)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - language
+        - question
+        - follow
+      columns:
+        - name: analysis
+          title: Analysis
+          type: text
+        - name: mistake
+          title: The mistake
+          type: text
+        - name: instead
+          title: Read it like this
+          type: text
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+...

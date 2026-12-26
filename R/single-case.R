@@ -390,7 +390,7 @@
                 words = "value <- quanteda::ntoken(words)",
                 mattr = sprintf("value <- sapply(unclass(words), NarrativeLab:::.nl_mattr, window = %d)", o$window),
                 c(sprintf("padded <- NarrativeLab:::.nl_tokens(\n  docs$text, remove_numbers = %s, padding = TRUE)", isTRUE(o$removeNumbers)),
-                  sprintf("entries <- data.frame(\n  class = 1L, entry = NarrativeLab:::.nl_entries(%s))", q(o$categoryWords)),
+                  sprintf("entries <- data.frame(\n  class = 1L, entry = NarrativeLab:::.nl_entries(%s))", .nl_code_text(o$categoryWords)),
                   sprintf("hits <- NarrativeLab:::.nl_find_entries(\n  padded, entries, NarrativeLab:::.nl_negators$%s,\n  NarrativeLab:::.nl_not_negated$%s, window = %d)", o$language, o$language, if (isTRUE(o$skipDenied)) 3L else 0L),
                   "value <- NarrativeLab:::.nl_dictionary_scores(\n  hits, quanteda::ntoken(words), 0)$percent[, 1]")),
             "sessions$value[as.integer(docs$moment)] <- unname(value)"),

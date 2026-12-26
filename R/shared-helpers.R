@@ -81,6 +81,26 @@
     sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
+# A value that rounds to nothing at two decimals is written 0.00, never -0.00.
+# ES: Un valor que al redondear a dos decimales es nada se escribe 0.00, nunca -0.00.
+.nl_no_minus_zero <- function(x) ifelse(abs(x) < 0.005, 0, x)
+
+# A plot no taller than this stays on a page of an exported report together with its title.
+# ES: Un gráfico no más alto que esto cabe en una página del informe exportado junto con su título.
+.nl_page_height <- function(height) min(height, 840)
+
+# A long text of the user written in the equivalent code, cut into lines so that it fits in the page of an exported report.
+# ES: Un texto largo del usuario en el código equivalente, cortado en líneas para que quepa en la página del informe exportado.
+.nl_code_text <- function(x, width = 60) {
+    if (nchar(encodeString(x)) <= width)
+        return(encodeString(x, quote = "\""))
+    words <- regmatches(x, gregexpr("[^ \n]*[ \n]*", x))[[1]]
+    words <- words[nzchar(words)]
+    line <- cumsum(c(0, diff(cumsum(nchar(words)) %/% width) > 0)) + 1
+    pieces <- vapply(split(words, line), paste, "", collapse = "")
+    paste0("paste0(\n    ", paste(encodeString(pieces, quote = "\""), collapse = ",\n    "), ")")
+}
+
 .nl_md_strong <- function(x) paste0("**", .nl_md_escape(x), "**")
 
 # -----------------------------------------------------------------------------

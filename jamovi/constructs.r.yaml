@@ -25,6 +25,7 @@ items:
       type: Table
       rows: 0
       refs:
+        - quanteda_pkg
         - seededlda_pkg
       clearWith:
         - source

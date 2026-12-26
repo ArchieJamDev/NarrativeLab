@@ -171,7 +171,7 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (name in c("effects", "effectsPlot", "effectsPlotReading", "peopleReading"))
                     res[[name]]$setVisible(FALSE)
             .nl_lay_rows(res$effects, length(titles) * rows)
-            res$wordsPlot$setSize(640, 90 + ceiling(k / 2) * (54 + 21 * o$topWords))
+            res$wordsPlot$setSize(640, .nl_page_height(90 + ceiling(k / 2) * (54 + 21 * o$topWords)))
         },
 
         # ---------------------------------------------------------------------
@@ -301,7 +301,7 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 res$withinGroups$setNote("test", txt("within_groups_test", o$shuffles))
             }
             means <- .nl_trajectory_means(cut(o$parts), corpus$people, level)
-            res$withinPlot$setSize(640, 110 + 190 * ceiling(length(found$titles) / 2))
+            res$withinPlot$setSize(640, .nl_page_height(110 + 190 * ceiling(length(found$titles) / 2)))
             res$withinPlot$setState(list(means = means, names = found$titles, parts = o$parts, by = nlevels(means$level) > 1,
                                          labels = list(x = txt("part_axis"), y = .nl_text(lang, "emotions", "each_100"))))
             c(within, list(means = means, parts = o$parts, groups = groups))
@@ -341,8 +341,15 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                                                   persons[match(seq_len(max(corpus$people)), corpus$people)], named, o$negation))
             if (isTRUE(o$plotWords))
                 .nl_set_text(res$wordsPlotReading, .nl_read_topic_words(say, lang, found$words, named))
-            if (isTRUE(o$plotPeople))
+            # Without groups the plot is of the texts, and its title says so.
+            # ES: Sin grupos el gráfico es de los textos, y su título lo dice.
+            if (isTRUE(o$plotPeople)) {
+                if (length(profile$rows) == 1) {
+                    res$peoplePlot$setTitle(.nl_text(lang, "emotions", "plot_texts"))
+                    res$peoplePlotReading$setTitle(.nl_text(lang, "emotions", "plot_texts_reading"))
+                }
                 .nl_set_text(res$peoplePlotReading, .nl_read_profile(say, profile, named))
+            }
             if (!is.null(effects$rows)) {
                 if (isTRUE(o$plotEffects))
                     .nl_set_text(res$effectsPlotReading, .nl_read_effects_plot(say, effects$rows, named))
@@ -383,7 +390,7 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 .nl_corpus_code(o), .nl_padded_code(o),
                 "# dictionary.txt: the content of the box of the dictionary, saved as UTF-8",
                 "dictionary <- NarrativeLab:::.nl_read_dictionary(\n  readLines(\"dictionary.txt\", encoding = \"UTF-8\"))",
-                sprintf("deny <- c(NarrativeLab:::.nl_negators$%s, NarrativeLab:::.nl_entries(%s))", o$language, .nl_quote(o$extraNegators)),
+                sprintf("deny <- c(NarrativeLab:::.nl_negators$%s, NarrativeLab:::.nl_entries(%s))", o$language, .nl_code_text(o$extraNegators)),
                 sprintf("hits <- NarrativeLab:::.nl_find_entries(\n  padded, dictionary$entries, deny,\n  NarrativeLab:::.nl_not_negated$%s, window = %d, no_accents = %s)",
                         o$language, o$negationWindow, isTRUE(o$ignoreAccents)),
                 sprintf("made <- NarrativeLab:::.nl_dictionary_scores(\n  hits, n_words, dictionary$categories$sign, negation = %s)", .nl_quote(o$negation)),

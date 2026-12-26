@@ -51,6 +51,7 @@ El módulo trae ocho archivos de textos **sintéticos**, cuatro en español y cu
 - [Code style / Estilo de código](CODE_STYLE.md)
 - [Contributing / Cómo contribuir](CONTRIBUTING.md)
 - [Help in Spanish / Ayuda en español](docs/ayuda/ayuda-es.md)
+- [Manual](docs/manual/manual-en.md) · [Manual en español](docs/manual/manual-es.md)
 - [Licences of the libraries / Licencias de las librerías](docs/LICENSES.md)
 - [Bibliography / Bibliografía](docs/Bibliography.md)
 - [Changes / Cambios](NEWS.md)

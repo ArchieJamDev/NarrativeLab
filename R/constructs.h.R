@@ -554,6 +554,7 @@ constructsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Constructs",
                 rows=0,
                 refs=list(
+                    "quanteda_pkg",
                     "seededlda_pkg"),
                 clearWith=list(
                     "source",
@@ -1238,7 +1239,7 @@ constructsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "constructs",
-                version = c(0,6,0),
+                version = c(0,9,0),
                 options = options,
                 results = constructsResults$new(options=options),
                 data = data,

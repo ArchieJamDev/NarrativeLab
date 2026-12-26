@@ -132,6 +132,13 @@ data of the study.
   worse in short series (`validation/single_case.R`). Both are said in the report.
 - **With one person nothing is attributed to the phase**, except with a design that allows it.
 
+### Decided in phase 6 (2026-12-26)
+
+- **The Method Guide reads and counts, and shows nothing of what the texts say.** Its limits are those of `validation/sample_size.R`, made with
+  four clearly different topics, so they are told as a minimum.
+- **The manual quotes numbers of the module**, obtained with `tools/manual_cases.R`; run it again when a calculation changes.
+- **Phase 6 is closed by a person outside the project** who completes one case in each language with the help alone (`docs/manual/revision.md`).
+
 ### Texts of the report (2026-12-26)
 
 - **Fixed and dynamic text are apart.** Fixed is what never changes with the data: `R/help-texts.R`, one option, and later

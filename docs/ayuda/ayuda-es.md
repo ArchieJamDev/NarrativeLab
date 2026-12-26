@@ -3,6 +3,15 @@
 Versión en español de `jamovi/docs/`, que jamovi muestra en inglés. Al cambiar una, cambie la
 otra.
 
+## Guía de métodos
+
+Ayuda a elegir el análisis antes de analizar. Se indica la pregunta del estudio (¿Qué quiere saber?) y sobre quién se quiere concluir: un grupo
+de personas, o una o pocas personas seguidas en el tiempo. Con las entrevistas pegadas o una columna de textos, añade una tabla con lo que tienen
+y dice para qué análisis alcanzan. No muestra nada de lo que dicen.
+
+Los límites salen de simulaciones con cuatro temas muy distintos (`validation/sample_size.R`): los textos reales son más difíciles, así que son un
+mínimo. «Alcanza» significa que el método puede funcionar con esos textos, no que vaya a hallar algo.
+
 ## Textos de ejemplo
 
 En **Abrir > Biblioteca de datos > NarrativeLab** hay textos para practicar, en español y en

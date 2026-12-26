@@ -344,6 +344,7 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             txt <- function(key, ...) sprintf(.nl_text(lang, "worlds", key), ...)
             unbalanced <- .nl_unbalanced(found$sizes, quanteda::ntoken(found$counts), tabulate(found$segments$doc))
             c(if (found$k < self$options$classes) txt("fewer", found$k, self$options$classes),
+              if (length(found$group) < 100) txt("few_segments", length(found$group)),
               if (!is.null(unbalanced)) paste(
                   txt("unbalanced", unbalanced$class, unbalanced$percent),
                   switch(unbalanced$cause,

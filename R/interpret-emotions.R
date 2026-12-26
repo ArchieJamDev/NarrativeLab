@@ -40,7 +40,8 @@
               else say("dic_shared", .nl_enumerate(say("quoted", terms), lang, 4L)),
           if (total > 2 && t$times[k] >= 4 && max(by) >= t$times[k] * .nl_dic_limits[["person"]] / 100)
               say("dic_one_person", persons[which.max(by)], 100 * max(by) / t$times[k]),
-          if (length(silent) > 0 && t$found[k] > 0) say("dic_silent", length(silent), t$wrote[k], .nl_enumerate(say("quoted", silent), lang, 4L)))
+          if (length(silent) > 0 && t$found[k] > 0) { quoted <- .nl_enumerate(say("quoted", silent), lang, 4L)
+              if (length(silent) == 1) say("dic_silent_one", t$wrote[k], quoted) else say("dic_silent", length(silent), t$wrote[k], quoted) })
     }
     share_denied <- 100 * t$negated / pmax(1, t$negated + if (negation == "count") t$times - t$negated else t$times)
     most_denied <- which.max(share_denied)
@@ -188,7 +189,7 @@
         say("report_coverage", found$coverage$rows$percent[1], found$coverage$rows$percent[2], sum(found$hits$negated), nrow(found$hits)),
         if (!is.null(effects$rows)) .nl_report_effects(say, effects$rows, named),
         if (!is.null(within) && !anyNA(within$rows$p)) say("report_path", paste(vapply(seq_len(min(8, nrow(within$rows))), function(i) with(within$rows[i, ], say(
-            "report_path_one", named[class], estimate, lower, upper, .nl_p(adjusted, say))), ""), collapse = "; ")),
+            "report_path_one", named[class], .nl_no_minus_zero(estimate), .nl_no_minus_zero(lower), .nl_no_minus_zero(upper), .nl_p(adjusted, say))), ""), collapse = "; ")),
         if (!is.null(within$groups)) {
             clear <- within$groups[within$groups$adjusted <= 0.05, ]
             if (nrow(clear) == 0) say("report_path_groups_none", .nl_p(min(within$groups$adjusted), say, FALSE))

@@ -24,6 +24,8 @@ items:
       title: Categories
       type: Table
       rows: 0
+      refs:
+        - quanteda_pkg
       clearWith:
         - source
         - transcripts

@@ -174,7 +174,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (name in c("effects", "effectsPlot", "effectsPlotReading"))
                     res[[name]]$setVisible(FALSE)
             .nl_lay_rows(res$effects, m * rows)
-            res$wordsPlot$setSize(640, 90 + ceiling(k / 2) * (54 + 21 * o$topWords))
+            res$wordsPlot$setSize(640, .nl_page_height(90 + ceiling(k / 2) * (54 + 21 * o$topWords)))
         },
 
         # ---------------------------------------------------------------------
@@ -333,6 +333,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
               if (any(away)) paste(c(txt("drifted", of(away)), if (isTRUE(self$options$sequential)) txt("drifted_carried")), collapse = " "),
               if (found$m == 1 && found$k == 2) txt("one_rest"),
               if (spoken < 10 * found$k) txt("few_texts", spoken),
+              if (sum(found$size) < 500 * found$k) txt("few_words", as.integer(sum(found$size)), found$k),
               if (!isTRUE(self$options$cut) && stats::median(corpus$words) > 300) txt("long_texts", stats::median(corpus$words)))
         },
 
@@ -389,7 +390,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             paste(c(
                 .nl_corpus_code(o), "people <- NarrativeLab:::.nl_people(docs)",
                 sprintf("seeds <- list(\n  %s)", paste(vapply(names(seeds), function(name) sprintf(
-                    "%s = c(%s)", .nl_quote(name), paste(vapply(seeds[[name]], .nl_quote, ""), collapse = ", ")), ""), collapse = ",\n  ")),
+                    "%s = c(%s)", .nl_quote(name), paste(strwrap(paste(vapply(seeds[[name]], .nl_quote, ""), collapse = ", "), 60), collapse = "\n    ")), ""), collapse = ",\n  ")),
                 sprintf("pieces <- NarrativeLab:::.nl_pieces(docs$text, cut = %s, size = %d)", isTRUE(o$cut), o$segmentSize),
                 sprintf("counts <- NarrativeLab:::.nl_construct_counts(\n  pieces, seeds, stop_words, remove_numbers = %s, min_segments = %d)",
                         isTRUE(o$removeNumbers), o$minSegments),

@@ -1,4 +1,17 @@
-# NarrativeLab 0.6.0 (development)
+# NarrativeLab 0.9.0 (development)
+
+* New analysis: *Method Guide*. It says which analysis answers a question, what it needs and, with the texts in front, whether they are enough.
+* The limits of the warnings come from simulations (`validation/sample_size.R`): *Topics and Variables* and *Guided Constructs* warn with fewer
+  than 500 words that count for each topic, and *Lexical Worlds* with fewer than 100 segments.
+* A manual with one solved case for each analysis, in Spanish and in English (`docs/manual/`, also inside the module).
+* From a review of two printed reports of 0.6.0:
+  * Tall plots fit on a page with their title.
+  * *Emotions and Categories*: the plot without groups is titled as of the texts, its reading compares the numbers and not the positions, the
+    tables cite their references, and several sentences are clearer.
+  * *Single Case*: long lists of words are cut into lines in the equivalent code; with no direction said, the overlap is told for the side where
+    most sessions go; the figures of the warning on the AR(1) regression now match the simulation.
+
+# NarrativeLab 0.6.0
 
 * New analysis: *Emotions and Categories*. The researcher writes a dictionary of categories, and it counts how much of each one there is,
   leaves out the denied words, says how much of the dictionary was found, and follows the change along the texts, between moments and
