@@ -1006,7 +1006,7 @@ textdescBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "textdesc",
-                version = c(0,3,1),
+                version = c(0,4,0),
                 options = options,
                 results = textdescResults$new(options=options),
                 data = data,

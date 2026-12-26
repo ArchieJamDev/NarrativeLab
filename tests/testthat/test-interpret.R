@@ -29,14 +29,14 @@ test_that("the corpus: who dominates, the lengths and the words that appear once
     size <- function(words, people = seq_along(words), ...)
         text(ns$.nl_read_size(say, lang, words, people, paste0("D", seq_along(words)), paste0("P", people), ...))
     even <- size(c(100, 110, 90))
-    expect_match(even, "Nobody dominates the corpus: P2, who speaks most, says 37% of the words", fixed = TRUE)
+    expect_match(even, "Nobody dominates the corpus: P2, who speaks most, says 36.7% of the words", fixed = TRUE)
     expect_match(even, "similar length, from 90 to 110", fixed = TRUE)
     leaning <- size(c(800, 50, 50, 100))
-    expect_match(leaning, "P1 says 80% of all the words; if everyone spoke the same it would be 25%", fixed = TRUE)
+    expect_match(leaning, "P1 says 80.0% of all the words; if everyone spoke the same it would be 25.0%", fixed = TRUE)
     expect_match(leaning, "from 50 words (D2) to 800 (D1). One use of a word is 20.0 per 1000 in the shortest and 1.2", fixed = TRUE)
     # The documents of one person are added.
     # ES: Los documentos de una persona se suman.
-    expect_match(size(c(100, 100, 100, 100, 100), c(1, 1, 1, 1, 2)), "P1, who speaks most, says 80%", fixed = TRUE)
+    expect_match(size(c(100, 100, 100, 100, 100), c(1, 1, 1, 1, 2)), "P1, who speaks most, says 80.0%", fixed = TRUE)
     expect_match(size(c(100, 90), c(1, 1)), "The 2 documents come from one person", fixed = TRUE)
     expect_match(size(100), "one document, of 100 words", fixed = TRUE)
     expect_match(size(c(10, 10), kept = c(a = 5, b = 1, c = 2)), "8 words remain (40% of what was said), 3 of them distinct. 1 are said only once: any pattern has to come from the other 2", fixed = TRUE)
@@ -86,6 +86,9 @@ test_that("the words looked for: who says them, where, and what goes with them",
     expect_match(out, "'luna' appears 1 times and is used by 1 of the 4 people.", fixed = TRUE)
     expect_match(out, "Not in the texts: nube.", fixed = TRUE)
     expect_match(out, "'mar': it is near 6 times, when 1.5 would be expected, and 2 people", fixed = TRUE)
+    # Seen in jamovi with 0.3.1: 0.0467 was written as 0.0.
+    # ES: Visto en jamovi con la 0.3.1: 0,0467 se escribía 0.0.
+    expect_equal(vapply(c(0.0467, 0.0012, 0.4, 3), ns$.nl_small, ""), c("0.05", "0.001", "0.4", "3.0"))
     expect_match(out, "Only one person says these near them: sal.", fixed = TRUE)
     expect_no_match(out, "take it as a clue", fixed = TRUE)
     expect_in("none_shared", keys(ns$.nl_read_search, lang, "sol", hits[1:8, ], 1:4, paste0("P", 1:4), rep(100, 4), near[2, ]))
@@ -168,7 +171,9 @@ test_that("the interpretations change with the data: no sentence without a value
             a$init()
             a$run()
             blocks <- Filter(function(it) grepl("Reading$", it$name) && it$visible, a$results$items)
-            unlist(lapply(blocks, function(it) strsplit(it$content, "\n\n", fixed = TRUE)[[1]]))
+            # Without the title of the block, its first line.
+            # ES: Sin el título del bloque, su primera línea.
+            unlist(lapply(blocks, function(it) strsplit(it$content, "\n\n", fixed = TRUE)[[1]][-1]))
         }
         c(run("textdesc", group = "side", showReading = TRUE, minCount = 1), run("wordcontext", search = "mar", minNear = 1, minLink = 1),
           run("comparegroups", group = "side", minCount = 1, minPeople = 1, shuffles = 199))

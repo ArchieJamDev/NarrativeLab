@@ -127,7 +127,7 @@ Las mayúsculas, la puntuación, los símbolos y las direcciones web nunca cuent
 - **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
   cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
 - **Para su informe**, en Hallazgos clave: frases con sus números, para adaptarlas.
-- **Ayudas (texto fijo):** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
+- **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 - **Registro de reproducibilidad:** versiones y código R equivalente. El código nombra sus
   columnas y no contiene ninguno de los textos.
@@ -188,7 +188,7 @@ Una comunidad es un grupo de palabras para leer, no un tema ya encontrado.
 
 - **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
   cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
-- **Ayudas (texto fijo):** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
+- **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 
 ## Comparar grupos
@@ -244,8 +244,57 @@ indica que los grupos hablan de otra manera.
 - **Interpretación de sus resultados:** debajo de cada bloque, un texto escrito con sus datos. Dice qué se encontró y en
   cuántas personas, qué significa aquí, cuánto se puede confiar en ello y qué mirar después.
 - **Para su informe**, en Hallazgos clave: frases con sus números, para adaptarlas.
-- **Ayudas (texto fijo):** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
+- **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
+
+## Mundos léxicos
+
+Encuentra las maneras de hablar de unos pocos textos largos, con el método de Reinert: corta los textos en segmentos y
+separa, una y otra vez, los que no usan las mismas palabras. Cada clase que queda es un grupo de segmentos con un
+vocabulario en común, lo que Reinert llamó un mundo léxico. No se decide nada antes sobre los temas.
+
+Úselo con entrevistas o narraciones largas. Con respuestas cortas hay pocas palabras en cada texto y casi todo puede
+caer en una sola clase; el análisis avisa si ocurre, con su causa probable. Los textos y su preparación funcionan como
+en la Descripción de los textos.
+
+### Clases
+
+- **Clasificación.** La *simple* divide en cada paso la clase con más segmentos. La *doble* lo hace dos veces, con
+  segmentos de distinta longitud, y se queda con lo que ambas ponen junto: las clases son más firmes y algunos
+  segmentos quedan sin ella.
+- **Número de clases.** Lo decide usted. Suba mientras pueda distinguir las clases nuevas al leerlas.
+- **Árbol de las clases.** Se lee desde la izquierda: la primera división separa las dos maneras de hablar más
+  alejadas. Junto a cada clase están su tamaño y sus palabras más típicas.
+- **Palabras de cada clase.** *En la clase* y *En el resto* son porcentajes de segmentos que tienen la palabra. χ²
+  ordena las palabras y no es una prueba: las clases se hicieron con esas mismas palabras. Cuenta segmentos, así que no
+  es el mismo número que en `rainette_plot()`, que cuenta usos.
+- **Mayor parte de una sola persona** avisa si una clase es la manera de hablar de alguien en particular.
+- **Fragmentos típicos** (apagados): los segmentos con más palabras de su clase, uno por persona cuando se puede. Son lo que
+  dijeron los participantes y se guardan en el archivo: desmarque la opción antes de compartirlo.
+
+### Quién habla en cada clase
+
+- **Tabla y gráfico:** cómo se reparten entre las clases los segmentos de cada texto. Con más de 30 textos, el gráfico
+  muestra los grupos.
+- **Comparar los grupos, o las entrevistas:** con un **Grupo**, si una clase ocupa más sitio en alguno; sin él, y con
+  *Un documento es: Una entrevista*, si cambia entre las entrevistas de las mismas personas. La prueba baraja personas
+  completas, o las entrevistas de cada persona, porque los segmentos de una persona se parecen entre sí. La p corregida
+  (Holm) tiene en cuenta que hay varias clases.
+- **Guardar en los datos:** la clase principal de cada persona, para una tabla de contingencia, y la parte de cada clase,
+  para una correlación o un ANOVA. Con una fila por persona y varias entrevistas, hay una columna por entrevista.
+
+### Cómo se forman las clases
+
+- **Palabras de un segmento:** unas 40. El texto se corta cerca de ese número, en un punto si lo hay.
+- **Unir segmentos con menos palabras útiles de:** los que tienen pocas palabras que cuenten se unen al siguiente del
+  mismo texto. La interpretación repite la clasificación con un número mayor y dice cuántos segmentos siguen en la misma
+  clase.
+- **Dividir una clase desde** y **Palabras usadas al menos en** evitan clases diminutas y palabras que no pueden unir nada.
+
+Las clases son las del paquete de R rainette: el código equivalente del informe da las mismas.
+
+El método de Reinert llegó antes a jamovi con [jmvrainette](https://github.com/hgisaac/jmvrainette), de Hugo Isaac Alves
+Romero.
 
 ## Comprobación de la instalación
 

@@ -188,6 +188,35 @@
     ),
 
     # -------------------------------------------------------------------------
+    # Lexical Worlds
+    # ES: Mundos léxicos
+    # -------------------------------------------------------------------------
+    worlds = list(
+        none = .("The texts cannot be divided: there are %1$d segments and %2$d words used in enough of them. Reinert's method needs long texts. Paste more interviews or, in 'How the Classes Are Formed', shorten the segments or lower the segments asked for."),
+        none_double = .("The two classifications have no classes in common, in %1$d segments with %2$d words used in enough of them. Choose the simple classification, or lower the segments asked for to divide a class."),
+        fewer = .("The texts give %1$d classes and not %2$d: no other class has enough segments to be divided."),
+        unbalanced = .("Almost everything is in one class: class %1$d has %2$.0f%% of the segments, so the texts were not separated into ways of speaking."),
+        cause_short = .("The likely cause is that the texts are short: the middle one gives %1$.0f segment(s), and the middle segment has %2$.0f words that count. Reinert's method needs words that come up again in long texts; for short answers, the frequencies and Compare Groups say more."),
+        cause_person = .("The likely cause is one person who speaks in their own way: at least half of the small classes (%s) is of one person. Look at that text before going on."),
+        cause_other = .("Few segments have a vocabulary of their own. Look at the words of the small classes (%s): they may come from a repeated phrase or from a part that is not an interview."),
+        left_out = .("%1$d of the %2$d segments have no class: they have no words that count, or the two classifications do not agree."),
+        class = .("Class %d"),
+        class_percent = .("Class %1$d (%2$.0f%%)"),
+        main_class = .("Main class"),
+        main_long = .("Class with most segments of the text; empty if two are tied"),
+        share_long = .("Percentage of the segments of the text that are of the class"),
+        percent_of_text = .("% of the segments of the text"),
+        mean_percent = .("Mean % of each one"),
+        mean_note = .("Each person counts the same, whatever they speak. Corrected p: Holm, for all the classes."),
+        chi2_note = .("χ² orders the words and is not a test: the classes were made with these same words."),
+        some_people = .("The first %1$d of %2$d texts. The values of all of them can be saved in the data set."),
+        all_texts = .("All"),
+        no_comparison = .("The classes are not compared: at least two groups with two people each are needed or, for the interviews, two people with the same two."),
+        key_size = .("%1$d texts, cut into %2$d segments, fall into %3$d classes."),
+        key_class = .("Class %1$d (%2$.0f%%): %3$s.")
+    ),
+
+    # -------------------------------------------------------------------------
     # Interpretation of the data (R/interpret.R). Every sentence carries a value of the data, or
     # is only written when the data call for it.
     # ES: Interpretación de los datos (R/interpret.R). Cada frase lleva un valor de los datos, o solo
@@ -247,7 +276,7 @@
         at_end = .("%1$d of the %2$d uses are in the last third of the documents: people reach it late, or it answers the last questions."),
         spread_out = .("Its uses are spread along the documents: %1$d in the first third, %2$d in the second and %3$d in the last."),
         some_missing = .("Not in the texts: %s. Check the accents, or use an asterisk."),
-        tied = .("The word most tied to them is '%1$s': it is near %2$d times, when %3$.1f would be expected, and %4$d people say it there."),
+        tied = .("The word most tied to them is '%1$s': it is near %2$d times, when %3$s would be expected, and %4$d people say it there."),
         few_uses = .("With only %d uses, one more or one less would change that a lot: take it as a clue."),
         near_one = .("Only one person says these near them: %s. The association is of that person."),
         near_shared = .("Said near them by two people or more: %s. These are the ones that can speak of the group."),
@@ -304,7 +333,46 @@
         report_differ_groups = .("%1$d words differed in at least one group: %2$s."),
         report_no_differ = .("None differed (lowest p: %s)."),
         report_word = .("%1$s (log-ratio = %2$.2f, %3$s%% CI [%4$.2f, %5$.2f], p %6$s)"),
-        report_word_zero = .("%1$s (log-ratio = %2$.2f, p %3$s)")
+        report_word_zero = .("%1$s (log-ratio = %2$.2f, p %3$s)"),
+
+        # The classes of Reinert's method
+        side_one = .("class %1$d (%2$s)"),
+        side_many = .("classes %1$s (%2$s)"),
+        first_division = .("The first division, which is the deepest one, separates %1$s from %2$s."),
+        class_is = .("Class %1$d (%2$.0f%% of the segments) is told by these words: %3$s."),
+        class_word = .("'%1$s' is in %2$.0f%% of its segments and in %3$.0f%% of the others."),
+        class_people = .("%1$d of the %2$d people speak in it."),
+        class_one_person = .("%1$s says %2$.0f%% of it: it may be this person's way of speaking and not a subject they share."),
+        class_no_words = .("Class %1$d (%2$.0f%% of the segments) has no words of its own: it gathers what does not resemble the rest, so do not give it a meaning."),
+        last_division = .("Classes %1$d and %2$d come from the last division and still share %3$d of their first 15 words (%4$s). With one class fewer they would be together: try it, and keep the number that you can tell apart by reading."),
+        few_left = .("%1$d of the %2$d segments (%3$.0f%%) have no class: the two classifications agree on almost everything."),
+        some_left = .("%1$d of the %2$d segments (%3$.0f%%) have no class. The classes describe the rest of what was said, not all of it."),
+        many_left = .("%1$d of the %2$d segments (%3$.0f%%) have no class, more than half: these classes speak of the smaller part of what was said."),
+        steady = .("The classes are steady: joining the segments up to %2$d words instead of %1$d, %3$.0f%% of them stay in the same class."),
+        half_steady = .("The classes depend partly on the length of the segments: joining them up to %2$d words instead of %1$d, %3$.0f%% stay in the same class. The double classification keeps only what does not depend on it."),
+        fragile = .("The classes depend a lot on the length of the segments: joining them up to %2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not build on them yet: try fewer classes or the double classification."),
+        look_class = .("Next step: before naming class %1$d, the largest one, look at '%2$s' in Words in Context. Of its words, it is the one that most people say in it (%3$d)."),
+
+        # Who speaks in each class
+        most_in_one = .("%1$s is the most concentrated: %3$.0f%% of what is said there is of class %2$d (%4$s)."),
+        most_mixed = .("%1$s is the most mixed: its largest class, %3$d, has only %2$.0f%%."),
+        class_in_all = .("In each of the %2$d texts with 5 segments or more there is something of these classes: %1$s. They are common ground, and what differs is how much room they take."),
+        short_texts = .("%1$d of the %2$d texts have fewer than 5 segments: one segment changes their percentages by 20 points or more. Read the groups and not each text."),
+        class_differs = .("Class %1$d (%2$s) takes more room in %3$s than in %5$s: on average, %4$.0f%% of what each one says against %6$.0f%% (corrected p %7$s)."),
+        class_closest = .("No class takes clearly more room in one side. The one that comes closest is class %1$d (%2$s): %4$.0f%% in %3$s against %6$.0f%% in %5$s (corrected p %7$s)."),
+        few_to_tell = .("There are only %d in the smallest side: just a very large difference would be seen."),
+
+        # For the report
+        report_worlds = .("%1$d texts of %2$d people were cut into %3$d segments of about %4$d words."),
+        report_simple = .("They were classified with Reinert's method (rainette %1$s, simple classification, segments joined up to %2$d kept words)."),
+        report_double = .("They were classified with Reinert's method (rainette %1$s, double classification, segments joined up to %2$d and %3$d kept words)."),
+        worlds_class = .("class %1$d (%2$.0f%%: %3$s)"),
+        report_classes = .("%1$d classes were obtained: %2$s."),
+        report_left = .("%1$d segments (%2$.0f%%) had no class."),
+        report_class_groups = .("The part of each class was compared between %s with a permutation test that shuffles people, corrected with Holm."),
+        report_class_moments = .("The part of each class was compared between %s with a permutation test that shuffles the interviews of each person, corrected with Holm."),
+        report_class_differ = .("These differed: %s."),
+        report_class_p = .("class %1$d (p %2$s)")
     ),
 
     libcheck = list(

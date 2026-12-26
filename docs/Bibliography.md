@@ -22,6 +22,10 @@ uses it, after it has been checked against its publisher or its CRAN page
 - Mildenberger, T. (2023). Assessing keyness using permutation tests. *arXiv, 2308.13383*. https://arxiv.org/abs/2308.13383
 - Piantadosi, S. T. (2014). Zipf's word frequency law in natural language: A critical review and future directions. *Psychonomic Bulletin & Review, 21(5), 1112-1130*. https://doi.org/10.3758/s13423-014-0585-6
 - Szigriszt Pazos, F. (1993). Sistemas predictivos de legibilidad del mensaje escrito: Fórmula de perspicuidad. *Universidad Complutense de Madrid*. https://webs.ucm.es/BUCM/tesis/19911996/S/3/S3019601.pdf
+- Reinert, A. (1983). Une méthode de classification descendante hiérarchique : application à
+  l'analyse lexicale par contexte. *Les cahiers de l'analyse des données, 8*(2), 187–198.
+  https://numdam.org/item/CAD_1983__8_2_187_0/
+- Reinert, M. (1990). Alceste une méthodologie d'analyse des données textuelles et une application : Aurelia de Gerard de Nerval. *Bulletin of Sociological Methodology / Bulletin de Méthodologie Sociologique, 26(1), 24-54*. https://doi.org/10.1177/075910639002600103
 
 Libraries of the *Installation Check*, before their own analyses are built:
 
@@ -36,12 +40,6 @@ Libraries of the *Installation Check*, before their own analyses are built:
   https://doi.org/10.1177/08944393231178605
 - Wickham, H. (2016). *ggplot2: Elegant graphics for data analysis*. Springer-Verlag New York.
   https://ggplot2.tidyverse.org
-
-## Methods decided, not built yet
-
-- Reinert, A. (1983). Une méthode de classification descendante hiérarchique : application à
-  l'analyse lexicale par contexte. *Les cahiers de l'analyse des données, 8*(2), 187–198.
-  https://numdam.org/item/CAD_1983__8_2_187_0/
 
 ## Earlier work in jamovi
 

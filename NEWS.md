@@ -1,3 +1,22 @@
+# NarrativeLab 0.4.0 (development)
+
+Phase 3, Structure: the ways of speaking.
+
+* **New analysis, *Lexical Worlds*:** Reinert's method, with rainette, for a few long texts. Simple and double
+  classification, tree of the classes with their words, typical fragments (only when asked for), how much each person speaks in each
+  class, and a comparison of groups or interviews that shuffles whole people. The main class and the part of each class
+  can be saved in the data set. It warns when almost everything falls into one class, with the likely cause.
+* The option for the fixed text is now called *Helps*.
+* **Corrected after the test of 0.3.0 and 0.3.1 in jamovi 28.21:** the plots of *Compare Groups* grow with the number of
+  groups, so that the words no longer overlap; a value that does not exist is an empty cell and not NaN; every text
+  carries its title inside, because jamovi leaves it out of a PDF; the line before the R code is no longer cut; showing one more plot does
+  not repeat the shuffles; the moments go in their order in the table; the texts left out because they are empty are
+  said; and small numbers are no longer written as 0.0.
+
+## Internal changes
+
+* `R/reinert.R` calls rainette and lets jamovi stop it at each division, through the progress that it signals.
+
 # NarrativeLab 0.3.1 (development)
 
 The texts of the report, with the depth of AssumptionsLab.

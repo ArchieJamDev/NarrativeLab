@@ -4,7 +4,7 @@ title: Compare Groups
 menuGroup: Narrative Lab
 menuSubgroup: Compare
 menuTitle: Compare Groups
-version: '0.3.1'
+version: '0.4.0'
 jas: '1.2'
 
 description:
@@ -298,7 +298,7 @@ options:
     # Every text that never changes with the data. When jamovi has a help panel they go there.
     # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
     - name: showGuides
-      title: Helps (fixed text)
+      title: Helps
       type: Bool
       default: true
 

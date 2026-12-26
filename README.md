@@ -26,7 +26,8 @@
 | Corpus: one document per row or participant | Corpus: un documento por fila o participante | Built / Hecho |
 | 1. Describe the texts | 1. Describir los textos | Built / Hecho |
 | 2. Compare groups and moments | 2. Comparar grupos y momentos | Built / Hecho |
-| 3. Find the structure: Reinert, stm, seeded topics | 3. Encontrar la estructura: Reinert, stm, temas con semillas | Methods decided / Métodos decididos |
+| 3. Find the structure: Reinert | 3. Encontrar la estructura: Reinert | Built / Hecho |
+| 3. Find the structure: stm, seeded topics | 3. Encontrar la estructura: stm, temas con semillas | Methods decided / Métodos decididos |
 | 4. Measure categories | 4. Medir categorías | Pending / Pendiente |
 | 5. Relate the scores to the other variables | 5. Relacionar las puntuaciones con las demás variables | Saved columns built / Columnas guardadas, hechas |
 

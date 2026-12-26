@@ -29,13 +29,13 @@
 # Everything here explains the method or the option chosen, and never changes with the data.
 # What speaks of the data is in R/texts.R and is written by R/interpret.R. The two are kept in
 # different files on purpose: when jamovi has a help panel, this file moves there and the report
-# keeps only the dynamic text. Until then one option, 'Helps (fixed text)', shows or hides
+# keeps only the dynamic text. Until then one option, 'Helps', shows or hides
 # all of it. Nothing outside this file reads these texts.
 #
 # ES: Todo lo de aquí explica el método o la opción elegida, y nunca cambia con los datos. Lo que
 # habla de los datos está en R/texts.R y lo escribe R/interpret.R. Van en archivos distintos a
 # propósito: cuando jamovi tenga un panel de ayuda, este archivo pasa allí y el informe se queda
-# solo con el texto dinámico. Hasta entonces una opción, «Ayudas (texto fijo)», lo muestra o lo
+# solo con el texto dinámico. Hasta entonces una opción, «Ayudas», lo muestra o lo
 # oculta entero. Nada fuera de este archivo lee estos textos.
 # -----------------------------------------------------------------------------
 .nl_help_table <- function(.) list(
@@ -43,7 +43,7 @@
     corpus = list(
         guide = .("Guide: %s"),
         choices_title = .("Your choices"),
-        two_kinds = .("The blocks called Interpretation speak of your data and change with them. The guides are fixed text: untick 'Helps (fixed text)' in Report Content to hide them."),
+        two_kinds = .("The blocks called Interpretation speak of your data and change with them. The guides are fixed text: untick 'Helps' in Report Content to hide them."),
         h_box_person = .("Document: one per person."),
         box_person = .("All the interviews of a person are joined into one document. It is the unit to compare people or to relate the texts with their other variables."),
         h_interview = .("Document: one per interview."),
@@ -159,6 +159,41 @@
         shuffles = .("The same seed gives the same p. With another seed, p changes a little; more shuffles make that change smaller."),
         h_exact = .("Test: exact."),
         exact = .("The people are few enough to go through every possible arrangement, so the seed does not matter.")
+    ),
+
+    worlds = list(
+        intro = .("Finds the ways of speaking in a few long texts. It cuts them into segments and separates, again and again, the ones that do not use the same words. Each class that remains is a group of segments with a vocabulary in common: what Reinert called a lexical world."),
+        intro_when = .("Use it with long interviews or narratives, to discover what is spoken about without deciding it before. It is not for short answers: with few words in each text, almost everything may fall into one class."),
+        guide_classes_title = .("How to read the classes"),
+        guide_segments = .("A segment is a piece of a text of about as many words as you asked for, cut at a full stop when there is one. The segments are classified, and not the people: one person can speak in several classes."),
+        guide_tree = .("The tree is read from the left. The first division separates the two ways of speaking that are most apart, and the last one, the two that are closest. The number of each class is only its place in the tree."),
+        guide_words = .("The words of a class are in more of its segments than elsewhere. The larger χ², the more typical. There is no p, because the classes were built with these same words: it would always be small."),
+        guide_share = .("Largest part of one person warns you when a class is one person's. A subject of the group appears in the segments of several people."),
+        guide_double = .("In the double classification the segments are joined in two ways and classified twice. A segment has a class only if both agree, so the classes are firmer and some segments are left without one."),
+        guide_fragments = .("The typical fragments hold most of the words of their class, one per person when possible. They are what the participants said: before sharing the report, check that nobody can be recognised."),
+        guide_mistake = .("A common mistake: naming a class from its first three words. The name comes after reading its fragments, and it is yours, not the program's. Say who gave it and how."),
+        guide_matter = .("Why it matters: the classes come from the words that appear together, and not from categories decided before. They may show something you did not expect, but another number of classes or another length of the segments gives another picture."),
+        guide_classes_report = .("In your report, give the number and length of the segments, the kind of classification, the number of classes and how you chose it, the percentage of each one, its first words with χ², and the segments without a class."),
+        guide_people_title = .("How to read who speaks in each class"),
+        guide_parts = .("Each row adds up to 100: it is how the segments of that text are shared among the classes. Main class is the largest one, and it is empty if two are tied."),
+        guide_test = .("To compare groups each person counts once, with the part of their segments in each class. p comes from shuffling the people and not the segments, because the segments of one person resemble each other."),
+        guide_save = .("You can save the main class, for a contingency table, or the part of each class, for a correlation or an ANOVA. As the parts add up to 100, leave one out if you put them together in a regression."),
+        guide_people_report = .("In your report, give the mean percentage of each class in each group, the number of people, the corrected p and that the test shuffles people."),
+        h_simple = .("Classification: simple, with %d classes at most."),
+        why_simple = .("At each step the class with most segments is divided. The number of classes is your decision: go up while you can tell the new ones apart by reading them, and stop when two say the same."),
+        h_double = .("Classification: double, with %d classes at most."),
+        why_double = .("Of the possible sets of classes, the one with the strongest agreement between the two classifications is kept."),
+        h_segments = .("Segments: about %1$d words, joined up to %2$s kept words."),
+        why_segments = .("A segment has to be short enough to speak of one thing and long enough to have several words that count. The ones with few are joined to the next one of the same text. Between 30 and 50 words is usual."),
+        and_then = .("%1$d and %2$d"),
+        h_least = .("Words used in at least %1$d segments; classes divided from %2$d segments."),
+        why_least = .("A word of one or two segments cannot join anything. The second limit avoids classes with a handful of segments."),
+        h_fragments = .("Fragments: shown."),
+        why_fragments = .("The results, and the file that is saved, hold what the participants said. Untick the option before sharing them."),
+        h_group = .("Compared by: %s."),
+        why_group = .("The classes are made without looking at the group, so the comparison is not decided beforehand. If people chose their group, a difference may come from anything else that separates them."),
+        h_moments = .("Compared by: the interviews of the same people."),
+        why_moments = .("Each person is compared with themselves. Without a control group, a change may also come from the time that has passed or from being interviewed again.")
     )
 )
 
@@ -239,4 +274,18 @@
            c(txt(paste0("h_", o$adjust)), txt(paste0("why_", o$adjust))),
            if (exact) c(txt("h_exact"), txt("exact"))
            else c(sprintf(txt("h_shuffles"), o$shuffles, o$seed), txt("shuffles"))))
+}
+
+.nl_worlds_choices <- function(o, corpus, lang) {
+    txt <- function(key) .nl_help(lang, "worlds", key)
+    double <- o$method == "double"
+    c(.nl_corpus_choices(o, corpus, lang),
+      list(c(sprintf(txt(paste0("h_", o$method)), o$classes), txt(paste0("why_", o$method))),
+           c(sprintf(txt("h_segments"), o$segmentSize, if (double) sprintf(txt("and_then"), o$minWords, o$minWords2) else o$minWords),
+             txt("why_segments")),
+           c(sprintf(txt("h_least"), o$minSegments, o$minMembers), txt("why_least"))),
+      if (isTRUE(o$showGroups))
+          if (!is.null(o$group)) list(c(sprintf(txt("h_group"), o$group), txt("why_group")))
+          else if (o$unit == "interview") list(c(txt("h_moments"), txt("why_moments"))),
+      if (isTRUE(o$showFragments)) list(c(txt("h_fragments"), txt("why_fragments"))))
 }

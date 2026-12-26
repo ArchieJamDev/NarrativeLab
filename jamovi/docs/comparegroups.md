@@ -51,7 +51,7 @@ groups talk in another way.
 - **Interpretation of your results:** under each block, a text written with your data. It says what was found and in
   how many people, what it means here, how far it can be trusted and what to look at next.
 - **For your report**, in Key findings: sentences with your numbers, to adapt.
-- **Helps (fixed text):** what the analysis is for, how to read each table, what to report and your choices. These texts
+- **Helps:** what the analysis is for, how to read each table, what to report and your choices. These texts
   never change with the data; untick the option for a short report.
 
 ## References

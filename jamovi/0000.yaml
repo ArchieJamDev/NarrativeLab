@@ -1,7 +1,7 @@
 ---
 name: NarrativeLab
 title: Narrative Lab
-version: 0.3.1
+version: 0.4.0
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -10,8 +10,9 @@ description: >
   NarrativeLab turns texts (open answers, interviews, narratives) into
   measurable variables and relates them to the rest of the data. In development:
   this version describes the texts (frequencies, vocabulary, readability), shows
-  the use of words in their context and compares groups and moments. It uses no
-  pretrained model, downloads nothing, and no text leaves the computer.
+  the use of words in their context, compares groups and moments and finds
+  lexical worlds (Reinert). It uses no pretrained model, downloads nothing, and
+  no text leaves the computer.
 usesNative: false
 minApp: 28.14.0
 menuIcons:
@@ -61,6 +62,18 @@ analyses:
       Checks that every library of the module loads and calculates on this
       computer, with invented texts. It does not use the data set.
     category: analyses
+  - title: Lexical Worlds
+    name: lexicalworlds
+    ns: NarrativeLab
+    category: analyses
+    menuGroup: Narrative Lab
+    menuSubgroup: Structure
+    menuTitle: Lexical Worlds
+    description: >
+      Finds the ways of speaking in a few long texts with Reinert's method: it
+      cuts the texts into segments, groups the ones that use the same words, and
+      says how much each person or group speaks in each class. The class of each
+      person can be saved in the data set.
 datasets:
   - name: Synthetic interviews with caregivers, in Spanish (8 people)
     path: narrativelab_entrevistas_es.csv
