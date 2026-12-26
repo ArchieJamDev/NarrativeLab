@@ -69,7 +69,7 @@ folder <- tempfile("jamovi")
 dir.create(folder)
 
 for (turn in c("first run", "with the saved state")) {
-    analysis <- class$new(options = options, data = data)
+    analysis <- class$new(options = options, data = data, analysisId = 1, revision = 1)
     analysis$.setStatePathSource(function() file.path(folder, "state"))
     analysis$.setResourcesPathSource(function(name, suffix) list(rootPath = folder, relPath = paste0(name, ".", suffix)))
     analysis$init()
@@ -80,7 +80,7 @@ for (turn in c("first run", "with the saved state")) {
     step(paste0(turn, ": run"))
     if (analysis$errored)
         stop(analysis$.__enclos_env__$private$.error)
-    size <- length(RProtoBuf::serialize(analysis$asProtoBuf(), NULL))
+    size <- length(jmvcore:::RProtoBuf_serialize(analysis$asProtoBuf(), NULL))
     cat("  results:", size, "bytes\n")
     # jamovi's engine loses a message of more than 1 MB.
     # ES: El motor de jamovi pierde un mensaje de más de 1 MB.
