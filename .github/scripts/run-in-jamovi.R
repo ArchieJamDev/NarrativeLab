@@ -59,7 +59,8 @@ cases <- list(
     lexicalworlds = list("narrativelab_entrevistas_es.csv", utils::modifyList(answers, list(docId = "participante"))),
     topics = list("narrativelab_respuestas_es.csv", c(answers, list(covs = c("hijos", "modalidad"), topics = 5, plotLinks = TRUE))),
     constructs = list("narrativelab_relatos_es.csv", utils::modifyList(answers, list(text = "relato", covs = c("trayectoria"),
-        constructs = "Autonom\u00eda: decid*, elegir, solo\nFamilia: familia, madre, padre, hermano*"))))
+        constructs = list(list(name = "Autonom\u00eda", words = "decid*, elegir, independencia, reglas"),
+                          list(name = "Competencia", words = "aprend*, logr*, practi*, habilidad"))))))
 case <- cases[[name]]
 data <- read(case[[1]])
 class <- getFromNamespace(paste0(name, "Class"), "NarrativeLab")
@@ -92,4 +93,5 @@ for (turn in c("first run", "with the saved state")) {
     stopifnot(file.size(file.path(folder, "state")) > 0)
     step(paste0(turn, ": saved"))
 }
+stopifnot(length(list.files(folder, "png$")) > 0)
 cat(name, "works, with", length(list.files(folder, "png$")), "plots.\n")
