@@ -17,6 +17,7 @@ uses it, after it has been checked against its publisher or its CRAN page
 - Clauset, A., Newman, M. E. J., & Moore, C. (2004). Finding community structure in very large networks. *Physical Review E, 70(6), 066111*. https://doi.org/10.1103/PhysRevE.70.066111
 - Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type-token ratio (MATTR). *Journal of Quantitative Linguistics, 17(2), 94-100*. https://doi.org/10.1080/09296171003643098
 - Flesch, R. (1948). A new readability yardstick. *Journal of Applied Psychology, 32(3), 221-233*. https://doi.org/10.1037/h0057532
+- Freedman, D., & Lane, D. (1983). A nonstochastic interpretation of reported significance levels. *Journal of Business & Economic Statistics, 1(4), 292-298*. https://doi.org/10.1080/07350015.1983.10509354
 - Hardie, A. (2014). Log Ratio: An informal introduction. *ESRC Centre for Corpus Approaches to Social Science, Lancaster University*. https://cass.lancs.ac.uk/?p=1133
 - McCarthy, P. M., & Jarvis, S. (2010). MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches to lexical diversity assessment. *Behavior Research Methods, 42(2), 381-392*. https://doi.org/10.3758/BRM.42.2.381
 - Mildenberger, T. (2023). Assessing keyness using permutation tests. *arXiv, 2308.13383*. https://arxiv.org/abs/2308.13383

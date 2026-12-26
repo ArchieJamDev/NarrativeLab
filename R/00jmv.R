@@ -141,4 +141,11 @@
         `year`=1990, 
         `title`="Alceste une m\u00E9thodologie d'analyse des donn\u00E9es textuelles et une application : Aurelia de Gerard de Nerval", 
         `publisher`="Bulletin of Sociological Methodology / Bulletin de M\u00E9thodologie Sociologique, 26(1), 24-54", 
-        `url`="https://doi.org/10.1177/075910639002600103"))
+        `url`="https://doi.org/10.1177/075910639002600103"), 
+    `freedman_lane`=list(
+        `type`="article", 
+        `author`="Freedman, D., & Lane, D.", 
+        `year`=1983, 
+        `title`="A nonstochastic interpretation of reported significance levels", 
+        `publisher`="Journal of Business & Economic Statistics, 1(4), 292-298", 
+        `url`="https://doi.org/10.1080/07350015.1983.10509354"))

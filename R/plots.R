@@ -304,6 +304,34 @@
 }
 
 # -----------------------------------------------------------------------------
+# .nl_shares_state()
+#
+# What the bars show: each text while there are 30 or fewer, in the panel of its group; with more, the mean of each group or, without
+#   groups, the whole.
+# Input: shares - texts by classes, topics or constructs (%); names; level - factor or NULL; whole - the percentages of the whole corpus;
+#   kinds - the name of each class; labels - each, mean (the axis in each case) and all (the name of the only bar).
+# ES: Lo que muestran las barras: cada texto si son 30 o menos, en el panel de su grupo; si son más, la media de cada
+# grupo o, sin grupos, el conjunto.
+# -----------------------------------------------------------------------------
+.nl_shares_state <- function(shares, names, level, whole, kinds, labels) {
+    known <- !is.na(shares[, 1])
+    many <- sum(known) > 30
+    state <- if (many) list(shares = matrix(whole, 1), names = labels$all, panel = "")
+        else list(shares = shares[known, , drop = FALSE], names = names[known], panel = rep("", sum(known)))
+    if (nlevels(level) > 1) {
+        if (many) {
+            rows <- known & !is.na(level)
+            state$shares <- apply(shares[rows, , drop = FALSE], 2, function(x) tapply(x, level[rows, drop = TRUE], mean))
+            state$names <- rownames(state$shares)
+            state$panel <- rep("", nrow(state$shares))
+        } else
+            state$panel <- ifelse(is.na(level[known]), "\u2013", as.character(level[known]))
+    }
+    c(state, list(classes = kinds, label = if (many) labels$mean else labels$each, many = many))
+}
+.nl_shares_height <- function(state) 130 + 24 * length(state$names) + 28 * length(unique(state$panel)) + 18 * (length(state$classes) %/% 6)
+
+# -----------------------------------------------------------------------------
 # .nl_plot_shares()
 # One bar per text, or per group, divided among the classes.
 # ES: Una barra por texto, o por grupo, repartida entre las clases.
@@ -325,5 +353,80 @@
         ggplot2::theme(legend.position = "bottom", axis.title.x = ggplot2::element_text(size = 13))
     if (nlevels(d$panel) > 1)
         p <- p + ggplot2::facet_grid(rows = ggplot2::vars(.data$panel), scales = "free_y", space = "free_y")
+    p
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_topic_words()
+# The words of each topic or construct, one panel each: how much of what is said in it each word takes.
+# ES: Las palabras de cada tema o constructo, un panel por cada uno: qué parte de lo dicho en él ocupa cada palabra.
+# -----------------------------------------------------------------------------
+.nl_plot_topic_words <- function(state, ggtheme, theme) {
+    d <- state$words
+    d$place <- factor(seq_len(nrow(d)), rev(seq_len(nrow(d))))
+    d$panel <- factor(state$names[d$class], state$names)
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$percent, y = .data$place)) +
+        ggplot2::geom_col(ggplot2::aes(fill = .data$panel), width = 0.7, colour = theme$color[1], linewidth = 0.3) +
+        ggplot2::scale_y_discrete(labels = stats::setNames(.nl_short(d$term, 20), seq_len(nrow(d)))) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(c(0, 0.05))) +
+        ggplot2::facet_wrap(ggplot2::vars(.data$panel), scales = "free_y", ncol = 2) +
+        ggplot2::labs(x = state$label, y = NULL) + ggtheme + .nl_grid("x") +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(length(state$names), theme)) + ggplot2::guides(fill = "none") +
+        ggplot2::theme(axis.title.x = ggplot2::element_text(size = 13))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_choice()
+# Each number of topics by how much its words go together (coherence) and how much they are of one topic only
+# (exclusivity). The colour is how many of its words return when some people are missing.
+# ES: Cada número de temas según cuánto van juntas sus palabras (coherencia) y cuánto son de un solo tema (exclusividad). El
+# color es cuántas de sus palabras vuelven cuando faltan algunas personas.
+# -----------------------------------------------------------------------------
+.nl_plot_choice <- function(state, ggtheme, theme) {
+    d <- state$choice
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$coherence, y = .data$exclusivity)) +
+        ggplot2::geom_path(colour = "grey75", linewidth = 0.4)
+    p <- if (anyNA(d$steady)) p + ggplot2::geom_point(shape = 21, size = 9, fill = "white", colour = theme$color[1])
+        else p + ggplot2::geom_point(ggplot2::aes(fill = .data$steady), shape = 21, size = 9, colour = theme$color[1]) +
+            ggplot2::scale_fill_gradient(low = "white", high = theme$fill[2], name = state$labels$steady)
+    p + ggplot2::geom_text(ggplot2::aes(label = .data$k), size = 4.4, colour = theme$color[1]) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.1)) + ggplot2::scale_y_continuous(expand = ggplot2::expansion(0.12)) +
+        ggplot2::labs(x = state$labels$coherence, y = state$labels$exclusivity) + ggtheme + .nl_grid("y") +
+        ggplot2::theme(axis.title = ggplot2::element_text(size = 13), legend.title = ggplot2::element_text(size = 11))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_links()
+# The correlation between each pair of topics, with its number.
+# ES: La correlación entre cada par de temas, con su número.
+# -----------------------------------------------------------------------------
+.nl_plot_links <- function(state, ggtheme, theme) {
+    k <- nrow(state$links)
+    d <- data.frame(one = rep(seq_len(k), k), two = rep(seq_len(k), each = k), r = c(state$links))
+    d <- d[d$one != d$two, ]
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$one, y = .data$two)) +
+        ggplot2::geom_tile(ggplot2::aes(fill = .data$r), colour = "white", linewidth = 1) +
+        ggplot2::geom_text(ggplot2::aes(label = formatC(.data$r, digits = 2, format = "f")), size = 4.2) +
+        ggplot2::scale_x_continuous(breaks = seq_len(k), labels = seq_len(k)) + .nl_names_axis(state$names) +
+        ggplot2::labs(x = NULL, y = NULL) + ggtheme +
+        ggplot2::scale_fill_gradient2(low = "grey60", mid = "white", high = theme$fill[2], limits = c(-1, 1), name = state$label)
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_effects()
+# The difference in each topic or construct with its interval, one panel per comparison. The filled points are the ones that
+# differ after the correction.
+# ES: La diferencia en cada tema o constructo con su intervalo, un panel por comparación. Los puntos llenos son los que
+# difieren tras la corrección.
+# -----------------------------------------------------------------------------
+.nl_plot_effects <- function(state, ggtheme, theme) {
+    d <- state$rows
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$estimate, y = .data$score)) +
+        ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey55") +
+        ggplot2::geom_segment(ggplot2::aes(x = .data$lower, xend = .data$upper, yend = .data$score), colour = "grey45", linewidth = 0.6) +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$verdict), shape = 21, size = 3, colour = theme$color[1], show.legend = TRUE) +
+        .nl_names_axis(state$names) + ggplot2::labs(x = state$label, y = NULL) + ggtheme + .nl_grid("x") + .nl_verdict_scale(theme) +
+        ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = 1, scales = "free_x") +
+        ggplot2::theme(legend.position = "bottom", axis.title.x = ggplot2::element_text(size = 13))
     p
 }

@@ -1,4 +1,13 @@
-# NarrativeLab 0.4.0 (development)
+# NarrativeLab 0.5.0 (development)
+
+* New analysis: *Topics and Variables*. It finds what many texts speak of with a topic model (stm), says how well each topic holds
+  when some people are missing, and helps to choose how many. It tests which topics go with the variables of the people, their
+  crossings and the time between interviews.
+* The test counts people and not texts. In simulations without differences it gives about 5% of false positives, against up to 25%
+  of the usual one (`validation/topic_false_positives.R`).
+* The part of each topic can be saved in the data set, by text or by interview.
+
+# NarrativeLab 0.4.0
 
 Phase 3, Structure: the ways of speaking.
 

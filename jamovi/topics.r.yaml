@@ -1,0 +1,610 @@
+# -----------------------------------------------------------------------------
+name:  topics
+title: Topics and Variables
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this analysis does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row for each number of topics asked for.
+    # ES: Una fila por cada número de temas pedido.
+    - name: choice
+      title: How many topics
+      type: Table
+      rows: 0
+      visible: (showChoice)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - fromTopics
+        - toTopics
+        - repeats
+      columns:
+        - name: k
+          title: Topics
+          type: integer
+        - name: steady
+          title: Words that return (of 10)
+          format: zto
+          type: number
+        - name: coherence
+          title: Coherence
+          format: zto
+          type: number
+        - name: exclusivity
+          title: Exclusivity
+          format: zto
+          type: number
+
+    - name: choicePlot
+      title: How many topics are steady and distinct
+      type: Image
+      width: 640
+      height: 360
+      renderFun: .plotChoice
+      visible: (showChoice)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - fromTopics
+        - toTopics
+        - repeats
+
+    - name: choicePlotReading
+      title: What the plot of the number of topics shows
+      type: Text
+      visible: (showInterpretation && showChoice)
+
+    # One row per topic asked for.
+    # ES: Una fila por tema pedido.
+    - name: topicTable
+      title: Topics
+      type: Table
+      rows: 0
+      refs:
+        - stm_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - repeats
+      columns:
+        - name: class
+          title: Topic
+          type: integer
+        - name: percent
+          title: '% of what is said'
+          format: zto
+          type: number
+        - name: people
+          title: People who speak of it
+          type: integer
+        - name: share
+          title: Largest part of one person (%)
+          format: zto
+          type: number
+        - name: steady
+          title: Words that return (of 10)
+          format: zto
+          type: number
+        - name: coherence
+          title: Coherence
+          format: zto
+          type: number
+        - name: exclusivity
+          title: Exclusivity
+          format: zto
+          type: number
+
+    - name: words
+      title: Words of each topic
+      type: Table
+      rows: 0
+      visible: (showWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - topWords
+        - wordOrder
+      columns:
+        - name: class
+          title: Topic
+          type: integer
+        - name: term
+          title: Word
+          type: text
+        - name: percent
+          title: '% of what is said in the topic'
+          format: zto
+          type: number
+        - name: own
+          title: '% of its use that is of the topic'
+          format: zto
+          type: number
+        - name: people
+          title: People who say it in the topic
+          type: integer
+
+    - name: wordsPlot
+      title: Words of each topic
+      type: Image
+      width: 640
+      height: 480
+      renderFun: .plotWords
+      visible: (plotWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - topWords
+        - wordOrder
+
+    - name: wordsPlotReading
+      title: What the plot of the words shows
+      type: Text
+      visible: (showInterpretation && plotWords)
+
+    - name: linksPlot
+      title: Topics that go together
+      type: Image
+      width: 640
+      height: 420
+      renderFun: .plotLinks
+      visible: (plotLinks)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - topWords
+        - wordOrder
+
+    - name: linksPlotReading
+      title: What the plot of the topics that go together shows
+      type: Text
+      visible: (showInterpretation && plotLinks)
+
+    - name: texts
+      title: Typical texts
+      type: Table
+      rows: 0
+      visible: (showTexts)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - topTexts
+      columns:
+        - name: class
+          title: Topic
+          type: integer
+        - name: person
+          title: Text
+          type: text
+        - name: percent
+          title: '% of the topic'
+          format: zto
+          type: number
+        - name: fragment
+          title: What was said
+          type: text
+
+    - name: topicReading
+      title: Interpretation of the topics
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideTopics
+      title: How to read the topics
+      type: Text
+      visible: (showGuides)
+
+    # The columns of the topics are added in R, one per topic asked for.
+    # ES: Las columnas de los temas se añaden en R, una por tema pedido.
+    - name: people
+      title: Topics of each text
+      type: Table
+      rows: 0
+      visible: (showPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - topPeople
+      columns:
+        - name: person
+          title: Text
+          type: text
+
+    - name: peoplePlot
+      title: How much is said of each topic
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotPeople
+      visible: (plotPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - group
+        - topPeople
+        - topWords
+        - wordOrder
+
+    - name: peoplePlotReading
+      title: What the plot of how much is said of each topic shows
+      type: Text
+      visible: (showInterpretation && plotPeople)
+
+    # The rows come from the variables chosen and their levels.
+    # ES: Las filas salen de las variables elegidas y de sus niveles.
+    - name: effects
+      title: Topics and variables
+      type: Table
+      rows: 0
+      visible: (showEffects)
+      refs:
+        - freedman_lane
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - group
+        - covs
+        - interaction
+        - ciWidth
+        - shuffles
+      columns:
+        - name: variable
+          title: Variable
+          type: text
+        - name: contrast
+          title: What is compared
+          type: text
+        - name: class
+          title: Topic
+          type: integer
+        - name: estimate
+          title: Difference (points)
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+        - name: adjusted
+          title: Corrected p
+          format: zto,pvalue
+          type: number
+
+    - name: effectsPlot
+      title: Differences in each topic
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotEffects
+      visible: (showEffects && plotEffects)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+        - group
+        - covs
+        - interaction
+        - ciWidth
+        - shuffles
+        - topWords
+        - wordOrder
+
+    - name: effectsPlotReading
+      title: What the plot of the differences shows
+      type: Text
+      visible: (showInterpretation && showEffects && plotEffects)
+
+    - name: peopleReading
+      title: Interpretation of the topics and the variables
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guidePeople
+      title: How to read the topics and the variables
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+
+    - name: mainOV
+      title: Main topic
+      type: Output
+      varTitle: Main topic
+      varDescription: Topic that takes the largest part of the text
+      # One column, or one per topic and interview: known only when the texts are read.
+      # ES: Una columna, o una por tema y entrevista: se sabe al leer los textos.
+      initInRun: true
+      measureType: nominal
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+
+    - name: sharesOV
+      title: Part of each topic (%)
+      type: Output
+      varTitle: Topic
+      varDescription: Percentage of the text that is of the topic
+      # One column, or one per topic and interview: known only when the texts are read.
+      # ES: Una columna, o una por tema y entrevista: se sabe al leer los textos.
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - topics
+...

@@ -264,23 +264,10 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             if (n > o$topPeople)
                 res$people$setNote("some", sprintf(txt("some_people"), o$topPeople, n))
             if (isTRUE(o$plotPeople)) {
-                shown <- which(!is.na(found$shares[, 1]))
-                many <- length(shown) > 30
-                state <- if (many) list(shares = matrix(found$sizes$percent, 1), names = txt("all_texts"), panel = "")
-                    else list(shares = 100 * found$shares[shown, , drop = FALSE], names = corpus$names[shown], panel = rep("", length(shown)))
-                level <- private$.levelOf(corpus)
-                if (nlevels(level) > 1) {
-                    if (many) {
-                        rows <- !is.na(level) & !is.na(found$shares[, 1])
-                        state$shares <- 100 * apply(found$shares[rows, , drop = FALSE], 2, function(x) tapply(x, level[rows], mean))
-                        state$names <- rownames(state$shares)
-                        state$panel <- rep("", nrow(state$shares))
-                    } else
-                        state$panel <- ifelse(is.na(level[shown]), "\u2013", as.character(level[shown]))
-                }
-                state$classes <- sprintf(txt("class"), seq_len(found$k))
-                state$label <- txt(if (many) "mean_percent" else "percent_of_text")
-                res$peoplePlot$setSize(640, 130 + 24 * length(state$names) + 28 * length(unique(state$panel)))
+                state <- .nl_shares_state(100 * found$shares, corpus$names, private$.levelOf(corpus), found$sizes$percent,
+                                          sprintf(txt("class"), seq_len(found$k)),
+                                          list(each = txt("percent_of_text"), mean = txt("mean_percent"), all = txt("all_texts")))
+                res$peoplePlot$setSize(640, .nl_shares_height(state))
                 res$peoplePlot$setState(state)
             }
         },

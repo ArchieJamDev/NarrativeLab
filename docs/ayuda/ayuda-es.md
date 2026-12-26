@@ -309,6 +309,54 @@ Las clases son las del paquete de R rainette: el código equivalente del informe
 El método de Reinert llegó antes a jamovi con [jmvrainette](https://github.com/hgisaac/jmvrainette), de Hugo Isaac Alves
 Romero.
 
+## Temas y variables
+
+Encuentra de qué hablan muchos textos. Un tema es un grupo de palabras que suelen aparecer en los mismos textos, y cada texto
+tiene una parte de cada tema. Después dice qué temas van con las variables de las personas o cambian entre sus entrevistas.
+
+Úselo con muchos textos, unos diez o más por cada tema: las respuestas abiertas de una encuesta o entrevistas cortadas en
+segmentos. Con pocas entrevistas largas conviene más **Mundos léxicos**. Los textos y su preparación funcionan como en
+**Descripción de los textos**.
+
+### Temas
+
+- **Número de temas.** No hay un número correcto. *Comparar varios números de temas* los forma una vez por cada número y
+  muestra cuáles se sostienen cuando faltan algunas personas. Entre esos, elija aquel cuyos temas pueda distinguir al leer.
+- **Palabras que vuelven (de 10).** Los temas se forman otra vez, varias veces, sin una de cada cinco personas: cuántas de las 10
+  primeras palabras de cada tema regresan, en promedio. Desde 7 es firme; por debajo de 5, otra muestra podría dar otro tema.
+- **Coherencia** dice si las primeras palabras de un tema se dicen en los mismos textos, y **exclusividad**, si son de ese
+  tema y no de otros. Comparan modelos de los mismos textos y no tienen un valor bueno por sí mismo.
+- **Palabras de cada tema.** Cuánto del tema ocupa cada una y cuánto de su uso es del tema. El orden puede ser el de las más usadas o
+  **FREX** (frecuencia y exclusividad), que pone primero las que distinguen al tema.
+- **Gráfico de los temas que van juntos** (apagado): la correlación entre las partes de los temas. Como las partes suman 100,
+  es de esperar que algunas correlaciones queden por debajo de 0.
+- **Textos típicos** (apagado): lo que dijeron los participantes donde el tema ocupa más. Se guardan en el archivo: desmarque la
+  opción antes de compartirlo.
+
+### Con qué van los temas
+
+- **Gráfico de los temas de cada texto o grupo:** cada barra es un texto o, si hay más de 30, la media de un grupo.
+- **Diferencias**, en puntos porcentuales: cuánto más de lo que dicen va al tema. Con un número, como la edad, cuánto se mueve
+  cuando el número sube una desviación estándar (DE).
+- **La prueba cuenta personas y no textos.** Cada persona cuenta una vez, y la p sale de barajar personas completas con el efecto
+  de las demás variables en su sitio (Freedman y Lane). La prueba habitual de los modelos de temas cuenta textos: con varios
+  textos por persona y ninguna diferencia real, encontró una hasta en el 25 % de los casos de nuestras simulaciones, frente al
+  5 % de esta (`validation/topic_false_positives.R`).
+- **Las variables no entran en el modelo.** Si entran, las puntuaciones de cada persona se acercan a las de su grupo, y la prueba
+  hallaría en parte lo que el modelo había puesto.
+- **Cruzar el grupo con las demás variables** pregunta si la diferencia entre grupos es igual para todos.
+- **Tiempo.** Con *Un documento es: Una entrevista*, el cambio entre entrevistas se prueba dentro de cada persona, y también si
+  difiere según las variables.
+- **Guardar en los datos:** el tema principal y la parte de cada tema, para una correlación, una regresión o un ANOVA.
+
+### Cómo se forman los temas
+
+- **Cortar los textos largos en segmentos.** En una entrevista larga se habla de todo y los temas no se pueden separar. La puntuación
+  de cada texto es la media de sus segmentos, según sus palabras.
+- **Palabras usadas en al menos:** una palabra de un solo texto no puede unir dos textos.
+
+Los temas son los del paquete de R stm con la misma semilla: el código equivalente del informe da los mismos.
+
 ## Comprobación de la instalación
 
 Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo
