@@ -27,7 +27,7 @@ title: Text Description
 menuGroup: Narrative Lab
 menuSubgroup: Describe
 menuTitle: Text Description
-version: '0.1.2'
+version: '0.1.3'
 jas: '1.2'
 
 description:
@@ -81,12 +81,12 @@ options:
     - name: interviewerLabels
       title: Labels of the interviewer
       type: String
-      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question"
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
 
     - name: participantLabels
       title: Labels of the participant
       type: String
-      default: "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer"
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
 
     - name: dropInterviewer
       title: Leave out the interviewer

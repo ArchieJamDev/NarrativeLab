@@ -107,8 +107,8 @@
             "Does not work": [
                 "No funciona"
             ],
-            "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question": [
-                "E, I, Q, Entrevistador, Entrevistadora, Interviewer, Moderador, Moderadora, Moderator, Pregunta, Question"
+            "E, I, Q, Entrevistador, Entrevistadora, Interviewer": [
+                "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
             ],
             "Each interview is a document, also when a person has several. It is the unit to see change between moments. Interviews of one person resemble each other, so tests that take the documents as independent do not apply.": [
                 "Cada entrevista es un documento, también cuando una persona tiene varias. Es la unidad para ver cambios entre momentos. Las entrevistas de una misma persona se parecen entre sí, así que no se pueden aplicar pruebas que tomen los documentos como independientes."
@@ -165,7 +165,7 @@
                 "Entrevistas"
             ],
             "Interviews (### and a code open each person; E: asks, P: answers)": [
-                "Entrevistas (### y un código abren cada persona; E: pregunta, P: responde)"
+                "Entrevistas (### y código: persona; E: pregunta, P: responde)"
             ],
             "Interviews pasted in the box": [
                 "Entrevistas pegadas en la caja"
@@ -278,8 +278,8 @@
             "Only what the participant said is counted. The questions repeat the same words in every interview and would hide those of the participants.": [
                 "Solo se cuenta lo que dijo el participante. Las preguntas repiten las mismas palabras en todas las entrevistas y taparían las de los participantes."
             ],
-            "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer": [
-                "P, R, A, Entrevistado, Entrevistada, Participante, Participant, Interviewee, Respondent, Respuesta, Answer"
+            "P, R, A, Entrevistado, Entrevistada, Participante": [
+                "P, R, A, Entrevistado, Entrevistada, Participante"
             ],
             "Participant": [
                 "Participante"
