@@ -216,14 +216,14 @@
 .nl_fill_rows <- function(table, values) {
     names <- vapply(table$columns, function(column) column$name, "")
     values <- values[intersect(names(values), names)]
-    shorter <- nrow(values) < table$rowCount
-    if (shorter)
+    other <- nrow(values) != table$rowCount
+    if (other)
         table$deleteRows()
     if (nrow(values) == 0)
         values <- values[NA_integer_, , drop = FALSE]
     for (i in seq_len(nrow(values))) {
         row <- .nl_blank(as.list(values[i, , drop = FALSE]))
-        if (shorter) table$addRow(rowKey = i, values = row) else table$setRow(rowNo = i, values = row)
+        if (other) table$addRow(rowKey = i, values = row) else table$setRow(rowNo = i, values = row)
     }
 }
 

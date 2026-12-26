@@ -304,3 +304,12 @@ test_that("the texts left out are said, and the moments go in their order", {
     expect_equal(c(row$rate_a, row$rate_b), c(0, 500))
     expect_gt(row$ratio, 0)    # positive is still an increase
 })
+
+test_that("the passages are of people of each group, with the clearest words of that group", {
+    a <- compare_with(answers, group = "side", showPassages = TRUE)
+    rows <- a$results$passages$asDF
+    expect_setequal(rows$group, levels(factor(answers$side)))
+    expect_true(all(table(rows$group) <= 5))
+    side <- as.character(answers$side)[as.integer(gsub("\\D", "", rows$doc))]
+    expect_equal(as.character(rows$group), side)
+})
