@@ -1,0 +1,51 @@
+[neutral]
+Esta semana {hubo tres reuniones|tuvimos dos entregas|llegó un proyecto nuevo} y casi todo pasó en la oficina.
+El {lunes|martes|jueves} salí a las siete y tomé el autobús de siempre.
+Cambiaron el horario del almuerzo y ahora comemos a la una.
+Mi jefa pidió el informe para el viernes y lo entregué ese mismo día.
+Vino un compañero nuevo y le enseñé dónde están los archivos.
+En casa arreglamos {la puerta|la lámpara|el lavadero} y fuimos al mercado.
+El miércoles hablé por teléfono con mi hermana después de cenar.
+Revisé los correos por la mañana y dejé las llamadas para la tarde.
+Hubo un corte de luz y trabajamos con los papeles un par de horas.
+Me tocó atender al público {dos|tres|cuatro} días seguidos.
+El sábado llevé a mi hijo a su partido y volvimos caminando.
+Pusieron un programa nuevo en las computadoras y todavía lo estamos aprendiendo.
+Terminé la carpeta de los pedidos que estaba abierta desde el mes pasado.
+Mi turno cambió el jueves porque un compañero viajó.
+Comí en la cafetería de la esquina con dos personas de otra sección.
+El domingo cociné para toda la semana y guardé la comida.
+[distress]
+Sentí mucho agobio cuando {se juntaron los pedidos|sonaron todos los teléfonos|cambiaron la fecha}.
+Tuve insomnio {dos|tres|cuatro} noches y miraba el techo hasta las tres.
+La ansiedad me empezaba el domingo por la tarde.
+Terminé el día con un cansancio que no se iba ni durmiendo.
+Me dolía la cabeza por la tensión y no podía pensar.
+Sentí angustia antes de abrir el correo.
+La presión de los plazos me tenía sin aire.
+Estuve irritable con mi familia y luego me sentí mal.
+Lloré en el baño de la oficina y nadie se dio cuenta.
+Me desbordó una llamada {de un cliente|de mi jefa|de otra sección}.
+Tuve miedo de equivocarme en algo sencillo.
+El agotamiento me ganó y dejé de contestar mensajes.
+La preocupación por el trabajo me seguía hasta la cama.
+Volví a tener ansiedad en la reunión y me temblaban las manos.
+Sentí que el agobio me cerraba el pecho.
+Pasé otra noche de insomnio repasando lo que faltaba.
+[coping]
+Hice una pausa de cinco minutos y respiré despacio.
+Puse un límite y apagué el teléfono a las ocho.
+Salí a caminar {al parque|por el barrio|junto al río} y volví con calma.
+Escribí una lista con lo importante y dejé el resto para otro día.
+Pedí ayuda a un compañero y repartimos los pedidos.
+Practiqué la respiración antes de la reunión y me sirvió.
+Dormí bien y me levanté con descanso.
+Dije que no a una tarea que no era mía.
+Tomé la pausa de la tarde sin mirar el correo.
+Hablé con calma con mi jefa sobre los plazos.
+Volví a tocar la guitarra y sentí alivio.
+Respiré antes de contestar y la llamada terminó bien.
+Organicé la semana el domingo y me dio tranquilidad.
+Tuve un descanso de verdad el fin de semana.
+Noté la tensión en los hombros y la solté estirándome.
+Cené sin prisa y con tranquilidad con mi familia.

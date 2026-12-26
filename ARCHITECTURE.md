@@ -227,7 +227,7 @@ Implements every algorithm. `R/shared-helpers.R` holds every small function
 (`.nl_*()`) duplicated identically across two or more analysis files —
 translation, Markdown, notices and guides. `R/corpus.R` prepares the texts,
 `R/measures.R`, `R/frequencies.R`, `R/context.R` and `R/compare.R` calculate and `R/plots.R`
-draws, all without jmvcore; `R/interpret.R`, `R/interpret-compare.R`, `R/interpret-plots.R` and `R/interpret-close.R` (conclusion and method) put the results into words, with `R/portrait.R` for what the words of a side say together. `R/effects.R` tests by people what goes with a score, and `R/scores-output.R` holds what Topics and Variables and Guided Constructs share in jamovi (moments, differences, saved columns). A new duplicate belongs there,
+draws, all without jmvcore; `R/interpret.R`, `R/interpret-compare.R`, `R/interpret-plots.R` and `R/interpret-close.R` (conclusion and method) put the results into words, with `R/portrait.R` for what the words of a side say together. `R/dictionary.R` counts the categories of the user, `R/single-case.R` compares the phases of each person, `R/effects.R` tests by people what goes with a score, and `R/scores-output.R` holds what Topics and Variables and Guided Constructs share in jamovi (moments, differences, saved columns). A new duplicate belongs there,
 not copy-pasted into a third file. See DEVELOPER_GUIDE.md §13.
 
 ### jamovi/

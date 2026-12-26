@@ -50,7 +50,7 @@ step <- function(what) {
 
 read <- function(file) {
     data <- utils::read.csv(file.path("data", file), fileEncoding = "UTF-8-BOM", encoding = "UTF-8", stringsAsFactors = FALSE)
-    for (column in setdiff(names(data), c("respuesta", "relato", "id")))
+    for (column in setdiff(names(data), c("respuesta", "relato", "diario", "id")))
         if (is.character(data[[column]])) data[[column]] <- factor(data[[column]])
     data
 }
@@ -66,7 +66,10 @@ cases <- list(
         constructs = list(list(name = "Autonom\u00eda", words = "decid*, elegir, independencia, reglas"),
                           list(name = "Competencia", words = "aprend*, logr*, practi*, habilidad"))))),
     emotions = list("narrativelab_relatos_es.csv", utils::modifyList(answers, list(text = "relato", group = "trayectoria", showPassages = TRUE,
-        showPeople = TRUE, dictionary = "Tristeza (-): tristeza, llor*, pena\nMiedo (-): miedo*, angusti*\nAlegr\u00eda (+): alegr*, felic*"))))
+        showPeople = TRUE, dictionary = "Tristeza (-): tristeza, llor*, pena\nMiedo (-): miedo*, angusti*\nAlegr\u00eda (+): alegr*, felic*"))),
+    singlecase = list("narrativelab_sesiones_es.csv", list(source = "column", text = "diario", docId = "caso", moment = "semana", phase = "fase",
+        language = "es", categoryName = "Malestar", categoryWords = "agobi*, insomnio, ansiedad, angusti*, cansancio, miedo", direction = "down",
+        randomStart = TRUE, showSessions = TRUE, plotTrend = TRUE)))
 case <- cases[[name]]
 data <- read(case[[1]])
 class <- getFromNamespace(paste0(name, "Class"), "NarrativeLab")

@@ -113,3 +113,15 @@ test_that("stories: balanced design and wellbeing related to the path", {
     expect_lt(fit[["pathworsens"]], -0.8)
     expect_gt(fit[["resource_sentences"]], 0.2)
 })
+
+test_that("sessions: three people who begin at different weeks, with less distress in two of them", {
+    d <- read_example("narrativelab_sesiones_es.csv")
+    expect_equal(as.vector(table(d$caso)), c(14, 14, 14))
+    expect_equal(unname(vapply(split(d, d$caso), function(x) min(x$semana[x$fase == "B"]), 0)), c(6, 8, 10))
+    means <- tapply(d$frases_malestar, list(d$caso, d$fase), mean)
+    expect_true(all(means[1:2, "A"] - means[1:2, "B"] > 2))
+    expect_lt(means[3, "A"] - means[3, "B"], 1.5)
+    # jamovi takes whole numbers with fewer than 50 values as nominal: the score has decimals.
+    # ES: jamovi toma como nominales los enteros con menos de 50 valores: la puntuación lleva decimales.
+    expect_true(any(d$malestar != round(d$malestar)))
+})

@@ -560,3 +560,96 @@
     if (!state$by) p <- p + ggplot2::guides(fill = "none", linetype = "none")
     p
 }
+
+# -----------------------------------------------------------------------------
+# .nl_plot_evolution()
+# A panel per person: each session in its order, a dashed line where the phase changes, and the mean of each phase; or its trend.
+# ES: Un panel por persona: cada sesión en su orden, una línea discontinua donde cambia la fase y la media de cada fase, o su tendencia.
+# -----------------------------------------------------------------------------
+.nl_plot_evolution <- function(state, ggtheme, theme) {
+    panel <- function(d) { d$panel <- factor(state$people[d$who], state$people); d }
+    points <- panel(state$points)
+    phases <- panel(state$phases)
+    # The phase changes halfway between two sessions.
+    # ES: La fase cambia a mitad de camino entre dos sesiones.
+    later <- phases[phases$run > 1, ]
+    later$at <- vapply(seq_len(nrow(later)), function(i) mean(c(later$from[i], phases$to[phases$who == later$who[i] & phases$run == later$run[i] - 1])), 0)
+    top <- max(points$value) + 0.13 * max(diff(range(points$value)), 1e-6)
+    fill <- .nl_global_palette(2, theme)
+    ggplot2::ggplot(points, ggplot2::aes(x = .data$time, y = .data$value)) +
+        ggplot2::geom_vline(data = later, ggplot2::aes(xintercept = .data$at), linetype = "dashed", colour = "grey45") +
+        ggplot2::geom_segment(data = phases[!is.na(phases$mean), ], ggplot2::aes(x = .data$from - 0.25, xend = .data$to + 0.25, y = .data$mean, yend = .data$mean, linewidth = "mean"), colour = "grey55") +
+        (if (state$trend) ggplot2::geom_segment(data = phases[!is.na(phases$start), ], ggplot2::aes(x = .data$from, xend = .data$to, y = .data$start, yend = .data$end), linetype = "dotted",
+                                                linewidth = 0.9, colour = theme$color[1])) +
+        ggplot2::geom_line(ggplot2::aes(group = .data$run), colour = "grey40", linewidth = 0.6) +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$base), shape = 21, size = 3.2, colour = theme$color[1]) +
+        ggplot2::geom_text(data = phases, ggplot2::aes(x = (.data$from + .data$to) / 2, label = .nl_short(.data$name, 16)), y = top, size = 4.4, colour = theme$color[1]) +
+        ggplot2::scale_linewidth_manual(values = c(mean = 1.1)) +
+        ggplot2::scale_x_continuous(breaks = function(x) unique(round(pretty(x, 8)))) +
+        ggplot2::scale_y_continuous(limits = c(NA, top), expand = ggplot2::expansion(c(0.06, 0.07))) +
+        ggplot2::facet_wrap(ggplot2::vars(.data$panel), ncol = 1) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = paste(c(state$labels$mean, if (state$trend) state$labels$trend), collapse = " ")) + ggtheme + .nl_grid("y") +
+        ggplot2::scale_fill_manual(values = c("TRUE" = fill[1], "FALSE" = fill[2])) + ggplot2::guides(fill = "none", linewidth = "none") +
+        ggplot2::theme(axis.title = ggplot2::element_text(size = 13))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_phases()
+# A row per phase, together by person: each session is a small point and the mean of the phase a diamond.
+# ES: Una fila por fase, juntas por persona: cada sesión es un punto pequeño y la media de la fase, un rombo.
+# -----------------------------------------------------------------------------
+.nl_plot_phases <- function(state, ggtheme, theme) {
+    panel <- function(d) { d$panel <- factor(state$people[d$who], state$people); d }
+    points <- panel(state$points)
+    phases <- panel(state$phases[!is.na(state$phases$mean), ])
+    points$row <- points$run + .nl_with_seed(1, stats::runif(nrow(points), -0.16, 0.16))
+    fill <- .nl_global_palette(2, theme)
+    ggplot2::ggplot(points, ggplot2::aes(x = .data$value, y = .data$row)) +
+        ggplot2::geom_point(size = 2.2, alpha = 0.55, colour = theme$color[1]) +
+        ggplot2::geom_point(data = phases, ggplot2::aes(x = .data$mean, y = .data$run, fill = .data$base), shape = 23, size = 5, colour = theme$color[1]) +
+        # The name of each phase goes beside its row: each person has their own phases.
+        # ES: El nombre de cada fase va junto a su fila: cada persona tiene sus fases.
+        ggplot2::geom_text(data = phases, ggplot2::aes(y = .data$run, label = .nl_short(.data$name, 14)), x = -Inf, hjust = -0.25, size = 4.4, colour = theme$color[1]) +
+        ggplot2::scale_y_continuous(breaks = NULL, transform = "reverse", expand = ggplot2::expansion(add = 0.45)) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(c(0.16, 0.05))) +
+        ggplot2::facet_grid(ggplot2::vars(.data$panel), scales = "free_y", space = "free_y", switch = "y") +
+        ggplot2::labs(x = state$labels$y, y = NULL) + ggtheme + .nl_grid("x") +
+        ggplot2::scale_fill_manual(values = c("TRUE" = fill[1], "FALSE" = fill[2])) + ggplot2::guides(fill = "none") +
+        ggplot2::theme(axis.title.x = ggplot2::element_text(size = 13), strip.placement = "outside", strip.text.y.left = ggplot2::element_text(angle = 0))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_random()
+# The difference that each draw of the start would have given, and the one that was seen.
+# ES: La diferencia que habría dado cada sorteo del inicio, y la que se vio.
+# -----------------------------------------------------------------------------
+.nl_plot_random <- function(state, ggtheme, theme) {
+    d <- data.frame(value = state$values, times = state$times)
+    bins <- min(30, max(5, length(state$values)))
+    ggplot2::ggplot(d, ggplot2::aes(x = .data$value, weight = .data$times)) +
+        ggplot2::geom_histogram(bins = bins, fill = theme$fill[2], colour = theme$color[1], linewidth = 0.3) +
+        ggplot2::geom_vline(xintercept = state$observed, linetype = "dashed", linewidth = 0.9, colour = theme$color[1]) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(0.05)) +
+        ggplot2::scale_y_continuous(expand = ggplot2::expansion(c(0, 0.08))) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$seen) + ggtheme + .nl_grid("y") +
+        ggplot2::theme(axis.title = ggplot2::element_text(size = 13))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_word_change()
+# Each word with its use in the baseline and after it, joined by a line.
+# ES: Cada palabra con su uso en la línea base y después, unidos por una línea.
+# -----------------------------------------------------------------------------
+.nl_plot_word_change <- function(state, ggtheme, theme) {
+    d <- state$rows
+    d$row <- seq_len(nrow(d))
+    sides <- c(state$labels$before, state$labels$after)
+    long <- data.frame(row = rep(d$row, 2), value = c(d$before, d$after), side = factor(rep(sides, each = nrow(d)), sides))
+    ggplot2::ggplot(long, ggplot2::aes(x = .data$value, y = .data$row)) +
+        ggplot2::geom_segment(data = d, ggplot2::aes(x = .data$before, xend = .data$after, y = .data$row, yend = .data$row), colour = "grey55", linewidth = 0.8) +
+        ggplot2::geom_point(ggplot2::aes(fill = .data$side), shape = 21, size = 3.8, colour = theme$color[1]) +
+        .nl_names_axis(d$term) +
+        ggplot2::labs(x = state$labels$x, y = NULL, fill = NULL) + ggtheme + .nl_grid("x") +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(2, theme)) +
+        ggplot2::theme(axis.title.x = ggplot2::element_text(size = 13), legend.position = "bottom")
+}

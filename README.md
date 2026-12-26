@@ -29,7 +29,8 @@
 | 3. Find the structure: Reinert | 3. Encontrar la estructura: Reinert | Built / Hecho |
 | 3. Find the structure: topics (stm) | 3. Encontrar la estructura: temas (stm) | Built / Hecho |
 | 4. Measure constructs: seeded topics | 4. Medir constructos: temas con semillas | Built / Hecho |
-| 4. Measure emotions and categories | 4. Medir emociones y categorías | Pending / Pendiente |
+| 4. Measure emotions and categories | 4. Medir emociones y categorías | Built / Hecho |
+| Follow one person along their sessions | Seguir a una persona en sus sesiones | Built / Hecho |
 | 5. Relate the scores to the other variables | 5. Relacionar las puntuaciones con las demás variables | Saved columns built / Columnas guardadas, hechas |
 
 The module uses CRAN packages only, without Python, pretrained models or downloads, and no text leaves the computer.
@@ -38,9 +39,9 @@ El módulo usa solo paquetes de CRAN, sin Python, modelos preentrenados ni desca
 
 ## Example texts / Textos de ejemplo
 
-The module comes with six files of **synthetic** texts, three in Spanish and three in English, in jamovi's Data Library. An AI wrote them for this module; they come from no real person. [What they hold and how they were made](data/README.md).
+The module comes with eight files of **synthetic** texts, four in Spanish and four in English, in jamovi's Data Library. An AI wrote them for this module; they come from no real person. [What they hold and how they were made](data/README.md).
 
-El módulo trae seis archivos de textos **sintéticos**, tres en español y tres en inglés, en la biblioteca de datos de jamovi. Los escribió una IA para este módulo; no proceden de ninguna persona real. [Qué contienen y cómo se hicieron](docs/ayuda/datos-de-ejemplo.md).
+El módulo trae ocho archivos de textos **sintéticos**, cuatro en español y cuatro en inglés, en la biblioteca de datos de jamovi. Los escribió una IA para este módulo; no proceden de ninguna persona real. [Qué contienen y cómo se hicieron](docs/ayuda/datos-de-ejemplo.md).
 
 ## Documents / Documentos
 

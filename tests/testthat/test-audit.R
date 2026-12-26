@@ -62,7 +62,15 @@ speech <- function(person, turn) paste(vapply(1:9, function(i) {
 worlds_data <- data.frame(id = LETTERS[1:8], place = factor(rep(c("city", "town"), 4)),
                           story = vapply(1:8, function(i) paste(speech(i, 1), if (i == 2) paste("Yo era", secret, "en la ciudad.")), ""),
                           stringsAsFactors = FALSE)
-example_data_of <- function(name) if (name %in% c("lexicalworlds", "topics", "constructs", "emotions")) worlds_data else example_data
+# Sessions of three people with a baseline and a phase, for Single Case.
+# ES: Sesiones de tres personas con línea base y fase, para Caso único.
+case_data <- expand.grid(session = 1:12, who = 1:3)
+case_data <- data.frame(person = factor(LETTERS[case_data$who]), session = case_data$session,
+                        phase = factor(ifelse(case_data$session > 4 + case_data$who, "B", "A")),
+                        story = mapply(function(who, session) paste(speech(who, session), if (who == 2 && session == 1) paste("Yo era", secret, ".")),
+                                       case_data$who, case_data$session), stringsAsFactors = FALSE)
+case_box <- paste(sprintf("### %s | %d | %s\nP: %s", case_data$person, case_data$session, case_data$phase, case_data$story), collapse = "\n")
+example_data_of <- function(name) if (name == "singlecase") case_data else if (name %in% c("lexicalworlds", "topics", "constructs", "emotions")) worlds_data else example_data
 worlds_box <- paste(vapply(1:8, function(i) paste0(
     "### ", LETTERS[i], " | antes\nE: \u00bfTrabajaba?\nP: ", speech(i, 1), "\n### ", LETTERS[i], " | despu\u00e9s\nP: ", speech(i, 2)), ""),
     collapse = "\n")
@@ -86,6 +94,8 @@ example_options <- function(name) switch(name,
                       topWords = 5, shuffles = 199, repeats = 2, showPeople = TRUE, showWithin = TRUE),
     emotions = list(source = "column", text = "story", docId = "id", group = "place", dictionary = worlds_dictionary, topWords = 5, shuffles = 199,
                     showPeople = TRUE, showPassages = TRUE),
+    singlecase = list(source = "column", text = "story", docId = "person", phase = "phase", moment = "session", categoryName = "x",
+                      categoryWords = "cama, agua, sueldo, deuda, banco", showSessions = TRUE, randomStart = TRUE, minPhase = 2, showWords = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
@@ -109,6 +119,8 @@ example_cases <- function(name) c(list(example_options(name)), if (name != "libc
         constructs = list(constructs = worlds_seeds, segmentSize = 10, minSegments = 2, topWords = 5, shuffles = 199, repeats = 2, showWithin = TRUE,
                           transcripts = worlds_box),
         emotions = list(dictionary = worlds_dictionary, topWords = 5, shuffles = 199, showPassages = TRUE, transcripts = worlds_box),
+        singlecase = list(docId = NULL, unit = NULL, transcripts = case_box, categoryWords = "cama, agua, sueldo, deuda, banco", randomStart = TRUE,
+                          minPhase = 2, showSessions = TRUE),
         wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
 build <- function(name, options = example_options(name), data = example_data_of(name)) {
     ns <- asNamespace("NarrativeLab")
@@ -350,7 +362,11 @@ test_that("the rows are laid out before the calculation, with the header of the 
         before$init()
         after <- run_all(name, options)
         for (table in results_of_type(name, "Table"))
-            if (table$name %in% lists)
+            # How many sessions there are is in the data, which .init does not read.
+            # ES: Cuántas sesiones hay está en los datos, que .init no lee.
+            if (table$name == "sessions")
+                next
+            else if (table$name %in% lists)
                 expect_lte(after$results[[table$name]]$rowCount, before$results[[table$name]]$rowCount,
                            label = paste(name, table$name))
             else

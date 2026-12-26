@@ -7,7 +7,7 @@
 
 Versión en español de [`data/README.md`](../../data/README.md). Al cambiar una, cambie la otra.
 
-Son seis archivos, tres en español y tres en inglés, en la biblioteca de datos de jamovi (**Abrir >
+Son ocho archivos, cuatro en español y cuatro en inglés, en la biblioteca de datos de jamovi (**Abrir >
 Biblioteca de datos > NarrativeLab**). Allí su nombre y su descripción dicen que son sintéticos, y
 también lo dice la primera columna de cada fila (`origen` u `origin`).
 
@@ -16,6 +16,7 @@ también lo dice la primera columna de cada fila (`origen` u `origin`).
 | Entrevistas | `narrativelab_entrevistas_es.csv` | `narrativelab_interviews_en.csv` | 64 respuestas de 8 personas | 714 / 784 |
 | Respuestas abiertas | `narrativelab_respuestas_es.csv` | `narrativelab_answers_en.csv` | 300 personas, 4 sin texto | 50 / 54 |
 | Relatos | `narrativelab_relatos_es.csv` | `narrativelab_stories_en.csv` | 120 personas | 87 / 98 |
+| Sesiones por fases | `narrativelab_sesiones_es.csv` | `narrativelab_sessions_en.csv` | 42 sesiones de 3 personas | 116 / 125 |
 
 ## Cómo se hicieron
 
@@ -27,7 +28,7 @@ también lo dice la primera columna de cada fila (`origen` u `origin`).
 - **Los dos idiomas tienen el mismo diseño.** La fila 25 en español y la fila 25 en inglés son la
   misma persona inventada, con las mismas variables y las mismas frases, traducidas. No son dos
   muestras: no las junte en un análisis ni las compare como grupos.
-- `Rscript data-raw/make_example_texts.R` vuelve a escribir los seis archivos, idénticos. No los
+- `Rscript data-raw/make_example_texts.R` vuelve a escribir los ocho archivos, idénticos. No los
   edite a mano.
 
 ## Cuál usar en cada análisis
@@ -40,6 +41,7 @@ también lo dice la primera columna de cada fila (`origen` u `origin`).
 | Temas y variables (stm) | Respuestas abiertas |
 | Constructos guiados | Relatos |
 | Emociones y categorías | Relatos |
+| Caso único | Sesiones por fases |
 
 ## Entrevistas: cuidar a un familiar enfermo
 
@@ -126,3 +128,14 @@ comprobación de los datos, no del módulo, que todavía no tiene estos análisi
 - `edad` e `hijos` se sortearon por separado, así que algunas combinaciones son poco probables.
 
 Licencia: la del módulo, [GPL-3.0](../../LICENSE).
+
+## Sesiones por fases: un taller para manejar el estrés
+
+Columnas: `origen`, `caso` (`C01` a `C03`), `semana` (1 a 14), `fase` (A, la línea base; B, el taller), `malestar` (0 a 10, con un decimal),
+`frases_malestar`, `diario`.
+
+Se introdujo a propósito:
+
+- **Una línea base múltiple entre personas:** `C01` empieza el taller en la semana 6, `C02` en la 8 y `C03` en la 10.
+- **Un cambio claro en dos personas y pequeño en la tercera.** Las frases de malestar de un diario son cerca de 5, 4.5 y 4 antes del taller y 1.5,
+  1.5 y 3 durante él; la puntuación las sigue.

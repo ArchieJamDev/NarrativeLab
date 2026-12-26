@@ -167,7 +167,8 @@
     n <- length(docs$text)
     interviews <- o$source == "box"
     paste(c(
-        if (docs$unit == "interview") say("method_interviews", n, people)
+        if (docs$unit == "session") say("method_sessions", n, people)
+        else if (docs$unit == "interview") say("method_interviews", n, people)
         else if (interviews) say("method_box", nrow(corpus$input$box$interviews), people)
         else if (is.null(o$docId)) say("method_rows", n) else say("method_people", people),
         if (docs$empty > 0) say("method_empty", docs$empty),

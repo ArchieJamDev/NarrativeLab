@@ -1,7 +1,7 @@
 ---
 name: NarrativeLab
 title: Narrative Lab
-version: 0.5.1
+version: 0.6.0
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -113,6 +113,19 @@ analyses:
       much of the text the dictionary recognises and which frequent words it
       lacks, how each category goes from the start to the end of the texts, and
       which ones go with the variables of the people or with time.
+  - title: Single Case
+    name: singlecase
+    ns: NarrativeLab
+    category: analyses
+    menuGroup: Narrative Lab
+    menuSubgroup: Follow-Up
+    menuTitle: Single Case
+    description: >
+      Follows one person, or a few, session after session: how what they say, or
+      a score, changes from a baseline to the phases that come after it. It
+      gives the size of the change with its interval, a regression by phases,
+      the randomisation test when the start was drawn at random, and the words
+      that change most, and it says what the design allows to conclude.
 datasets:
   - name: Synthetic interviews with caregivers, in Spanish (8 people)
     path: narrativelab_entrevistas_es.csv
@@ -156,5 +169,19 @@ datasets:
       AI; no real person. Stories that improve or worsen, with three constructs,
       negated emotions and wellbeing, for seeded constructs and emotions - see
       data/README.md
+  - name: Synthetic sessions by phases, in Spanish (3 people)
+    path: narrativelab_sesiones_es.csv
+    description: >
+      SYNTHETIC TEXTS written by an AI for this module; no real person. Weekly
+      diaries about work, before (A) and during (B) a workshop on handling
+      stress, which each person starts in a different week (14 weeks, with a
+      score of distress). In Spanish.
+  - name: Synthetic sessions by phases, in English (3 people)
+    path: narrativelab_sessions_en.csv
+    description: >
+      SYNTHETIC TEXTS written by an AI for this module; no real person. Weekly
+      diaries about work, before (A) and during (B) a workshop on handling
+      stress, which each person starts in a different week (14 weeks, with a
+      score of distress). In English.
 
 ...

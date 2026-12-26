@@ -17,9 +17,9 @@
 
 # The interviews of the box, with the labels and choices of the panel.
 # ES: Las entrevistas de la caja, con las etiquetas y decisiones del panel.
-.nl_read_box <- function(o, lang)
-    .nl_transcripts(o$transcripts, o$interviewerLabels, o$participantLabels,
-                    drop_notes = isTRUE(o$dropNotes), unnamed = .nl_text(lang, "corpus", "unnamed"))
+.nl_read_box <- function(o, lang, by_phase = FALSE)
+    .nl_transcripts(o$transcripts, o$interviewerLabels, o$participantLabels, drop_notes = isTRUE(o$dropNotes),
+                    unnamed = .nl_text(lang, "corpus", "unnamed"), by_phase = by_phase)
 
 # A list inside a sentence: the first ten, and how many more.
 # ES: Una lista dentro de una frase: los diez primeros y cuántos más.
