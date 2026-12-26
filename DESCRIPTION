@@ -8,7 +8,8 @@ Description: A jamovi module that turns texts (open answers, interviews,
     interviews or from a text column, and describes it: frequencies of words
     and groups of words, lexical diversity, readability, words in context,
     collocations and networks of words. It also compares groups of people and
-    interviews of the same people, with tests that take the person as the unit.
+    interviews of the same people, finds lexical worlds and topics, and measures
+    constructs from seed words, with tests that take the person as the unit.
     Values of each document can be saved
     in the data set. It uses CRAN packages
     only, with no pretrained model and no downloads, and no text leaves the

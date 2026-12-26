@@ -105,7 +105,8 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.fillTopics(lang, corpus, found)
             private$.checkpoint()
             bars <- private$.fillPeople(lang, corpus, found)
-            effects <- private$.fillEffects(lang, corpus, found)
+            effects <- .nl_fill_effects(self, lang, corpus, found$scores, private$.variables(), .nl_interview_moments(o, private$.readBox(lang), self$data),
+                                        seq_len(found$k), sprintf(.nl_text(lang, "topics", "topic_words"), seq_len(found$k), found$first))
             private$.saveColumns(lang, corpus, found)
             private$.fillReading(lang, corpus, found, choice, bars, effects)
             .nl_insert_notices(self$results, o, c(corpus$notices, private$.warnings(lang, corpus, found), effects$notices, private$.unsaved(lang, corpus)))
@@ -147,7 +148,7 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res$people$addColumn("main", title = txt("main_topic"), type = "integer")
             for (side in c("lower", "upper"))
                 res$effects$getColumn(side)$setSuperTitle(sprintf(.nl_text(lang, "compare", "interval"), format(o$ciWidth)))
-            rows <- .nl_effect_size(self$data, private$.variables(), o$interaction, length(private$.moments(lang)))
+            rows <- .nl_effect_size(self$data, private$.variables(), o$interaction, length(.nl_interview_moments(self$options, private$.readBox(lang), self$data)))
             if (rows == 0)
                 for (name in c("effects", "effectsPlot", "effectsPlotReading"))
                     res[[name]]$setVisible(FALSE)
@@ -155,18 +156,6 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res$wordsPlot$setSize(640, private$.wordsHeight(k))
         },
         .wordsHeight = function(k) 60 + ceiling(k / 2) * (54 + 21 * self$options$topWords),
-
-        # The interviews in their order, when each document is one of them.
-        # ES: Las entrevistas en su orden, cuando cada documento es una de ellas.
-        .moments = function(lang) {
-            o <- self$options
-            if (o$unit != "interview")
-                return(character())
-            box <- private$.readBox(lang)
-            moment <- if (!is.null(box)) box$interviews$moment
-                else if (!is.null(o$moment) && !is.null(o$docId)) levels(as.factor(self$data[[o$moment]]))
-            .nl_moment_order(moment[nzchar(moment)])
-        },
 
         # ---------------------------------------------------------------------
         # The topics. They are kept as numbers, without any word: showing one more result does not form them again.
@@ -276,77 +265,13 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             .nl_fill_rows(res$people, utils::head(values, o$topPeople))
             if (n > o$topPeople)
                 res$people$setNote("some", sprintf(.nl_text(lang, "worlds", "some_people"), o$topPeople, n))
-            state <- .nl_shares_state(found$scores, corpus$names, private$.levelOf(corpus), found$table$percent, sprintf(txt("topic"), seq_len(found$k)),
+            state <- .nl_shares_state(found$scores, corpus$names, .nl_bar_level(o, self$data, corpus), found$table$percent, sprintf(txt("topic"), seq_len(found$k)),
                                       list(each = txt("percent_of_text"), mean = txt("mean_percent"), all = .nl_text(lang, "worlds", "all_texts")))
             if (isTRUE(o$plotPeople)) {
                 res$peoplePlot$setSize(640, .nl_shares_height(state))
                 res$peoplePlot$setState(state)
             }
             state
-        },
-
-        # What separates the bars: the group or, without one, the moment.
-        # ES: Lo que separa las barras: el grupo o, si no lo hay, el momento.
-        .levelOf = function(corpus) {
-            o <- self$options
-            if (!is.null(o$group) && !is.null(corpus$input$rows))
-                return(.nl_doc_groups(self$data[[o$group]], corpus$input$rows, length(corpus$words))$group)
-            if (o$unit == "interview")
-                return(private$.momentOf(corpus))
-        },
-        .momentOf = function(corpus) factor(corpus$docs$moment, .nl_moment_order(corpus$docs$moment[nzchar(corpus$docs$moment)])),
-
-        # ---------------------------------------------------------------------
-        # Which topics go with the variables or with time, tested by people. Output: list(rows, people, dropped, notices, time).
-        # ES: Qué temas van con las variables o con el tiempo, probado por personas.
-        # ---------------------------------------------------------------------
-        .fillEffects = function(lang, corpus, found) {
-            txt <- function(key) .nl_text(lang, "topics", key)
-            o <- self$options
-            res <- self$results
-            hide <- function(notices = NULL) {
-                for (name in c("effects", "effectsPlot", "effectsPlotReading"))
-                    res[[name]]$setVisible(FALSE)
-                list(notices = notices)
-            }
-            names <- private$.variables()
-            moments <- private$.moments(lang)
-            if (!isTRUE(o$showEffects) || (length(names) == 0 && length(moments) < 2))
-                return(hide())
-            if (length(names) > 0 && is.null(corpus$input$rows) && length(moments) < 2)
-                return(hide(.nl_text(lang, "textdesc", "group_needs_id")))
-            made <- res$effects$state
-            if (is.null(made)) {
-                made <- .nl_effects(found$scores, corpus$people, .nl_doc_variables(self$data, names, corpus$input$rows, length(corpus$words)),
-                                    if (length(moments) > 1) private$.momentOf(corpus), isTRUE(o$interaction), o$shuffles, o$seed, o$ciWidth)
-                res$effects$setState(made)
-            }
-            notices <- vapply(made$why, function(why) txt(paste0("why_", why)), "")
-            if (is.null(made$rows))
-                return(hide(notices))
-            time <- if (o$source == "box" || is.null(o$moment)) txt("time") else o$moment
-            rows <- .nl_effect_names(made$rows, txt, time)
-            shown <- data.frame(variable = rows$variable_shown, class = rows$score, rows[c("contrast", "estimate", "lower", "upper", "p", "adjusted")])
-            .nl_fill_rows(res$effects, shown)
-            res$effects$setNote("points", txt("points_note"))
-            if (any(!is.na(rows$spread) | !is.na(rows$with_spread)))
-                res$effects$setNote("sd", txt("sd_note"))
-            res$effects$setNote("test", sprintf(txt("test_note"), o$shuffles))
-            if (any(rows$kind == "change"))
-                res$effects$setNote("change", txt("change_note"))
-            if (made$dropped > 0)
-                res$effects$setNote("dropped", sprintf(txt("dropped"), made$dropped, made$people))
-            panels <- unique(paste0(rows$variable_shown, ": ", rows$contrast))
-            if (isTRUE(o$plotEffects)) {
-                rows$panel <- factor(paste0(rows$variable_shown, ": ", rows$contrast), panels)
-                rows$verdict <- factor(rows$adjusted <= 0.05, c(TRUE, FALSE), c(txt("differs"), txt("not_clear")))
-                drawn <- rows[as.integer(rows$panel) <= 8, c("estimate", "lower", "upper", "score", "verdict", "panel")]
-                drawn$panel <- droplevels(drawn$panel)
-                res$effectsPlot$setSize(640, 90 + min(length(panels), 8) * (54 + 24 * found$k))
-                res$effectsPlot$setState(list(rows = drawn, names = sprintf(txt("topic_words"), seq_len(found$k), found$first),
-                                              label = txt("points_axis")))
-            }
-            c(made[c("people", "dropped")], list(rows = rows, notices = notices, time = time))
         },
 
         # What these texts do not allow, or what makes the topics suspicious.
@@ -359,34 +284,13 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
               if (!found$settled) txt("not_settled", as.integer(found$steps)))
         },
 
-        # ---------------------------------------------------------------------
-        # The columns of the data set, aligned on jamovi's own row numbers.
-        # ES: Las columnas de los datos, alineadas con los números de fila de jamovi.
-        # ---------------------------------------------------------------------
-        .wanted = function() Filter(function(name) isTRUE(self$results[[name]]$enabled), c("mainOV", "sharesOV")),
-        .unsaved = function(lang, corpus) if (length(private$.wanted()) > 0 && is.null(corpus$input$rows)) .nl_text(lang, "corpus", "save_id"),
+        .unsaved = function(lang, corpus) if (length(.nl_save_wanted(self, c("mainOV", "sharesOV"))) > 0 && is.null(corpus$input$rows))
+            .nl_text(lang, "corpus", "save_id"),
         .saveColumns = function(lang, corpus, found) {
             txt <- function(key) .nl_text(lang, "topics", key)
-            input <- corpus$input
-            if (is.null(input$rows))
-                return()
-            named <- ifelse(nzchar(input$columns), input$columns, .nl_text(lang, "textdesc", "words_unmarked"))
-            for (name in private$.wanted()) {
-                output <- self$results[[name]]
-                if (!output$isNotFilled())
-                    next
-                values <- if (name == "mainOV") matrix(.nl_main_topic(found$scores)) else found$scores
-                titles <- if (name == "mainOV") txt("main_topic") else sprintf(txt("topic"), seq_len(found$k))
-                each <- expand.grid(value = seq_along(titles), column = seq_along(named))
-                shown <- if (length(named) == 1) titles[each$value]
-                    else sprintf(.nl_text(lang, "textdesc", "save_of"), titles[each$value], named[each$column])
-                n <- nrow(each)
-                output$set(as.list(seq_len(n)), shown, rep(txt(if (name == "mainOV") "main_long" else "share_long"), n),
-                           rep(if (name == "mainOV") "nominal" else "continuous", n))
-                output$setRowNums(rownames(self$data))
-                for (i in seq_len(n))
-                    output$setValues(index = i, .nl_to_rows(values[, each$value[i]], input$rows[[each$column[i]]]))
-            }
+            .nl_save_scores(self, lang, corpus, list(
+                mainOV = list(values = matrix(.nl_main_class(found$scores)), titles = txt("main_topic"), long = txt("main_long"), type = "nominal"),
+                sharesOV = list(values = found$scores, titles = sprintf(txt("topic"), seq_len(found$k)), long = txt("share_long"), type = "continuous")))
         },
 
         .fillReading = function(lang, corpus, found, choice, bars, effects) {
@@ -436,9 +340,6 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .code = function() {
             o <- self$options
-            q <- .nl_quote
-            names <- private$.variables()
-            tested <- isTRUE(o$showEffects) && (length(names) > 0 || o$unit == "interview")
             paste(c(
                 .nl_corpus_code(o), "people <- NarrativeLab:::.nl_people(docs)",
                 sprintf("pieces <- NarrativeLab:::.nl_pieces(docs$text, cut = %s, size = %d)", isTRUE(o$cut), o$segmentSize),
@@ -450,16 +351,7 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 sprintf("found <- NarrativeLab:::.nl_topics(counts, k = %d, seed = %d)", o$topics, o$seed),
                 "size <- quanteda::rowSums(counts)",
                 "scores <- 100 * NarrativeLab:::.nl_unit_scores(\n  found$share, size, pieces$doc, length(docs$text))",
-                if (tested) c(
-                    if (length(names) > 0) c(
-                        if (o$source == "box") c("# data: the data set, with the columns of this analysis", sprintf(
-                            "rows <- NarrativeLab:::.nl_link(\n  box$interviews, docs, data[[%s]])$rows", q(o$docId)))
-                        else "rows <- list(docs$row_doc)",
-                        sprintf("variables <- NarrativeLab:::.nl_doc_variables(\n  data, c(%s),\n  rows, length(docs$text))",
-                                paste(vapply(names, q, ""), collapse = ",\n          "))),
-                    sprintf("NarrativeLab:::.nl_effects(\n  scores, people, %s,\n  moment = %s, interaction = %s,\n  shuffles = %d, seed = %d, width = %s)$rows",
-                            if (length(names) > 0) "variables" else "NULL", if (o$unit == "interview") "factor(docs$moment)" else "NULL",
-                            isTRUE(o$interaction), o$shuffles, o$seed, format(o$ciWidth)))), collapse = "\n")
+                .nl_effects_code(o, private$.variables())), collapse = "\n")
         },
 
         .plotChoice = function(image, ggtheme, theme, ...) {

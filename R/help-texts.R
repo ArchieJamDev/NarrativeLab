@@ -255,6 +255,38 @@
         why_variables = .("They are not used to form the topics. The program can do it, but then the scores of each person are drawn towards those of their group, and the comparison would find in part what the model had put there."),
         h_texts = .("Typical texts: shown."),
         why_texts = .("The results, and the file that is saved, hold what the participants said. Untick the option before sharing them.")
+    ),
+    constructs = list(
+        guide_constructs_title = .("How to read the constructs"),
+        intro = .("Measures how much each text speaks of what you are looking for. You write a few words of each construct, its seed words, and the program finds the others that are said with them and gives each text a score in every construct. Then it says which constructs go with the variables of the people, change between their interviews or change from the start to the end of the text."),
+        intro_when = .("Use it when the theory tells you what to look for: autonomy, support, stigma. If you want the texts to say what is in them, use Topics and Variables or Lexical Worlds."),
+        guide_seeds = .("The seed words are the most important decision. Choose words that the participants would use and not the ones of the theory: nobody says 'self-efficacy', but many say 'I managed'. Four or more for each construct, and none in two."),
+        guide_star = .("An asterisk stands for any ending: 'decid*' finds decido, decidí and decidir. Look in the table of the seed words at what each one finds, because it can also find what you did not want."),
+        guide_score = .("The score is the percentage of the text that is of the construct. An example: 40 in 'Support' means that about 40 of every 100 words that count are of that construct. It says how much it is spoken about, and not whether the person has it: someone may speak a lot of support because they lack it."),
+        guide_rest = .("The rest gathers what is of no construct. Without it, everything would be shared among the constructs, also what has nothing to do with them. If the rest is very mixed, ask for more free topics."),
+        guide_agreement = .("Agreement with its seeds tells whether the construct is still the one you wrote. From 0.50 it follows them; near 0, the model has used that place for another subject."),
+        guide_stability = .("Stability tells how much of the score is chance. The model draws random numbers, and two runs do not give the same. From 0.80 the scores hardly change; below 0.60, do not compare people with them. These limits are a guide and not a rule."),
+        guide_added = .("The added words are what the participants contribute. If they fit the construct, they widen it; if they do not, they warn you that it is mixed with something else."),
+        guide_mistake = .("A common mistake: taking the score as a test of the construct. It is a measure that has yet to be shown valid: read the texts with the highest and the lowest scores, or compare it with a questionnaire if you have one."),
+        guide_matter = .("Why it matters: it lets you look for what your theory says in all the texts at once and in the same way, and take the score to an ANOVA, a correlation or a regression."),
+        guide_constructs_report = .("In your report, give all the seed words and how you chose them, how many were found, the stability, the agreement with the seeds, and what you did to check that the score measures the construct."),
+        guide_people_title = .("How to read the constructs and the variables"),
+        guide_row = .("The parts of each text add up to 100, with the rest. In the plot each bar is a text or, with more than 30, the mean of a group; each colour is a construct."),
+        guide_points = .("The differences are in percentage points. An example: if a construct takes 30% of what one group says and 20% of the other, the difference is 10 points. For a number such as age, it is how much the score moves when age goes up by one standard deviation."),
+        guide_test = .("Each person counts once, however many texts they have. p says how often a difference like this one, or larger, would appear if the variable had nothing to do with the construct."),
+        guide_within = .("The start, the middle and the end are the three thirds of each text. A line that goes up means that the construct takes more room as the story goes on. With interviews, look first at whether the questions came in the same order for everyone."),
+        guide_conclude = .("What can be concluded: that some people speak more of a construct. What cannot: that they have more of it, or that the variable is the reason."),
+        guide_save = .("You can save the score of each construct for a correlation, a regression or an ANOVA in jamovi. If you ran it with other seed words, save it again under another name to compare both."),
+        h_constructs = .("Constructs: %s."),
+        why_constructs = .("They come from you and not from the data: whoever reads your report needs to see all the seed words to judge them. They are kept although few texts have them, also if they are stop words."),
+        h_rest = .("Free topics: %d."),
+        why_rest = .("They leave room for what you did not look for. With 0, the constructs also take what is not theirs."),
+        h_weight = .("Weight of the seed words: %s."),
+        why_weight = .("How much the model holds on to them: 0.01 is the usual value of the program. If a construct goes away from its seeds, try 0.05 before changing anything else."),
+        h_sequential = .("Each segment takes the previous one into account: %s."),
+        why_sequential = .("In a conversation, what follows usually goes on with the same subject. It helps with short segments, which have few words by themselves; if the subject changes at every turn, untick it."),
+        h_repeats = .("Repetitions: %d."),
+        why_repeats = .("The model is made that many times more, and the run shown is the one that most resembles the others. In our tests with the example stories, single runs sometimes lost a construct and the one chosen this way did not.")
     )
 )
 
@@ -359,4 +391,18 @@
       list(c(sprintf(txt("h_least"), o$minSegments), txt("why_least"))),
       if (isTRUE(o$showEffects) && length(names) > 0) list(c(sprintf(txt("h_variables"), .nl_enumerate(names, lang)), txt("why_variables"))),
       if (isTRUE(o$showTexts)) list(c(txt("h_texts"), txt("why_texts"))))
+}
+
+.nl_constructs_choices <- function(o, corpus, lang, seeds, names) {
+    txt <- function(key) .nl_help(lang, "constructs", key)
+    c(.nl_corpus_choices(o, corpus, lang),
+      list(c(sprintf(txt("h_constructs"), .nl_enumerate(names(seeds), lang)), txt("why_constructs")),
+           c(sprintf(txt("h_rest"), o$residual), txt("why_rest")),
+           c(sprintf(txt("h_weight"), format(o$seedWeight)), txt("why_weight"))),
+      if (isTRUE(o$cut)) list(c(sprintf(.nl_help(lang, "topics", "h_cut"), o$segmentSize), .nl_help(lang, "topics", "why_cut"))),
+      if (isTRUE(o$cut) && isTRUE(o$sequential)) list(c(sprintf(txt("h_sequential"), format(o$carry)), txt("why_sequential"))),
+      if (o$repeats > 0) list(c(sprintf(txt("h_repeats"), o$repeats), txt("why_repeats"))),
+      if (isTRUE(o$showEffects) && length(names) > 0)
+          list(c(sprintf(.nl_help(lang, "topics", "h_variables"), .nl_enumerate(names, lang)), .nl_help(lang, "topics", "why_variables"))),
+      if (isTRUE(o$showTexts)) list(c(.nl_help(lang, "topics", "h_texts"), .nl_help(lang, "topics", "why_texts"))))
 }

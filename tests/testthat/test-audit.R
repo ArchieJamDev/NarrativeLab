@@ -62,10 +62,11 @@ speech <- function(person, turn) paste(vapply(1:9, function(i) {
 worlds_data <- data.frame(id = LETTERS[1:8], place = factor(rep(c("city", "town"), 4)),
                           story = vapply(1:8, function(i) paste(speech(i, 1), if (i == 2) paste("Yo era", secret, "en la ciudad.")), ""),
                           stringsAsFactors = FALSE)
-example_data_of <- function(name) if (name %in% c("lexicalworlds", "topics")) worlds_data else example_data
+example_data_of <- function(name) if (name %in% c("lexicalworlds", "topics", "constructs")) worlds_data else example_data
 worlds_box <- paste(vapply(1:8, function(i) paste0(
     "### ", LETTERS[i], " | antes\nE: \u00bfTrabajaba?\nP: ", speech(i, 1), "\n### ", LETTERS[i], " | despu\u00e9s\nP: ", speech(i, 2)), ""),
     collapse = "\n")
+worlds_seeds <- lapply(names(worlds), function(name) list(name = name, words = paste(worlds[[name]][1:5], collapse = ", ")))
 # Options with which each analysis shows everything it can show.
 # ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
 example_options <- function(name) switch(name,
@@ -80,6 +81,8 @@ example_options <- function(name) switch(name,
     topics = list(source = "column", text = "story", docId = "id", group = "place", topics = 3, cut = TRUE, segmentSize = 10,
                   minSegments = 2, topWords = 5, shuffles = 199, showChoice = TRUE, fromTopics = 2, toTopics = 3, plotLinks = TRUE,
                   showPeople = TRUE),
+    constructs = list(source = "column", text = "story", docId = "id", group = "place", constructs = worlds_seeds, segmentSize = 10, minSegments = 2,
+                      topWords = 5, shuffles = 199, repeats = 2, showPeople = TRUE, showWithin = TRUE),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
@@ -100,6 +103,8 @@ example_cases <- function(name) c(list(example_options(name)), if (name != "libc
         lexicalworlds = list(classes = 3, segmentSize = 10, minWords = 3, minMembers = 5, minSegments = 2, topWords = 5, shuffles = 199,
                              transcripts = worlds_box),
         topics = list(topics = 3, cut = TRUE, segmentSize = 10, minSegments = 2, topWords = 5, shuffles = 199, transcripts = worlds_box),
+        constructs = list(constructs = worlds_seeds, segmentSize = 10, minSegments = 2, topWords = 5, shuffles = 199, repeats = 2, showWithin = TRUE,
+                          transcripts = worlds_box),
         wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
 build <- function(name, options = example_options(name), data = example_data_of(name)) {
     ns <- asNamespace("NarrativeLab")
@@ -452,7 +457,9 @@ test_that("every saved column is aligned with the rows of the data set", {
         outputs <- results_of_type(name, "Output")
         if (length(outputs) == 0)
             next
-        expect_gte(length(grep("setRowNums(rownames(self$data))", code, fixed = TRUE)), 1)
+        # Directly, or through .nl_save_scores(), which does it for the scores.
+        # ES: Directamente, o con .nl_save_scores(), que lo hace para las puntuaciones.
+        expect_true(any(grepl("setRowNums(rownames(self$data))", code, fixed = TRUE) | grepl(".nl_save_scores(self,", code, fixed = TRUE)), info = name)
         expect_length(grep("seq_len\\(nrow\\(self\\$data", code), 0)
     }
 })
@@ -665,6 +672,7 @@ test_that("the options that prepare the texts are the same in every analysis", {
     expect_equal(options_of("wordcontext"), options_of("textdesc"))
     expect_equal(options_of("lexicalworlds"), options_of("textdesc"))
     expect_equal(options_of("topics"), options_of("textdesc"))
+    expect_equal(options_of("constructs"), options_of("textdesc"))
     # What is compared decides what a document is, so this analysis does not ask.
     # ES: Lo que se compara decide qué es un documento, así que este análisis no lo pregunta.
     expect_equal(options_of("comparegroups")[shared != "unit"], options_of("textdesc")[shared != "unit"])

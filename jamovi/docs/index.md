@@ -13,6 +13,7 @@ Analyses ribbon:
   interviews of the same people, apart.
 - [Topics and Variables](topics.md) finds what many texts speak of, and which topics go with the variables of the people
   or with time.
+- [Guided Constructs](constructs.md) measures how much each text speaks of the constructs that you define with some seed words.
 - [Lexical Worlds](lexicalworlds.md) finds the ways of speaking in a few long texts, with
   Reinert's method, and how much each person or group speaks in each one.
 

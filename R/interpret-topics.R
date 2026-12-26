@@ -218,7 +218,7 @@
                 told,
                 if (nrow(firm) > 4) say("effects_more", nrow(firm) - 4L),
                 if (length(rest) > 0) say("effects_rest", .nl_some(say, named[rest], 4)))
-            else c(say("effects_none", nrow(mine)), .nl_effect_told(say, close, named), say("effects_reach", reach)))
+            else c(if (nrow(mine) == 1) say("effects_none_one") else say("effects_none", nrow(mine)), .nl_effect_told(say, close, named), say("effects_reach", reach)))
     })
     differ <- rows[rows$adjusted <= 0.05, ]
     lost <- sum(rows$p <= 0.05) - nrow(differ)
@@ -234,7 +234,7 @@
                  if (lost > 0) say("effects_lost", lost),
                  if (length(unique(rows$variable[rows$kind == "people" & rows$with == ""])) > 1) say("effects_held", length(unique(rows$variable[rows$kind == "people" & rows$with == ""]))),
                  if (length(both) > 0) say("effects_tied", both[[1]]$variable_shown[1]),
-                 if (any(differ$kind == "people")) say("effects_not_cause", nrow(differ))
+                 if (any(differ$kind == "people")) { if (nrow(differ) == 1) say("effects_not_cause_one") else say("effects_not_cause", nrow(differ)) }
                  else if (any(differ$kind == "change")) say("close_moments_topics", differ$from[1], differ$to[1]))))))
 }
 
@@ -257,7 +257,7 @@
 .nl_key_effects <- function(say, rows, named) {
     firm <- rows[rows$adjusted <= 0.05, ]
     if (nrow(firm) == 0)
-        return(say("key_no_effect", nrow(rows)))
+        return(if (nrow(rows) == 1) say("key_no_effect_one") else say("key_no_effect", nrow(rows)))
     firm <- firm[order(firm$adjusted, -abs(firm$estimate)), ]
     vapply(seq_len(min(3, nrow(firm))), function(i) paste0(say("quoted", firm$variable_shown[i]), ": ", .nl_effect_told(say, firm[i, ], named)), "")
 }
@@ -267,11 +267,13 @@
 .nl_report_effects <- function(say, rows, named) {
     firm <- rows[rows$adjusted <= 0.05, ]
     if (nrow(firm) == 0)
-        return(say("report_no_effect", nrow(rows), .nl_p(min(rows$adjusted), say, FALSE)))
+        return(if (nrow(rows) == 1) say("report_no_effect_one", .nl_p(rows$adjusted, say, FALSE))
+               else say("report_no_effect", nrow(rows), .nl_p(min(rows$adjusted), say, FALSE)))
     firm <- firm[order(firm$question, firm$adjusted), ]
-    say("report_effects", nrow(firm), nrow(rows), paste(vapply(seq_len(min(8, nrow(firm))), function(i) say(
+    told <- paste(vapply(seq_len(min(8, nrow(firm))), function(i) say(
         "report_effect", named[firm$score[i]], firm$variable_shown[i], firm$contrast[i], firm$estimate[i], firm$lower[i], firm$upper[i],
-        .nl_p(firm$adjusted[i], say)), ""), collapse = "; "))
+        .nl_p(firm$adjusted[i], say)), ""), collapse = "; ")
+    if (nrow(rows) == 1) say("report_effects_one", told) else say("report_effects", nrow(firm), nrow(rows), told)
 }
 
 .nl_conclude_effects <- function(say, rows, named) {

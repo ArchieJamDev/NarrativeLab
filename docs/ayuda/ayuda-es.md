@@ -357,6 +357,62 @@ segmentos. Con pocas entrevistas largas conviene más **Mundos léxicos**. Los t
 
 Los temas son los del paquete de R stm con la misma semilla: el código equivalente del informe da los mismos.
 
+## Constructos guiados
+
+Mide cuánto habla cada texto de lo que usted busca. Usted escribe unas pocas palabras de cada constructo, sus **palabras
+semilla**; el programa halla las otras que se dicen con ellas y da a cada texto una puntuación en cada constructo. Después dice qué
+constructos van con las variables de las personas, cambian entre sus entrevistas o cambian del principio al final del texto.
+
+Úselo cuando la teoría le dice qué buscar: autonomía, apoyo, estigma. Si quiere que los textos digan qué hay en ellos, use
+**Temas y variables** o **Mundos léxicos**. Los textos y su preparación funcionan como en **Descripción de los textos**.
+
+Para probarlo: *Insertar entrevistas de ejemplo* escribe también tres constructos con sus palabras semilla, si usted no ha
+escrito ninguno.
+
+### Constructos
+
+- **Constructo y palabras semilla.** Un nombre y sus palabras, separadas por comas. Un asterisco vale por cualquier terminación:
+  `decid*`. Son palabras sueltas. Una palabra semilla siempre se cuenta, aunque la tengan pocos textos o sea una palabra vacía.
+- **Cómo elegirlas.** Palabras que usarían los participantes y no las de la teoría. Cuatro o más por constructo, y ninguna en
+  dos.
+- **Tabla de las palabras semilla:** qué halla cada una, cuántas veces y en cuántas personas. Mírela primero: un asterisco también
+  puede hallar lo que usted no quería.
+- **Palabras de cada constructo.** Las que más espacio ocupan. *Semilla* es una palabra suya; *Añadida*, una que el modelo sumó
+  porque se dice con ellas.
+- **Acuerdo con sus semillas:** la correlación entre la puntuación de cada texto y el porcentaje de sus palabras que son
+  semillas. Cerca de 0, el modelo usó ese lugar para otro asunto.
+- **Estabilidad:** el modelo usa números al azar. Se ajusta varias veces, y esta es la correlación media entre las puntuaciones que
+  se muestran y las de las demás. Desde 0.80 apenas cambian; por debajo de 0.60, no compare personas con ellas.
+- **Textos típicos** (apagado): lo que dijeron los participantes donde el constructo ocupa más. Se guardan en el archivo: desmarque
+  la opción antes de compartirlo.
+
+La puntuación dice cuánto se habla de un constructo, y no si la persona lo tiene.
+
+### Con qué van los constructos
+
+El gráfico de cada texto o grupo, las diferencias con su intervalo y la prueba por personas funcionan como en **Temas y
+variables**: cada persona cuenta una vez. Solo se prueban los constructos, y no los temas libres.
+
+### Textos cortados en segmentos
+
+- **Cortar los textos largos en segmentos** (encendido): en una entrevista entera se habla de todo. La puntuación de cada texto es la
+  media de sus segmentos, según sus palabras. Una respuesta corta queda entera.
+- **Cambios del principio al final de los textos** (apagado): cada texto se divide en tres partes, y el cambio de la primera a la
+  última se prueba dentro de cada persona. Necesita tres segmentos por texto. En una entrevista, el orden de las preguntas puede
+  producir por sí solo este cambio.
+- **Tener en cuenta el segmento anterior** (apagado): la versión secuencial de seededlda. Lo que sigue suele continuar con el mismo
+  asunto, y eso ayuda con los segmentos cortos.
+
+### Cómo se forman los constructos
+
+- **Temas libres para el resto:** donde el modelo pone lo que no es de ningún constructo. Con 0, los constructos se llevan también lo
+  que no es suyo.
+- **Peso de las palabras semilla:** cuánto se aferra el modelo a ellas. 0.01 es el valor habitual de seededlda.
+- **Repeticiones con otros números al azar.** La ejecución que se muestra es la que más se parece a las demás. En nuestras pruebas
+  con los relatos de ejemplo, entre el 2 % y el 20 % de las ejecuciones sueltas perdió un constructo, y ninguna de las 80 elegidas
+  así (`validation/construct_runs.R`). Es una de las ejecuciones de seededlda y no un promedio: el código equivalente del informe
+  da los mismos números.
+
 ## Comprobación de la instalación
 
 Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo

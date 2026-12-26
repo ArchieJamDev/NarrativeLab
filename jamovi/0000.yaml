@@ -10,9 +10,9 @@ description: >
   NarrativeLab turns texts (open answers, interviews, narratives) into
   measurable variables and relates them to the rest of the data. In development:
   this version describes the texts (frequencies, vocabulary, readability), shows
-  the use of words in their context, compares groups and moments and finds
-  lexical worlds (Reinert). It uses no pretrained model, downloads nothing, and
-  no text leaves the computer.
+  the use of words in their context, compares groups and moments, finds lexical
+  worlds (Reinert) and topics (stm), and measures constructs from seed words. It
+  uses no pretrained model, downloads nothing, and no text leaves the computer.
 usesNative: false
 minApp: 28.14.0
 menuIcons:
@@ -87,6 +87,19 @@ analyses:
       topic. It tests which topics go with the variables of the people or with
       time, shuffling whole people. The part of each topic can be saved in the
       data set.
+  - title: Guided Constructs
+    name: constructs
+    ns: NarrativeLab
+    category: analyses
+    menuGroup: Narrative Lab
+    menuSubgroup: Topics
+    menuTitle: Guided Constructs
+    description: >
+      Measures how much each text speaks of the constructs that the user looks
+      for. Some seed words of each construct guide a topic model (seededlda),
+      which adds the words that go with them. It says which seeds were found,
+      how stable the measure is, which constructs go with the variables or with
+      time, and how they change from the start to the end of the texts.
 datasets:
   - name: Synthetic interviews with caregivers, in Spanish (8 people)
     path: narrativelab_entrevistas_es.csv

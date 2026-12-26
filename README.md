@@ -27,8 +27,9 @@
 | 1. Describe the texts | 1. Describir los textos | Built / Hecho |
 | 2. Compare groups and moments | 2. Comparar grupos y momentos | Built / Hecho |
 | 3. Find the structure: Reinert | 3. Encontrar la estructura: Reinert | Built / Hecho |
-| 3. Find the structure: stm, seeded topics | 3. Encontrar la estructura: stm, temas con semillas | Methods decided / Métodos decididos |
-| 4. Measure categories | 4. Medir categorías | Pending / Pendiente |
+| 3. Find the structure: topics (stm) | 3. Encontrar la estructura: temas (stm) | Built / Hecho |
+| 4. Measure constructs: seeded topics | 4. Medir constructos: temas con semillas | Built / Hecho |
+| 4. Measure emotions and categories | 4. Medir emociones y categorías | Pending / Pendiente |
 | 5. Relate the scores to the other variables | 5. Relacionar las puntuaciones con las demás variables | Saved columns built / Columnas guardadas, hechas |
 
 The module uses CRAN packages only, without Python, pretrained models or downloads, and no text leaves the computer.

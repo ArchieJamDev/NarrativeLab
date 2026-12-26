@@ -1,0 +1,671 @@
+# -----------------------------------------------------------------------------
+name:  constructs
+title: Guided Constructs
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this analysis does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row per construct, and one per free topic.
+    # ES: Una fila por constructo y una por tema libre.
+    - name: constructTable
+      title: Constructs
+      type: Table
+      rows: 0
+      refs:
+        - seededlda_pkg
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+      columns:
+        - name: class
+          title: Construct
+          type: text
+        - name: percent
+          title: '% of what is said'
+          format: zto
+          type: number
+        - name: wrote
+          title: Written
+          superTitle: Seed words
+          type: integer
+        - name: seeds
+          title: Found
+          superTitle: Seed words
+          type: integer
+        - name: people
+          title: People who say some
+          type: integer
+        - name: share
+          title: Largest part of one person (%)
+          format: zto
+          type: number
+        - name: direct
+          title: Agreement with its seeds
+          format: zto
+          type: number
+        - name: steady
+          title: Stability
+          format: zto
+          type: number
+
+    # One row per seed word written.
+    # ES: Una fila por palabra semilla escrita.
+    - name: seedTable
+      title: Seed words
+      type: Table
+      rows: 0
+      visible: (showSeeds)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+      columns:
+        - name: class
+          title: Construct
+          type: text
+        - name: seed
+          title: Seed word
+          type: text
+        - name: found
+          title: What it finds
+          type: text
+        - name: times
+          title: Times said
+          type: integer
+        - name: people
+          title: People who say it
+          type: integer
+
+    - name: words
+      title: Words of each construct
+      type: Table
+      rows: 0
+      visible: (showWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - topWords
+      columns:
+        - name: class
+          title: Construct
+          type: text
+        - name: term
+          title: Word
+          type: text
+        - name: kind
+          title: Origin
+          type: text
+        - name: percent
+          title: '% of what is said in the construct'
+          format: zto
+          type: number
+        - name: own
+          title: '% of its use that is of the construct'
+          format: zto
+          type: number
+        - name: people
+          title: People who say it in the construct
+          type: integer
+
+    - name: wordsPlot
+      title: Words of each construct
+      type: Image
+      width: 640
+      height: 480
+      renderFun: .plotWords
+      visible: (plotWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - topWords
+
+    - name: wordsPlotReading
+      title: What the plot of the words shows
+      type: Text
+      visible: (showInterpretation && plotWords)
+
+    - name: texts
+      title: Typical texts
+      type: Table
+      rows: 0
+      visible: (showTexts)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - topTexts
+      columns:
+        - name: class
+          title: Construct
+          type: text
+        - name: person
+          title: Text
+          type: text
+        - name: percent
+          title: '% of the construct'
+          format: zto
+          type: number
+        - name: fragment
+          title: What was said
+          type: text
+
+    - name: constructReading
+      title: Interpretation of the constructs
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideConstructs
+      title: How to read the constructs
+      type: Text
+      visible: (showGuides)
+
+    # The columns are added in R, one per construct and free topic.
+    # ES: Las columnas se añaden en R, una por constructo y tema libre.
+    - name: people
+      title: Constructs of each text
+      type: Table
+      rows: 0
+      visible: (showPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - topPeople
+      columns:
+        - name: person
+          title: Text
+          type: text
+
+    - name: peoplePlot
+      title: How much is said of each construct
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotPeople
+      visible: (plotPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - group
+        - topPeople
+        - topWords
+
+    - name: peoplePlotReading
+      title: What the plot of how much is said of each construct shows
+      type: Text
+      visible: (showInterpretation && plotPeople)
+
+    # The rows come from the variables chosen and their levels.
+    # ES: Las filas salen de las variables elegidas y de sus niveles.
+    - name: effects
+      title: Constructs and variables
+      type: Table
+      rows: 0
+      visible: (showEffects)
+      refs:
+        - freedman_lane
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - group
+        - covs
+        - interaction
+        - ciWidth
+        - shuffles
+      columns:
+        - name: variable
+          title: Variable
+          type: text
+        - name: contrast
+          title: What is compared
+          type: text
+        - name: class
+          title: Construct
+          type: text
+        - name: estimate
+          title: Difference (points)
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+        - name: adjusted
+          title: Corrected p
+          format: zto,pvalue
+          type: number
+
+    - name: effectsPlot
+      title: Differences in each construct
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotEffects
+      visible: (showEffects && plotEffects)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - group
+        - covs
+        - interaction
+        - ciWidth
+        - shuffles
+        - topWords
+
+    - name: effectsPlotReading
+      title: What the plot of the differences shows
+      type: Text
+      visible: (showInterpretation && showEffects && plotEffects)
+
+    - name: peopleReading
+      title: Interpretation of the constructs and the variables
+      type: Text
+      visible: (showInterpretation)
+
+    # One row per construct.
+    # ES: Una fila por constructo.
+    - name: within
+      title: From the start to the end of the texts
+      type: Table
+      rows: 0
+      visible: (showWithin && cut)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+        - ciWidth
+        - shuffles
+      columns:
+        - name: class
+          title: Construct
+          type: text
+        - name: start
+          title: Start
+          format: zto
+          superTitle: '% of what is said'
+          type: number
+        - name: middle
+          title: Middle
+          format: zto
+          superTitle: '% of what is said'
+          type: number
+        - name: end
+          title: End
+          format: zto
+          superTitle: '% of what is said'
+          type: number
+        - name: estimate
+          title: End − start (points)
+          format: zto
+          type: number
+        - name: lower
+          title: Lower
+          format: zto
+          type: number
+        - name: upper
+          title: Upper
+          format: zto
+          type: number
+        - name: p
+          title: p
+          format: zto,pvalue
+          type: number
+        - name: adjusted
+          title: Corrected p
+          format: zto,pvalue
+          type: number
+
+    - name: withinPlot
+      title: Constructs from the start to the end
+      type: Image
+      width: 640
+      height: 420
+      renderFun: .plotWithin
+      visible: (showWithin && cut)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+
+    - name: withinPlotReading
+      title: What the changes inside the texts show
+      type: Text
+      visible: (showInterpretation && showWithin && cut)
+
+    - name: guidePeople
+      title: How to read the constructs and the variables
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
+
+    - name: conclusion
+      title: Conclusion
+      type: Text
+      visible: (showInterpretation)
+
+    # A paragraph for the Method section of a paper, written from what the run did.
+    # ES: Un párrafo para la sección de Método de un artículo, escrito con lo que hizo la ejecución.
+    - name: method
+      title: Method paragraph
+      type: Text
+      visible: (showMethod)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+
+    - name: sharesOV
+      title: Score in each construct (%)
+      type: Output
+      varTitle: Construct
+      varDescription: Percentage of the text that is of the construct
+      # One column, or one per construct and interview: known only when the texts are read.
+      # ES: Una columna, o una por constructo y entrevista: se sabe al leer los textos.
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - cut
+        - segmentSize
+        - minSegments
+        - seed
+        - constructs
+        - residual
+        - sequential
+        - carry
+        - seedWeight
+        - repeats
+...

@@ -6,6 +6,13 @@
 * The test counts people and not texts. In simulations without differences it gives about 5% of false positives, against up to 25%
   of the usual one (`validation/topic_false_positives.R`).
 * The part of each topic can be saved in the data set, by text or by interview.
+* New analysis: *Guided Constructs*. The researcher writes some seed words of each construct, and seededlda measures how much each
+  text speaks of it. It says which seeds were found and in how many people, whether the score still follows them, how stable it is, which
+  constructs go with the variables or with time, and how they change from the start to the end of the texts. The sequential version
+  is an option.
+* seededlda draws random numbers, and in our tests up to 20% of the runs lost a construct. The model is fitted several times and the run most
+  like the others is shown: none of the 80 chosen this way lost one (`validation/construct_runs.R`).
+* *Insert example interviews* also writes three constructs with their seed words.
 
 # NarrativeLab 0.4.0
 

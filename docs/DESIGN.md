@@ -17,9 +17,9 @@ data of the study.
 | Corpus | What is a document, what is a word, what is left out? | Built |
 | 1. Describe | How large is the corpus, and what does it hold? | Built: Text Description and Words in Context |
 | 2. Compare groups | Which words tell the groups apart, and by how much? | Built: Compare Groups |
-| 3. Structure | Which lexical worlds or topics organise the texts? | Methods decided |
-| 4. Measure categories | How much of a construct does each participant express? | Method pending |
-| 5. Relate | Do the scores go with the other variables? | Saved columns built |
+| 3. Structure | Which lexical worlds or topics organise the texts? | Built: Lexical Worlds, Topics and Variables |
+| 4. Measure | How much of a construct does each participant express? | Built: Guided Constructs. Emotions pending |
+| 5. Relate | Do the scores go with the other variables? | Built inside each analysis, and saved columns |
 
 ### Decided (2026-12-25)
 
@@ -97,6 +97,23 @@ data of the study.
   the groups, so shuffling afterwards is fair. Holm, because the classes are few.
 - **The unbalanced solution** (80 % or more in one class) gives a warning with a cause: short texts, one person, or other.
 - jmvrainette is cited in the help and the README. No other module of jamovi with Reinert was found (2026-12-26).
+
+### Decided in phase 4 (2026-12-26)
+
+- **The variables do not enter the topic model.** With them, stm draws the scores of each person towards their group, and the test finds
+  in part what the model put there: up to 13.8 % of false positives in our simulation (`validation/topic_false_positives.R`).
+- **The test is by people** (`R/effects.R`): one mean per person, shuffling with the effect of the other variables in place (Freedman and Lane),
+  HC3 intervals, Holm in each question. The usual one of stm, which counts texts, gave 20 to 25 % with four texts per person; ours, about 5 %.
+- **One model for all the interviews**, never one for each moment: two models have different topics, and cannot be compared.
+- **stm goes in chunks of five steps**, because it only prints with cat and gives no signal where jamovi could stop it. The result differs from
+  a single run by less than 1e-10.
+- **seededlda is run several times, and the run most like the others is shown.** It cannot be stopped inside a run, and a run can lose a
+  construct: 2 to 20 % of them with the example stories, against none of the 80 chosen this way (`validation/construct_runs.R`). A mean of the
+  runs was left out, because no run of seededlda gives it and it could not be reproduced with its own code.
+- **A seed word is always counted**, also when it is a stop word or few texts have it: the user asked for it.
+- **Agreement with its seeds** is given for each construct, because a stable score can be of something else.
+- **The constructs are cut into segments by default**: the usual text is a long interview. A short answer stays whole.
+- The seed words are single words. A name with a space would need the texts to be tokenised in another way.
 
 ### Decided after the tests in jamovi (2026-12-26)
 
@@ -266,6 +283,11 @@ muestran sin p. «si» y «cada» pasan a ser palabras vacías; los números, no
 detenerlo en cada división. Las palabras de una clase no llevan p, porque las clases se hicieron con ellas. Los grupos
 se comparan por personas. Una segunda clasificación dice cuánto dependen las clases de la longitud de los segmentos. Si
 casi todo cae en una clase, un aviso da la causa probable.
+
+**Decidido en la fase 4.** Las variables no entran en el modelo de temas, porque acercan las puntuaciones a los grupos y la prueba
+hallaría lo que el modelo puso. La prueba cuenta personas y no textos: unos 5 % de falsos positivos, frente a un 20 a 25 % de la habitual.
+Hay un solo modelo para todas las entrevistas. seededlda usa azar y a veces pierde un constructo, así que se ejecuta varias veces y se
+muestra la ejecución más parecida a las demás. Una palabra semilla siempre se cuenta. Cada constructo dice cuánto sigue a sus semillas.
 
 **Tras las pruebas en jamovi.** Cada texto lleva su título dentro, porque al exportar a PDF jamovi lo deja fuera.
 
