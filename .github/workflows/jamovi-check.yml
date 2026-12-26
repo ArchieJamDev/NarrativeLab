@@ -143,6 +143,14 @@ jobs:
           r-version: '4.6'
           use-public-rspm: true
 
+      # On macOS, svg() and cairo_pdf() need the X11 libraries of XQuartz, which the runner
+      # does not have; without them the test that exports every plot cannot draw.
+      # ES: En macOS, svg() y cairo_pdf() necesitan las bibliotecas X11 de XQuartz, que el
+      # equipo de GitHub no trae; sin ellas, la prueba que exporta cada gráfico no dibuja.
+      - name: Install XQuartz (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --cask xquartz
+
       # jmvcore with the Color option and the Text result (jamovi 28.14) is not on CRAN, so it
       # is installed from jamovi's own repository before the dependencies (DESCRIPTION asks
       # for jmvcore >= 28.3). Every R/*.h.R is used exactly as the compiler writes it.
