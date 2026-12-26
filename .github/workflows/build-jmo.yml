@@ -28,6 +28,7 @@ on:
       - R/**
       - jamovi/**
       - inst/**
+      - data/**
 
 jobs:
   build-windows:

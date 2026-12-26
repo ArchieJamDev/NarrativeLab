@@ -36,13 +36,26 @@ data of the study.
 - Teaching is central, and so are the graphics: they are part of each analysis, not an
   addition at the end.
 
+### Decided in phase 0 (2026-12-25)
+
+- **All the libraries go in**, rainette included: the installer weighs 14.4 MB with them
+  (DEVELOPER_GUIDE.md §19).
+- **Licences:** [`LICENSES.md`](LICENSES.md) answers each library and each language resource. The
+  lemmas will come from FreeLing (Spanish) and WordNet (English). The NRC lexicon stays out until its author
+  gives permission.
+- **Installation Check** (`libcheck`) shows inside jamovi that each library loads and
+  calculates. It is a tool for the development versions and leaves the menu before 1.0.0
+  (`test-audit.R` checks it).
+- **stm starts with the spectral method.** With 24 short texts on two separate themes it recovered
+  them with 40 of 40 seeds; the LDA start missed them with 3 of 4.
+- **Seeded constructs need several seed words.** On the same texts, with two words per construct the
+  two constructs came out exchanged with 2 of 40 random seeds; with four words, with none. Phase 4 has to
+  warn about it.
+- Networks are drawn with igraph and ggplot2, without ggraph.
+
 ### Pending
 
-- The plan by phases, with the methods of steps 2 and 4 and what step 1 adds to the size of
-  the corpus.
-- The size of the .jmo with rainette: it adds about 22 packages, shiny among them
-  (DEVELOPER_GUIDE.md §19). To be measured when it goes into DESCRIPTION. jamovi's
-  own copy of CRAN has all the packages chosen.
+- Lemma tables: build them from the original files when the option enters the panel.
 
 ## What already exists in jamovi
 
@@ -70,6 +83,17 @@ Search of 2026-12-25; repeat it before each new method.
 ### Saved columns
 - One value per participant, on their first row; the other rows stay empty, so that no
   person counts twice in an ANOVA, a regression or a correlation.
+
+### Example texts
+- They are synthetic, because no interview with permission to be published was available, and
+  they say so in three places: their name and description in the Data Library, the first column
+  of every row, and the documentation.
+- The structure put in on purpose is documented and is a column of the data, so that a user, or
+  a test, can compare what an analysis finds with what is there.
+- CSV and not .omv, as in most of the Lab modules. UTF-8 with a byte order mark: jamovi guesses the
+  encoding from the first 4096 bytes. `age` and `satisfaction` have 50 or more different values
+  because jamovi's CSV reader takes whole numbers with fewer than that as nominal.
+- They show how the methods work. They do not validate them: real texts are less tidy.
 
 ### Privacy
 - The reproducibility record, the plot states and the saved results never hold the text of a
@@ -129,9 +153,14 @@ define el investigador. quanteda es el motor interno. No se repite nada que ya e
 jamovi. Solo paquetes de CRAN, sin Python ni modelos preentrenados en esta versión. Textos en
 español e inglés. La enseñanza y los gráficos forman parte de cada análisis.
 
-**Pendiente.** El plan por fases, los métodos de comparar grupos y de medir categorías, lo que añade el paso de
-describir y el peso de rainette en el .jmo (añade unos 22 paquetes). La copia de CRAN de jamovi
-ya tiene todos los paquetes elegidos.
+**Decidido en la fase 0.** Entran todas las librerías, también rainette: el instalador pesa 14,4 MB.
+Las licencias están respondidas en `LICENSES.md`: los lemas vendrán de FreeLing (español) y WordNet
+(inglés), y el diccionario NRC queda fuera hasta tener permiso. La Comprobación de la instalación
+muestra en jamovi que cada librería funciona y sale del menú antes de la 1.0.0. stm usará el inicio
+espectral, que recuperó los temas de prueba con todas las semillas. Los constructos guiados necesitan
+varias palabras semilla: con dos salieron intercambiados en 2 de 40 ejecuciones.
+
+**Pendiente.** Construir las tablas de lemas cuando la opción entre en el panel.
 
 **Unidad.** Un documento es una fila o, con el ID del participante, todas sus filas unidas.
 Cada columna guardada lleva un valor por persona, en su primera fila.

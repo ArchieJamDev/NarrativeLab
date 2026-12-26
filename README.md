@@ -34,6 +34,12 @@ The module uses CRAN packages only, without Python, pretrained models or downloa
 
 El módulo usa solo paquetes de CRAN, sin Python, modelos preentrenados ni descargas, y ningún texto sale del equipo.
 
+## Example texts / Textos de ejemplo
+
+The module comes with six files of **synthetic** texts, three in Spanish and three in English, in jamovi's Data Library. An AI wrote them for this module; they come from no real person. [What they hold and how they were made](data/README.md).
+
+El módulo trae seis archivos de textos **sintéticos**, tres en español y tres en inglés, en la biblioteca de datos de jamovi. Los escribió una IA para este módulo; no proceden de ninguna persona real. [Qué contienen y cómo se hicieron](docs/ayuda/datos-de-ejemplo.md).
+
 ## Documents / Documentos
 
 - [Design decisions / Decisiones de diseño](docs/DESIGN.md)
@@ -42,6 +48,7 @@ El módulo usa solo paquetes de CRAN, sin Python, modelos preentrenados ni desca
 - [Code style / Estilo de código](CODE_STYLE.md)
 - [Contributing / Cómo contribuir](CONTRIBUTING.md)
 - [Help in Spanish / Ayuda en español](docs/ayuda/ayuda-es.md)
+- [Licences of the libraries / Licencias de las librerías](docs/LICENSES.md)
 - [Bibliography / Bibliografía](docs/Bibliography.md)
 - [Changes / Cambios](NEWS.md)
 

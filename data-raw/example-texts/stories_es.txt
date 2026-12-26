@@ -1,0 +1,82 @@
+[opening]
+Me mudé a {otra ciudad|una ciudad del norte|un pueblo de la costa} para {estudiar|empezar un trabajo|acompañar a mi familia}.
+Hace {dos|tres|cinco} años dejé mi barrio y llegué a {una ciudad enorme|un lugar que no conocía|una ciudad fría}.
+Cambié de ciudad con {dos maletas|una maleta y una dirección|pocos ahorros} y {un cuarto alquilado|un contrato corto|una beca}.
+Salí de mi pueblo en {enero|agosto|plena lluvia} y {el viaje duró un día|llegué de madrugada|alquilé un cuarto}.
+El traslado fue en {marzo|septiembre|diciembre}, después de {terminar la escuela|cerrar el negocio|vender los muebles}.
+Llegué a la ciudad por {un curso|un empleo|una mudanza de mi familia} que iba a durar {un año|seis meses|dos años}.
+Acepté mudarme cuando {cerró la fábrica|terminé la carrera|me ofrecieron un puesto} y {empaqué en una semana|vendí lo que tenía|entregué la casa}.
+Mi primer año fuera empezó en {una pensión|un apartamento compartido|la casa de una prima} cerca de {la estación|el mercado|la universidad}.
+
+[negative]
+sentí {miedo|tristeza|angustia} al {despertar|volver al cuarto|cerrar la puerta}
+lloré {varias noches|en el autobús|al colgar el teléfono} y la {tristeza|angustia|pena} no se iba
+tenía {miedo|vergüenza|ansiedad} de {hablar|preguntar una dirección|equivocarme}
+la {soledad|nostalgia|amargura} me quitó {el hambre|el sueño|las fuerzas}
+me dolía {la ausencia de mi gente|cada domingo|escuchar mi canción} y lloraba {sin motivo|a escondidas|de rabia}
+la rabia y la {frustración|decepción|tristeza} me {acompañaban|agotaban|perseguían} todo el día
+todo me parecía {triste|horrible|hostil} y sentía {angustia|desesperación|miedo} al anochecer
+pasé {semanas|días|un mes} con {ansiedad|pena|desánimo} y mal humor
+sufrí {un fracaso|una pérdida|un rechazo} que me llenó de {dolor|vergüenza|rabia}
+la preocupación por {el dinero|el alquiler|los papeles} se volvió {pánico|angustia|desesperación}
+me invadía {el miedo|la nostalgia|la culpa} cada vez que {sonaba el teléfono|veía fotos|llegaba el domingo}
+odiaba {el frío|las mañanas|ese cuarto} y sentía {tristeza|rabia|cansancio}
+
+[positive]
+sentí {alegría|esperanza|orgullo} al {despertar|volver al cuarto|abrir la ventana}
+reí {una noche entera|en el autobús|al teléfono} y la {alegría|calma|ilusión} me duró días
+tenía {ilusión|confianza|ganas} de {hablar|conocer cada calle|empezar el día}
+la {calma|esperanza|gratitud} me devolvió {el hambre|el sueño|las fuerzas}
+disfrutaba {el mercado|cada domingo|la música de la calle} y cantaba {sin motivo|en la cocina|de felicidad}
+la alegría y la {confianza|gratitud|serenidad} me {acompañaban|animaban|sostenían} todo el día
+todo me parecía {hermoso|luminoso|amable} y sentía {paz|felicidad|entusiasmo} al anochecer
+pasé {semanas|días|un mes} con {entusiasmo|alegría|tranquilidad} y buen humor
+celebré {un logro|una buena noticia|un reencuentro} que me llenó de {felicidad|orgullo|gratitud}
+la tranquilidad con {el dinero|el alquiler|los papeles} se volvió {alivio|confianza|felicidad}
+me invadía {la alegría|la ternura|el orgullo} cada vez que {sonaba el teléfono|veía fotos|llegaba el domingo}
+amaba {la luz|las mañanas|ese cuarto} y sentía {paz|alegría|gratitud}
+
+[negated_negative]
+no sentí {miedo|tristeza|angustia} en ningún momento
+no tenía {miedo|vergüenza|rabia} de nada
+nunca lloré de {tristeza|rabia|dolor}
+ya no había {angustia|soledad|culpa} en mis días
+
+[negated_positive]
+no sentí {alegría|esperanza|orgullo} en ningún momento
+no tenía {ilusión|confianza|calma} para nada
+nunca reí de {alegría|felicidad|alivio}
+ya no había {alegría|paz|esperanza} en mis días
+
+[autonomy]
+Yo {decidía|elegía|escogía} {qué hacer con mis tardes|mis horarios|cómo gastar mi dinero}.
+Tomé la decisión de {cambiar de carrera|vivir por mi cuenta|dejar aquel cuarto} por voluntad propia.
+Por primera vez {elegí|decidí} sin {pedir permiso|consultar a nadie|dar explicaciones}.
+Defendí mi {opinión|decisión|manera de vivir} cuando {el dueño|mi familia|un profesor} quiso {decidir por mí|imponer la suya|cambiarla}.
+Tenía libertad para {caminar sin rumbo|elegir mis reglas|decir que no} y la usé.
+Hice mis propias reglas: {elegir la comida|decidir la hora de dormir|escoger mis gastos}.
+Rechacé {un empleo|una oferta|un consejo} porque quería {decidir mi camino|mi independencia|elegir otra cosa}.
+La independencia consistía en {pagar y decidir|elegir y responder por ello|decidir con libertad}.
+Me pregunté qué quería yo, y la {decisión|elección|respuesta} fue {mía|propia|libre}.
+
+[competence]
+Aprendí a {cocinar|manejar las cuentas|reparar la ducha} con {práctica|un manual|muchos intentos}.
+Practiqué {el idioma|el oficio|la presentación} hasta {dominarlo todo|hacerlo sin errores|entender cada paso}.
+Resolví {un trámite difícil|una avería|un examen} con {mi propio método|lo que había aprendido|esfuerzo}.
+Logré {aprobar el curso|terminar el proyecto|cumplir la meta} después de {tres intentos|mucho estudio|semanas de práctica}.
+Mi habilidad para {organizar|vender|programar} {creció|se notó|mejoró} con cada tarea.
+Estudié {de noche|cada mañana|los sábados} y dominé {las herramientas|el oficio|la materia}.
+En el trabajo me dieron {una tarea difícil|un proyecto|un equipo a cargo} y supe {resolverla|cumplir|hacerlo bien}.
+Cada {error|intento|examen} me enseñó una técnica y aprendí a {corregir|mejorar|medir mi avance}.
+Fui capaz de {arreglar|construir|calcular} algo que antes {no entendía|parecía imposible|me superaba}.
+
+[relatedness]
+Conocí a {una vecina|un compañero|una señora del mercado} que me {invitó a comer|prestó una manta|presentó a sus amigos}.
+Mis amigos {vinieron a verme|llamaban cada noche|me esperaban en la plaza} y conversábamos {horas|de todo|hasta tarde}.
+Una familia del edificio me {trató con cariño|guardaba un plato|acompañó al hospital}.
+Formamos un grupo de {cuatro amigos|vecinos|compañeros} y nos ayudábamos con {las compras|la mudanza|los turnos}.
+Mi hermana y yo {hablábamos|nos escribíamos|cocinábamos por teléfono} {cada domingo|todas las noches|a diario} para seguir cerca.
+Cuando enfermé, {mis vecinos|mis amigos|dos compañeros} me {cuidaron|trajeron sopa|acompañaron}.
+Compartí {la mesa|el cuarto|las fiestas} con {amigos nuevos|una compañera|gente del barrio}.
+El vínculo con {mis vecinos|mi familia|mis compañeros} se hizo {estrecho|cotidiano|de confianza}.
+Pertenecía a {un coro|un equipo del barrio|una comunidad} donde {todos se conocían|nos cuidábamos|compartíamos la comida}.
