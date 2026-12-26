@@ -581,6 +581,9 @@
             "All": [
                 "Todos"
             ],
+            "All %1$d people say some, above all '%2$s' (%3$d times).": [
+                "Las %1$d personas dicen alguna, sobre todo «%2$s» (%3$d veces)."
+            ],
             "All the %d documents have a mark.": [
                 "Los %d documentos tienen alguna marca."
             ],
@@ -2861,6 +2864,9 @@
             "The model is made that many times more, and the run shown is the one that most resembles the others. In our tests with the example stories, single runs sometimes lost a construct and the one chosen this way did not.": [
                 "El modelo se hace esas veces más, y la ejecución que se muestra es la que más se parece a las demás. En nuestras pruebas con los relatos de ejemplo, algunas ejecuciones sueltas perdían un constructo y la elegida así no."
             ],
+            "The model joined to them %s: if it belongs to the construct, it is what these people add to your idea of it; if not, it is mixed with another subject.": [
+                "El modelo les sumó %s: si es del constructo, es lo que estas personas añaden a la idea que usted tenía; si no, está mezclado con otro asunto."
+            ],
             "The model joined to them %s: if they belong to the construct, they are what these people add to your idea of it; if not, it is mixed with another subject.": [
                 "El modelo les sumó %s: si son del constructo, son lo que estas personas añaden a la idea que usted tenía; si no, está mezclado con otro asunto."
             ],
@@ -2929,6 +2935,9 @@
             ],
             "The only difference tested with the variables or the time is not clear.": [
                 "La única diferencia probada con las variables o el tiempo no es clara."
+            ],
+            "The option in which each segment takes the previous one into account is on, and it can cause this when the subject changes often: try without it.": [
+                "Está marcada la opción de que cada segmento tenga en cuenta el anterior, y puede causar esto cuando el asunto cambia a menudo: pruebe sin ella."
             ],
             "The other %.0f%% is of none of them: read its words, because it may hold something that you did not expect.": [
                 "El otro %.0f %% no es de ninguno: lea sus palabras, porque puede haber algo que usted no esperaba."
@@ -3028,6 +3037,9 @@
             ],
             "The rest gathers what is of no construct. Without it, everything would be shared among the constructs, also what has nothing to do with them. If the rest is very mixed, ask for more free topics.": [
                 "El resto recoge lo que no es de ningún constructo. Sin él, todo se repartiría entre los constructos, también lo que no tiene que ver con ellos. Si el resto está muy mezclado, pida más temas libres."
+            ],
+            "The rest of the report is right. Please send this message to the author of the module:": [
+                "El resto del informe está bien. Envíe este mensaje al autor del módulo:"
             ],
             "The results below use %1$d topics (%2$.1f), about as steady as the best: it is a reasonable choice if you can tell them apart.": [
                 "Los resultados de abajo usan %1$d temas (%2$.1f), casi tan estables como los mejores: es una elección razonable si puede distinguirlos."
@@ -3397,6 +3409,9 @@
             ],
             "This difference is described, not tested, and the smaller group has %d documents. To test it, save the measure as a column and compare the two groups with a t test.": [
                 "Esta diferencia se describe, no se prueba, y el grupo menor tiene %d documentos. Para probarla, guarde la medida como columna y compare los dos grupos con una t de Student."
+            ],
+            "This plot could not be drawn.": [
+                "No se pudo dibujar este gráfico."
             ],
             "This text is too long for jamovi and has not been read: {size} KB of {limit} KB. Paste fewer interviews, or use a column of the data set.": [
                 "Este texto es demasiado largo para jamovi y no se ha leído: {size} KB de {limit} KB. Pegue menos entrevistas o use una columna de los datos."

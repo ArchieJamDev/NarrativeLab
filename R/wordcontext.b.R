@@ -280,11 +280,11 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
         .plotDispersion = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_dispersion(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_dispersion(image$state, ggtheme, theme))
         },
         .plotNetwork = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_network(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_network(image$state, ggtheme, theme))
         }
     )
 )

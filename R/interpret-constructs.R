@@ -45,9 +45,10 @@
           if (length(none) == nrow(seeds)) say("con_no_seeds")
           else c(if (length(none) == 0) say("con_all_seeds", nrow(seeds))
                  else say("con_some_seeds", nrow(seeds), nrow(seeds) - length(none), .nl_enumerate(say("quoted", none), lang, 5L)),
-                 if (length(persons) > 1) say("con_people", t$people[k], length(persons), top$seed, top$times),
+                 if (length(persons) > 1) if (t$people[k] == length(persons)) say("con_people_all", length(persons), top$seed, top$times)
+                                          else say("con_people", t$people[k], length(persons), top$seed, top$times),
                  if (nrow(seeds) > 2 && top$times >= 0.6 * sum(seeds$times)) say("con_leader", 100 * top$times / sum(seeds$times)),
-                 if (length(added) > 0) say("con_added", .nl_enumerate(say("quoted", added), lang, 5L)) else say("con_only_seeds"),
+                 if (length(added) > 0) say(if (length(added) == 1) "con_added_one" else "con_added", .nl_enumerate(say("quoted", added), lang, 5L)) else say("con_only_seeds"),
                  if (!is.na(t$direct[k])) say(if (t$direct[k] >= .nl_firm_r[["direct"]]) "con_follows" else if (t$direct[k] >= .nl_firm_r[["lost"]]) "con_follows_half"
                                               else "con_follows_not", t$direct[k])),
           if (length(persons) > 1 && t$share[k] >= 50) say("con_one_person", persons[t$who[k]], t$share[k]),

@@ -1152,6 +1152,10 @@ msgid "All"
 msgstr "Todos"
 
 #: R/texts.R
+msgid "All %1$d people say some, above all '%2$s' (%3$d times)."
+msgstr "Las %1$d personas dicen alguna, sobre todo «%2$s» (%3$d veces)."
+
+#: R/texts.R
 msgid "All the %d documents have a mark."
 msgstr "Los %d documentos tienen alguna marca."
 
@@ -6071,6 +6075,15 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The model joined to them %s: if it belongs to the construct, it is what "
+"these people add to your idea of it; if not, it is mixed with another "
+"subject."
+msgstr ""
+"El modelo les sumó %s: si es del constructo, es lo que estas personas añaden "
+"a la idea que usted tenía; si no, está mezclado con otro asunto."
+
+#: R/texts.R
+msgid ""
 "The model joined to them %s: if they belong to the construct, they are what "
 "these people add to your idea of it; if not, it is mixed with another "
 "subject."
@@ -6212,6 +6225,14 @@ msgstr "La única diferencia probada no fue clara (p = %s)."
 #: R/texts.R
 msgid "The only difference tested with the variables or the time is not clear."
 msgstr "La única diferencia probada con las variables o el tiempo no es clara."
+
+#: R/texts.R
+msgid ""
+"The option in which each segment takes the previous one into account is on, "
+"and it can cause this when the subject changes often: try without it."
+msgstr ""
+"Está marcada la opción de que cada segmento tenga en cuenta el anterior, y "
+"puede causar esto cuando el asunto cambia a menudo: pruebe sin ella."
 
 #: R/texts.R
 msgid ""
@@ -6438,6 +6459,12 @@ msgstr ""
 "El resto recoge lo que no es de ningún constructo. Sin él, todo se "
 "repartiría entre los constructos, también lo que no tiene que ver con ellos. "
 "Si el resto está muy mezclado, pida más temas libres."
+
+#: R/texts.R
+msgid ""
+"The rest of the report is right. Please send this message to the author of "
+"the module:"
+msgstr "El resto del informe está bien. Envíe este mensaje al autor del módulo:"
 
 #: R/texts.R
 msgid ""
@@ -7384,6 +7411,10 @@ msgstr ""
 "Esta diferencia se describe, no se prueba, y el grupo menor tiene %d "
 "documentos. Para probarla, guarde la medida como columna y compare los dos "
 "grupos con una t de Student."
+
+#: R/texts.R
+msgid "This plot could not be drawn."
+msgstr "No se pudo dibujar este gráfico."
 
 #: jamovi/js/interviews-editor.js:89
 msgid ""

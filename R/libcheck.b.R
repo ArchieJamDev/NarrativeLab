@@ -110,7 +110,7 @@ libcheckClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .plotNetwork = function(image, ggtheme, theme, ...) {
             if (is.null(image$state))
                 return(FALSE)
-            .nl_network_plot(image$state, .nl_global_palette(2, theme)) + ggtheme + .nl_no_axes()
+            .nl_safe_plot(self, .nl_network_plot(image$state, .nl_global_palette(2, theme)) + ggtheme + .nl_no_axes())
         }
     )
 )

@@ -356,23 +356,23 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .plotChoice = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_choice(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_choice(image$state, ggtheme, theme))
         },
         .plotWords = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_topic_words(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_topic_words(image$state, ggtheme, theme))
         },
         .plotLinks = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_links(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_links(image$state, ggtheme, theme))
         },
         .plotPeople = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_shares(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_shares(image$state, ggtheme, theme))
         },
         .plotEffects = function(image, ggtheme, theme, ...) {
             if (is.null(image$state)) return(FALSE)
-            .nl_plot_effects(image$state, ggtheme, theme)
+            .nl_safe_plot(self, .nl_plot_effects(image$state, ggtheme, theme))
         }
     )
 )

@@ -45,12 +45,12 @@ const exampleConstructs = {
     es: [
         { name: 'Rutina de cuidado', words: 'cama, baño, pastilla*, desayun*, lavo, ropa, silla' },
         { name: 'Sistema de salud', words: 'médic*, hospital, cita*, receta*, seguro, enfermera*, exámenes' },
-        { name: 'Carga emocional', words: 'tristeza, culpa, miedo, rabia, angustia, soledad, llor*' }
+        { name: 'Carga emocional', words: 'tristeza, culpa, miedo, rabia, angustia, soledad, llor*, pena, amor, sentí, extraño, duelo, dolor*' }
     ],
     en: [
         { name: 'Care routine', words: 'bed, bath*, pill*, breakfast, wash*, clothes, chair' },
         { name: 'Health system', words: 'doctor*, hospital, appointment*, prescription*, insurance, nurse*, test*' },
-        { name: 'Emotional burden', words: 'sad*, guilt*, fear*, anger, anguish, lonel*, cry*, cried' }
+        { name: 'Emotional burden', words: 'sad*, guilt*, fear*, afraid, anger, anguish, lonel*, cry*, cried, love, felt, miss, grief, pain' }
     ]
 };
 

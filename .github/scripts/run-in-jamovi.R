@@ -38,6 +38,9 @@ module <- normalizePath(args[1], winslash = "/")
 bundled <- file.path(list.dirs(file.path(normalizePath(args[2], winslash = "/"), "Resources", "modules"), recursive = FALSE), "R")
 .libPaths(c(module, bundled[dir.exists(bundled)]), include.site = FALSE)
 name <- args[3]
+# A plot that cannot be drawn stops this check, and is not replaced by a message.
+# ES: Un gráfico que no se puede dibujar detiene esta comprobación, y no se cambia por un mensaje.
+Sys.setenv(NARRATIVELAB_CHECK = "1")
 started <- proc.time()[["elapsed"]]
 step <- function(what) {
     used <- sum(gc()[, 6])
@@ -57,7 +60,8 @@ cases <- list(
     wordcontext = list("narrativelab_respuestas_es.csv", c(answers, search = "casa, jefe", showPassages = TRUE)),
     comparegroups = list("narrativelab_respuestas_es.csv", c(answers, group = "modalidad", plotRatio = TRUE, plotEffect = TRUE)),
     lexicalworlds = list("narrativelab_entrevistas_es.csv", utils::modifyList(answers, list(docId = "participante"))),
-    topics = list("narrativelab_respuestas_es.csv", c(answers, list(covs = c("hijos", "modalidad"), topics = 5, plotLinks = TRUE))),
+    topics = list("narrativelab_respuestas_es.csv", c(answers, list(covs = c("hijos", "modalidad"), topics = 5, plotLinks = TRUE, showChoice = TRUE,
+                                                                    toTopics = 5, repeats = 3))),
     constructs = list("narrativelab_relatos_es.csv", utils::modifyList(answers, list(text = "relato", covs = c("trayectoria"),
         constructs = list(list(name = "Autonom\u00eda", words = "decid*, elegir, independencia, reglas"),
                           list(name = "Competencia", words = "aprend*, logr*, practi*, habilidad"))))))
