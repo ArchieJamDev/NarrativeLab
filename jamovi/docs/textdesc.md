@@ -22,7 +22,8 @@ P: ...
 - **People:** a line with `###` and a code opens each person. Use codes, not names.
 - **Several interviews of one person:** repeat the code and say which one it is after a bar:
   `### P01 | 1` and `### P01 | 2`, or `### P01 | before` and `### P01 | after`. The same line twice is
-  joined, with a notice, because it may be a double paste.
+  joined, with a notice, because it may be a double paste. A third part, `### P01 | 8 | B`, notes the
+  phase of a single-case design; it is shown in the table and not used yet.
 - **Turns:** a label and a colon at the start of the line. A line without a label goes on with the
   turn above it. *P01* in *P01:* also counts as the participant. Bold labels, times and Word tables
   are read too.

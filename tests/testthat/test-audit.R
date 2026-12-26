@@ -59,7 +59,7 @@ example_options <- function(name) switch(name,
 # ES: Lo mismo, para cada forma de usar un análisis: la caja es otra entrada.
 example_cases <- function(name) c(list(example_options(name)), if (name == "textdesc") list(list(
     source = "box", docId = "id", unit = "interview", showChoicesGuide = TRUE, showGuides = TRUE,
-    transcripts = paste("### A | antes", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
+    transcripts = paste("### A | antes | base", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
                         paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo.", sep = "\n"))))
 build <- function(name, options = example_options(name), data = example_data) {
     ns <- asNamespace("NarrativeLab")

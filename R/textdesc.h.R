@@ -276,6 +276,10 @@ textdescResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Interview", 
                         `type`="text"),
                     list(
+                        `name`="phase", 
+                        `title`="Phase", 
+                        `type`="text"),
+                    list(
                         `name`="askedTurns", 
                         `title`="Turns", 
                         `superTitle`="Interviewer", 
