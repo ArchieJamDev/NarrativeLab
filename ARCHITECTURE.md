@@ -570,7 +570,7 @@ analysis, in two kinds of text that never mix:
 
 - **Fixed text, the helps** (`R/help-texts.R`): what the analysis is for, how to read
   each table, why it matters, what to report and the explanation of the choices. It never
-  changes with the data. One option, *Helps (fixed text)*, shows or hides all of it. It
+  changes with the data. One option, *Helps*, shows or hides all of it. It
   appears as native `Text` results titled "Guide: ...", after the results it explains. When
   jamovi has a help panel, this file moves there and the option goes.
 - **Dynamic text** (`R/texts.R`, section `read`, written by `R/interpret.R`): the
@@ -593,7 +593,7 @@ Per-analysis citations use jamovi's native mechanism (`jamovi/00refs.yaml` +
 
 La enseñanza vive dentro de cada análisis, en dos clases de texto que no se mezclan. El
 **texto fijo, las ayudas** (`R/help-texts.R`), nunca cambia con los datos: una sola opción,
-«Ayudas (texto fijo)», lo muestra o lo oculta entero, y pasará al panel de ayuda cuando jamovi
+«Ayudas», lo muestra o lo oculta entero, y pasará al panel de ayuda cuando jamovi
 lo tenga. El **texto dinámico** (`R/interpret.R`, con las frases de `R/texts.R`) son las
 interpretaciones y las frases para el informe: cada frase lleva un valor de los datos o solo se
 escribe cuando los datos la piden. La explicación completa está en el panel de ayuda (`jamovi/docs/`), con
@@ -719,7 +719,8 @@ What is decided, what is pending and why live in `docs/DESIGN.md`.
 | Corpus | shared preparation (`R/corpus.R`) | quanteda | built |
 | 1. Describe | Text Description (`textdesc`), Words in Context (`wordcontext`) | quanteda, quanteda.textstats, igraph | built |
 | 2. Compare groups | Compare Groups (`comparegroups`) | own calculation (`R/compare.R`) | built |
-| 3. Structure | three methods: Reinert, structural topic model, seeded topics | rainette, stm, seededlda | methods decided |
+| 3. Structure | Lexical Worlds (`lexicalworlds`) | rainette (`R/reinert.R`) | built |
+| 3. Structure | structural topic model, seeded topics | stm, seededlda | methods decided |
 | 4. Measure categories | not fixed | not fixed | pending |
 | 5. Relate to the data | saved columns in every analysis | jmvcore `Output` | mechanism built |
 

@@ -149,4 +149,18 @@ refs:
         title: "Log Ratio: An informal introduction"
         publisher: "ESRC Centre for Corpus Approaches to Social Science, Lancaster University"
         url: https://cass.lancs.ac.uk/?p=1133
+    reinert:
+        type: 'article'
+        author: Reinert, A.
+        year: 1983
+        title: "Une méthode de classification descendante hiérarchique : application à l'analyse lexicale par contexte"
+        publisher: "Les cahiers de l'analyse des données, 8(2), 187-198"
+        url: https://numdam.org/item/CAD_1983__8_2_187_0/
+    reinert_alceste:
+        type: 'article'
+        author: Reinert, M.
+        year: 1990
+        title: "Alceste une méthodologie d'analyse des données textuelles et une application : Aurelia de Gerard de Nerval"
+        publisher: "Bulletin of Sociological Methodology / Bulletin de Méthodologie Sociologique, 26(1), 24-54"
+        url: https://doi.org/10.1177/075910639002600103
 ...

@@ -11,6 +11,8 @@ Analyses ribbon:
   the words that go together and their network.
 - [Compare Groups](comparegroups.md) finds the words that tell groups of people, or the
   interviews of the same people, apart.
+- [Lexical Worlds](lexicalworlds.md) finds the ways of speaking in a few long texts, with
+  Reinert's method, and how much each person or group speaks in each one.
 
 [Installation Check](libcheck.md) shows
 whether the libraries of the module work on your computer.

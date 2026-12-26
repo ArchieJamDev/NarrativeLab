@@ -1,0 +1,413 @@
+# -----------------------------------------------------------------------------
+name:  lexicalworlds
+title: Lexical Worlds
+jrs:   '1.1'
+
+items:
+    - name: start
+      title: To begin
+      type: Text
+
+    - name: intro
+      title: What this analysis does
+      type: Text
+      visible: (showGuides)
+
+    - name: keySummary
+      title: Key findings
+      type: Text
+      visible: (showKeySummary)
+
+    # One row per class asked for; shortened when the texts give fewer.
+    # ES: Una fila por clase pedida; se acorta si los textos dan menos.
+    - name: classTable
+      title: Classes
+      type: Table
+      rows: 0
+      refs:
+        - rainette_pkg
+        - reinert
+        - reinert_alceste
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+      columns:
+        - name: class
+          title: Class
+          type: integer
+        - name: segments
+          title: Segments
+          type: integer
+        - name: percent
+          title: '% of the segments'
+          type: number
+        - name: people
+          title: People
+          type: integer
+        - name: share
+          title: Largest part of one person (%)
+          type: number
+
+    - name: treePlot
+      title: Tree of the classes
+      type: Image
+      width: 640
+      height: 480
+      renderFun: .plotTree
+      visible: (plotTree)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+        - topWords
+
+    - name: words
+      title: Words of each class
+      type: Table
+      rows: 0
+      visible: (showWords)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+        - topWords
+      columns:
+        - name: class
+          title: Class
+          type: integer
+        - name: term
+          title: Word
+          type: text
+        - name: inside
+          title: In the class
+          superTitle: '% of the segments that have it'
+          type: number
+        - name: outside
+          title: In the rest
+          superTitle: '% of the segments that have it'
+          type: number
+        - name: people
+          title: People who say it in the class
+          type: integer
+        - name: chi2
+          title: χ²
+          superTitle: Without a test
+          type: number
+
+    - name: fragments
+      title: Typical fragments
+      type: Table
+      rows: 0
+      visible: (showFragments)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+        - topFragments
+      columns:
+        - name: class
+          title: Class
+          type: integer
+        - name: person
+          title: Text
+          type: text
+        - name: fragment
+          title: What was said
+          type: text
+
+    - name: classReading
+      title: Interpretation of the classes
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guideClasses
+      title: How to read the classes
+      type: Text
+      visible: (showGuides)
+
+    # The columns of the classes are added in R, one per class asked for.
+    # ES: Las columnas de las clases se añaden en R, una por clase pedida.
+    - name: people
+      title: Classes of each person
+      type: Table
+      rows: 0
+      visible: (showPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+        - topPeople
+      columns:
+        - name: person
+          title: Text
+          type: text
+        - name: segments
+          title: Segments
+          type: integer
+
+    - name: peoplePlot
+      title: How much each person speaks in each class
+      type: Image
+      width: 640
+      height: 460
+      renderFun: .plotPeople
+      visible: (plotPeople)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+        - group
+        - topPeople
+
+    # The columns of the groups or moments are added in R, known from the header of the data.
+    # ES: Las columnas de los grupos o momentos se añaden en R, y se conocen por la cabecera de los datos.
+    - name: groups
+      title: Classes by group
+      type: Table
+      rows: 0
+      visible: (showGroups)
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+        - group
+        - shuffles
+        - seed
+      columns:
+        - name: class
+          title: Class
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: adjusted
+          title: Corrected p
+          type: number
+          format: zto,pvalue
+
+    - name: peopleReading
+      title: Interpretation of who speaks in each class
+      type: Text
+      visible: (showInterpretation)
+
+    - name: guidePeople
+      title: How to read who speaks in each class
+      type: Text
+      visible: (showGuides)
+
+    - name: choicesGuide
+      title: Your choices
+      type: Text
+      visible: (showGuides)
+
+    - name: reproducibility
+      title: Reproducibility record
+      type: Text
+      visible: (showRepro)
+
+    - name: reproducibilityCode
+      title: Equivalent R code
+      type: Preformatted
+      visible: (showRepro)
+
+    - name: mainOV
+      title: Main class
+      type: Output
+      varTitle: Main class
+      varDescription: Class with most segments of the text
+      # One column, or one per class and interview: known only when the texts are read.
+      # ES: Una columna, o una por clase y entrevista: se sabe al leer los textos.
+      initInRun: true
+      measureType: nominal
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+
+    - name: sharesOV
+      title: Part of each class (%)
+      type: Output
+      varTitle: Class
+      varDescription: Percentage of the segments of the text that are of the class
+      # One column, or one per class and interview: known only when the texts are read.
+      # ES: Una columna, o una por clase y entrevista: se sabe al leer los textos.
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - source
+        - transcripts
+        - interviewerLabels
+        - participantLabels
+        - dropInterviewer
+        - dropNotes
+        - text
+        - docId
+        - moment
+        - unit
+        - removeNumbers
+        - language
+        - removeStop
+        - extraStop
+        - keepWords
+        - method
+        - classes
+        - segmentSize
+        - minWords
+        - minWords2
+        - minMembers
+        - minSegments
+...

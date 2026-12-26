@@ -127,4 +127,18 @@
         `year`=2014, 
         `title`="Log Ratio: An informal introduction", 
         `publisher`="ESRC Centre for Corpus Approaches to Social Science, Lancaster University", 
-        `url`="https://cass.lancs.ac.uk/?p=1133"))
+        `url`="https://cass.lancs.ac.uk/?p=1133"), 
+    `reinert`=list(
+        `type`="article", 
+        `author`="Reinert, A.", 
+        `year`=1983, 
+        `title`="Une m\u00E9thode de classification descendante hi\u00E9rarchique : application \u00E0 l'analyse lexicale par contexte", 
+        `publisher`="Les cahiers de l'analyse des donn\u00E9es, 8(2), 187-198", 
+        `url`="https://numdam.org/item/CAD_1983__8_2_187_0/"), 
+    `reinert_alceste`=list(
+        `type`="article", 
+        `author`="Reinert, M.", 
+        `year`=1990, 
+        `title`="Alceste une m\u00E9thodologie d'analyse des donn\u00E9es textuelles et une application : Aurelia de Gerard de Nerval", 
+        `publisher`="Bulletin of Sociological Methodology / Bulletin de M\u00E9thodologie Sociologique, 26(1), 24-54", 
+        `url`="https://doi.org/10.1177/075910639002600103"))

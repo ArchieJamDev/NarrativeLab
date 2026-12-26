@@ -263,3 +263,67 @@
         ggplot2::labs(x = NULL, y = NULL) + ggtheme +
         ggplot2::scale_fill_gradient(low = "white", high = theme$fill[2], name = state$labels$cosine)
 }
+
+# -----------------------------------------------------------------------------
+# .nl_plot_tree()
+# The divisions of Reinert's method, from the first one at the left, and beside each class its size and
+# its words, from the most typical. A double classification has classes and no tree.
+# ES: Las divisiones del método de Reinert, de la primera, a la izquierda, a la última; junto a cada clase, su
+# tamaño y sus palabras, de la más típica a la menos. Una clasificación doble tiene clases y no árbol.
+# -----------------------------------------------------------------------------
+.nl_plot_tree <- function(state, ggtheme, theme) {
+    k <- length(state$names)
+    leaves <- data.frame(y = seq_len(k), name = state$names, class = factor(seq_len(k)),
+                         words = vapply(state$words, function(x) paste(strwrap(x, if (is.null(state$merge)) 80 else 58), collapse = "\n"), ""))
+    p <- ggplot2::ggplot(leaves, ggplot2::aes(y = .data$y))
+    if (!is.null(state$merge)) {
+        # The place of each division is its chi-square; each one joins two branches.
+        # ES: El lugar de cada división es su chi-cuadrado; cada una une dos ramas.
+        at <- 1 - state$height / max(state$height) * 0.92
+        middle <- numeric(nrow(state$merge))
+        lines <- NULL
+        for (i in seq_len(nrow(state$merge))) {
+            child <- state$merge[i, ]
+            y <- ifelse(child < 0, -child, middle[pmax(child, 1)])
+            x <- ifelse(child < 0, 1, at[pmax(child, 1)])
+            middle[i] <- mean(y)
+            lines <- rbind(lines, data.frame(x = at[i], xend = x, y = y, yend = y),
+                           data.frame(x = at[i], xend = at[i], y = y[1], yend = y[2]))
+        }
+        p <- p + ggplot2::geom_segment(data = lines, ggplot2::aes(x = .data$x, xend = .data$xend, y = .data$y, yend = .data$yend),
+                                       colour = "grey40", linewidth = 0.7)
+    }
+    p + ggplot2::geom_point(ggplot2::aes(fill = .data$class), x = 1, shape = 21, size = 6, colour = theme$color[1]) +
+        ggplot2::geom_text(ggplot2::aes(label = .data$name), x = 1.08, hjust = 0, vjust = -0.9, size = 4.6, fontface = "bold",
+                           colour = theme$color[1]) +
+        ggplot2::geom_text(ggplot2::aes(label = .data$words), x = 1.08, hjust = 0, vjust = 1, nudge_y = -0.02, size = 4.2, lineheight = 0.95,
+                           colour = theme$color[1]) +
+        ggplot2::scale_x_continuous(limits = c(if (is.null(state$merge)) 0.95 else 0, 3), expand = ggplot2::expansion(0.01)) +
+        ggplot2::scale_y_continuous(transform = "reverse", limits = c(k + 0.6, 0.4), expand = ggplot2::expansion(0)) +
+        ggtheme + .nl_no_axes() + ggplot2::scale_fill_manual(values = .nl_global_palette(k, theme)) + ggplot2::guides(fill = "none")
+}
+
+# -----------------------------------------------------------------------------
+# .nl_plot_shares()
+# One bar per text, or per group, divided among the classes.
+# ES: Una barra por texto, o por grupo, repartida entre las clases.
+# -----------------------------------------------------------------------------
+.nl_plot_shares <- function(state, ggtheme, theme) {
+    k <- length(state$classes)
+    n <- length(state$names)
+    # Two cut names may look the same: the position is a number.
+    # ES: Dos nombres recortados pueden verse iguales: la posición es un número.
+    d <- data.frame(place = factor(rep(seq_len(n), k), rev(seq_len(n))), value = c(state$shares), panel = rep(state$panel, k),
+                    kind = factor(rep(state$classes, each = n), state$classes))
+    d$panel <- factor(d$panel, unique(state$panel))
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$value, y = .data$place, fill = .data$kind)) +
+        ggplot2::geom_col(position = ggplot2::position_stack(reverse = TRUE), width = 0.72, colour = "white", linewidth = 0.4) +
+        ggplot2::scale_y_discrete(labels = stats::setNames(.nl_short(state$names, 22), seq_len(n))) +
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(c(0, 0.02))) +
+        ggplot2::labs(x = state$label, y = NULL, fill = NULL) + ggtheme + .nl_grid("x") +
+        ggplot2::scale_fill_manual(values = .nl_global_palette(k, theme)) +
+        ggplot2::theme(legend.position = "bottom", axis.title.x = ggplot2::element_text(size = 13))
+    if (nlevels(d$panel) > 1)
+        p <- p + ggplot2::facet_grid(rows = ggplot2::vars(.data$panel), scales = "free_y", space = "free_y")
+    p
+}

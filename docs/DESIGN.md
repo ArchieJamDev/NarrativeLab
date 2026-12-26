@@ -83,6 +83,26 @@ data of the study.
 - Not built: whether a change differs between groups (group by moment).
 - Keyness was not found in any module of jamovi (search of 2026-12-26).
 
+### Decided in phase 3 (2026-12-26)
+
+- **The classes are the ones of rainette**, called as they are. rainette signals its progress (progressr), and that signal is
+  where jamovi can stop it: in the segments, the divisions and the crossing of the double one. A loop of our own, one
+  division at a time, was tried and left out: rainette keeps the segments in the order of its last division, and
+  without that order some classes changed.
+- **The words of a class have no p.** The classes were built with them, so it would always be small. χ² counts segments, like
+  the percentages beside it; `rainette_stats()` counts uses.
+- **A second classification, with segments 1.5 times longer, measures how much the classes depend on that choice.** The limits
+  of the sentence (80 % steady, 60 % half) are ours and are only a way of saying the percentage, which is always given.
+- **The comparison of groups is by people**, with the mean of their parts and `.nl_shuffles()`. The classes are made without
+  the groups, so shuffling afterwards is fair. Holm, because the classes are few.
+- **The unbalanced solution** (80 % or more in one class) gives a warning with a cause: short texts, one person, or other.
+- jmvrainette is cited in the help and the README. No other module of jamovi with Reinert was found (2026-12-26).
+
+### Decided after the tests in jamovi (2026-12-26)
+
+- **A Text carries its title as its first line**, in bold, because the export to PDF and Word leaves out the title of a Text.
+- **What is saved with a table names no word:** it uses the places of the words, so that the file never holds more than what is shown.
+
 ### Texts of the report (2026-12-26)
 
 - **Fixed and dynamic text are apart.** Fixed is what never changes with the data: `R/help-texts.R`, one option, and later
@@ -228,6 +248,13 @@ grupo de palabras una dos. Los pasajes solo salen si el usuario los pide.
 **Decidido en la fase 2.** La unidad de la prueba es la persona: entre grupos se barajan personas completas y entre
 momentos, las entrevistas de cada persona. El intervalo sale de la variación entre personas. G² y chi-cuadrado se
 muestran sin p. «si» y «cada» pasan a ser palabras vacías; los números, no.
+
+**Decidido en la fase 3.** Mundos léxicos llama a rainette tal cual, así que las clases son las suyas, y jamovi puede
+detenerlo en cada división. Las palabras de una clase no llevan p, porque las clases se hicieron con ellas. Los grupos
+se comparan por personas. Una segunda clasificación dice cuánto dependen las clases de la longitud de los segmentos. Si
+casi todo cae en una clase, un aviso da la causa probable.
+
+**Tras las pruebas en jamovi.** Cada texto lleva su título dentro, porque al exportar a PDF jamovi lo deja fuera.
 
 **Textos del informe (2026-12-26).** El texto fijo y el dinámico van separados. Fijo es lo que nunca cambia con los
 datos: vive en `R/help-texts.R`, se muestra u oculta con una sola opción y pasará al panel de ayuda de jamovi.

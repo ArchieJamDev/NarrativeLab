@@ -50,6 +50,19 @@ example_data <- data.frame(
     story = c("Mi madre trabajaba en el mercado.", paste("Yo era", secret, "en la ciudad."),
               "Despu\u00e9s nos mudamos.", "", "No quise volver a la escuela, ten\u00eda miedo."),
     stringsAsFactors = FALSE)
+# Reinert's method needs long texts: eight people who speak of three subjects, one more than the others.
+# ES: El método de Reinert necesita textos largos: ocho personas que hablan de tres asuntos, de uno más que del resto.
+worlds <- list(home = c("cama", "agua", "cocina", "ropa", "sopa", "mesa", "patio", "jab\u00f3n"),
+               clinic = c("m\u00e9dico", "receta", "dosis", "consulta", "hospital", "examen", "seguro", "turno"),
+               money = c("sueldo", "deuda", "banco", "cuota", "pago", "recibo", "ahorro", "gasto"))
+speech <- function(person, turn) paste(vapply(1:9, function(i) {
+    world <- worlds[[c(1, 2, 3, 1 + person %% 3)[1 + i %% 4]]]
+    paste0("Yo hablo de ", paste(world[1 + (person * i + turn + c(0, 1, 2, 4)) %% 8], collapse = " y "), ".")
+}, ""), collapse = " ")
+worlds_data <- data.frame(id = LETTERS[1:8], place = factor(rep(c("city", "town"), 4)),
+                          story = vapply(1:8, function(i) paste(speech(i, 1), if (i == 2) paste("Yo era", secret, "en la ciudad.")), ""),
+                          stringsAsFactors = FALSE)
+example_data_of <- function(name) if (name == "lexicalworlds") worlds_data else example_data
 # Options with which each analysis shows everything it can show.
 # ES: Opciones con las que cada análisis muestra todo lo que puede mostrar.
 example_options <- function(name) switch(name,
@@ -59,6 +72,8 @@ example_options <- function(name) switch(name,
                        minLink = 1, topColloc = 5, showCentral = TRUE),
     comparegroups = list(source = "column", text = "story", group = "place", minCount = 1, minPeople = 1, topWords = 5,
                          showKeyness = TRUE, plotEffect = TRUE),
+    lexicalworlds = list(source = "column", text = "story", docId = "id", group = "place", classes = 3, segmentSize = 10,
+                         minWords = 3, minMembers = 5, minSegments = 2, topWords = 5, shuffles = 199),
     libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
@@ -76,8 +91,12 @@ example_cases <- function(name) c(list(example_options(name)), if (name != "libc
             "### A | hoy", "P: Escuela grande.", "### B | hoy", "P: Mercado y escuela.", "### C | hoy", "P: Casa y escuela.", sep = "\n"),
             plotSimilarity = TRUE),
         textdesc = list(group = "place", perDoc = TRUE, showReading = TRUE, plotChange = TRUE, measure = "words", topTerms = 5),
+        lexicalworlds = list(classes = 3, segmentSize = 10, minWords = 3, minMembers = 5, minSegments = 2, topWords = 5, shuffles = 199,
+            transcripts = paste(vapply(1:8, function(i) paste0(
+                "### ", LETTERS[i], " | antes\nE: \u00bfTrabajaba?\nP: ", speech(i, 1), "\n### ", LETTERS[i], " | despu\u00e9s\nP: ", speech(i, 2)), ""),
+                collapse = "\n")),
         wordcontext = list(search = "el", topNear = 5, minNear = 1, topColloc = 5)))))
-build <- function(name, options = example_options(name), data = example_data) {
+build <- function(name, options = example_options(name), data = example_data_of(name)) {
     ns <- asNamespace("NarrativeLab")
     # Without variables jamovi sends an empty data set (readDataset() of the analysis).
     # ES: Sin variables, jamovi envía unos datos vacíos (readDataset() del análisis).
@@ -256,7 +275,7 @@ test_that("every plot is drawn again from its saved state when it is exported", 
                 drawn <- unname(drawn_text(ggplot2::ggplotGrob(plot)))
                 expect_equal(grep("factor\\(|\\.data|\\$", drawn, value = TRUE), character(), info = image$name)
                 columns <- unlist(lapply(state, function(x) if (is.data.frame(x)) names(x)))
-                expect_equal(intersect(drawn, columns), character(), info = image$name)
+                expect_equal(intersect(drawn, as.character(columns)), character(), info = image$name)
             }
             for (device in names(devices)) {
                 file <- withr::local_tempfile(fileext = paste0(".", device))
@@ -309,9 +328,9 @@ test_that("numbers go in numeric columns", {
 test_that("the rows are laid out before the calculation, with the header of the data only", {
     # Lists of words of a length that the user asks for: a small corpus may have fewer.
     # ES: Listas de palabras de la longitud que pide el usuario: un corpus pequeño puede tener menos.
-    lists <- c("words", "terms", "passages", "neighbours", "collocations", "central")
+    lists <- c("words", "terms", "passages", "neighbours", "collocations", "central", "people", "fragments")
     for (name in analyses()) for (options in example_cases(name)) {
-        before <- build(name, options, data = example_data[0, ])
+        before <- build(name, options, data = example_data_of(name)[0, ])
         before$init()
         after <- run_all(name, options)
         for (table in results_of_type(name, "Table"))
@@ -629,6 +648,7 @@ test_that("the options that prepare the texts are the same in every analysis", {
         found[shared]
     }
     expect_equal(options_of("wordcontext"), options_of("textdesc"))
+    expect_equal(options_of("lexicalworlds"), options_of("textdesc"))
     # What is compared decides what a document is, so this analysis does not ask.
     # ES: Lo que se compara decide qué es un documento, así que este análisis no lo pregunta.
     expect_equal(options_of("comparegroups")[shared != "unit"], options_of("textdesc")[shared != "unit"])

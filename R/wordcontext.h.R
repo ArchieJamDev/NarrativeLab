@@ -744,7 +744,7 @@ wordcontextBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "wordcontext",
-                version = c(0,3,1),
+                version = c(0,4,0),
                 options = options,
                 results = wordcontextResults$new(options=options),
                 data = data,

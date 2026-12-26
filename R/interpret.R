@@ -53,9 +53,13 @@
     if (length(parts) > 0) paste(parts, collapse = " ")
 }
 
-# A percentage without decimals, unless it is so small that they matter.
-# ES: Un porcentaje sin decimales, salvo que sea tan pequeño que importen.
-.nl_percent <- function(x) sprintf(if (x < 10) "%.1f" else "%.0f", x)
+# A percentage that is compared with another one: with a decimal, or 12.5 and 12.5 could be read as 13 and 12.
+# ES: Un porcentaje que se compara con otro: con un decimal, o 12,5 y 12,5 podrían leerse como 13 y 12.
+.nl_percent <- function(x) sprintf("%.1f", x)
+
+# A small number that is not zero is never written as 0.0.
+# ES: Un número pequeño que no es cero nunca se escribe como 0.0.
+.nl_small <- function(x) sprintf(if (x >= 0.095 || x == 0) "%.1f" else if (x >= 0.0095) "%.2f" else "%.3f", x)
 
 # A p value as it is written in a report.
 # ES: Un valor p tal como se escribe en un informe.
@@ -267,7 +271,7 @@
           tied <- if (nrow(shared) > 0) shared else near
           tied <- tied[which.max(tied$strength), ]
           c(if (tied$strength > 0) .nl_join(
-                say("tied", tied$term, as.integer(tied$together), tied$expected, as.integer(tied$people)),
+                say("tied", tied$term, as.integer(tied$together), .nl_small(tied$expected), as.integer(tied$people)),
                 if (tied$together < 5) say("few_uses", as.integer(tied$together))),
             if (total > 1) c(
                 if (nrow(shared) > 0) say("near_shared", .nl_enumerate(shared$term, lang, 8L)) else say("none_shared"),
@@ -453,4 +457,119 @@
         say(paste0("report_", adjust)),
         if (nrow(differ) == 0) say("report_no_differ", .nl_p(min(words$adjusted), say, FALSE))
         else say(if (two) "report_differ" else "report_differ_groups", many, each))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_read_classes()
+#
+# Input: found - list(group, merge or NULL, agreement or NULL, k, sizes, words) of Lexical Worlds; persons -
+#   the name of each person; min_words - the words from which a segment is not joined.
+# ES: Las clases: qué separa la primera división, qué reúne cada una y de quién es, si las dos últimas se
+# distinguen y cuánto dependen de la longitud de los segmentos.
+# -----------------------------------------------------------------------------
+.nl_read_classes <- function(say, lang, found, persons, min_words) {
+    sizes <- found$sizes
+    words <- found$words
+    of <- function(class, most = 3) paste(utils::head(words$term[words$class %in% class], most), collapse = ", ")
+    side <- function(classes) if (length(classes) == 1) say("side_one", classes, of(classes, 4))
+        else say("side_many", .nl_and(say, classes), paste(unlist(lapply(classes, of, 2)), collapse = ", "))
+    leaves <- function(node) if (node < 0) -node else unlist(lapply(found$merge[node, ], leaves))
+    root <- if (!is.null(found$merge)) lapply(found$merge[nrow(found$merge), ], leaves)
+    one <- function(class) {
+        own <- words[words$class == class, ]
+        size <- sizes[class, ]
+        if (nrow(own) == 0)
+            return(say("class_no_words", class, size$percent))
+        .nl_join(
+            say("class_is", class, size$percent, .nl_enumerate(own$term, lang, 5L)),
+            say("class_word", own$term[1], own$inside[1], own$outside[1]),
+            if (length(persons) > 1) say("class_people", size$people, length(persons)),
+            if (length(persons) > 1 && size$share >= 50) say("class_one_person", persons[size$who], size$share))
+    }
+    # The two classes of the last division: many words in common ask for one class fewer.
+    # ES: Las dos clases de la última división: muchas palabras en común piden una clase menos.
+    last <- if (!is.null(found$merge) && found$k > 2) -found$merge[1, ]
+    common <- if (!is.null(last)) intersect(utils::head(words$term[words$class == last[1]], 15), utils::head(words$term[words$class == last[2]], 15))
+    left <- 100 * mean(is.na(found$group))
+    typical <- utils::head(words[words$class == which.max(sizes$segments), ], 10)
+    typical <- typical[which.max(typical$people), ]
+    c(if (!is.null(root)) say("first_division", side(sort(root[[1]])), side(sort(root[[2]]))),
+      vapply(seq_len(found$k), one, ""),
+      if (length(common) >= 2) say("last_division", last[1], last[2], length(common), .nl_enumerate(common, lang, 5L)),
+      if (is.null(found$merge) || left >= 20)
+          say(if (left < 20) "few_left" else if (left < 50) "some_left" else "many_left", sum(is.na(found$group)), length(found$group), left),
+      if (!is.null(found$agreement))
+          say(if (found$agreement >= 80) "steady" else if (found$agreement >= 60) "half_steady" else "fragile",
+              min_words, ceiling(1.5 * min_words), found$agreement),
+      if (nrow(typical) > 0) say("look_class", typical$class, typical$term, typical$people))
+}
+
+# Numbers or names in a sentence: "1, 2 and 4".
+# ES: Números o nombres en una frase: «1, 2 y 4».
+.nl_and <- function(say, x) if (length(x) < 2) as.character(x) else say("and", paste(utils::head(x, -1), collapse = ", "), utils::tail(x, 1))
+
+# -----------------------------------------------------------------------------
+# .nl_read_class_people()
+#
+# Input: shares - .nl_class_shares() by text; segments - of each text; names - of the texts; first - the first
+#   words of each class; compared - NULL, or list(test, levels, within, people) of the analysis.
+# ES: Quién habla en cada clase: los textos más concentrados y más repartidos, las clases de casi todos y si
+# alguna ocupa más sitio en un grupo o momento.
+# -----------------------------------------------------------------------------
+.nl_read_class_people <- function(say, lang, shares, segments, names, first, compared = NULL) {
+    # With fewer than 5 segments, a share jumps 20 points or more with a single one.
+    # ES: Con menos de 5 segmentos, una parte salta 20 puntos o más con uno solo.
+    able <- which(!is.na(shares[, 1]) & segments >= 5)
+    top <- apply(shares, 1, max)
+    out <- NULL
+    if (length(able) > 1) {
+        most <- able[which.max(top[able])]
+        least <- able[which.min(top[able])]
+        in_all <- which(colSums(shares[able, , drop = FALSE] > 0) == length(able))
+        out <- c(
+            say("most_in_one", names[most], which.max(shares[most, ]), 100 * top[most], first[which.max(shares[most, ])]),
+            if (top[least] < top[most] - 0.1) say("most_mixed", names[least], 100 * top[least], which.max(shares[least, ])),
+            if (length(in_all) > 0) say("class_in_all", .nl_and(say, in_all), length(able)))
+    }
+    short <- sum(!is.na(shares[, 1]) & segments < 5)
+    if (nrow(shares) > 1 && short > nrow(shares) / 2)
+        out <- c(out, say("short_texts", short, nrow(shares)))
+    test <- compared$test
+    if (is.null(test))
+        return(out)
+    extremes <- function(class) {
+        mean <- test$mean[class, ]
+        list(high = say("quoted", names(mean)[which.max(mean)]), low = say("quoted", names(mean)[which.min(mean)]),
+             top = 100 * max(mean), bottom = 100 * min(mean))
+    }
+    told <- function(key, class) {
+        x <- extremes(class)
+        say(key, class, first[class], x$high, x$top, x$low, x$bottom, .nl_p(test$adjusted[class], say))
+    }
+    differ <- which(test$adjusted <= 0.05)
+    c(out, if (length(differ) > 0) vapply(differ[order(test$adjusted[differ])], function(class) told("class_differs", class), "")
+      else c(told("class_closest", which.min(test$p)),
+             if (min(compared$levels) < 10) say("few_to_tell", min(compared$levels))))
+}
+
+# -----------------------------------------------------------------------------
+# .nl_report_worlds()
+# The sentences for the report of the user.
+# ES: Las frases para el informe del usuario.
+# -----------------------------------------------------------------------------
+.nl_report_worlds <- function(say, found, texts, people, o, first, compared = NULL) {
+    version <- as.character(utils::packageVersion("rainette"))
+    named <- say("worlds_class", found$sizes$class, found$sizes$percent, first)
+    left <- sum(is.na(found$group))
+    test <- compared$test
+    differ <- if (!is.null(test)) which(test$adjusted <= 0.05)
+    .nl_join(
+        say("report_worlds", texts, people, length(found$group), o$segmentSize),
+        if (o$method == "double") say("report_double", version, o$minWords, o$minWords2) else say("report_simple", version, o$minWords),
+        say("report_classes", found$k, paste(named, collapse = "; ")),
+        if (left > 0) say("report_left", left, 100 * left / length(found$group)),
+        if (!is.null(test)) c(
+            say(if (compared$within) "report_class_moments" else "report_class_groups", paste(say("quoted", names(compared$levels)), collapse = ", ")),
+            if (length(differ) > 0) say("report_class_differ", paste(say("report_class_p", differ, vapply(test$adjusted[differ], .nl_p, "", say)), collapse = "; "))
+            else say("report_no_differ", .nl_p(min(test$adjusted), say, FALSE))))
 }

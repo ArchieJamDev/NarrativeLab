@@ -16,6 +16,10 @@ msgid "'%1$s' in %2$s"
 msgstr "«%1$s» en %2$s"
 
 #: R/texts.R
+msgid "'%1$s' is in %2$.0f%% of its segments and in %3$.0f%% of the others."
+msgstr "«%1$s» está en el %2$.0f%% de sus segmentos y en el %3$.0f%% de los demás."
+
+#: R/texts.R
 msgid ""
 "'%1$s' is only said in %2$s, not in %3$s: %4$.1f per 1000 words, by %5$d of "
 "%6$d people."
@@ -63,6 +67,26 @@ msgstr "«%s»"
 msgid "{size} KB of {limit} KB"
 msgstr "{size} KB de {limit} KB"
 
+#: lexicalworlds/results/classTable.columns.title
+msgid "% of the segments"
+msgstr "% de los segmentos"
+
+#: R/texts.R
+msgid "% of the segments of the text"
+msgstr "% de los segmentos del texto"
+
+#: lexicalworlds/results/words.columns.superTitle
+msgid "% of the segments that have it"
+msgstr "% de los segmentos que la tienen"
+
+#: R/help-texts.R
+msgid "%1$d and %2$d"
+msgstr "%1$d y %2$d"
+
+#: R/texts.R
+msgid "%1$d classes were obtained: %2$s."
+msgstr "Se obtuvieron %1$d clases: %2$s."
+
 #: R/texts.R
 msgid "%1$d differed: %2$s."
 msgstr "Difirieron %1$d: %2$s."
@@ -94,6 +118,50 @@ msgstr "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
 #: R/texts.R
 msgid "%1$d of the %2$d pairs are less alike than chance gives: %3$s."
 msgstr "%1$d de los %2$d pares se parecen menos de lo que da el azar: %3$s."
+
+#: R/texts.R
+msgid "%1$d of the %2$d people speak in it."
+msgstr "En ella hablan %1$d de las %2$d personas."
+
+#: R/texts.R
+msgid ""
+"%1$d of the %2$d segments (%3$.0f%%) have no class, more than half: these "
+"classes speak of the smaller part of what was said."
+msgstr ""
+"%1$d de los %2$d segmentos (%3$.0f%%) no tienen clase, más de la mitad: "
+"estas clases hablan de la parte menor de lo que se dijo."
+
+#: R/texts.R
+msgid ""
+"%1$d of the %2$d segments (%3$.0f%%) have no class: the two classifications "
+"agree on almost everything."
+msgstr ""
+"%1$d de los %2$d segmentos (%3$.0f%%) no tienen clase: las dos "
+"clasificaciones coinciden en casi todo."
+
+#: R/texts.R
+msgid ""
+"%1$d of the %2$d segments (%3$.0f%%) have no class. The classes describe the "
+"rest of what was said, not all of it."
+msgstr ""
+"%1$d de los %2$d segmentos (%3$.0f%%) no tienen clase. Las clases describen "
+"el resto de lo que se dijo, no todo."
+
+#: R/texts.R
+msgid ""
+"%1$d of the %2$d segments have no class: they have no words that count, or "
+"the two classifications do not agree."
+msgstr ""
+"%1$d de los %2$d segmentos no tienen clase: no tienen palabras que cuenten, "
+"o las dos clasificaciones no coinciden."
+
+#: R/texts.R
+msgid ""
+"%1$d of the %2$d texts have fewer than 5 segments: one segment changes their "
+"percentages by 20 points or more. Read the groups and not each text."
+msgstr ""
+"%1$d de los %2$d textos tienen menos de 5 segmentos: un solo segmento cambia "
+"sus porcentajes en 20 puntos o más. Lea los grupos y no cada texto."
 
 #: R/texts.R
 msgid ""
@@ -138,6 +206,20 @@ msgstr ""
 #: R/texts.R
 msgid "%1$d people are compared, in %2$d groups or moments: %3$s."
 msgstr "Se comparan %1$d personas, en %2$d grupos o momentos: %3$s."
+
+#: R/texts.R
+msgid "%1$d segments (%2$.0f%%) had no class."
+msgstr "%1$d segmentos (%2$.0f%%) quedaron sin clase."
+
+#: R/texts.R
+msgid "%1$d texts of %2$d people were cut into %3$d segments of about %4$d words."
+msgstr ""
+"%1$d textos de %2$d personas se cortaron en %3$d segmentos de unas %4$d "
+"palabras."
+
+#: R/texts.R
+msgid "%1$d texts, cut into %2$d segments, fall into %3$d classes."
+msgstr "%1$d textos, cortados en %2$d segmentos, se reparten en %3$d clases."
 
 #: R/texts.R
 msgid "%1$d words differed in at least one group: %2$s."
@@ -191,6 +273,26 @@ msgstr ""
 #: R/texts.R
 msgid "%1$s goes from %2$s in %3$s to %4$s in %5$s."
 msgstr "%1$s: de %2$s en %3$s a %4$s en %5$s."
+
+#: R/texts.R
+msgid ""
+"%1$s is the most concentrated: %3$.0f%% of what is said there is of class "
+"%2$d (%4$s)."
+msgstr ""
+"%1$s es el texto más concentrado: el %3$.0f%% de lo que se dice en él es de "
+"la clase %2$d (%4$s)."
+
+#: R/texts.R
+msgid "%1$s is the most mixed: its largest class, %3$d, has only %2$.0f%%."
+msgstr "%1$s es el más repartido: su clase mayor, la %3$d, solo tiene el %2$.0f%%."
+
+#: R/texts.R
+msgid ""
+"%1$s says %2$.0f%% of it: it may be this person's way of speaking and not a "
+"subject they share."
+msgstr ""
+"El %2$.0f%% de la clase es de %1$s: puede ser la manera de hablar de esa "
+"persona y no un asunto compartido."
 
 #: R/texts.R
 msgid "%1$s says %2$d of them (%3$.0f%%): read it as a word of that person."
@@ -310,6 +412,7 @@ msgid "< .001"
 msgstr "< .001"
 
 #: comparegroups/options/source/column.title
+#: lexicalworlds/options/source/column.title
 #: textdesc/options/source/column.title
 #: wordcontext/options/source/column.title
 msgid "A column of the data set"
@@ -341,6 +444,17 @@ msgstr ""
 "Un error común: una palabra que difiere no es una explicación. Mire cómo la "
 "usa cada grupo en Palabras en contexto."
 
+#: R/help-texts.R
+msgid ""
+"A common mistake: naming a class from its first three words. The name comes "
+"after reading its fragments, and it is yours, not the program's. Say who "
+"gave it and how."
+msgstr ""
+"Un error común: dar nombre a una clase por sus tres primeras palabras. El "
+"nombre llega después de leer sus fragmentos, y es de usted, no del programa. "
+"Diga quién lo puso y cómo."
+
+#: lexicalworlds/options/unit.title
 #: textdesc/options/unit.title
 #: wordcontext/options/unit.title
 msgid "A document is"
@@ -357,10 +471,39 @@ msgstr ""
 "participante. Mientras tanto, las filas se unen como si la unidad fuera la "
 "persona."
 
+#: lexicalworlds/options/unit/person.title
 #: textdesc/options/unit/person.title
 #: wordcontext/options/unit/person.title
 msgid "A person (their interviews together)"
 msgstr "Una persona (sus entrevistas juntas)"
+
+#: R/help-texts.R
+msgid ""
+"A segment has to be short enough to speak of one thing and long enough to "
+"have several words that count. The ones with few are joined to the next one "
+"of the same text. Between 30 and 50 words is usual."
+msgstr ""
+"Un segmento debe ser tan corto que hable de una sola cosa y tan largo que "
+"tenga varias palabras que cuenten. Los que tienen pocas se unen al siguiente "
+"del mismo texto. Lo habitual es entre 30 y 50 palabras."
+
+#: R/help-texts.R
+msgid ""
+"A segment is a piece of a text of about as many words as you asked for, cut "
+"at a full stop when there is one. The segments are classified, and not the "
+"people: one person can speak in several classes."
+msgstr ""
+"Un segmento es un trozo de un texto con más o menos las palabras que usted "
+"pidió, cortado en un punto si lo hay. Se clasifican los segmentos y no las "
+"personas: una persona puede hablar en varias clases."
+
+#: R/help-texts.R
+msgid ""
+"A word of one or two segments cannot join anything. The second limit avoids "
+"classes with a handful of segments."
+msgstr ""
+"Una palabra de uno o dos segmentos no puede unir nada. El segundo límite "
+"evita clases con un puñado de segmentos."
 
 #: R/help-texts.R
 msgid ""
@@ -373,6 +516,10 @@ msgstr ""
 #: wordcontext/results/passages.columns.title
 msgid "After"
 msgstr "Después"
+
+#: R/texts.R
+msgid "All"
+msgstr "Todos"
 
 #: R/help-texts.R
 msgid ""
@@ -390,12 +537,22 @@ msgstr ""
 "Todas las palabras que difieren se dicen más en %1$s: %2$s no tiene ninguna "
 "propia entre las comparadas."
 
+#: R/texts.R
+msgid ""
+"Almost everything is in one class: class %1$d has %2$.0f%% of the segments, "
+"so the texts were not separated into ways of speaking."
+msgstr ""
+"Casi todo está en una clase: la clase %1$d tiene el %2$.0f%% de los "
+"segmentos, así que los textos no se separaron en maneras de hablar."
+
 #: comparegroups/options/extraStop.title
+#: lexicalworlds/options/extraStop.title
 #: textdesc/options/extraStop.title
 #: wordcontext/options/extraStop.title
 msgid "Also leave out"
 msgstr "Omitir también"
 
+#: lexicalworlds/options/unit/interview.title
 #: textdesc/options/unit/interview.title
 #: wordcontext/options/unit/interview.title
 msgid "An interview"
@@ -408,6 +565,16 @@ msgid ""
 msgstr ""
 "Los artículos, las preposiciones y los pronombres se quedan en el corpus. "
 "Suelen ser las palabras más frecuentes y dicen más del estilo que del tema."
+
+#: R/help-texts.R
+msgid ""
+"At each step the class with most segments is divided. The number of classes "
+"is your decision: go up while you can tell the new ones apart by reading "
+"them, and stop when two say the same."
+msgstr ""
+"En cada paso se divide la clase con más segmentos. El número de clases lo "
+"decide usted: suba mientras pueda distinguir las nuevas al leerlas y pare "
+"cuando dos digan lo mismo."
 
 #: wordcontext/results/passages.columns.title
 msgid "Before"
@@ -462,6 +629,102 @@ msgstr ""
 msgid "Choose a column with the texts to begin."
 msgstr "Elija una columna con los textos para empezar."
 
+#: lexicalworlds/results/classTable.columns.title
+#: lexicalworlds/results/words.columns.title
+#: lexicalworlds/results/fragments.columns.title
+#: lexicalworlds/results/groups.columns.title
+msgid "Class"
+msgstr "Clase"
+
+#: R/texts.R
+msgid ""
+"Class %1$d (%2$.0f%% of the segments) has no words of its own: it gathers "
+"what does not resemble the rest, so do not give it a meaning."
+msgstr ""
+"La clase %1$d (%2$.0f%% de los segmentos) no tiene palabras propias: reúne "
+"lo que no se parece al resto, así que no le dé un significado."
+
+#: R/texts.R
+msgid "Class %1$d (%2$.0f%% of the segments) is told by these words: %3$s."
+msgstr ""
+"La clase %1$d (%2$.0f%% de los segmentos) se reconoce por estas palabras: "
+"%3$s."
+
+#: R/texts.R
+msgid "class %1$d (%2$.0f%%: %3$s)"
+msgstr "clase %1$d (%2$.0f%%: %3$s)"
+
+#: R/texts.R
+msgid "Class %1$d (%2$.0f%%)"
+msgstr "Clase %1$d (%2$.0f%%)"
+
+#: R/texts.R
+msgid "Class %1$d (%2$.0f%%): %3$s."
+msgstr "Clase %1$d (%2$.0f%%): %3$s."
+
+#: R/texts.R
+msgid "class %1$d (%2$s)"
+msgstr "la clase %1$d (%2$s)"
+
+#: R/texts.R
+msgid ""
+"Class %1$d (%2$s) takes more room in %3$s than in %5$s: on average, %4$.0f%% "
+"of what each one says against %6$.0f%% (corrected p %7$s)."
+msgstr ""
+"La clase %1$d (%2$s) ocupa más sitio en %3$s que en %5$s: de media, el "
+"%4$.0f%% de lo que dice cada uno frente al %6$.0f%% (p corregida %7$s)."
+
+#: R/texts.R
+msgid "class %1$d (p %2$s)"
+msgstr "clase %1$d (p %2$s)"
+
+#: R/texts.R
+msgid "Class %d"
+msgstr "Clase %d"
+
+#: R/texts.R
+msgid "Class with most segments of the text; empty if two are tied"
+msgstr "Clase con más segmentos del texto; vacía si dos empatan"
+
+#: lexicalworlds/ui[3].label
+#: lexicalworlds/results/classTable.title
+msgid "Classes"
+msgstr "Clases"
+
+#: R/texts.R
+msgid ""
+"Classes %1$d and %2$d come from the last division and still share %3$d of "
+"their first 15 words (%4$s). With one class fewer they would be together: "
+"try it, and keep the number that you can tell apart by reading."
+msgstr ""
+"Las clases %1$d y %2$d salen de la última división y aún comparten %3$d de "
+"sus 15 primeras palabras (%4$s). Con una clase menos estarían juntas: "
+"pruébelo y quédese con el número que pueda distinguir al leer."
+
+#: R/texts.R
+msgid "classes %1$s (%2$s)"
+msgstr "las clases %1$s (%2$s)"
+
+#: lexicalworlds/results/groups.title
+msgid "Classes by group"
+msgstr "Clases por grupo"
+
+#: lexicalworlds/results/people.title
+msgid "Classes of each person"
+msgstr "Clases de cada persona"
+
+#: lexicalworlds/options/method.title
+msgid "Classification"
+msgstr "Clasificación"
+
+#: R/help-texts.R
+msgid "Classification: double, with %d classes at most."
+msgstr "Clasificación: doble, con %d clases como máximo."
+
+#: R/help-texts.R
+msgid "Classification: simple, with %d classes at most."
+msgstr "Clasificación: simple, con %d clases como máximo."
+
 #: wordcontext/results/central.columns.title
 msgid "Community"
 msgstr "Comunidad"
@@ -485,6 +748,18 @@ msgstr "Comparar"
 msgid "Compare Groups"
 msgstr "Comparar grupos"
 
+#: lexicalworlds/options/showGroups.title
+msgid "Compare the groups, or the interviews"
+msgstr "Comparar los grupos, o las entrevistas"
+
+#: R/help-texts.R
+msgid "Compared by: %s."
+msgstr "Comparado por: %s."
+
+#: R/help-texts.R
+msgid "Compared by: the interviews of the same people."
+msgstr "Comparado por: las entrevistas de las mismas personas."
+
 #: comparegroups/results/similarity.columns.title
 msgid "Compared with"
 msgstr "Comparado con"
@@ -506,6 +781,7 @@ msgid "Corpus"
 msgstr "Corpus"
 
 #: comparegroups/results/words.columns.title
+#: lexicalworlds/results/groups.columns.title
 msgid "Corrected p"
 msgstr "p corregida"
 
@@ -603,6 +879,10 @@ msgstr ""
 msgid "Distinct words kept"
 msgstr "Palabras distintas conservadas"
 
+#: lexicalworlds/options/minMembers.title
+msgid "Divide a class from (segments)"
+msgstr "Dividir una clase desde (segmentos)"
+
 #: R/texts.R
 msgid ""
 "Do not use TTR to compare these documents: it falls as they get longer (rank "
@@ -655,7 +935,12 @@ msgstr "No difiere"
 msgid "Does not work"
 msgstr "No funciona"
 
+#: lexicalworlds/options/method/double.title
+msgid "Double (what two agree on)"
+msgstr "Doble (en lo que dos coinciden)"
+
 #: comparegroups/options/interviewerLabels.default
+#: lexicalworlds/options/interviewerLabels.default
 #: textdesc/options/interviewerLabels.default
 #: wordcontext/options/interviewerLabels.default
 msgid "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
@@ -682,6 +967,14 @@ msgstr ""
 "personas eligieron su grupo o no se asignaron al azar, una diferencia en las "
 "palabras puede venir de cualquier otra cosa que separe a los grupos."
 
+#: R/texts.R
+msgid ""
+"Each person counts the same, whatever they speak. Corrected p: Holm, for all "
+"the classes."
+msgstr ""
+"Cada persona cuenta lo mismo, hable lo que hable. p corregida: Holm, para "
+"todas las clases."
+
 #: R/help-texts.R
 msgid ""
 "Each person is compared with themselves, so what makes a person talk in "
@@ -693,11 +986,29 @@ msgstr ""
 "cuenta como diferencia. Sin un grupo de control, un cambio también puede "
 "venir del tiempo transcurrido o de volver a ser entrevistado."
 
+#: R/help-texts.R
+msgid ""
+"Each person is compared with themselves. Without a control group, a change "
+"may also come from the time that has passed or from being interviewed again."
+msgstr ""
+"Cada persona se compara consigo misma. Sin un grupo de control, un cambio "
+"también puede venir del tiempo que ha pasado o de volver a ser entrevistada."
+
+#: R/help-texts.R
+msgid ""
+"Each row adds up to 100: it is how the segments of that text are shared "
+"among the classes. Main class is the largest one, and it is empty if two are "
+"tied."
+msgstr ""
+"Cada fila suma 100: es cómo se reparten entre las clases los segmentos de "
+"ese texto. La clase principal es la mayor, y queda vacía si dos empatan."
+
 #: R/texts.R
 msgid "easy, on Flesch's scale"
 msgstr "fácil, en la escala de Flesch"
 
 #: comparegroups/options/language/en.title
+#: lexicalworlds/options/language/en.title
 #: libcheck/options/language/en.title
 #: textdesc/options/language/en.title
 #: wordcontext/options/language/en.title
@@ -726,6 +1037,7 @@ msgstr ""
 "texto."
 
 #: comparegroups/results/reproducibilityCode.title
+#: lexicalworlds/results/reproducibilityCode.title
 #: textdesc/results/reproducibilityCode.title
 #: wordcontext/results/reproducibilityCode.title
 msgid "Equivalent R code"
@@ -767,6 +1079,41 @@ msgstr "bastante fácil, en la escala de Flesch"
 #: R/texts.R
 msgid "fairly easy, on the INFLESZ scale"
 msgstr "bastante fácil, en la escala INFLESZ"
+
+#: R/texts.R
+msgid ""
+"Few segments have a vocabulary of their own. Look at the words of the small "
+"classes (%s): they may come from a repeated phrase or from a part that is "
+"not an interview."
+msgstr ""
+"Pocos segmentos tienen un vocabulario propio. Mire las palabras de las "
+"clases pequeñas (%s): pueden venir de una frase repetida o de una parte que "
+"no es una entrevista."
+
+#: package/analyses/lexicalworlds.description
+#: lexicalworlds/options.description.main
+msgid ""
+"Finds the ways of speaking in a few long texts with Reinert's method: it "
+"cuts the texts into segments, groups the ones that use the same words, and "
+"says how much each person or group speaks in each class. The class of each "
+"person can be saved in the data set."
+msgstr ""
+"Encuentra las maneras de hablar de unos pocos textos largos con el método de "
+"Reinert: corta los textos en segmentos, agrupa los que usan las mismas "
+"palabras y dice cuánto habla cada persona o grupo en cada clase. La clase de "
+"cada persona se puede guardar en los datos."
+
+#: R/help-texts.R
+msgid ""
+"Finds the ways of speaking in a few long texts. It cuts them into segments "
+"and separates, again and again, the ones that do not use the same words. "
+"Each class that remains is a group of segments with a vocabulary in common: "
+"what Reinert called a lexical world."
+msgstr ""
+"Encuentra las maneras de hablar de unos pocos textos largos. Los corta en "
+"segmentos y separa, una y otra vez, los que no usan las mismas palabras. "
+"Cada clase que queda es un grupo de segmentos con un vocabulario en común: "
+"lo que Reinert llamó un mundo léxico."
 
 #: R/help-texts.R
 msgid ""
@@ -811,6 +1158,14 @@ msgstr ""
 "asterisco, compruebe que ninguna es otra palabra: cas* encuentra casa, pero "
 "también castigo."
 
+#: lexicalworlds/options/topFragments.title
+msgid "Fragments of each class"
+msgstr "Fragmentos de cada clase"
+
+#: R/help-texts.R
+msgid "Fragments: shown."
+msgstr "Fragmentos: se muestran."
+
 #: comparegroups/results/words.columns.title
 msgid "G²"
 msgstr "G²"
@@ -842,11 +1197,13 @@ msgstr ""
 #: comparegroups/results/groups.columns.title
 #: comparegroups/results/words.columns.title
 #: comparegroups/results/similarity.columns.title
+#: lexicalworlds/options/group.title
 #: textdesc/options/group.title
 #: textdesc/results/measures.columns.title
 msgid "Group"
 msgstr "Grupo"
 
+#: lexicalworlds/ui[2][3].label
 #: textdesc/ui[2][3].label
 msgid "Group (Optional)"
 msgstr "Grupo (opcional)"
@@ -886,10 +1243,11 @@ msgid "Guide: %s"
 msgstr "Guía: %s"
 
 #: comparegroups/options/showGuides.title
+#: lexicalworlds/options/showGuides.title
 #: textdesc/options/showGuides.title
 #: wordcontext/options/showGuides.title
-msgid "Helps (fixed text)"
-msgstr "Ayudas (texto fijo)"
+msgid "Helps"
+msgstr "Ayudas"
 
 #: R/texts.R
 msgid ""
@@ -900,12 +1258,26 @@ msgstr ""
 "usa nunca: %s."
 
 #: comparegroups/options/topWords.title
+#: lexicalworlds/options/topPeople.title
 #: textdesc/options/topTerms.title
 #: wordcontext/options/topNear.title
 #: wordcontext/options/topPassages.title
 #: wordcontext/options/topColloc.title
 msgid "How many to show"
 msgstr "Cuántas mostrar"
+
+#: lexicalworlds/results/peoplePlot.title
+msgid "How much each person speaks in each class"
+msgstr "Cuánto habla cada persona en cada clase"
+
+#: lexicalworlds/ui[5].label
+msgid "How the Classes Are Formed"
+msgstr "Cómo se forman las clases"
+
+#: R/help-texts.R
+#: lexicalworlds/results/guideClasses.title
+msgid "How to read the classes"
+msgstr "Cómo leer las clases"
 
 #: R/help-texts.R
 #: textdesc/results/guideCorpus.title
@@ -943,6 +1315,11 @@ msgid "How to read vocabulary and readability"
 msgstr "Cómo leer el vocabulario y la legibilidad"
 
 #: R/help-texts.R
+#: lexicalworlds/results/guidePeople.title
+msgid "How to read who speaks in each class"
+msgstr "Cómo leer quién habla en cada clase"
+
+#: R/help-texts.R
 msgid ""
 "In a corpus, many of the distinct words appear only once. They say how "
 "varied the texts are, but no pattern can be read in them."
@@ -961,6 +1338,29 @@ msgstr ""
 "y las palabras por frase dependen de ellos, así que compare solo textos "
 "transcritos de la misma manera. Un vocabulario variado o un texto fácil no "
 "es mejor: es una descripción."
+
+#: R/texts.R
+msgid ""
+"In each of the %2$d texts with 5 segments or more there is something of "
+"these classes: %1$s. They are common ground, and what differs is how much "
+"room they take."
+msgstr ""
+"En cada uno de los %2$d textos con 5 segmentos o más hay algo de estas "
+"clases: %1$s. Son terreno común, y lo que cambia es cuánto sitio ocupan."
+
+#: lexicalworlds/results/words.columns.title
+msgid "In the class"
+msgstr "En la clase"
+
+#: R/help-texts.R
+msgid ""
+"In the double classification the segments are joined in two ways and "
+"classified twice. A segment has a class only if both agree, so the classes "
+"are firmer and some segments are left without one."
+msgstr ""
+"En la clasificación doble los segmentos se unen de dos maneras y se "
+"clasifican dos veces. Un segmento solo tiene clase si ambas coinciden: las "
+"clases son más firmes y algunos segmentos se quedan sin ella."
 
 #: R/texts.R
 #: comparegroups/results/words.columns.title
@@ -987,8 +1387,31 @@ msgstr ""
 
 #: R/texts.R
 #: comparegroups/results/words.columns.title
+#: lexicalworlds/results/words.columns.title
 msgid "In the rest"
 msgstr "En el resto"
+
+#: lexicalworlds/options/minWords2.title
+msgid "In the second classification, than"
+msgstr "En la segunda clasificación, de"
+
+#: R/help-texts.R
+msgid ""
+"In your report, give the mean percentage of each class in each group, the "
+"number of people, the corrected p and that the test shuffles people."
+msgstr ""
+"En su informe, dé el porcentaje medio de cada clase en cada grupo, el número "
+"de personas, la p corregida y que la prueba baraja personas."
+
+#: R/help-texts.R
+msgid ""
+"In your report, give the number and length of the segments, the kind of "
+"classification, the number of classes and how you chose it, the percentage "
+"of each one, its first words with χ², and the segments without a class."
+msgstr ""
+"En su informe, dé el número y la longitud de los segmentos, el tipo de "
+"clasificación, el número de clases y cómo lo eligió, el porcentaje de cada "
+"una, sus primeras palabras con χ² y los segmentos sin clase."
 
 #: R/help-texts.R
 msgid ""
@@ -1045,6 +1468,7 @@ msgstr ""
 "tienen valor y, para la legibilidad, la fórmula y el idioma."
 
 #: comparegroups/options/insertExample.title
+#: lexicalworlds/options/insertExample.title
 #: textdesc/options/insertExample.title
 #: wordcontext/options/insertExample.title
 msgid "Insert example interviews"
@@ -1058,6 +1482,10 @@ msgstr "Insertar entrevistas de ejemplo"
 #: libcheck/results.title
 msgid "Installation Check"
 msgstr "Comprobación de la instalación"
+
+#: lexicalworlds/results/classReading.title
+msgid "Interpretation of the classes"
+msgstr "Interpretación de las clases"
 
 #: textdesc/results/corpusReading.title
 msgid "Interpretation of the corpus"
@@ -1087,7 +1515,12 @@ msgstr "Interpretación de las palabras buscadas"
 msgid "Interpretation of vocabulary and readability"
 msgstr "Interpretación del vocabulario y la legibilidad"
 
+#: lexicalworlds/results/peopleReading.title
+msgid "Interpretation of who speaks in each class"
+msgstr "Interpretación de quién habla en cada clase"
+
 #: comparegroups/options/showInterpretation.title
+#: lexicalworlds/options/showInterpretation.title
 #: textdesc/options/showInterpretation.title
 #: wordcontext/options/showInterpretation.title
 msgid "Interpretation of your results"
@@ -1103,6 +1536,7 @@ msgid "Interview %d"
 msgstr "Entrevista %d"
 
 #: comparegroups/options/moment.title
+#: lexicalworlds/options/moment.title
 #: textdesc/options/moment.title
 #: wordcontext/options/moment.title
 msgid "Interview or Moment"
@@ -1113,6 +1547,7 @@ msgid "Interview or moment"
 msgstr "Entrevista o momento"
 
 #: comparegroups/ui[3][2].label
+#: lexicalworlds/ui[2][2].label
 #: textdesc/ui[2][2].label
 #: wordcontext/ui[2][2].label
 msgid "Interview or Moment (Optional)"
@@ -1132,12 +1567,14 @@ msgid "Interviewer: left out."
 msgstr "Entrevistador: se excluye."
 
 #: comparegroups/options/transcripts.title
+#: lexicalworlds/options/transcripts.title
 #: textdesc/options/transcripts.title
 #: wordcontext/options/transcripts.title
 msgid "Interviews"
 msgstr "Entrevistas"
 
 #: comparegroups/ui[2].label
+#: lexicalworlds/ui[1].label
 #: textdesc/ui[1].label
 #: wordcontext/ui[1].label
 msgid "Interviews (### and a code open each person; E: asks, P: answers)"
@@ -1148,6 +1585,7 @@ msgid "Interviews of the same people"
 msgstr "Entrevistas de las mismas personas"
 
 #: comparegroups/options/source/box.title
+#: lexicalworlds/options/source/box.title
 #: textdesc/options/source/box.title
 #: wordcontext/options/source/box.title
 msgid "Interviews pasted in the box"
@@ -1185,8 +1623,14 @@ msgstr ""
 "Sus usos se reparten a lo largo de los documentos: %1$d en el primer tercio, "
 "%2$d en el segundo y %3$d en el último."
 
+#: lexicalworlds/options/minWords.title
+msgid "Join segments with fewer kept words than"
+msgstr "Unir segmentos con menos palabras útiles de"
+
 #: comparegroups/options/showKeySummary.title
 #: comparegroups/results/keySummary.title
+#: lexicalworlds/options/showKeySummary.title
+#: lexicalworlds/results/keySummary.title
 #: libcheck/options/showKeySummary.title
 #: libcheck/results/keySummary.title
 #: textdesc/options/showKeySummary.title
@@ -1205,12 +1649,14 @@ msgid "Labels found"
 msgstr "Etiquetas encontradas"
 
 #: comparegroups/options/interviewerLabels.title
+#: lexicalworlds/options/interviewerLabels.title
 #: textdesc/options/interviewerLabels.title
 #: wordcontext/options/interviewerLabels.title
 msgid "Labels of the interviewer"
 msgstr "Etiquetas del entrevistador"
 
 #: comparegroups/options/participantLabels.title
+#: lexicalworlds/options/participantLabels.title
 #: textdesc/options/participantLabels.title
 #: wordcontext/options/participantLabels.title
 msgid "Labels of the participant"
@@ -1229,6 +1675,7 @@ msgstr ""
 "grande necesita fuerza y también usos suficientes."
 
 #: comparegroups/options/language.title
+#: lexicalworlds/options/language.title
 #: libcheck/options/language.title
 #: textdesc/options/language.title
 #: wordcontext/options/language.title
@@ -1239,25 +1686,41 @@ msgstr "Idioma de los textos"
 msgid "Largest part (%)"
 msgstr "Parte mayor (%)"
 
+#: lexicalworlds/results/classTable.columns.title
+msgid "Largest part of one person (%)"
+msgstr "Mayor parte de una sola persona (%)"
+
+#: R/help-texts.R
+msgid ""
+"Largest part of one person warns you when a class is one person's. A subject "
+"of the group appears in the segments of several people."
+msgstr ""
+"Mayor parte de una sola persona avisa si una clase es de alguien en "
+"particular. Un asunto del grupo aparece en segmentos de varias personas."
+
 #: comparegroups/options/dropNotes.title
+#: lexicalworlds/options/dropNotes.title
 #: textdesc/options/dropNotes.title
 #: wordcontext/options/dropNotes.title
 msgid "Leave out notes in square brackets"
 msgstr "Omitir las notas entre corchetes"
 
 #: comparegroups/options/removeNumbers.title
+#: lexicalworlds/options/removeNumbers.title
 #: textdesc/options/removeNumbers.title
 #: wordcontext/options/removeNumbers.title
 msgid "Leave out numbers"
 msgstr "Omitir números"
 
 #: comparegroups/options/removeStop.title
+#: lexicalworlds/options/removeStop.title
 #: textdesc/options/removeStop.title
 #: wordcontext/options/removeStop.title
 msgid "Leave out stop words"
 msgstr "Omitir palabras vacías"
 
 #: comparegroups/options/dropInterviewer.title
+#: lexicalworlds/options/dropInterviewer.title
 #: textdesc/options/dropInterviewer.title
 #: wordcontext/options/dropInterviewer.title
 msgid "Leave out the interviewer"
@@ -1270,6 +1733,15 @@ msgstr "Quedan fuera, porque solo los tiene una persona: %s."
 #: R/texts.R
 msgid "Lexical diversity and words that tell groups apart"
 msgstr "Diversidad léxica y palabras que distinguen grupos"
+
+#: package/analyses/lexicalworlds.title
+#: package/analyses/lexicalworlds.menuTitle
+#: lexicalworlds/options.title
+#: lexicalworlds/options.menuTitle
+#: lexicalworlds/ui.title
+#: lexicalworlds/results.title
+msgid "Lexical Worlds"
+msgstr "Mundos léxicos"
 
 #: libcheck/results/libraries.title
 msgid "Libraries"
@@ -1315,6 +1787,12 @@ msgstr "Buscada"
 msgid "Lower"
 msgstr "Inferior"
 
+#: R/texts.R
+#: lexicalworlds/options/mainOV.title
+#: lexicalworlds/results/mainOV.title
+msgid "Main class"
+msgstr "Clase principal"
+
 #: comparegroups/results/similarityPlot.title
 msgid "Map of similarity"
 msgstr "Mapa de similitud"
@@ -1344,6 +1822,10 @@ msgstr "Máximo"
 #: textdesc/results/measures.columns.title
 msgid "Mean"
 msgstr "Media"
+
+#: R/texts.R
+msgid "Mean % of each one"
+msgstr "% medio de cada uno"
 
 #: textdesc/results/measures.columns.title
 msgid "Measure"
@@ -1425,7 +1907,9 @@ msgstr ""
 #: package/analyses/wordcontext.menuGroup
 #: package/analyses/comparegroups.menuGroup
 #: package/analyses/libcheck.menuGroup
+#: package/analyses/lexicalworlds.menuGroup
 #: comparegroups/options.menuGroup
+#: lexicalworlds/options.menuGroup
 #: libcheck/options.menuGroup
 #: textdesc/options.menuGroup
 #: wordcontext/options.menuGroup
@@ -1445,16 +1929,16 @@ msgid ""
 "NarrativeLab turns texts (open answers, interviews, narratives) into "
 "measurable variables and relates them to the rest of the data. In "
 "development: this version describes the texts (frequencies, vocabulary, "
-"readability), shows the use of words in their context and compares groups "
-"and moments. It uses no pretrained model, downloads nothing, and no text "
-"leaves the computer."
+"readability), shows the use of words in their context, compares groups and "
+"moments and finds lexical worlds (Reinert). It uses no pretrained model, "
+"downloads nothing, and no text leaves the computer."
 msgstr ""
 "NarrativeLab convierte textos (respuestas abiertas, entrevistas, "
 "narraciones) en variables medibles y las relaciona con el resto de los "
 "datos. En desarrollo: esta versión describe los textos (frecuencias, "
-"vocabulario, legibilidad), muestra el uso de las palabras en su contexto y "
-"compara grupos y momentos. No usa ningún modelo preentrenado, no descarga "
-"nada y ningún texto sale del equipo."
+"vocabulario, legibilidad), muestra el uso de las palabras en su contexto, "
+"compara grupos y momentos y encuentra mundos léxicos (Reinert). No usa "
+"modelos preentrenados, no descarga nada y ningún texto sale del equipo."
 
 #: wordcontext/options/minLink.title
 msgid "Near each other at least (times)"
@@ -1489,10 +1973,21 @@ msgid "Networks of words"
 msgstr "Redes de palabras"
 
 #: comparegroups/options/keepWords.title
+#: lexicalworlds/options/keepWords.title
 #: textdesc/options/keepWords.title
 #: wordcontext/options/keepWords.title
 msgid "Never leave out"
 msgstr "No omitir nunca"
+
+#: R/texts.R
+msgid ""
+"Next step: before naming class %1$d, the largest one, look at '%2$s' in "
+"Words in Context. Of its words, it is the one that most people say in it "
+"(%3$d)."
+msgstr ""
+"Siguiente paso: antes de dar nombre a la clase %1$d, la mayor, busque «%2$s» "
+"en Palabras en contexto. De sus palabras, es la que más personas dicen en "
+"ella (%3$d)."
 
 #: R/texts.R
 msgid ""
@@ -1509,6 +2004,16 @@ msgid ""
 msgstr ""
 "Siguiente paso: mire «%s» en Palabras en contexto antes de darle un "
 "significado. Es la más usada de las que no dependen de una sola persona."
+
+#: R/texts.R
+msgid ""
+"No class takes clearly more room in one side. The one that comes closest is "
+"class %1$d (%2$s): %4$.0f%% in %3$s against %6$.0f%% in %5$s (corrected p "
+"%7$s)."
+msgstr ""
+"Ninguna clase ocupa claramente más sitio en un lado. La que más se acerca es "
+"la clase %1$d (%2$s): %4$.0f%% en %3$s frente a %6$.0f%% en %5$s (p "
+"corregida %7$s)."
 
 #: R/texts.R
 msgid "No group of words is said at least %d times."
@@ -1648,6 +2153,10 @@ msgstr "No están en los textos: %s. Revise las tildes o use un asterisco."
 msgid "Notes in square brackets: left out."
 msgstr "Notas entre corchetes: se excluyen."
 
+#: lexicalworlds/options/classes.title
+msgid "Number of classes"
+msgstr "Número de clases"
+
 #: R/texts.R
 #: textdesc/options/measure/words.title
 #: textdesc/options/wordsOV.title
@@ -1670,6 +2179,14 @@ msgid ""
 msgstr ""
 "De las primeras %1$d de la tabla, %2$d las usa al menos la mitad de las "
 "personas: %3$s. Es lo que tienen en común."
+
+#: R/help-texts.R
+msgid ""
+"Of the possible sets of classes, the one with the strongest agreement "
+"between the two classifications is kept."
+msgstr ""
+"De los posibles conjuntos de clases se queda el de mayor acuerdo entre las "
+"dos clasificaciones."
 
 #: R/help-texts.R
 msgid ""
@@ -1713,6 +2230,7 @@ msgstr ""
 "por azar."
 
 #: comparegroups/options/participantLabels.default
+#: lexicalworlds/options/participantLabels.default
 #: textdesc/options/participantLabels.default
 #: wordcontext/options/participantLabels.default
 msgid "P, R, A, Entrevistado, Entrevistada, Participante"
@@ -1734,18 +2252,25 @@ msgstr "p: las entrevistas de cada persona se barajaron %d veces."
 msgid "p: whole people shuffled between the groups %d times."
 msgstr "p: las personas completas se barajaron entre los grupos %d veces."
 
+#: lexicalworlds/options/sharesOV.title
+#: lexicalworlds/results/sharesOV.title
+msgid "Part of each class (%)"
+msgstr "Parte de cada clase (%)"
+
 #: R/texts.R
 #: textdesc/results/interviews.columns.superTitle
 msgid "Participant"
 msgstr "Participante"
 
 #: comparegroups/options/docId.title
+#: lexicalworlds/options/docId.title
 #: textdesc/options/docId.title
 #: wordcontext/options/docId.title
 msgid "Participant ID"
 msgstr "ID del participante"
 
 #: comparegroups/ui[3][1].label
+#: lexicalworlds/ui[2][1].label
 #: textdesc/ui[2][1].label
 #: wordcontext/ui[2][1].label
 msgid "Participant ID (Optional)"
@@ -1774,6 +2299,7 @@ msgstr ""
 "columna, cambie «Dónde están los textos»."
 
 #: comparegroups/results/groups.columns.title
+#: lexicalworlds/results/classTable.columns.title
 #: textdesc/results/terms.columns.title
 #: wordcontext/results/targets.columns.title
 #: wordcontext/results/neighbours.columns.title
@@ -1798,6 +2324,10 @@ msgstr ""
 "Personas es cuántas usan la palabra, y Parte mayor, cuánto de su uso viene "
 "de quien más la dice. Una palabra de una sola persona, o con una parte "
 "grande, describe a esa persona y no al grupo."
+
+#: lexicalworlds/results/words.columns.title
+msgid "People who say it in the class"
+msgstr "Personas que la dicen en la clase"
 
 #: comparegroups/results/words.columns.superTitle
 msgid "People who use it"
@@ -1831,6 +2361,10 @@ msgstr ""
 msgid "Per 1000 words in"
 msgstr "Por 1000 palabras en"
 
+#: R/texts.R
+msgid "Percentage of the segments of the text that are of the class"
+msgstr "Porcentaje de los segmentos del texto que son de la clase"
+
 #: textdesc/results/interviews.columns.title
 #: textdesc/results/documents.columns.title
 msgid "Person"
@@ -1861,6 +2395,10 @@ msgstr "Gráfico de similitud (tres grupos o más)"
 #: textdesc/options/plotChange.title
 msgid "Plot of the change between interviews"
 msgstr "Gráfico del cambio entre entrevistas"
+
+#: lexicalworlds/options/plotPeople.title
+msgid "Plot of the classes of each person"
+msgstr "Gráfico de las clases de cada persona"
 
 #: comparegroups/options/plotRatio.title
 msgid "Plot of the differences"
@@ -1960,6 +2498,7 @@ msgid "Reinert's lexical worlds"
 msgstr "Mundos léxicos de Reinert"
 
 #: comparegroups/ui[9].label
+#: lexicalworlds/ui[9].label
 #: libcheck/ui[1].label
 #: textdesc/ui[8].label
 #: wordcontext/ui[8].label
@@ -1968,6 +2507,8 @@ msgstr "Contenido del informe"
 
 #: comparegroups/options/showRepro.title
 #: comparegroups/results/reproducibility.title
+#: lexicalworlds/options/showRepro.title
+#: lexicalworlds/results/reproducibility.title
 #: libcheck/options/showRepro.title
 #: libcheck/results/reproducibility.title
 #: textdesc/options/showRepro.title
@@ -1997,6 +2538,7 @@ msgstr ""
 "Las dicen cerca de ellas dos personas o más: %s. Son las que pueden hablar "
 "del grupo."
 
+#: lexicalworlds/ui[8].label
 #: textdesc/ui[7].label
 msgid "Save to the Data Set"
 msgstr "Guardar en los datos"
@@ -2011,8 +2553,18 @@ msgid "Seconds"
 msgstr "Segundos"
 
 #: comparegroups/options/seed.title
+#: lexicalworlds/options/seed.title
 msgid "Seed"
 msgstr "Semilla"
+
+#: lexicalworlds/results/classTable.columns.title
+#: lexicalworlds/results/people.columns.title
+msgid "Segments"
+msgstr "Segmentos"
+
+#: R/help-texts.R
+msgid "Segments: about %1$d words, joined up to %2$s kept words."
+msgstr "Segmentos: unas %1$d palabras, unidos hasta tener %2$s palabras útiles."
 
 #: R/texts.R
 msgid "Send this report, with the notes of the table, to the authors of the module."
@@ -2061,6 +2613,10 @@ msgstr "Similitud entre grupos"
 msgid "Similarity between groups"
 msgstr "Similitud entre grupos"
 
+#: lexicalworlds/options/method/simple.title
+msgid "Simple"
+msgstr "Simple"
+
 #: comparegroups/options/ngram/1.title
 #: textdesc/options/ngram/1.title
 msgid "Single words"
@@ -2075,6 +2631,7 @@ msgid "somewhat hard, on the INFLESZ scale"
 msgstr "algo difícil, en la escala INFLESZ"
 
 #: comparegroups/options/language/es.title
+#: lexicalworlds/options/language/es.title
 #: libcheck/options/language/es.title
 #: textdesc/options/language/es.title
 #: wordcontext/options/language/es.title
@@ -2115,6 +2672,11 @@ msgstr ""
 msgid "Strict (Westfall-Young)"
 msgstr "Estricta (Westfall-Young)"
 
+#: package/analyses/lexicalworlds.menuSubgroup
+#: lexicalworlds/options.menuSubgroup
+msgid "Structure"
+msgstr "Estructura"
+
 #: package/datasets/Syntheticinterviewswithcaregivers,inEnglish(8people).name
 msgid "Synthetic interviews with caregivers, in English (8 people)"
 msgstr "Entrevistas sintéticas a cuidadores, en inglés (8 personas)"
@@ -2151,6 +2713,14 @@ msgstr "Tabla de frecuencias"
 msgid "Table of similarity"
 msgstr "Tabla de similitud"
 
+#: lexicalworlds/options/showPeople.title
+msgid "Table of the classes of each person"
+msgstr "Tabla de las clases de cada persona"
+
+#: lexicalworlds/options/showWords.title
+msgid "Table of the words of each class"
+msgstr "Tabla de las palabras de cada clase"
+
 #: comparegroups/options/showWords.title
 msgid "Table of words"
 msgstr "Tabla de palabras"
@@ -2177,6 +2747,10 @@ msgstr "Prueba: exacta."
 
 #: comparegroups/options/text.title
 #: comparegroups/ui[3][0].label
+#: lexicalworlds/options/text.title
+#: lexicalworlds/ui[2][0].label
+#: lexicalworlds/results/fragments.columns.title
+#: lexicalworlds/results/people.columns.title
 #: textdesc/options/text.title
 #: textdesc/ui[2][0].label
 #: wordcontext/options/text.title
@@ -2206,6 +2780,7 @@ msgid "Text Description"
 msgstr "Descripción de los textos"
 
 #: comparegroups/ui[7].label
+#: lexicalworlds/ui[6].label
 #: textdesc/ui[5].label
 #: wordcontext/ui[6].label
 msgid "Text Preparation"
@@ -2324,12 +2899,11 @@ msgstr "Las %d librerías cargan y dan el resultado esperado."
 #: R/help-texts.R
 msgid ""
 "The blocks called Interpretation speak of your data and change with them. "
-"The guides are fixed text: untick 'Helps (fixed text)' in Report Content to "
-"hide them."
+"The guides are fixed text: untick 'Helps' in Report Content to hide them."
 msgstr ""
 "Los bloques llamados Interpretación hablan de sus datos y cambian con ellos. "
-"Las guías son texto fijo: desmarque «Ayudas (texto fijo)» en Contenido del "
-"informe para ocultarlas."
+"Las guías son texto fijo: desmarque «Ayudas» en Contenido del informe para "
+"ocultarlas."
 
 #: R/texts.R
 msgid ""
@@ -2340,6 +2914,53 @@ msgstr ""
 "La caja no tiene palabras de ningún participante. Escriba ### y un código "
 "antes de cada persona y una etiqueta al inicio de cada turno (E: pregunta, "
 "P: responde), y revise las etiquetas en «Quién habla en las entrevistas»."
+
+#: R/help-texts.R
+msgid ""
+"The classes are made without looking at the group, so the comparison is not "
+"decided beforehand. If people chose their group, a difference may come from "
+"anything else that separates them."
+msgstr ""
+"Las clases se hacen sin mirar el grupo, así que la comparación no está "
+"decidida de antemano. Si las personas eligieron su grupo, una diferencia "
+"puede venir de cualquier otra cosa que los separe."
+
+#: R/texts.R
+msgid ""
+"The classes are not compared: at least two groups with two people each are "
+"needed or, for the interviews, two people with the same two."
+msgstr ""
+"Las clases no se comparan: hacen falta al menos dos grupos con dos personas "
+"cada uno o, para las entrevistas, dos personas con las mismas dos."
+
+#: R/texts.R
+msgid ""
+"The classes are steady: joining the segments up to %2$d words instead of "
+"%1$d, %3$.0f%% of them stay in the same class."
+msgstr ""
+"Las clases son estables: al unir los segmentos hasta %2$d palabras en vez de "
+"%1$d, el %3$.0f%% sigue en la misma clase."
+
+#: R/texts.R
+msgid ""
+"The classes depend a lot on the length of the segments: joining them up to "
+"%2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not "
+"build on them yet: try fewer classes or the double classification."
+msgstr ""
+"Las clases dependen mucho de la longitud de los segmentos: al unirlos hasta "
+"%2$d palabras en vez de %1$d, solo el %3$.0f%% sigue en la misma clase. No "
+"construya aún nada sobre ellas: pruebe con menos clases o con la "
+"clasificación doble."
+
+#: R/texts.R
+msgid ""
+"The classes depend partly on the length of the segments: joining them up to "
+"%2$d words instead of %1$d, %3$.0f%% stay in the same class. The double "
+"classification keeps only what does not depend on it."
+msgstr ""
+"Las clases dependen en parte de la longitud de los segmentos: al unirlos "
+"hasta %2$d palabras en vez de %1$d, el %3$.0f%% sigue en la misma clase. La "
+"clasificación doble se queda solo con lo que no depende de ella."
 
 #: R/texts.R
 msgid "The clearest is '%1$s', said %2$d times by %3$d of the %4$d people."
@@ -2416,6 +3037,18 @@ msgstr ""
 "tasa extrema en los cortos."
 
 #: R/texts.R
+msgid ""
+"The first %1$d of %2$d texts. The values of all of them can be saved in the "
+"data set."
+msgstr ""
+"Los primeros %1$d de %2$d textos. Los valores de todos se pueden guardar en "
+"los datos."
+
+#: R/texts.R
+msgid "The first division, which is the deepest one, separates %1$s from %2$s."
+msgstr "La primera división, que es la más profunda, separa %1$s de %2$s."
+
+#: R/texts.R
 msgid "The groups talk alike as a whole, and the difference is in a few words: %s."
 msgstr ""
 "Los grupos hablan de forma parecida en conjunto, y la diferencia está en "
@@ -2478,6 +3111,27 @@ msgstr "La librería se ejecuta, pero su resultado no es el esperado."
 #: R/texts.R
 msgid "The library stopped with this message: %s"
 msgstr "La librería se detuvo con este mensaje: %s"
+
+#: R/texts.R
+msgid ""
+"The likely cause is one person who speaks in their own way: at least half of "
+"the small classes (%s) is of one person. Look at that text before going on."
+msgstr ""
+"La causa probable es una persona que habla a su manera: al menos la mitad de "
+"las clases pequeñas (%s) es de una sola persona. Mire ese texto antes de "
+"seguir."
+
+#: R/texts.R
+msgid ""
+"The likely cause is that the texts are short: the middle one gives %1$.0f "
+"segment(s), and the middle segment has %2$.0f words that count. Reinert's "
+"method needs words that come up again in long texts; for short answers, the "
+"frequencies and Compare Groups say more."
+msgstr ""
+"La causa probable es que los textos son cortos: el texto mediano da %1$.0f "
+"segmento(s), y el segmento mediano tiene %2$.0f palabras que cuentan. El "
+"método de Reinert necesita palabras que se repitan en textos largos; con "
+"respuestas cortas dicen más las frecuencias y Comparar grupos."
 
 #: R/help-texts.R
 msgid ""
@@ -2551,6 +3205,22 @@ msgstr "Los valores p se corrigieron con Westfall-Young."
 #: R/texts.R
 msgid "The p values were not corrected."
 msgstr "Los valores p no se corrigieron."
+
+#: R/texts.R
+msgid ""
+"The part of each class was compared between %s with a permutation test that "
+"shuffles people, corrected with Holm."
+msgstr ""
+"La parte de cada clase se comparó entre %s con una prueba de permutación que "
+"baraja personas, corregida con Holm."
+
+#: R/texts.R
+msgid ""
+"The part of each class was compared between %s with a permutation test that "
+"shuffles the interviews of each person, corrected with Holm."
+msgstr ""
+"La parte de cada clase se comparó entre %s con una prueba de permutación que "
+"baraja las entrevistas de cada persona, corregida con Holm."
 
 #: R/help-texts.R
 msgid ""
@@ -2636,6 +3306,14 @@ msgstr ""
 
 #: R/help-texts.R
 msgid ""
+"The results, and the file that is saved, hold what the participants said. "
+"Untick the option before sharing them."
+msgstr ""
+"Los resultados, y el archivo que se guarda, contienen lo que dijeron los "
+"participantes. Desmarque la opción antes de compartirlos."
+
+#: R/help-texts.R
+msgid ""
 "The rows with the same identifier are joined, in the order of the data, into "
 "one document. Check that the column holds only what the participant said: "
 "the questions of the interviewer would count as their words."
@@ -2680,12 +3358,62 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"The texts cannot be divided: there are %1$d segments and %2$d words used in "
+"enough of them. Reinert's method needs long texts. Paste more interviews or, "
+"in 'How the Classes Are Formed', shorten the segments or lower the segments "
+"asked for."
+msgstr ""
+"Los textos no se pueden dividir: hay %1$d segmentos y %2$d palabras usadas "
+"en bastantes de ellos. El método de Reinert necesita textos largos. Pegue "
+"más entrevistas o, en «Cómo se forman las clases», acorte los segmentos o "
+"baje los segmentos que se piden."
+
+#: R/texts.R
+msgid ""
+"The texts give %1$d classes and not %2$d: no other class has enough segments "
+"to be divided."
+msgstr ""
+"Los textos dan %1$d clases y no %2$d: ninguna otra clase tiene segmentos "
+"suficientes para dividirse."
+
+#: R/help-texts.R
+msgid ""
+"The tree is read from the left. The first division separates the two ways of "
+"speaking that are most apart, and the last one, the two that are closest. "
+"The number of each class is only its place in the tree."
+msgstr ""
+"El árbol se lee desde la izquierda. La primera división separa las dos "
+"maneras de hablar más alejadas, y la última, las dos más cercanas. El número "
+"de cada clase es solo su lugar en el árbol."
+
+#: R/texts.R
+msgid ""
 "The turns read as the interviewer have more words than those of the "
 "participants. Check in 'Labels found' that the two sides are not exchanged."
 msgstr ""
 "Los turnos leídos como del entrevistador tienen más texto que los de los "
 "participantes. Compruebe en «Etiquetas encontradas» que las dos partes no "
 "estén intercambiadas."
+
+#: R/texts.R
+msgid ""
+"The two classifications have no classes in common, in %1$d segments with "
+"%2$d words used in enough of them. Choose the simple classification, or "
+"lower the segments asked for to divide a class."
+msgstr ""
+"Las dos clasificaciones no tienen clases en común, en %1$d segmentos con "
+"%2$d palabras usadas en bastantes de ellos. Elija la clasificación simple o "
+"baje los segmentos que se piden para dividir una clase."
+
+#: R/help-texts.R
+msgid ""
+"The typical fragments hold most of the words of their class, one per person "
+"when possible. They are what the participants said: before sharing the "
+"report, check that nobody can be recognised."
+msgstr ""
+"Los fragmentos típicos reúnen la mayoría de las palabras de su clase, uno "
+"por persona cuando se puede. Son lo que dijeron los participantes: antes de "
+"compartir el informe, compruebe que no se reconoce a nadie."
 
 #: R/texts.R
 msgid ""
@@ -2697,15 +3425,25 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"The word most tied to them is '%1$s': it is near %2$d times, when %3$.1f "
-"would be expected, and %4$d people say it there."
+"The word most tied to them is '%1$s': it is near %2$d times, when %3$s would "
+"be expected, and %4$d people say it there."
 msgstr ""
 "La palabra más unida a ellas es «%1$s»: está cerca %2$d veces, cuando se "
-"esperarían %3$.1f, y la dicen ahí %4$d personas."
+"esperarían %3$s, y la dicen ahí %4$d personas."
 
 #: R/texts.R
 msgid "The word that most often links the others is '%s'."
 msgstr "La palabra que más enlaza a las demás es «%s»."
+
+#: R/help-texts.R
+msgid ""
+"The words of a class are in more of its segments than elsewhere. The larger "
+"χ², the more typical. There is no p, because the classes were built with "
+"these same words: it would always be small."
+msgstr ""
+"Las palabras de una clase están en más de sus segmentos que en los demás. "
+"Cuanto mayor es χ², más típica es. No hay p, porque las clases se hicieron "
+"con esas mismas palabras: siempre saldría pequeña."
 
 #: R/texts.R
 msgid ""
@@ -2718,6 +3456,12 @@ msgstr ""
 #: R/texts.R
 msgid "The words you looked for appear %1$d times, in %2$d of the %3$d documents."
 msgstr "Las palabras buscadas aparecen %1$d veces, en %2$d de los %3$d documentos."
+
+#: R/texts.R
+msgid ""
+"There are only %d in the smallest side: just a very large difference would "
+"be seen."
+msgstr "En el lado menor solo hay %d: únicamente se vería una diferencia muy grande."
 
 #: R/texts.R
 msgid ""
@@ -2779,6 +3523,10 @@ msgid ""
 msgstr ""
 "Estos códigos de las entrevistas no están en ninguna fila de Identificador "
 "del participante, así que sus valores no se pueden guardar: %s."
+
+#: R/texts.R
+msgid "These differed: %s."
+msgstr "Difirieron: %s."
 
 #: R/texts.R
 msgid ""
@@ -2858,6 +3606,22 @@ msgstr ""
 "las dice: %s. Es una diferencia de algunas personas y no de todo el grupo."
 
 #: R/texts.R
+msgid ""
+"They were classified with Reinert's method (rainette %1$s, double "
+"classification, segments joined up to %2$d and %3$d kept words)."
+msgstr ""
+"Se clasificaron con el método de Reinert (rainette %1$s, clasificación "
+"doble, segmentos unidos hasta tener %2$d y %3$d palabras útiles)."
+
+#: R/texts.R
+msgid ""
+"They were classified with Reinert's method (rainette %1$s, simple "
+"classification, segments joined up to %2$d kept words)."
+msgstr ""
+"Se clasificaron con el método de Reinert (rainette %1$s, clasificación "
+"simple, segmentos unidos hasta tener %2$d palabras útiles)."
+
+#: R/texts.R
 msgid "Thick line: median. Thin lines: one per person."
 msgstr "Línea gruesa: mediana. Líneas finas: una por persona."
 
@@ -2907,6 +3671,7 @@ msgid "Times per 1000 words"
 msgstr "Veces por 1000 palabras"
 
 #: comparegroups/options/shuffles.title
+#: lexicalworlds/options/shuffles.title
 msgid "Times the people are shuffled"
 msgstr "Veces que se barajan las personas"
 
@@ -2915,10 +3680,21 @@ msgid "Times used (logarithmic)"
 msgstr "Veces que se usa (logarítmico)"
 
 #: comparegroups/results/start.title
+#: lexicalworlds/results/start.title
 #: textdesc/results/start.title
 #: wordcontext/results/start.title
 msgid "To begin"
 msgstr "Para empezar"
+
+#: R/help-texts.R
+msgid ""
+"To compare groups each person counts once, with the part of their segments "
+"in each class. p comes from shuffling the people and not the segments, "
+"because the segments of one person resemble each other."
+msgstr ""
+"Al comparar grupos cada persona cuenta una vez, con la parte de sus "
+"segmentos en cada clase. La p sale de barajar las personas y no los "
+"segmentos, porque los segmentos de una persona se parecen entre sí."
 
 #: R/texts.R
 msgid ""
@@ -2975,6 +3751,14 @@ msgstr ""
 msgid "Topics and variables"
 msgstr "Temas y variables"
 
+#: lexicalworlds/results/treePlot.title
+msgid "Tree of the classes"
+msgstr "Árbol de las clases"
+
+#: lexicalworlds/options/plotTree.title
+msgid "Tree of the classes and their words"
+msgstr "Árbol de las clases y sus palabras"
+
 #: textdesc/results/interviews.columns.title
 #: textdesc/results/speakers.columns.title
 msgid "Turns"
@@ -2983,6 +3767,14 @@ msgstr "Turnos"
 #: wordcontext/options/collocSize/2.title
 msgid "Two words"
 msgstr "Dos palabras"
+
+#: lexicalworlds/results/fragments.title
+msgid "Typical fragments"
+msgstr "Fragmentos típicos"
+
+#: lexicalworlds/options/showFragments.title
+msgid "Typical fragments (what participants said)"
+msgstr "Fragmentos típicos (lo que se dijo)"
 
 #: comparegroups/results/words.columns.title
 msgid "Upper"
@@ -3018,7 +3810,18 @@ msgstr ""
 "por su propia pregunta, y antes de darles un significado: la misma palabra "
 "puede ser una queja en una persona y un recuerdo en otra."
 
+#: R/help-texts.R
+msgid ""
+"Use it with long interviews or narratives, to discover what is spoken about "
+"without deciding it before. It is not for short answers: with few words in "
+"each text, almost everything may fall into one class."
+msgstr ""
+"Úselo con entrevistas o narraciones largas, para descubrir de qué se habla "
+"sin decidirlo antes. No es para respuestas cortas: con pocas palabras en "
+"cada texto, casi todo puede caer en una sola clase."
+
 #: comparegroups/options/copyInterviews.title
+#: lexicalworlds/options/copyInterviews.title
 #: textdesc/options/copyInterviews.title
 #: wordcontext/options/copyInterviews.title
 msgid "Use the ones of the other analysis"
@@ -3112,13 +3915,19 @@ msgstr ""
 "dijo, desmarque la opción."
 
 #: comparegroups/results/intro.title
+#: lexicalworlds/results/intro.title
 #: libcheck/results/intro.title
 #: textdesc/results/intro.title
 #: wordcontext/results/intro.title
 msgid "What this analysis does"
 msgstr "Qué hace este análisis"
 
+#: lexicalworlds/results/fragments.columns.title
+msgid "What was said"
+msgstr "Lo que se dijo"
+
 #: comparegroups/options/source.title
+#: lexicalworlds/options/source.title
 #: textdesc/options/source.title
 #: wordcontext/options/source.title
 msgid "Where the texts are"
@@ -3139,7 +3948,12 @@ msgstr ""
 "marca, un uso. Las marcas juntas señalan un momento en que la persona habla "
 "de ello."
 
+#: lexicalworlds/ui[4].label
+msgid "Who Speaks in Each Class"
+msgstr "Quién habla en cada clase"
+
 #: comparegroups/ui[8].label
+#: lexicalworlds/ui[7].label
 #: textdesc/ui[6].label
 #: wordcontext/ui[7].label
 msgid "Who Speaks in the Interviews"
@@ -3168,6 +3982,17 @@ msgstr ""
 "Por qué importa: todo lo que sigue se cuenta sobre estos textos. Una palabra "
 "dicha una vez pesa mucho más en un texto de 30 palabras que en uno de 3000, "
 "y los textos más largos deciden qué es frecuente en el conjunto."
+
+#: R/help-texts.R
+msgid ""
+"Why it matters: the classes come from the words that appear together, and "
+"not from categories decided before. They may show something you did not "
+"expect, but another number of classes or another length of the segments "
+"gives another picture."
+msgstr ""
+"Por qué importa: las clases salen de las palabras que aparecen juntas y no "
+"de categorías decididas antes. Pueden mostrar algo que usted no esperaba, "
+"pero otro número de clases u otra longitud de los segmentos da otra imagen."
 
 #: R/help-texts.R
 msgid ""
@@ -3246,6 +4071,7 @@ msgstr ""
 "ese valor."
 
 #: comparegroups/results/words.columns.superTitle
+#: lexicalworlds/results/words.columns.superTitle
 msgid "Without a test"
 msgstr "Sin prueba"
 
@@ -3270,6 +4096,7 @@ msgstr ""
 "que salir de las otras %5$d."
 
 #: comparegroups/results/words.columns.title
+#: lexicalworlds/results/words.columns.title
 #: textdesc/results/terms.columns.title
 #: wordcontext/results/passages.columns.title
 #: wordcontext/results/neighbours.columns.title
@@ -3345,6 +4172,15 @@ msgstr ""
 msgid "Words near them"
 msgstr "Palabras cercanas"
 
+#: lexicalworlds/options/segmentSize.title
+msgid "Words of a segment (about)"
+msgstr "Palabras de un segmento (unas)"
+
+#: lexicalworlds/options/topWords.title
+#: lexicalworlds/results/words.title
+msgid "Words of each class"
+msgstr "Palabras de cada clase"
+
 #: textdesc/results/length.title
 msgid "Words per document"
 msgstr "Palabras por documento"
@@ -3414,6 +4250,16 @@ msgstr "Palabras que se buscan"
 msgid "Words to Look For"
 msgstr "Palabras que se buscan"
 
+#: lexicalworlds/options/minSegments.title
+msgid "Words used in at least (segments)"
+msgstr "Palabras usadas al menos en (segmentos)"
+
+#: R/help-texts.R
+msgid "Words used in at least %1$d segments; classes divided from %2$d segments."
+msgstr ""
+"Palabras usadas al menos en %1$d segmentos; clases divididas desde %2$d "
+"segmentos."
+
 #: wordcontext/results/targets.title
 msgid "Words you looked for"
 msgstr "Palabras buscadas"
@@ -3442,8 +4288,27 @@ msgstr ""
 "a cada una: ### P01 | 1 y ### P01 | 2."
 
 #: R/help-texts.R
+msgid ""
+"You can save the main class, for a contingency table, or the part of each "
+"class, for a correlation or an ANOVA. As the parts add up to 100, leave one "
+"out if you put them together in a regression."
+msgstr ""
+"Puede guardar la clase principal, para una tabla de contingencia, o la parte "
+"de cada clase, para una correlación o un ANOVA. Como las partes suman 100, "
+"deje una fuera si las pone juntas en una regresión."
+
+#: R/help-texts.R
 #: comparegroups/results/choicesGuide.title
+#: lexicalworlds/results/choicesGuide.title
 #: textdesc/results/choicesGuide.title
 #: wordcontext/results/choicesGuide.title
 msgid "Your choices"
 msgstr "Sus elecciones"
+
+#: R/texts.R
+msgid ""
+"χ² orders the words and is not a test: the classes were made with these same "
+"words."
+msgstr ""
+"χ² ordena las palabras y no es una prueba: las clases se hicieron con esas "
+"mismas palabras."
