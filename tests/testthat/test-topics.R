@@ -213,3 +213,26 @@ test_that("a plot that cannot be drawn leaves a message and does not stop the an
     withr::local_envvar(NARRATIVELAB_CHECK = "1")
     expect_error(ns$.nl_safe_plot(analysis, broken))
 })
+
+# qr() of R only moves a column to the end when it adds nothing to the ones before it, and then nothing is estimated: the pivot is the
+# identity in every model that reaches the standard errors.
+# ES: qr() de R solo mueve al final una columna que no añade nada, y entonces no se estima: el pivote es la identidad en todo modelo que
+# llega a los errores típicos.
+test_that("the HC3 intervals are those of the formula also with columns of very different size, and none with a deficient rank", {
+    set.seed(1)
+    x <- cbind(small = stats::rnorm(30) / 1e4, large = stats::rnorm(30) * 1e4, one = stats::rnorm(30))
+    y <- matrix(stats::rnorm(60), 30)
+    rows <- ns$.nl_effect_test(y, x, shuffles = 99)
+    full <- cbind(1, x)
+    bread <- solve(crossprod(full), tol = 1e-30)
+    lever <- rowSums((full %*% bread) * full)
+    for (score in 1:2) {
+        left <- y[, score] - full %*% (bread %*% crossprod(full, y[, score]))
+        error <- sqrt(diag(bread %*% crossprod(full * c(left / (1 - lever))) %*% bread))[-1]
+        mine <- rows[rows$score == score, ]
+        expect_equal((mine$upper - mine$lower) / 2, stats::qt(0.975, 26) * unname(error), tolerance = 1e-6)
+    }
+    expect_identical(qr(full)$pivot, 1:4)
+    expect_null(ns$.nl_effect_test(y, cbind(x, x[, 1] + x[, 3]), shuffles = 99))
+    expect_null(ns$.nl_effect_test(y, cbind(x[, 1], 2 * x[, 1], x[, 2]), shuffles = 99))
+})
