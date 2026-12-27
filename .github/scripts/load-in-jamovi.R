@@ -123,7 +123,7 @@ for (case in compared) {
 }
 image <- tempfile(fileext = ".png")
 grDevices::png(image, width = 560, height = 400)
-print(NarrativeLab:::.nl_network_plot(analysis$results$plot$state, NarrativeLab:::.nl_global_palette(2, NULL)))
+print(NarrativeLab:::.nl_network_plot(NarrativeLab:::.nl_check_network("es"), NarrativeLab:::.nl_global_palette(2, NULL)))
 invisible(grDevices::dev.off())
 stopifnot(file.size(image) > 5000)
 cat("The test plot was drawn.\n")
