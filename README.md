@@ -1,31 +1,74 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/narrativelab-logo-dark.svg">
+    <img src="docs/logo/narrativelab-logo.svg" alt="NarrativeLab" width="495">
+  </picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/narrativelab-logo-dark.svg">
-  <img src="docs/logo/narrativelab-logo.svg" alt="NarrativeLab" width="495">
-</picture>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
+  <img src="https://img.shields.io/badge/version-0.9.1%20in%20development-E6AC40" alt="Version 0.9.1, in development">
+  <img src="https://img.shields.io/badge/jamovi-28.14%2B-6B8E23" alt="jamovi 28.14 or later">
+  <a href="https://github.com/ArchieJamDev/NarrativeLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/NarrativeLab/actions/workflows/jamovi-check.yml/badge.svg" alt="Validate jamovi module"></a>
+  <img src="https://img.shields.io/badge/no%20pretrained%20models-offline-555555" alt="No pretrained models, offline">
+</p>
 
-*In development / En desarrollo*
+A jamovi module that gives a **quantitative view of many interviews and other texts**, in clinical
+practice, marketing and human resources. It accompanies the judgement of whoever works with the
+person; it does not replace it.
 
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-<img src="https://img.shields.io/badge/status-in%20development-E6AC40" alt="Status: in development">
-<img src="https://img.shields.io/badge/jamovi-28.14%2B-6B8E23" alt="jamovi 28.14 or later">
+If the text is the **instrument** (the researcher wrote it to measure: an item, a scenario, an
+option, a definition), use [ItemSemanticLab](https://github.com/ArchieJamDev/ItemSemanticLab). If the
+text is the **data** (a person produced it: an answer, an interview, a diary), use NarrativeLab.
 
-</div>
+> **Status:** version 0.9.1, in development. It is being tested: there is no release yet and it is not
+> in the jamovi Library. Every change is in [`NEWS.md`](NEWS.md); the design is in
+> [`docs/DESIGN.md`](docs/DESIGN.md).
 
----
+## Contents
 
-**English:** NarrativeLab gives a quantitative view of many interviews and other texts, in clinical practice, marketing and human resources. It accompanies the judgement of whoever works with the person; it does not replace it.
+- [Why NarrativeLab?](#why-narrativelab)
+- [What it does](#what-it-does)
+- [Screenshots](#screenshots)
+- [Install](#install)
+- [Example datasets](#example-datasets)
+- [Validation](#validation)
+- [For developers](#for-developers)
+- [How to cite](#how-to-cite)
+- [License & author](#license--author)
+- [Resumen en español](#resumen-en-español)
 
-If the text is the instrument (the researcher wrote it to measure: an item, a scenario, an option, a definition), use ItemSemanticLab. If the text is the data (a person produced it: an answer, an interview, a diary), use NarrativeLab.
+## Why NarrativeLab?
 
-It is an open-source jamovi module in development: it is being tested and is not yet in the jamovi library.
+Reading fifty interviews one by one gives depth, and also leaves open how often something is said,
+by how many people, and whether it goes with anything else. NarrativeLab turns texts into measurable
+variables and relates them to the rest of the data, with tests that take **the person**, and not the
+word or the sentence, as the unit. It says what each number is, how many people are behind it, and
+when the texts are not enough for it.
 
-**Español:** NarrativeLab da una mirada cuantitativa a muchas entrevistas y otros textos, en clínica, mercadeo y recursos humanos. Acompaña el juicio de quien trabaja con la persona; no lo sustituye.
+## What it does
 
-Si el texto es el instrumento (lo escribió quien investiga para medir: un ítem, un escenario, una opción, una definición), use ItemSemanticLab. Si el texto es el dato (lo produjo una persona: una respuesta, una entrevista, un diario), use NarrativeLab.
+The analyses are in **Analyses > Narrative Lab**. Texts come from a column of the data set or from a
+box where interviews are pasted (`### P01`, `E:` asks, `P:` answers).
 
-Es un módulo de código abierto para jamovi, en desarrollo: está en pruebas y todavía no está en la biblioteca de jamovi.
+| Analysis | What it answers |
+|---|---|
+| **Method Guide** | Which analysis answers your question, and whether your texts are enough for it |
+| **Text Description** | How much is said, most used words and groups of words, variety of the vocabulary, readability |
+| **Words in Context** | How a word is used, which words are near it, collocations and a network of words |
+| **Compare Groups** | Which words tell groups of people, or moments, apart, and by how much |
+| **Lexical Worlds** | Ways of speaking in a few long texts (Reinert), and who speaks in each one |
+| **Topics and Variables** | Topics of many texts (stm) and what goes with them |
+| **Guided Constructs** | How much each text speaks of constructs that you define with seed words |
+| **Emotions and Categories** | Your own dictionary, with negation, coverage, the course within each text and tests by people |
+| **Single Case** | One person, or a few, session after session, from a baseline to the phases after it |
+
+Every report has interpretation written from the data, optional helps, a conclusion with sentences for
+a report, a method paragraph and the equivalent R code. Scores can be saved as columns. The module
+uses CRAN packages only, without Python, pretrained models or downloads, and **no text leaves the
+computer**. Solved cases: [manual](docs/manual/manual-en.md).
+
+## Screenshots
 
 <p align="center">
   <img src="docs/narrativelab-demo.gif" width="90%" alt="NarrativeLab in jamovi: Text Description, Words in Context, Compare Groups and Lexical Worlds">
@@ -79,53 +122,73 @@ Es un módulo de código abierto para jamovi, en desarrollo: está en pruebas y 
 
 </details>
 
-## Status / Estado
+## Install
 
-| Step | Paso | Status / Estado |
-| --- | --- | --- |
-| Corpus: one document per row or participant | Corpus: un documento por fila o participante | Built / Hecho |
-| 1. Describe the texts | 1. Describir los textos | Built / Hecho |
-| 2. Compare groups and moments | 2. Comparar grupos y momentos | Built / Hecho |
-| 3. Find the structure: Reinert | 3. Encontrar la estructura: Reinert | Built / Hecho |
-| 3. Find the structure: topics (stm) | 3. Encontrar la estructura: temas (stm) | Built / Hecho |
-| 4. Measure constructs: seeded topics | 4. Medir constructos: temas con semillas | Built / Hecho |
-| 4. Measure emotions and categories | 4. Medir emociones y categorías | Built / Hecho |
-| Follow one person along their sessions | Seguir a una persona en sus sesiones | Built / Hecho |
-| 5. Relate the scores to the other variables | 5. Relacionar las puntuaciones con las demás variables | Saved columns built / Columnas guardadas, hechas |
+**Requirements:** jamovi **28.14 or later**. Nothing else is needed.
 
-*Emotions and Categories* works with your own dictionary and adds negation, coverage, the course within each text and tests by people.
+There is no release yet. While the module is in development:
 
-*Emociones y categorías* trabaja con su propio diccionario y añade la negación, la cobertura, el recorrido dentro de cada texto y pruebas por personas.
+- **Windows:** each run of [Build .jmo](https://github.com/ArchieJamDev/NarrativeLab/actions/workflows/build-jmo.yml)
+  leaves a `.jmo` as an artifact (a GitHub account is needed). Open it with **Modules (+) > Sideload**.
+- **From source:** with R and [jmvtools](https://github.com/jamovi/jmvtools),
+  `jmvtools::install(home = "<jamovi folder>")`.
+- On macOS and Linux the package passes its tests; the `.jmo` for those systems is the one the jamovi
+  Library builds.
 
-The module uses CRAN packages only, without Python, pretrained models or downloads, and no text leaves the computer.
+## Example datasets
 
-El módulo usa solo paquetes de CRAN, sin Python, modelos preentrenados ni descargas, y ningún texto sale del equipo.
+jamovi's Data Library has eight files of **synthetic** texts, four in Spanish and four in English:
+interviews with caregivers, open answers on working from home, stories of moving to another city and
+sessions of three people along fourteen weeks. An AI wrote them for this module; they come from no
+real person. [What they hold and how they were made](data/README.md).
 
-## Example texts / Textos de ejemplo
+## Validation
 
-The module comes with eight files of **synthetic** texts, four in Spanish and four in English, in jamovi's Data Library. An AI wrote them for this module; they come from no real person. [What they hold and how they were made](data/README.md).
+[`docs/VALIDATION.md`](docs/VALIDATION.md) says what was checked by simulation, with the script of each
+result: false positives of the tests, stability of the guided constructs and how many texts the models need.
 
-El módulo trae ocho archivos de textos **sintéticos**, cuatro en español y cuatro en inglés, en la biblioteca de datos de jamovi. Los escribió una IA para este módulo; no proceden de ninguna persona real. [Qué contienen y cómo se hicieron](docs/ayuda/datos-de-ejemplo.md).
+## For developers
 
-## Documents / Documentos
+- [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) and
+  [`CODE_STYLE.md`](CODE_STYLE.md) follow the other Lab modules. [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- [`docs/Bibliography.md`](docs/Bibliography.md) and [`docs/LICENSES.md`](docs/LICENSES.md) (every
+  library and language resource).
+- [Help in Spanish](docs/ayuda/ayuda-es.md). The workflows in `.github/workflows/` run the checks.
 
-- [Design decisions / Decisiones de diseño](docs/DESIGN.md)
-- [Architecture / Arquitectura](ARCHITECTURE.md)
-- [Developer guide / Guía de desarrollo](DEVELOPER_GUIDE.md)
-- [Code style / Estilo de código](CODE_STYLE.md)
-- [Contributing / Cómo contribuir](CONTRIBUTING.md)
-- [Help in Spanish / Ayuda en español](docs/ayuda/ayuda-es.md)
-- [Manual](docs/manual/manual-en.md) · [Manual en español](docs/manual/manual-es.md)
-- [Licences of the libraries / Licencias de las librerías](docs/LICENSES.md)
-- [Bibliography / Bibliografía](docs/Bibliography.md)
-- [Changes / Cambios](NEWS.md)
+Reinert's method was first brought to jamovi by
+[jmvrainette](https://github.com/hgisaac/jmvrainette), by Hugo Isaac Alves Romero.
 
-## Acknowledgement / Reconocimiento
+## How to cite
 
-Reinert's method was first brought to jamovi by [jmvrainette](https://github.com/hgisaac/jmvrainette), by Hugo Isaac Alves Romero.
+Chacón Chacón, A. (2026). *NarrativeLab: A jamovi Module for the Quantitative Analysis of Texts*
+(Version 0.9.1) [Computer software]. https://github.com/ArchieJamDev/NarrativeLab
 
-El método de Reinert llegó antes a jamovi con [jmvrainette](https://github.com/hgisaac/jmvrainette), de Hugo Isaac Alves Romero.
+There is no DOI yet. Cite also the methods and libraries that you use, as listed in
+[`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("NarrativeLab")` give the
+same reference.
 
-## License / Licencia
+## License & author
 
-[GPL-3.0](LICENSE)
+GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
+
+Arquímedes De León Chacón Chacón (ORCID 0000-0002-7014-7513), Universidad Católica Andrés Bello
+(UCAB), Caracas, Venezuela.
+
+## Resumen en español
+
+NarrativeLab es un módulo de jamovi que da una **mirada cuantitativa a muchas entrevistas y otros
+textos**, en clínica, mercadeo y recursos humanos. Acompaña el juicio de quien trabaja con la persona;
+no lo sustituye. Si el texto es el **instrumento** (lo escribió quien investiga para medir: un ítem, un
+escenario, una opción, una definición), use ItemSemanticLab. Si el texto es el **dato** (lo produjo una
+persona: una respuesta, una entrevista, un diario), use NarrativeLab.
+
+Está en **Análisis > Narrative Lab**: Guía de métodos, Descripción de los textos, Palabras en contexto,
+Comparar grupos, Mundos léxicos, Temas y variables, Constructos guiados, Emociones y categorías y Caso
+único. Las pruebas toman a la persona como unidad, cada informe trae interpretación, conclusión y
+párrafo de método, y ningún texto sale del equipo: no usa modelos preentrenados ni descarga nada.
+
+**Estado:** versión 0.9.1, en desarrollo. Todavía no hay una versión publicada ni está en la biblioteca
+de jamovi. Para probarlo en Windows, abra el `.jmo` de la compilación con **Módulos (+) > Sideload**.
+Hay un [manual con un caso resuelto por análisis](docs/manual/manual-es.md), una
+[ayuda](docs/ayuda/ayuda-es.md) y [datos de ejemplo](docs/ayuda/datos-de-ejemplo.md) sintéticos en la
+biblioteca de datos de jamovi.
