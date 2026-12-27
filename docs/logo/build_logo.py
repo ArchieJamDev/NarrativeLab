@@ -65,9 +65,12 @@ def ribbon():
 
 
 def logo(theme):
-    t = THEMES[theme]  # mismas medidas que ThurstoneLab: los dos nombres tienen 12 letras
-    return (head(878, 230) + '  <g transform="translate(-32 0)">\n  '
-            + placed(136, 113, 142, 128)
+    t = THEMES[theme]  # texto con las medidas de ThurstoneLab: los dos nombres tienen 12 letras
+    # The mark spans the text block: top of the capital N (Segoe UI) to the tagline's baseline.
+    # ES: El símbolo ocupa la altura del texto: del tope de la N a la línea base del eslogan.
+    top, bottom = 62, 172
+    return (head(850, 230) + '  <g transform="translate(-60 0)">\n  '
+            + placed(157, (top + bottom) / 2, 142, bottom - top)
             + f'\n  <text x="250" y="128" font-family="{FONT}" font-size="94" font-weight="700" textLength="620" '
             f'lengthAdjust="spacing" fill="{t["text"]}" letter-spacing="-1"><tspan fill="{t["accent"]}">'
             f'Narrative</tspan>Lab</text>\n  <text x="254" y="172" font-family="{FONT}" font-size="27" '
