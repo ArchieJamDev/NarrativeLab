@@ -1,0 +1,214 @@
+# -----------------------------------------------------------------------------
+name: methodguide
+title: Method Guide
+menuGroup: Narrative Lab
+menuSubgroup: Guide
+menuTitle: Method Guide
+version: '0.9.1'
+jas: '1.2'
+
+description:
+    main: >
+      Helps to choose the analysis: it says what each one answers, what it needs and, with the texts in front, whether they are enough for it.
+
+options:
+    - name: data
+      type: Data
+
+    # The corpus: the same options, with the same names, open every analysis
+    # of the module (docs/DESIGN.md), so that the user prepares the texts once and
+    # the same way everywhere.
+    # ES: El corpus: las mismas opciones, con los mismos nombres, abren todos los
+    # análisis del módulo (docs/DESIGN.md), para que el usuario prepare los textos
+    # siempre de la misma manera.
+    # Two ways in: interviews are pasted in the box; the open answers of a survey are a
+    # column of the data.
+    # ES: Dos entradas: las entrevistas se pegan en la caja; las respuestas abiertas de una
+    # encuesta son una columna de los datos.
+    - name: source
+      title: Where the texts are
+      type: List
+      options:
+        - title: Interviews pasted in the box
+          name: box
+        - title: A column of the data set
+          name: column
+      default: box
+
+    # Written in the editor of jamovi/js/interviews-editor.js and read by R/transcripts.R.
+    # ES: Se escribe en el editor de jamovi/js/interviews-editor.js y lo lee R/transcripts.R.
+    - name: transcripts
+      hidden: true
+      title: Interviews
+      type: String
+      default: ""
+
+    # Fills the empty box with the synthetic interviews, in the language of the texts.
+    # ES: Llena la caja vacía con las entrevistas sintéticas, en el idioma de los textos.
+    - name: insertExample
+      title: Insert example interviews
+      type: Action
+
+    # Fills the empty box with the interviews of another analysis of the module, so that they
+    # are pasted once.
+    # ES: Llena la caja vacía con las entrevistas de otro análisis del módulo, para pegarlas
+    # una sola vez.
+    - name: copyInterviews
+      title: Use the ones of the other analysis
+      type: Action
+
+    # Who speaks. The user writes the labels because "P:" is the participant in some
+    # transcripts and the question (pregunta) in others.
+    # ES: Quién habla. Las etiquetas las escribe el usuario porque «P:» es el participante en
+    # unas transcripciones y la pregunta en otras.
+    - name: interviewerLabels
+      title: Labels of the interviewer
+      type: String
+      default: "E, I, Q, Entrevistador, Entrevistadora, Interviewer"
+
+    - name: participantLabels
+      title: Labels of the participant
+      type: String
+      default: "P, R, A, Entrevistado, Entrevistada, Participante"
+
+    - name: dropInterviewer
+      title: Leave out the interviewer
+      type: Bool
+      default: true
+
+    - name: dropNotes
+      title: Leave out notes in square brackets
+      type: Bool
+      default: true
+
+    - name: text
+      title: Text
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - id
+      permitted:
+        - factor
+        - id
+
+    - name: docId
+      title: Participant ID
+      type: Variable
+      default: null
+      suggested:
+        - id
+        - nominal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    - name: moment
+      title: Interview or Moment
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+        - numeric
+        - id
+
+    # The language of the texts, independent of the language of jamovi: it only
+    # chooses the list of stop words.
+    # ES: El idioma de los textos, independiente del idioma de jamovi: solo elige la
+    # lista de palabras vacías.
+    - name: language
+      title: Language of the texts
+      type: List
+      options:
+        - title: Spanish
+          name: es
+        - title: English
+          name: en
+      default: es
+
+    # The question of the research, in the words of who asks it.
+    # ES: La pregunta de la investigación, en palabras de quien la hace.
+    - name: question
+      title: What do you want to know?
+      type: List
+      options:
+        - title: I do not know yet
+          name: any
+        - title: What the texts are like
+          name: describe
+        - title: How a word is used
+          name: context
+        - title: What tells groups or moments apart
+          name: compare
+        - title: Which ways of speaking there are
+          name: worlds
+        - title: What many texts speak of
+          name: topics
+        - title: How much my constructs are expressed
+          name: constructs
+        - title: Which emotions or categories appear
+          name: categories
+        - title: Whether a person changes over time
+          name: followup
+      default: any
+
+    # The design decides more than the number of texts.
+    # ES: El diseño decide más que el número de textos.
+    - name: follow
+      title: What do you want to conclude about?
+      type: List
+      options:
+        - title: About a group of people
+          name: groups
+        - title: About one or a few people followed
+          name: person
+      default: groups
+
+    - name: showFacts
+      title: Table of your texts
+      type: Bool
+      default: true
+
+    - name: showMap
+      title: Map of the analyses
+      type: Bool
+      default: true
+
+    - name: showMistakes
+      title: Common reading mistakes
+      type: Bool
+      default: true
+
+    # Report content, the same box as in the other Lab modules.
+    # ES: Contenido del reporte, la misma caja que en los demás módulos Lab.
+    - name: showKeySummary
+      title: Key findings
+      type: Bool
+      default: true
+
+    - name: showInterpretation
+      title: Interpretation of your results
+      type: Bool
+      default: true
+
+    # Every text that never changes with the data. When jamovi has a help panel they go there.
+    # ES: Todos los textos que nunca cambian con los datos. Cuando jamovi tenga panel de ayuda irán allí.
+    - name: showGuides
+      title: Helps
+      type: Bool
+      default: true
+
+    - name: showMethod
+      title: Method paragraph
+      type: Bool
+      default: true
+
+    - name: showRepro
+      title: Reproducibility record
+      type: Bool
+      default: true
+...

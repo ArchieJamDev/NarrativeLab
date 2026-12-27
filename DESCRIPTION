@@ -1,0 +1,42 @@
+Package: NarrativeLab
+Title: Quantitative Analysis of Texts as a Research Strategy
+Version: 0.9.1
+Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
+Description: A quantitative view of many interviews and other texts, in
+    clinical practice, marketing and human resources, that accompanies the
+    judgement of whoever works with the person and does not replace it. It is
+    for texts that are data (answers, interviews, diaries), not for texts that
+    are instruments of measurement. It describes texts, compares groups of
+    people and interviews of the same people, finds lexical worlds and topics,
+    measures constructs, emotions and categories of a dictionary of the user,
+    follows one person or a few across sessions, and helps to choose among
+    these analyses, with tests that take the person as the unit. It uses CRAN
+    packages only, with no pretrained model and no downloads, and no text leaves
+    the computer.
+License: GPL (>= 3)
+Depends:
+    R (>= 4.3.0)
+Imports:
+    jmvcore (>= 28.3),
+    R6,
+    ggplot2,
+    igraph,
+    Matrix,
+    methods,
+    quanteda,
+    quanteda.textstats,
+    rainette,
+    scan,
+    seededlda,
+    SingleCaseES,
+    stm,
+    stats,
+    stringi,
+    utils
+Suggests:
+    jsonlite,
+    stopwords,
+    testthat (>= 3.2.0),
+    withr,
+    yaml
+Encoding: UTF-8
