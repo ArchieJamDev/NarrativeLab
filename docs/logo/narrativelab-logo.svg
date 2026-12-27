@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 230" width="878" height="230" role="img" aria-label="NarrativeLab">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 230" width="850" height="230" role="img" aria-label="NarrativeLab">
   <title>NarrativeLab</title>
-  <g transform="translate(-32 0)">
-  <g transform="translate(44.98 21.98) scale(0.7111)"><rect x="40" y="38" width="72" height="20" rx="10" fill="#6B9DE8"/><rect x="130" y="38" width="86" height="20" rx="10" fill="#6B9DE8"/><rect x="40" y="78" width="104" height="20" rx="10" fill="#E6AC40"/><rect x="162" y="78" width="34" height="20" rx="10" fill="#E6AC40"/><rect x="40" y="118" width="46" height="20" rx="10" fill="#9F9F9F"/><rect x="104" y="118" width="108" height="20" rx="10" fill="#9F9F9F"/><rect x="40" y="158" width="88" height="20" rx="10" fill="#9F9F9F"/><rect x="146" y="158" width="70" height="20" rx="10" fill="#9F9F9F"/><rect x="40" y="198" width="40" height="20" rx="10" fill="#9F9F9F"/><rect x="98" y="198" width="54" height="20" rx="10" fill="#9F9F9F"/></g>
+  <g transform="translate(-60 0)">
+  <g transform="translate(78.78 38.78) scale(0.6111)"><rect x="40" y="38" width="72" height="20" rx="10" fill="#6B9DE8"/><rect x="130" y="38" width="86" height="20" rx="10" fill="#6B9DE8"/><rect x="40" y="78" width="104" height="20" rx="10" fill="#E6AC40"/><rect x="162" y="78" width="34" height="20" rx="10" fill="#E6AC40"/><rect x="40" y="118" width="46" height="20" rx="10" fill="#9F9F9F"/><rect x="104" y="118" width="108" height="20" rx="10" fill="#9F9F9F"/><rect x="40" y="158" width="88" height="20" rx="10" fill="#9F9F9F"/><rect x="146" y="158" width="70" height="20" rx="10" fill="#9F9F9F"/><rect x="40" y="198" width="40" height="20" rx="10" fill="#9F9F9F"/><rect x="98" y="198" width="54" height="20" rx="10" fill="#9F9F9F"/></g>
   <text x="250" y="128" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="94" font-weight="700" textLength="620" lengthAdjust="spacing" fill="#1F2A44" letter-spacing="-1"><tspan fill="#4A86E0">Narrative</tspan>Lab</text>
   <text x="254" y="172" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="27" fill="#5B6B85" textLength="614" lengthAdjust="spacing">Quantitative text analysis for jamovi</text>
   </g>
