@@ -778,6 +778,23 @@ lexicalworldsResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
                         `title`="Class", 
                         `type`="integer"),
                     list(
+                        `name`="difference", 
+                        `title`="Difference", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `superTitle`="95% interval", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `superTitle`="95% interval", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
                         `name`="p", 
                         `title`="p", 
                         `type`="number", 
@@ -893,7 +910,7 @@ lexicalworldsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "lexicalworlds",
-                version = c(0,9,0),
+                version = c(0,9,1),
                 options = options,
                 results = lexicalworldsResults$new(options=options),
                 data = data,

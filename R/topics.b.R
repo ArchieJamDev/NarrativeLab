@@ -106,7 +106,8 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.checkpoint()
             bars <- private$.fillPeople(lang, corpus, found)
             effects <- .nl_fill_effects(self, lang, corpus, found$scores, private$.variables(), .nl_interview_moments(o, private$.readBox(lang), self$data),
-                                        seq_len(found$k), sprintf(.nl_text(lang, "topics", "topic_words"), seq_len(found$k), found$first))
+                                        seq_len(found$k), sprintf(.nl_text(lang, "topics", "topic_words"), seq_len(found$k), found$first),
+                                        shaky = if (!is.null(found$steady)) sprintf(.nl_text(lang, "topics", "topic"), which(found$steady < 5)) else character())
             private$.saveColumns(lang, corpus, found)
             private$.fillReading(lang, corpus, found, choice, bars, effects)
             .nl_insert_notices(self$results, o, c(corpus$notices, private$.warnings(lang, corpus, found), effects$notices, private$.unsaved(lang, corpus)))
@@ -225,6 +226,7 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             values$steady <- if (is.null(found$steady)) NA_real_ else found$steady
             .nl_fill_rows(res$topicTable, values)
             res$topicTable$setNote("people", sprintf(txt("people_note"), 100 / found$k))
+            res$topicTable$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
             private$.qualityNotes(lang, res$topicTable, !is.null(found$steady))
             silent <- sum(found$size == 0)
             if (silent > 0)
@@ -282,7 +284,8 @@ topicsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             c(if (spoken < 10 * found$k) txt("few_texts", spoken, found$k),
               if (sum(found$size) < 500 * found$k) txt("few_words", as.integer(sum(found$size)), found$k),
               if (!isTRUE(self$options$cut) && stats::median(corpus$words) > 300) txt("long_texts", stats::median(corpus$words)),
-              if (!found$settled) txt("not_settled", as.integer(found$steps)))
+              if (!found$settled) txt("not_settled", as.integer(found$steps)),
+              if (any(found$table$share >= 50) && length(unique(corpus$people)) > 1) .nl_dominated(lang, sprintf(.nl_text(lang, "topics", "topic"), which(found$table$share >= 50))))
         },
 
         .unsaved = function(lang, corpus) if (length(.nl_save_wanted(self, c("mainOV", "sharesOV"))) > 0 && is.null(corpus$input$rows))

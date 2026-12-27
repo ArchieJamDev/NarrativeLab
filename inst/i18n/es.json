@@ -182,9 +182,6 @@
             "%1$d of the %2$d documents of %3$s are above the median of %4$s; if the groups were alike it would be about half.": [
                 "%1$d de los %2$d documentos de %3$s están por encima de la mediana de %4$s; si los grupos fueran iguales sería cerca de la mitad."
             ],
-            "%1$d of the %2$d libraries do not work on this computer: %3$s.": [
-                "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
-            ],
             "%1$d of the %2$d pairs are less alike than chance gives: %3$s.": [
                 "%1$d de los %2$d pares se parecen menos de lo que da el azar: %3$s."
             ],
@@ -587,6 +584,9 @@
             "%d document(s) have fewer than 100 words and have no MTLD, which was not tested on shorter texts.": [
                 "%d documento(s) tienen menos de 100 palabras y no tienen MTLD, que no se probó en textos más cortos."
             ],
+            "%d document(s) have fewer than 100 words: TTR and entropy depend strongly on the length, so compare them only between texts of similar length.": [
+                "%d documento(s) tienen menos de 100 palabras: el TTR y la entropía dependen mucho de la longitud, así que compárelos solo entre textos de longitud parecida."
+            ],
             "%d document(s) have no group: they count in the whole corpus and in no group.": [
                 "%d documento(s) no tienen grupo: cuentan en el corpus completo y en ningún grupo."
             ],
@@ -674,6 +674,9 @@
             "1 SD more (%s)": [
                 "1 DE más (%s)"
             ],
+            "95% interval": [
+                "Intervalo del 95 %"
+            ],
             "A class is a type of person": [
                 "Una clase es un tipo de persona"
             ],
@@ -739,6 +742,9 @@
             ],
             "A piecewise regression for each comparison (trend of the baseline, change of level and change of the trend) was fitted with scan %s, with first-order autoregressive errors.": [
                 "Con scan %s se ajustó una regresión por tramos para cada comparación (tendencia de la línea base, cambio de nivel y cambio de la tendencia), con errores autorregresivos de primer orden."
+            ],
+            "A quantitative view of many interviews and other texts (clinical, marketing, human resources) that accompanies your judgement and does not replace it. A text you wrote to measure with belongs to ItemSemanticLab; a text a person produced is data for NarrativeLab. It describes and compares texts, finds topics and lexical worlds, measures constructs and emotions, and follows one person across sessions. No pretrained model or download, and no text leaves the computer.": [
+                "Una mirada cuantitativa a muchas entrevistas y otros textos (clínica, mercadeo, recursos humanos) que acompaña su juicio y no lo sustituye. Un texto que usted escribió para medir es de ItemSemanticLab; un texto producido por una persona es dato para NarrativeLab. Describe y compara textos, halla temas y mundos léxicos, mide constructos y emociones, y sigue a una persona en sus sesiones. Sin modelos preentrenados ni descargas, y ningún texto sale del equipo."
             ],
             "A score of the data set": [
                 "Una puntuación de los datos"
@@ -841,6 +847,9 @@
             ],
             "All %1$d people say some, above all '%2$s' (%3$d times).": [
                 "Las %1$d personas dicen alguna, sobre todo «%2$s» (%3$d veces)."
+            ],
+            "All texts together: whoever says more weighs more.": [
+                "Todos los textos juntos: quien dice más pesa más."
             ],
             "All the %d documents have a mark.": [
                 "Los %d documentos tienen alguna marca."
@@ -959,8 +968,8 @@
             "Begin by naming topic %1$d: read some of the %3$d texts where it is the main one, look at what is said with '%2$s', and only then give it a name.": [
                 "Empiece por dar nombre al tema %1$d: lea algunos de los %3$d textos donde es el principal, mire qué se dice con «%2$s» y solo entonces póngale nombre."
             ],
-            "Begin with %1$s: look in its list for words that say the same as the construct, add them as seeds and run it again.": [
-                "Empiece por %1$s: busque en su lista palabras que digan lo mismo que el constructo, añádalas como semillas y vuelva a ejecutar."
+            "Begin with %1$s: look in its list for words that say the same as the construct, add them as seeds and run it again. If you change it after looking at the results, take the p values as exploratory.": [
+                "Empiece por %1$s: busque en su lista palabras que digan lo mismo que el constructo, añádalas como semillas y vuelva a ejecutar. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "Bridge (0 to 1)": [
                 "Puente (0 a 1)"
@@ -1046,12 +1055,6 @@
             "Check the language in 'Text Preparation': the stop words of the other language are %1$.0f%% of what was said, and the ones of the chosen language %2$.0f%%.": [
                 "Revise el idioma en «Preparación de los textos»: las palabras vacías del otro idioma son el %1$.0f %% de lo dicho, y las del idioma elegido, el %2$.0f %%."
             ],
-            "Checks that every library of the module loads and calculates on this computer, with invented texts. It does not use the data set.": [
-                "Comprueba que cada librería del módulo carga y calcula en este equipo, con textos inventados. No usa los datos."
-            ],
-            "Checks that the libraries of the module work on this computer. Each one makes a small calculation with a known answer, on invented texts; your data are not used.": [
-                "Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo pequeño, con respuesta conocida, sobre textos inventados; no se usan sus datos."
-            ],
             "Choose a column with the texts to begin.": [
                 "Elija una columna con los textos para empezar."
             ],
@@ -1103,8 +1106,8 @@
             "Classes %1$d and %2$d come from the last division and hardly share their first words, so separating them makes sense.": [
                 "Las clases %1$d y %2$d salen de la última división y apenas comparten sus primeras palabras, así que tiene sentido separarlas."
             ],
-            "Classes %1$d and %2$d come from the last division and still share %3$d of their first 15 words (%4$s). With one class fewer they would be together: try it, and keep the number that you can tell apart by reading.": [
-                "Las clases %1$d y %2$d salen de la última división y aún comparten %3$d de sus 15 primeras palabras (%4$s). Con una clase menos estarían juntas: pruébelo y quédese con el número que pueda distinguir al leer."
+            "Classes %1$d and %2$d come from the last division and still share %3$d of their first 15 words (%4$s). With one class fewer they would be together: try it, and keep the number that you can tell apart by reading. If you change it after looking at the results, take the p values as exploratory.": [
+                "Las clases %1$d y %2$d salen de la última división y aún comparten %3$d de sus 15 primeras palabras (%4$s). Con una clase menos estarían juntas: pruébelo y quédese con el número que pueda distinguir al leer. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "classes %1$s (%2$s)": [
                 "las clases %1$s (%2$s)"
@@ -1201,9 +1204,6 @@
             ],
             "Constructs from the start to the end": [
                 "Constructos del principio al final"
-            ],
-            "Constructs guided by seed words": [
-                "Constructos guiados por palabras semilla"
             ],
             "Constructs of each text": [
                 "Constructos de cada texto"
@@ -1319,9 +1319,6 @@
             "Design: the baseline comes back and the change can be seen again. It is one of those that allow attributing it to the phase.": [
                 "Diseño: la línea base vuelve y el cambio se puede ver otra vez. Es de los que permiten atribuirlo a la fase."
             ],
-            "Development": [
-                "Desarrollo"
-            ],
             "Diamond: mean of the people. Small points: each text.": [
                 "Rombo: media de las personas. Puntos pequeños: cada texto."
             ],
@@ -1330,6 +1327,9 @@
             ],
             "Dictionary: %1$d entries in %2$d categories.": [
                 "Diccionario: %1$d entradas en %2$d categorías."
+            ],
+            "Difference": [
+                "Diferencia"
             ],
             "Difference (percentage points)": [
                 "Diferencia (puntos porcentuales)"
@@ -1360,6 +1360,9 @@
             ],
             "Difference of the change: how much more the category goes up from the first third to the last one in one group than in the other. Below 0 it goes up less, or goes down more.": [
                 "Diferencia del cambio: cuánto más sube la categoría del primer tercio al último en un grupo que en el otro. Por debajo de 0 sube menos o baja más."
+            ],
+            "Difference: percentage points of the mean person in %1$s less that in %2$s, with a 95%% t interval. The interval is not corrected for the number of classes.": [
+                "Diferencia: puntos porcentuales de la persona media en %1$s menos los de %2$s, con un intervalo t del 95 %%. El intervalo no está corregido por el número de clases."
             ],
             "Differences in each category": [
                 "Diferencias en cada categoría"
@@ -1448,9 +1451,6 @@
             "Does not": [
                 "No difiere"
             ],
-            "Does not work": [
-                "No funciona"
-            ],
             "Dotted line: its trend.": [
                 "Línea de puntos: su tendencia."
             ],
@@ -1516,6 +1516,9 @@
             ],
             "Each phase was compared with the baseline before it.": [
                 "Cada fase se comparó con la línea base anterior."
+            ],
+            "Each question is corrected on its own, not the whole table.": [
+                "Cada pregunta se corrige por separado, no la tabla entera."
             ],
             "Each row adds up to 100: it is how the segments of that text are shared among the classes. Main class is the largest one, and it is empty if two are tied.": [
                 "Cada fila suma 100: es cómo se reparten entre las clases los segmentos de ese texto. La clase principal es la mayor, y queda vacía si dos empatan."
@@ -1619,8 +1622,8 @@
             "Few words of joy means an unhappy person": [
                 "Pocas palabras de alegría indican una persona infeliz"
             ],
-            "Fewer than 4 seed words found in: %s. With so few the model can mistake one construct for another; add more.": [
-                "Menos de 4 palabras semilla halladas en: %s. Con tan pocas el modelo puede confundir un constructo con otro; añada más."
+            "Fewer than 4 seed words found in: %s. With so few the model can mistake one construct for another; add more. If you change it after looking at the results, take the p values as exploratory.": [
+                "Menos de 4 palabras semilla halladas en: %s. Con tan pocas el modelo puede confundir un constructo con otro; añada más. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "Fewer than 5 people say %1$d of them (%2$s): another sample could easily not repeat them.": [
                 "Menos de 5 personas dicen %1$d de ellas (%2$s): otra muestra podría no repetirlas."
@@ -2015,8 +2018,8 @@
             "In each side": [
                 "En cada lado"
             ],
-            "In no category, from the most to the least said; stop words are left out. If one belongs to a category, add it to the dictionary and run it again.": [
-                "No están en ninguna categoría, de la más a la menos dicha; no se incluyen las palabras vacías. Si alguna es de una categoría, añádala al diccionario y repita el análisis."
+            "In no category, from the most to the least said; stop words are left out. If one belongs to a category, add it to the dictionary and run it again. If you change it after looking at the results, take the p values as exploratory.": [
+                "No están en ninguna categoría, de la más a la menos dicha; no se incluyen las palabras vacías. Si alguna es de una categoría, añádala al diccionario y repita el análisis. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "In Spanish an accent can change the word. If your texts were written without care for them, ignore them.": [
                 "En español una tilde puede cambiar la palabra. Si sus textos se escribieron sin cuidarlas, no las tenga en cuenta."
@@ -2149,9 +2152,6 @@
             ],
             "Inside the texts, from the start to the end, there are clear changes in %s.": [
                 "Dentro de los textos, del principio al final, hay cambios claros en %s."
-            ],
-            "Installation Check": [
-                "Comprobación de la instalación"
             ],
             "Interpretation of the categories": [
                 "Interpretación de las categorías"
@@ -2315,8 +2315,8 @@
             "It is not said how steady the topics are: at least 10 people are needed to leave some out.": [
                 "No se dice cuán estables son los temas: hacen falta al menos 10 personas para poder dejar fuera a algunas."
             ],
-            "It is not stable (%1$.2f; in the worst repetition, %2$.2f): part of the score is chance. Add seed words before comparing people with it.": [
-                "No es estable (%1$.2f; en la peor repetición, %2$.2f): parte de la puntuación es azar. Añada palabras semilla antes de comparar personas con ella."
+            "It is not stable (%1$.2f; in the worst repetition, %2$.2f): part of the score is chance. Add seed words before comparing people with it. If you change it after looking at the results, take the p values as exploratory.": [
+                "No es estable (%1$.2f; en la peor repetición, %2$.2f): parte de la puntuación es azar. Añada palabras semilla antes de comparar personas con ella. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "It is repeated in several people, but not at three different moments: it can be said that they changed, and not yet what changed them.": [
                 "Se repite en varias personas, pero no en tres momentos distintos: se puede decir que cambiaron, y todavía no qué las cambió."
@@ -2438,20 +2438,11 @@
             "Left out, because only one person has them: %s.": [
                 "Quedan fuera, porque solo los tiene una persona: %s."
             ],
-            "Lexical diversity and words that tell groups apart": [
-                "Diversidad léxica y palabras que distinguen grupos"
-            ],
             "Lexical diversity was measured with TTR, MATTR (Covington & McFall, 2010; windows of %d words), MTLD (McCarthy & Jarvis, 2010) and entropy.": [
                 "La diversidad léxica se midió con TTR, MATTR (Covington y McFall, 2010; ventanas de %d palabras), MTLD (McCarthy y Jarvis, 2010) y entropía."
             ],
             "Lexical Worlds": [
                 "Mundos léxicos"
-            ],
-            "Libraries": [
-                "Librerías"
-            ],
-            "Library": [
-                "Librería"
             ],
             "Lists in which one word stands out, at least one and a half times the next one: %s.": [
                 "Listas en las que una palabra destaca, al menos una vez y media la siguiente: %s."
@@ -2501,8 +2492,8 @@
             "Main topic": [
                 "Tema principal"
             ],
-            "Many texts: 4000 words that count, or more": [
-                "Muchos textos: 4000 palabras que cuentan, o más"
+            "Many texts: about 500 words that count for each topic": [
+                "Muchos textos: unas 500 palabras con contenido por tema"
             ],
             "Map of similarity": [
                 "Mapa de similitud"
@@ -2545,6 +2536,9 @@
             ],
             "Mean of each phase: %s.": [
                 "Media de cada fase: %s."
+            ],
+            "Means of people: each person counts once, however much they say.": [
+                "Medias de personas: cada persona cuenta una vez, diga lo que diga."
             ],
             "Measure": [
                 "Medida"
@@ -2657,14 +2651,8 @@
             "Narrative Lab": [
                 "Narrative Lab"
             ],
-            "NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s.": [
-                "NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s."
-            ],
             "NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s.": [
                 "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
-            ],
-            "NarrativeLab turns texts (open answers, interviews, narratives) into measurable variables and relates them to the rest of the data. In development: this version describes the texts (frequencies, vocabulary, readability), shows the use of words in their context, compares groups and moments, finds lexical worlds (Reinert) and topics (stm), and measures constructs from seed words. It uses no pretrained model, downloads nothing, and no text leaves the computer.": [
-                "NarrativeLab convierte textos (respuestas abiertas, entrevistas, narraciones) en variables medibles y las relaciona con el resto de los datos. En desarrollo: esta versión describe los textos (frecuencias, vocabulario, legibilidad), muestra el uso de las palabras en su contexto, compara grupos y momentos, encuentra mundos léxicos (Reinert) y temas (stm), y mide constructos a partir de palabras semilla. No usa ningún modelo preentrenado, no descarga nada y ningún texto sale del equipo."
             ],
             "Near each other at least (times)": [
                 "Cerca una de otra al menos (veces)"
@@ -2692,9 +2680,6 @@
             ],
             "Network of words": [
                 "Red de palabras"
-            ],
-            "Networks of words": [
-                "Redes de palabras"
             ],
             "Never leave out": [
                 "No omitir nunca"
@@ -2783,8 +2768,8 @@
             "No word of the table is said by half of them: each one tells something different, and there is no common vocabulary to describe.": [
                 "Ninguna palabra de la tabla la dice la mitad: cada persona cuenta algo distinto, y no hay un vocabulario común que describir."
             ],
-            "No word of these categories is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. It may be that nobody speaks of it, or that the participants say it with other words.": [
-                "Ninguna palabra de estas categorías está en los textos: %s. No se calculan: quedan fuera de las puntuaciones, los efectos y las columnas guardadas. Puede que nadie hable de eso, o que los participantes lo digan con otras palabras."
+            "No word of these categories is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. It may be that nobody speaks of it, or that the participants say it with other words. If you change it after looking at the results, take the p values as exploratory.": [
+                "Ninguna palabra de estas categorías está en los textos: %s. No se calculan: quedan fuera de las puntuaciones, los efectos y las columnas guardadas. Puede que nadie hable de eso, o que los participantes lo digan con otras palabras. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "No word stands out much from the next one (%.1f times at most): read each list as a whole and not by its first word.": [
                 "Ninguna palabra sobresale mucho de la siguiente (%.1f veces como máximo): lea cada lista entera y no por su primera palabra."
@@ -2849,8 +2834,8 @@
             "None of the first %1$d of the table is used by half of the people: the list gathers what each one tells, and is not a common vocabulary.": [
                 "Ninguna de las primeras %1$d de la tabla la usa la mitad de las personas: la lista reúne lo que cuenta cada una, y no es un vocabulario común."
             ],
-            "None of the seed words of these constructs is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. Change the words or remove the construct.": [
-                "Ninguna palabra semilla de estos constructos está en los textos: %s. No se calculan: quedan fuera de las puntuaciones, los efectos y las columnas guardadas. Cambie las palabras o quite el constructo."
+            "None of the seed words of these constructs is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. Change the words or remove the construct. If you change it after looking at the results, take the p values as exploratory.": [
+                "Ninguna palabra semilla de estos constructos está en los textos: %s. No se calculan: quedan fuera de las puntuaciones, los efectos y las columnas guardadas. Cambie las palabras o quite el constructo. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "None of the words compared is clearly said more here.": [
                 "Ninguna de las palabras comparadas se dice claramente más aquí."
@@ -2906,11 +2891,8 @@
             "Not yet: fewer than 6 sessions of a person": [
                 "Todavía no: menos de 6 sesiones de una persona"
             ],
-            "Not yet: under 2000 words that count": [
-                "Todavía no: menos de 2000 palabras que cuentan"
-            ],
-            "Not yet: under 750 words that count": [
-                "Todavía no: menos de 750 palabras que cuentan"
+            "Not yet: under 1000 words that count": [
+                "Todavía no: menos de 1000 palabras con contenido"
             ],
             "Notes in square brackets: left out.": [
                 "Notas entre corchetes: se excluyen."
@@ -3020,14 +3002,17 @@
             "One person says half or more of topic %s, so do not read it as a subject of everyone.": [
                 "Una sola persona dice la mitad o más del tema %s; no lo lea como un asunto de todos."
             ],
+            "One person says half or more of: %s. Read it as the way that person speaks, and not as that of everyone.": [
+                "Una persona dice la mitad o más de: %s. Léalo como la forma de hablar de esa persona y no como la de todos."
+            ],
             "One person was followed for %1$d sessions, in the phases %2$s; the phase of the first session is the baseline.": [
                 "Se siguió a una persona durante %1$d sesiones, en las fases %2$s; la fase de la primera sesión es la línea base."
             ],
             "Only %1$d are used at least %2$d times.": [
                 "Solo %1$d se usan al menos %2$d veces."
             ],
-            "Only one construct has seed words in the texts, and there is nothing to share the texts with. Add words to the others, or a free topic.": [
-                "Solo un constructo tiene palabras semilla en los textos, y no hay con qué repartir los textos. Añada palabras a los otros, o un tema libre."
+            "Only one construct has seed words in the texts, and there is nothing to share the texts with. Add words to the others, or a free topic. If you change it after looking at the results, take the p values as exploratory.": [
+                "Solo un constructo tiene palabras semilla en los textos, y no hay con qué repartir los textos. Añada palabras a los otros, o un tema libre. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "Only one of the %1$d documents of %2$s is above the median of %3$s; if the groups were alike it would be about half.": [
                 "Solo uno de los %1$d documentos de %2$s está por encima de la mediana de %3$s; si los grupos fueran iguales sería cerca de la mitad."
@@ -3230,9 +3215,6 @@
             "Phases and Change": [
                 "Fases y cambio"
             ],
-            "Phases of a single case": [
-                "Fases de un caso único"
-            ],
             "Pleasant and unpleasant": [
                 "Lo agradable y lo desagradable"
             ],
@@ -3293,9 +3275,6 @@
             "Plot of the words that change": [
                 "Gráfico de las palabras que cambian"
             ],
-            "Plots": [
-                "Gráficos"
-            ],
             "Position in the document (from its start to its end)": [
                 "Posición en el documento (de su inicio a su final)"
             ],
@@ -3350,6 +3329,9 @@
             "Read the texts with the highest score in %1$s and check that they speak of it: that is the evidence that the score measures what you say.": [
                 "Lea los textos con la puntuación más alta en %1$s y compruebe que hablan de él: esa es la prueba de que la puntuación mide lo que usted dice."
             ],
+            "Read these rows with caution: %s did not hold well when the calculation was repeated.": [
+                "Lea estas filas con cautela: %s no se sostuvo bien al repetir el cálculo."
+            ],
             "Readability": [
                 "Legibilidad"
             ],
@@ -3389,9 +3371,6 @@
             "Regression: sessions taken as independent.": [
                 "Regresión: sesiones tomadas como independientes."
             ],
-            "Reinert's lexical worlds": [
-                "Mundos léxicos de Reinert"
-            ],
             "Repetitions with other random numbers": [
                 "Repeticiones con otros números al azar"
             ],
@@ -3406,9 +3385,6 @@
             ],
             "Reproducibility record": [
                 "Registro de reproducibilidad"
-            ],
-            "Result": [
-                "Resultado"
             ],
             "rises": [
                 "sube"
@@ -3455,9 +3431,6 @@
             "SE": [
                 "EE"
             ],
-            "Seconds": [
-                "Segundos"
-            ],
             "Seed": [
                 "Semilla"
             ],
@@ -3470,8 +3443,8 @@
             "Seed words": [
                 "Palabras semilla"
             ],
-            "Seed words, and 1500 words that count": [
-                "Palabras semilla y 1500 palabras que cuentan"
+            "Seed words, and about 500 words that count for each construct and free topic": [
+                "Palabras semilla, y unas 500 palabras con contenido por constructo y tema libre"
             ],
             "Seed words: the ones you wrote, and how many of them are in the texts.": [
                 "Palabras semilla: las que usted escribió, y cuántas de ellas están en los textos."
@@ -3487,9 +3460,6 @@
             ],
             "Segments: about %1$d words, joined up to %2$s kept words.": [
                 "Segmentos: unas %1$d palabras, unidos hasta tener %2$s palabras útiles."
-            ],
-            "Send this report, with the notes of the table, to the authors of the module.": [
-                "Envíe este informe, con las notas de la tabla, a los autores del módulo."
             ],
             "Sentences": [
                 "Frases"
@@ -3527,8 +3497,8 @@
             "Sessions without words, left out of the calculation: %s.": [
                 "Sesiones sin palabras, fuera del cálculo: %s."
             ],
-            "Several topics do not hold with %d: ask for fewer, or tick the comparison of several numbers of topics to see which one holds best.": [
-                "Varios temas no se sostienen con %d: pida menos, o marque la comparación de varios números de temas para ver cuál se sostiene mejor."
+            "Several topics do not hold with %d: ask for fewer, or tick the comparison of several numbers of topics to see which one holds best. If you change it after looking at the results, take the p values as exploratory.": [
+                "Varios temas no se sostienen con %d: pida menos, o marque la comparación de varios números de temas para ver cuál se sostiene mejor. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "Share of distinct words (TTR)": [
                 "Proporción de palabras distintas (TTR)"
@@ -3565,9 +3535,6 @@
             ],
             "Size of the change": [
                 "Tamaño del cambio"
-            ],
-            "Size of the change between phases": [
-                "Tamaño del cambio entre fases"
             ],
             "Size of the differences": [
                 "Tamaño de las diferencias"
@@ -3607,9 +3574,6 @@
             ],
             "Spanish": [
                 "Español"
-            ],
-            "Splitting texts into words": [
-                "División de los textos en palabras"
             ],
             "Spread (entropy)": [
                 "Reparto (entropía)"
@@ -3782,12 +3746,6 @@
             "Test": [
                 "Prueba"
             ],
-            "Test plot": [
-                "Gráfico de prueba"
-            ],
-            "Test Plot": [
-                "Gráfico de prueba"
-            ],
             "Test: exact.": [
                 "Prueba: exacta."
             ],
@@ -3883,9 +3841,6 @@
             ],
             "The %d clear differences say who speaks more of what, and not why: people were not placed in their groups by the study.": [
                 "Las diferencias claras (%d) dicen quién habla más de qué, y no por qué: el estudio no puso a las personas en sus grupos."
-            ],
-            "The %d libraries load and give the expected result.": [
-                "Las %d librerías cargan y dan el resultado esperado."
             ],
             "The %d pairs are all less alike than chance gives: each group has its own way of talking.": [
                 "Los %d pares se parecen menos de lo que da el azar: cada grupo tiene su propia forma de hablar."
@@ -3989,8 +3944,8 @@
             "The classes are steady: joining the segments up to %2$d words instead of %1$d, %3$.0f%% of them stay in the same class.": [
                 "Las clases son estables: al unir los segmentos hasta %2$d palabras en vez de %1$d, el %3$.0f %% sigue en la misma clase."
             ],
-            "The classes depend a lot on the length of the segments: joining them up to %2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not build on them yet: try fewer classes or the double classification.": [
-                "Las clases dependen mucho de la longitud de los segmentos: al unirlos hasta %2$d palabras en vez de %1$d, solo el %3$.0f %% sigue en la misma clase. No construya aún nada sobre ellas: pruebe con menos clases o con la clasificación doble."
+            "The classes depend a lot on the length of the segments: joining them up to %2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not build on them yet: try fewer classes or the double classification. If you change it after looking at the results, take the p values as exploratory.": [
+                "Las clases dependen mucho de la longitud de los segmentos: al unirlos hasta %2$d palabras en vez de %1$d, solo el %3$.0f %% sigue en la misma clase. No construya aún nada sobre ellas: pruebe con menos clases o con la clasificación doble. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "The classes depend partly on the length of the segments: joining them up to %2$d words instead of %1$d, %3$.0f%% stay in the same class. The double classification keeps only what does not depend on it.": [
                 "Las clases dependen en parte de la longitud de los segmentos: al unirlos hasta %2$d palabras en vez de %1$d, el %3$.0f %% sigue en la misma clase. La clasificación doble se queda solo con lo que no depende de ella."
@@ -4175,12 +4130,6 @@
             "The lexical diversity (MATTR, window of %1$d words) has a median of %2$.2f in the %3$d documents long enough.": [
                 "La diversidad léxica (MATTR, ventana de %1$d palabras) tiene una mediana de %2$.2f en los %3$d documentos con longitud suficiente."
             ],
-            "The library runs, but its result is not the expected one.": [
-                "La librería se ejecuta, pero su resultado no es el esperado."
-            ],
-            "The library stopped with this message: %s": [
-                "La librería se detuvo con este mensaje: %s"
-            ],
             "The likely cause is one person who speaks in their own way: at least half of the small classes (%s) is of one person. Look at that text before going on.": [
                 "La causa probable es una persona que habla a su manera: al menos la mitad de las clases pequeñas (%s) es de una sola persona. Mire ese texto antes de seguir."
             ],
@@ -4364,8 +4313,14 @@
             "The part of the classes did not differ (lowest corrected p: %s).": [
                 "La parte de las clases no difirió (p corregida más baja: %s)."
             ],
+            "The parts add up to 100: what one gains the others lose, and each difference is tested on its own, with the parts taken as if they had no error.": [
+                "Las partes suman 100: lo que gana una lo pierden otras, y cada diferencia se contrasta por separado, con las partes tomadas como si no tuvieran error."
+            ],
             "The parts of a side add up to 100: when one class takes more room, the others have less. With these differences, do not count each one as a separate finding.": [
                 "Las partes de un lado suman 100: cuando una clase ocupa más sitio, a las otras les queda menos. No cuente cada una de estas diferencias como un hallazgo aparte."
+            ],
+            "The parts of each text add up to 100, so what goes up in one goes down in others. Each one is tested on its own, and the uncertainty of estimating the parts is not carried into p or the intervals.": [
+                "Las partes de cada texto suman 100: lo que sube en una baja en otras. Cada una se contrasta por separado, y la incertidumbre de estimar las partes no pasa a p ni a los intervalos."
             ],
             "The parts of each text add up to 100, with the rest. In the plot each bar is a text or, with more than 30, the mean of a group; each colour is a construct.": [
                 "Las partes de cada texto suman 100, con el resto. En el gráfico cada barra es un texto o, si hay más de 30, la media de un grupo; cada color es un constructo."
@@ -4478,8 +4433,8 @@
             "The results below use %1$d topics (%2$.1f), about as steady as the best: it is a reasonable choice if you can tell them apart.": [
                 "Los resultados de abajo usan %1$d temas (%2$.1f), casi tan estables como los mejores: es una elección razonable si puede distinguirlos."
             ],
-            "The results below use %1$d topics, which hold worse (%2$.1f): try %3$d before interpreting them.": [
-                "Los resultados de abajo usan %1$d temas, que se sostienen peor (%2$.1f): pruebe con %3$d antes de interpretarlos."
+            "The results below use %1$d topics, which hold worse (%2$.1f): try %3$d before interpreting them. If you change it after looking at the results, take the p values as exploratory.": [
+                "Los resultados de abajo usan %1$d temas, que se sostienen peor (%2$.1f): pruebe con %3$d antes de interpretarlos. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "The results below use %d topics, the number that holds best.": [
                 "Los resultados de abajo usan %d temas, el número que mejor se sostiene."
@@ -4529,8 +4484,8 @@
             "The score of each text in a category is its uses divided by all the words of the text, times 100.": [
                 "La puntuación de cada texto en una categoría son sus usos divididos entre todas las palabras del texto, por 100."
             ],
-            "The score of these constructs hardly follows their seed words: %s. The model may have taken them for something else; read their words before using them.": [
-                "La puntuación de estos constructos apenas sigue a sus palabras semilla: %s. El modelo puede haberlos tomado por otra cosa; lea sus palabras antes de usarlos."
+            "The score of these constructs hardly follows their seed words: %s. The model may have taken them for something else; read their words before using them. If you change it after looking at the results, take the p values as exploratory.": [
+                "La puntuación de estos constructos apenas sigue a sus palabras semilla: %s. El modelo puede haberlos tomado por otra cosa; lea sus palabras antes de usarlos. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "The scores are stable and follow their seed words, so they can be used to compare people.": [
                 "Las puntuaciones son estables y siguen a sus palabras semilla, así que sirven para comparar personas."
@@ -4802,20 +4757,20 @@
             "Then look at how many texts there are and how long. Few long interviews suit Lexical Worlds; many answers suit Topics and Variables.": [
                 "Luego mire cuántos textos hay y de qué longitud. Pocas entrevistas largas van con Mundos léxicos; muchas respuestas, con Temas y variables."
             ],
-            "There are %1$d texts for %2$d topics, fewer than 10 for each one. The model calculates all the same, but the topics may be made of a few texts. Ask for fewer topics; for a few long interviews, Lexical Worlds suits them better.": [
-                "Hay %1$d textos para %2$d temas, menos de 10 por cada uno. El modelo calcula igual, pero los temas pueden salir de unos pocos textos. Pida menos temas; para pocas entrevistas largas conviene más Mundos léxicos."
+            "There are %1$d texts for %2$d topics, fewer than 10 for each one. The model calculates all the same, but the topics may be made of a few texts. Ask for fewer topics; for a few long interviews, Lexical Worlds suits them better. If you change it after looking at the results, take the p values as exploratory.": [
+                "Hay %1$d textos para %2$d temas, menos de 10 por cada uno. El modelo calcula igual, pero los temas pueden salir de unos pocos textos. Pida menos temas; para pocas entrevistas largas conviene más Mundos léxicos. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "There are %1$d texts of %2$d people, and the one in the middle has %3$d words.": [
                 "Hay %1$d textos de %2$d personas, y el del medio tiene %3$d palabras."
             ],
-            "There are %1$d texts or segments with words, fewer than 10 for each construct. The model calculates all the same, but the scores are not very reliable; with long interviews, tick 'Cut long texts into segments'.": [
-                "Hay %1$d textos o segmentos con palabras, menos de 10 por constructo. El modelo calcula igual, pero las puntuaciones son poco fiables; si las entrevistas son largas, marque «Cortar los textos largos en segmentos»."
+            "There are %1$d texts or segments with words, fewer than 10 for each construct. The model calculates all the same, but the scores are not very reliable; with long interviews, tick 'Cut long texts into segments'. If you change it after looking at the results, take the p values as exploratory.": [
+                "Hay %1$d textos o segmentos con palabras, menos de 10 por constructo. El modelo calcula igual, pero las puntuaciones son poco fiables; si las entrevistas son largas, marque «Cortar los textos largos en segmentos». Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
-            "There are %1$d words that count for %2$d constructs, under 500 for each one. In our simulations with fewer the model often missed some.": [
-                "Hay %1$d palabras que cuentan para %2$d constructos, menos de 500 para cada uno. En nuestras simulaciones, con menos el modelo a menudo no halló alguno."
+            "There are %1$d words that count for %2$d constructs, under 500 for each one. In our simulations with fewer the model often missed some. If you change it after looking at the results, take the p values as exploratory.": [
+                "Hay %1$d palabras que cuentan para %2$d constructos, menos de 500 para cada uno. En nuestras simulaciones, con menos el modelo a menudo no halló alguno. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
-            "There are %1$d words that count for %2$d topics, under 500 for each one. In our simulations with fewer the model often missed some.": [
-                "Hay %1$d palabras que cuentan para %2$d temas, menos de 500 para cada uno. En nuestras simulaciones, con menos el modelo a menudo no halló alguno."
+            "There are %1$d words that count for %2$d topics, under 500 for each one. In our simulations with fewer the model often missed some. If you change it after looking at the results, take the p values as exploratory.": [
+                "Hay %1$d palabras que cuentan para %2$d temas, menos de 500 para cada uno. En nuestras simulaciones, con menos el modelo a menudo no halló alguno. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "There are %d more in the table.": [
                 "Hay %d más en la tabla."
@@ -4826,8 +4781,8 @@
             "There are %d people. This analysis looks at each one; to compare groups or moments of many people, use Emotions and Categories or Compare Groups.": [
                 "Hay %d personas. Este análisis mira a cada una; para comparar grupos o momentos de muchas personas, use Emociones y categorías o Comparar grupos."
             ],
-            "There are %d segments, fewer than 100. In our simulations the classes were less exact with so few: read them with caution.": [
-                "Hay %d segmentos, menos de 100. En nuestras simulaciones las clases fueron menos exactas con tan pocos: léalas con cautela."
+            "There are %d segments, fewer than 100. In our simulations the classes were less exact with so few: read them with caution. If you change it after looking at the results, take the p values as exploratory.": [
+                "Hay %d segmentos, menos de 100. En nuestras simulaciones las clases fueron menos exactas con tan pocos: léalas con cautela. Si lo cambia después de mirar los resultados, tome los valores p como exploratorios."
             ],
             "There are enough uses in every category, and the texts are long (%.0f words in the middle one).": [
                 "Hay bastantes usos en todas las categorías, y los textos son largos (%.0f palabras el del medio)."
@@ -4912,6 +4867,9 @@
             ],
             "These lines start with what looks like a label that is in neither list, so they were read as part of the turn above: line(s) %s. Add it in 'Who Speaks in the Interviews'.": [
                 "Estas líneas empiezan con lo que parece una etiqueta que no está en ninguna de las dos listas, así que se leyeron como parte del turno anterior: línea(s) %s. Añádala en «Quién habla en las entrevistas»."
+            ],
+            "These lists show only the strongest of very many pairs of words, so their first values are larger than they would be in new texts. Use them to know where to read, not to prove.": [
+                "Estas listas muestran solo las más fuertes de muchísimas parejas de palabras, así que sus primeros valores son mayores de lo que serían en textos nuevos. Úselas para saber dónde leer, no para demostrar."
             ],
             "These participants of the data have no interview in the box: %s.": [
                 "Estos participantes de los datos no tienen entrevista en la caja: %s."
@@ -5294,9 +5252,6 @@
             "Variety of the vocabulary (MATTR)": [
                 "Variedad del vocabulario (MATTR)"
             ],
-            "Version": [
-                "Versión"
-            ],
             "very difficult, on Flesch's scale": [
                 "muy difícil, en la escala de Flesch"
             ],
@@ -5431,9 +5386,6 @@
             ],
             "What the map of similarity shows": [
                 "Qué muestra el mapa de similitud"
-            ],
-            "What the module uses it for": [
-                "Para qué la usa el módulo"
             ],
             "What the network shows": [
                 "Qué muestra la red"
@@ -5681,11 +5633,8 @@
             "With caution: small groups": [
                 "Con cautela: grupos pequeños"
             ],
-            "With caution: under 1500 words that count": [
-                "Con cautela: menos de 1500 palabras que cuentan"
-            ],
-            "With caution: under 4000 words that count": [
-                "Con cautela: menos de 4000 palabras que cuentan"
+            "With caution: under 2000 words that count": [
+                "Con cautela: menos de 2000 palabras con contenido"
             ],
             "With caution: very short texts": [
                 "Con cautela: textos muy cortos"
@@ -5900,9 +5849,6 @@
             "Words that a negation reaches": [
                 "Palabras que alcanza una negación"
             ],
-            "Words that appear in the same text": [
-                "Palabras que aparecen en el mismo texto"
-            ],
             "Words That Change": [
                 "Palabras que cambian"
             ],
@@ -5962,9 +5908,6 @@
             ],
             "Words you looked for": [
                 "Palabras buscadas"
-            ],
-            "Works": [
-                "Funciona"
             ],
             "Write at least one construct in 'Constructs': a name and, beside it, the words that people would use to speak of it, separated by commas. For example, 'Support' and 'help*, friend*, family, together'.": [
                 "Escriba al menos un constructo en «Constructos»: un nombre y, a su lado, las palabras que usarían las personas para hablar de él, separadas por comas. Por ejemplo, «Apoyo» y «ayud*, amig*, familia, juntos»."

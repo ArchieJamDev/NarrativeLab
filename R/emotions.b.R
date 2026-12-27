@@ -229,6 +229,7 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             .nl_fill_rows(res$categoryTable, values)
             res$categoryTable$setNote("percent", txt("percent_note"))
+            res$categoryTable$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
             res$categoryTable$setNote("denied", if (o$negation == "count") txt("denied_note_count") else txt(paste0("denied_note_", o$negation), as.integer(o$negationWindow)))
             res$categoryTable$setNote("entries", txt("entries_note"))
             .nl_fill_rows(res$coverage, data.frame(kind = c(txt("all_words"), txt("content_words")), found$coverage$rows, stringsAsFactors = FALSE))

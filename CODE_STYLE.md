@@ -117,14 +117,14 @@ Every file must begin with a bilingual description.
 Example
 
 # -----------------------------------------------------------------------------
-# Independent Groups Analysis
-# ES: Análisis de grupos independientes.
+# Lexical Worlds Analysis
+# ES: Análisis de Mundos léxicos.
 #
-# This file implements the complete analytical workflow for independent-group
-# assumption diagnostics.
+# This file implements the complete workflow that finds the ways of speaking in
+# a corpus with Reinert's method.
 #
-# ES: Este archivo implementa el flujo completo para el diagnóstico de
-# supuestos en grupos independientes.
+# ES: Este archivo implementa el flujo completo que encuentra las formas de
+# hablar de un corpus con el método de Reinert.
 # -----------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
@@ -139,9 +139,9 @@ Workflow
 
 1. Validate input
 2. Prepare data
-3. Compute descriptives
-4. Detect outliers
-5. Evaluate assumptions
+3. Count the words
+4. Fit the model
+5. Test by people
 6. Generate graphics
 7. Build interpretations
 8. Assemble report
@@ -186,14 +186,14 @@ Documentation must explain
 Example
 
 # -----------------------------------------------------------------------------
-# Compute Cook's distance.
-# ES: Calcular la distancia de Cook.
+# Count the words of each segment.
+# ES: Contar las palabras de cada segmento.
 #
-# Identifies potentially influential observations by measuring the impact of
-# each case on the fitted regression model.
+# The classes are formed from segments by words: a word in too few segments
+# says nothing about how they differ.
 #
-# ES: Identifica observaciones potencialmente influyentes midiendo el impacto
-# de cada caso sobre el modelo ajustado.
+# ES: Las clases se forman con los segmentos por palabras: una palabra en muy
+# pocos segmentos no dice nada de cómo difieren.
 # -----------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------

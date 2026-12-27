@@ -31,8 +31,10 @@
              context = if (facts$words < 500) "few_words" else "fits",
              compare = if (facts$people < 6) "few_people" else if (facts$people < 20) "small_groups" else "fits",
              worlds = if (facts$segments < 100) "few_segments" else "fits",
-             topics = limit(facts$content, 2000, 4000, "topics"),
-             constructs = limit(facts$content, 750, 1500, "constructs"),
+             # About 500 words that count for each topic or construct, as their own warnings ask (validation/sample_size.R).
+             # ES: Unas 500 palabras con contenido por tema o constructo, como piden sus avisos.
+             topics = limit(facts$content, 1000, 2000, "topics"),
+             constructs = limit(facts$content, 1000, 2000, "constructs"),
              categories = if (facts$middle < 50) "short_texts" else "fits",
              followup = if (facts$moments < 6) "no_sessions" else if (facts$moments < 10) "few_sessions" else "fits")
     if (follow == "person")

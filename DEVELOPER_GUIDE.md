@@ -888,9 +888,11 @@ marked (here) were observed while building this base.
   `nsyllable()` in English, hence with `textstat_readability()`. The module carries what it needs
   in its own code (`R/stopword-lists.R`), and `test-audit.R` rejects those calls.
 - **Loading in jamovi (here).** `build-jmo.yml` loads every package of the .jmo with the R that
-  jamovi bundles and with jamovi's own library, and runs the Installation Check. It proves that the packages
+  jamovi bundles and with jamovi's own library, and asks each library for a known answer (`R/library-checks.R`). It proves that the packages
   load and calculate, not that the panel and the results look right: that is checked
   by hand in jamovi.
+- **macOS (here).** The .jmo is built and loaded in jamovi on Windows only. macOS runs the tests of the package; its .jmo is built by the jamovi
+  library, which builds every platform, and is checked there by hand before it is announced.
 - **Versions of the tests (here).** `jamovi-check.yml` uses jamovi's copy of CRAN
   (2026-05-11) on Linux and Windows. Change the date there when jamovi changes its copy.
 - **Licences (here).** A library enters DESCRIPTION together with its line in

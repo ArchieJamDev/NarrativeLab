@@ -97,11 +97,10 @@ example_options <- function(name) switch(name,
     singlecase = list(source = "column", text = "story", docId = "person", phase = "phase", moment = "session", categoryName = "x",
                       categoryWords = "cama, agua, sueldo, deuda, banco", showSessions = TRUE, randomStart = TRUE, minPhase = 2, showWords = TRUE),
     methodguide = list(source = "column", text = "story", docId = "id", question = "topics"),
-    libcheck = list(),
     stop("Add the analysis ", name, " to example_options() in test-audit.R"))
 # The same, for each way in which an analysis can be used: the box is another way in.
 # ES: Lo mismo, para cada forma de usar un análisis: la caja es otra entrada.
-example_cases <- function(name) c(list(example_options(name)), if (name != "libcheck") list(utils::modifyList(list(
+example_cases <- function(name) c(list(example_options(name)), list(utils::modifyList(list(
     source = "box", docId = "id", unit = "interview",
     transcripts = paste("### A | antes | base", "E: \u00bfTrabajaba?", "P: S\u00ed, en el mercado.", "### B | antes",
                         paste("P: Yo era", secret), "### A | despu\u00e9s", "P: Ya no trabajo en el mercado.", sep = "\n")),
@@ -384,7 +383,7 @@ test_that("the rows are laid out before the calculation, with the header of the 
 # -----------------------------------------------------------------------------
 
 test_that("every plot has its interpretation, and every analysis closes with a conclusion and its method", {
-    for (name in setdiff(analyses(), "libcheck")) {
+    for (name in analyses()) {
         names <- vapply(results_of(name), `[[`, "", "name")
         plots <- vapply(results_of_type(name, "Image"), `[[`, "", "name")
         expect_true(all(sprintf("%sReading", plots) %in% names), info = name)
@@ -448,19 +447,6 @@ test_that("the signal with which jamovi restarts an analysis is never caught", {
     }
 })
 
-test_that("a restart stops the analysis in the middle", {
-    a <- build("libcheck")
-    a$init()
-    calls <- 0
-    checks <- lapply(NarrativeLab:::.nl_library_checks(), function(f) function() {
-        calls <<- calls + 1
-        stop(structure(class = c("error", "condition"), list(message = "restart", call = NULL, code = "restart")))
-    })
-    testthat::local_mocked_bindings(.nl_library_checks = function() checks, .package = "NarrativeLab")
-    expect_error(a$run(), "restart")
-    expect_equal(calls, 1)
-})
-
 test_that("no analysis changes the random numbers of the session, and seeds have one way in", {
     for (name in analyses()) {
         set.seed(20)
@@ -515,7 +501,7 @@ test_that("one option hides all the fixed text, and what speaks of the data stay
     said <- function(a) paste(unlist(lapply(a$results$items, function(it)
         if (it$visible && inherits(it, c("Preformatted", "Text"))) it$content)), collapse = "\n")
     seen <- character()
-    for (name in setdiff(analyses(), "libcheck")) {
+    for (name in analyses()) {
         guides <- grep("^(intro|.*[gG]uide.*)$", vapply(results_of(name), `[[`, "", "name"), value = TRUE)
         for (options in example_cases(name)) {
             with <- run_all(name, c(options, showGuides = TRUE))
@@ -538,7 +524,7 @@ test_that("one option hides all the fixed text, and what speaks of the data stay
 })
 
 test_that("every text carries its own title, because jamovi leaves the title of a Text out of a PDF", {
-    for (name in setdiff(analyses(), "libcheck")) for (options in example_cases(name))
+    for (name in analyses()) for (options in example_cases(name))
         for (it in run_all(name, options)$results$items)
             if (it$visible && inherits(it, "Text")) {
                 expect_match(it$content, "^\\*\\*[^\n]+\\*\\*\n\n", info = paste(name, it$name))
@@ -635,12 +621,6 @@ test_that("the module has one icon, drawn for the ribbon, and a short descriptio
     expect_match(svg, "viewBox=\"0 0 74 44\"", fixed = TRUE)
     expect_false(grepl("metadata|c2pa|inkscape|sodipodi", svg))
     expect_lte(nchar(trimws(meta$description)), 500)
-})
-
-test_that("the check of the installation leaves the menu before the version 1.0.0", {
-    version <- read.dcf(repo_file("DESCRIPTION"), fields = "Version")[[1]]
-    skip_if(package_version(version) < "1.0.0", "development version")
-    expect_false("libcheck" %in% analyses())
 })
 
 test_that("every reference that a table cites is in the bibliography", {

@@ -1144,7 +1144,7 @@ singlecaseBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "singlecase",
-                version = c(0,9,0),
+                version = c(0,9,1),
                 options = options,
                 results = singlecaseResults$new(options=options),
                 data = data,

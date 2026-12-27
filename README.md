@@ -15,9 +15,17 @@
 
 ---
 
-**English:** NarrativeLab will be an open-source jamovi module for studying texts as a research strategy, from a quantitative approach. It is in development: there is no version to install yet.
+**English:** NarrativeLab gives a quantitative view of many interviews and other texts, in clinical practice, marketing and human resources. It accompanies the judgement of whoever works with the person; it does not replace it.
 
-**Español:** NarrativeLab será un módulo de código abierto para jamovi, dedicado al análisis de textos como estrategia de investigación, desde un enfoque cuantitativo. Está en desarrollo: todavía no hay una versión para instalar.
+If the text is the instrument (the researcher wrote it to measure: an item, a scenario, an option, a definition), use ItemSemanticLab. If the text is the data (a person produced it: an answer, an interview, a diary), use NarrativeLab.
+
+It is an open-source jamovi module in development: it is being tested and is not yet in the jamovi library.
+
+**Español:** NarrativeLab da una mirada cuantitativa a muchas entrevistas y otros textos, en clínica, mercadeo y recursos humanos. Acompaña el juicio de quien trabaja con la persona; no lo sustituye.
+
+Si el texto es el instrumento (lo escribió quien investiga para medir: un ítem, un escenario, una opción, una definición), use ItemSemanticLab. Si el texto es el dato (lo produjo una persona: una respuesta, una entrevista, un diario), use NarrativeLab.
+
+Es un módulo de código abierto para jamovi, en desarrollo: está en pruebas y todavía no está en la biblioteca de jamovi.
 
 ## Status / Estado
 
@@ -32,6 +40,10 @@
 | 4. Measure emotions and categories | 4. Medir emociones y categorías | Built / Hecho |
 | Follow one person along their sessions | Seguir a una persona en sus sesiones | Built / Hecho |
 | 5. Relate the scores to the other variables | 5. Relacionar las puntuaciones con las demás variables | Saved columns built / Columnas guardadas, hechas |
+
+*Emotions and Categories* works with your own dictionary and adds negation, coverage, the course within each text and tests by people.
+
+*Emociones y categorías* trabaja con su propio diccionario y añade la negación, la cobertura, el recorrido dentro de cada texto y pruebas por personas.
 
 The module uses CRAN packages only, without Python, pretrained models or downloads, and no text leaves the computer.
 

@@ -62,16 +62,14 @@ if (length(failed) > 0) {
     quit(status = 1)
 }
 
-analysis <- NarrativeLab:::libcheckClass$new(options = NarrativeLab:::libcheckOptions$new(), data = data.frame())
-analysis$init()
-analysis$run()
-table <- analysis$results$libraries$asDF
-print(table, right = FALSE)
-cat(analysis$results$keySummary$content, "\n", analysis$results$reproducibility$content, "\n")
-if (any(table$status != "Works")) {
-    print(analysis$results$libraries)
-    cat(sprintf("::error title=Libraries that do not calculate in jamovi::%s\n",
-                paste(table$library[table$status != "Works"], collapse = ", ")))
+checks <- NarrativeLab:::.nl_library_checks()
+right <- vapply(names(checks), function(name) isTRUE(tryCatch(suppressWarnings(checks[[name]]()), error = function(e) {
+    cat(name, ": ", conditionMessage(e), "\n", sep = "")
+    FALSE
+})), TRUE)
+print(data.frame(library = names(checks), works = right), row.names = FALSE)
+if (any(!right)) {
+    cat(sprintf("::error title=Libraries that do not calculate in jamovi::%s\n", paste(names(checks)[!right], collapse = ", ")))
     quit(status = 1)
 }
 # Text Description with its default options, in both languages.

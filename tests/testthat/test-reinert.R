@@ -242,3 +242,13 @@ test_that("one person can be analysed, without comparing anyone", {
     expect_false(a$results$groups$visible)
     expect_no_match(a$results$classReading$content, "people speak in it")
 })
+
+test_that("the difference of a class between two sides has its t interval", {
+    shares <- cbind(c(0.1, 0.2, 0.3, 0.5, 0.6, 0.7), c(0.9, 0.8, 0.7, 0.5, 0.4, 0.3))
+    level <- factor(rep(c("a", "b"), each = 3))
+    out <- NarrativeLab:::.nl_class_difference(shares, level, 1:6)
+    expect_equal(out$difference, c(0.4, -0.4))
+    expect_equal(c(out$lower[1], out$upper[1]), c(stats::t.test(shares[4:6, 1], shares[1:3, 1])$conf.int))
+    paired <- NarrativeLab:::.nl_class_difference(shares, level, c(1:3, 1:3), within = TRUE)
+    expect_equal(paired$difference, c(0.4, -0.4))
+})

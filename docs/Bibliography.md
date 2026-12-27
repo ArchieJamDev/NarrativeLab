@@ -23,7 +23,7 @@ uses it, after it has been checked against its publisher or its CRAN page
 - Mildenberger, T. (2023). Assessing keyness using permutation tests. *arXiv, 2308.13383*. https://arxiv.org/abs/2308.13383
 - Piantadosi, S. T. (2014). Zipf's word frequency law in natural language: A critical review and future directions. *Psychonomic Bulletin & Review, 21(5), 1112-1130*. https://doi.org/10.3758/s13423-014-0585-6
 - Szigriszt Pazos, F. (1993). Sistemas predictivos de legibilidad del mensaje escrito: Fórmula de perspicuidad. *Universidad Complutense de Madrid*. https://webs.ucm.es/BUCM/tesis/19911996/S/3/S3019601.pdf
-- Reinert, A. (1983). Une méthode de classification descendante hiérarchique : application à
+- Reinert, M. (1983). Une méthode de classification descendante hiérarchique : application à
   l'analyse lexicale par contexte. *Les cahiers de l'analyse des données, 8*(2), 187–198.
   https://numdam.org/item/CAD_1983__8_2_187_0/
 - Reinert, M. (1990). Alceste une méthodologie d'analyse des données textuelles et une application : Aurelia de Gerard de Nerval. *Bulletin of Sociological Methodology / Bulletin de Méthodologie Sociologique, 26(1), 24-54*. https://doi.org/10.1177/075910639002600103
@@ -34,7 +34,7 @@ uses it, after it has been checked against its publisher or its CRAN page
 - Tarlow, K. R. (2017). An improved rank correlation effect size statistic for single-case designs: Baseline corrected Tau. *Behavior Modification, 41*(4), 427-467. https://doi.org/10.1177/0145445516676750
 - Wilbert, J., & Lüke, T. (2026). *scan: Single-case data analyses for single and multiple baseline designs* [R package]. https://cran.r-project.org/package=scan
 
-Libraries of the *Installation Check*, before their own analyses are built:
+Libraries of the analyses:
 
 - Barnier, J. (2023). *rainette: The Reinert method for textual data clustering* [R package].
   https://cran.r-project.org/package=rainette

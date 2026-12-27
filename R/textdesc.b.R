@@ -254,6 +254,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             found <- .nl_frequencies(.nl_ngrams(corpus$padded, o$ngram, corpus$stop_words), corpus$words, corpus$people,
                                      group, min_count = o$minCount, top = o$topTerms)
             table <- self$results$terms
+            table$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
             .nl_fill_rows(table, found)
             if (nrow(found) < o$topTerms)
                 table$setNote("few", sprintf(txt("few_terms"), nrow(found), o$minCount))
@@ -300,7 +301,7 @@ textdescClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         max = if (n > 0) max(x) else NA)))
                 }
             short <- c(if (any(corpus$words < o$window)) sprintf(txt("short_mattr"), sum(corpus$words < o$window), o$window),
-                       if (any(corpus$words < 100)) sprintf(txt("short_mtld"), sum(corpus$words < 100)))
+                       if (any(corpus$words < 100)) c(sprintf(txt("short_mtld"), sum(corpus$words < 100)), sprintf(txt("short_ttr"), sum(corpus$words < 100))))
             # What each abbreviation means, also when the helps are hidden.
             # ES: Qué significa cada sigla, también con las ayudas ocultas.
             if (isTRUE(o$showVocab)) {

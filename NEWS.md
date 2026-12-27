@@ -1,3 +1,13 @@
+# NarrativeLab 0.9.1 (development)
+
+* The interviews and the dictionary are limited together: when both do not fit in what jamovi can send, the panel says by how much.
+* Constructs without any seed word and categories without any use are not calculated; their tables say so.
+* New icon and logo.
+* The *Installation Check* left the menu; the build checks the libraries.
+* The module says whom it is for and where ItemSemanticLab begins.
+
+There are no versions 0.7 or 0.8: the plan gave phase 6 the number 0.9.0.
+
 # NarrativeLab 0.9.0 (development)
 
 * New analysis: *Method Guide*. It says which analysis answers a question, what it needs and, with the texts in front, whether they are enough.

@@ -1,18 +1,19 @@
 ---
 name: NarrativeLab
 title: Narrative Lab
-version: 0.9.0
+version: 0.9.1
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
-  NarrativeLab turns texts (open answers, interviews, narratives) into
-  measurable variables and relates them to the rest of the data. In development:
-  this version describes the texts (frequencies, vocabulary, readability), shows
-  the use of words in their context, compares groups and moments, finds lexical
-  worlds (Reinert) and topics (stm), and measures constructs from seed words. It
-  uses no pretrained model, downloads nothing, and no text leaves the computer.
+  A quantitative view of many interviews and other texts (clinical, marketing,
+  human resources) that accompanies your judgement and does not replace it. A
+  text you wrote to measure with belongs to ItemSemanticLab; a text a person
+  produced is data for NarrativeLab. It describes and compares texts, finds
+  topics and lexical worlds, measures constructs and emotions, and follows one
+  person across sessions. No pretrained model or download, and no text leaves
+  the computer.
 usesNative: false
 minApp: 28.14.0
 menuIcons:
@@ -61,16 +62,6 @@ analyses:
       Finds the words that tell groups of people apart, or the interviews of the
       same people, and by how much. The test shuffles whole people, so that one
       talkative person does not make a difference.
-    category: analyses
-  - title: Installation Check
-    name: libcheck
-    ns: NarrativeLab
-    menuGroup: Narrative Lab
-    menuSubgroup: Development
-    menuTitle: Installation Check
-    description: >
-      Checks that every library of the module loads and calculates on this
-      computer, with invented texts. It does not use the data set.
     category: analyses
   - title: Lexical Worlds
     name: lexicalworlds

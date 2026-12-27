@@ -223,6 +223,7 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             shown <- found$words[place <= o$topWords, ]
             .nl_fill_rows(res$words, shown)
             res$words$setNote("chi2", txt("chi2_note"))
+            res$classTable$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
             if (isTRUE(o$plotTree)) {
                 res$treePlot$setSize(640, 40 + 92 * found$k)
                 first <- vapply(seq_len(found$k), function(class)
@@ -329,6 +330,15 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             values <- data.frame(class = seq_len(found$k), p = test$p, adjusted = test$adjusted)
             for (i in seq_along(levels(kept)))
                 values[[paste0("level_", match(levels(kept)[i], private$.levels(lang)))]] <- 100 * test$mean[, i]
+            # With two sides, how much the second takes more than the first, and between which values it may be.
+            # ES: Con dos lados, cuánto más ocupa en el segundo que en el primero, y entre qué valores puede estar.
+            if (nlevels(kept) == 2) {
+                gap <- .nl_class_difference(shares[keep, , drop = FALSE], kept, people[keep], within)
+                values <- cbind(values, 100 * gap)
+                table$setNote("difference", sprintf(txt("difference_note"), levels(kept)[2], levels(kept)[1]))
+            } else
+                for (name in c("difference", "lower", "upper"))
+                    table$getColumn(name)$setVisible(FALSE)
             .nl_fill_rows(table, values)
             table$setNote("test", sprintf(.nl_text(lang, "compare", paste0(if (within) "test_moments" else "test_groups",
                                                                             if (test$exact) "_exact" else "")),
@@ -345,6 +355,7 @@ lexicalworldsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             unbalanced <- .nl_unbalanced(found$sizes, quanteda::ntoken(found$counts), tabulate(found$segments$doc))
             c(if (found$k < self$options$classes) txt("fewer", found$k, self$options$classes),
               if (length(found$group) < 100) txt("few_segments", length(found$group)),
+              if (any(found$sizes$share >= 50) && length(unique(corpus$people)) > 1) .nl_dominated(lang, sprintf(.nl_text(lang, "worlds", "class"), which(found$sizes$share >= 50))),
               if (!is.null(unbalanced)) paste(
                   txt("unbalanced", unbalanced$class, unbalanced$percent),
                   switch(unbalanced$cause,

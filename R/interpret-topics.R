@@ -235,6 +235,7 @@
                  if (lost > 0) say("effects_lost", lost),
                  if (length(unique(rows$variable[rows$kind == "people" & rows$with == ""])) > 1) say("effects_held", length(unique(rows$variable[rows$kind == "people" & rows$with == ""]))),
                  if (length(both) > 0) say("effects_tied", both[[1]]$variable_shown[1]),
+                 if (whole) say("effects_composition"),
                  if (any(differ$kind == "people")) { if (nrow(differ) == 1) say("effects_not_cause_one") else say("effects_not_cause", nrow(differ)) }
                  else if (any(differ$kind == "change")) say("close_moments_topics", differ$from[1], differ$to[1]))))))
 }

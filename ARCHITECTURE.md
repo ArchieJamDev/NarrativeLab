@@ -544,7 +544,7 @@ Toda interpretación debe responder
 
 # 10. Graphical Architecture
 
-The only plot so far is the test network of the Installation Check. The rules are
+The plots are drawn by `R/plots.R` and the `.plot*` methods of each analysis. The rules are
 those of the suite and `test-audit.R` checks them on every analysis: every plot is built with ggplot on `+ ggtheme`, follows jamovi's
 Theme/Palette, takes its series colours from `jmvcore::colorPalette()` and
 reads only `image$state`, which holds what is drawn (words, frequencies,

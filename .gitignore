@@ -16,10 +16,6 @@ Rplots.pdf
 tests/testthat/_problems/
 tests/testthat/testthat-problems.rds
 
-# Local model files
-# ES: Archivos de modelos locales
-gguf/
-
 # Operating-system files
 # ES: Archivos del sistema operativo
 .DS_Store

@@ -228,6 +228,26 @@
 }
 
 # -----------------------------------------------------------------------------
+# .nl_class_difference()
+# Input: as .nl_class_test(), with two levels. Output: data.frame(difference, lower, upper) for each class: the mean of the second level
+#   less that of the first, with a 95% t interval (Welch between people; paired inside each person). NA without enough units.
+# ES: La media del segundo lado menos la del primero, con un intervalo t del 95 % (Welch entre personas; por parejas dentro de cada
+# persona).
+# -----------------------------------------------------------------------------
+.nl_class_difference <- function(shares, level, people, within = FALSE) {
+    do.call(rbind, lapply(seq_len(ncol(shares)), function(k) {
+        sides <- if (within) {
+            each <- tapply(shares[, k], list(people, level), mean)
+            list(each[, 2] - each[, 1])
+        } else list(shares[as.integer(level) == 2, k], shares[as.integer(level) == 1, k])
+        made <- tryCatch(do.call(stats::t.test, sides), error = function(e) NULL)
+        difference <- mean(sides[[1]]) - if (within) 0 else mean(sides[[2]])
+        data.frame(difference = difference, lower = if (is.null(made)) NA_real_ else made$conf.int[1],
+                   upper = if (is.null(made)) NA_real_ else made$conf.int[2])
+    }))
+}
+
+# -----------------------------------------------------------------------------
 # .nl_class_fragments()
 #
 # The most typical segments of each class: the ones with the largest sum of chi2 of the words of the class,

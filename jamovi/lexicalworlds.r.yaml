@@ -321,6 +321,20 @@ items:
         - name: class
           title: Class
           type: integer
+        - name: difference
+          title: Difference
+          type: number
+          format: zto
+        - name: lower
+          title: Lower
+          superTitle: 95% interval
+          type: number
+          format: zto
+        - name: upper
+          title: Upper
+          superTitle: 95% interval
+          type: number
+          format: zto
         - name: p
           title: p
           type: number

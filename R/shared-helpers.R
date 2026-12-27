@@ -91,6 +91,10 @@
 
 # A long text of the user written in the equivalent code, cut into lines so that it fits in the page of an exported report.
 # ES: Un texto largo del usuario en el código equivalente, cortado en líneas para que quepa en la página del informe exportado.
+# The notice of the parts of which one person says half or more.
+# ES: El aviso de las partes de las que una persona dice la mitad o más.
+.nl_dominated <- function(lang, which) sprintf(.nl_text(lang, "corpus", "dominated"), paste(which, collapse = ", "))
+
 .nl_code_text <- function(x, width = 60) {
     if (nchar(encodeString(x)) <= width)
         return(encodeString(x, quote = "\""))

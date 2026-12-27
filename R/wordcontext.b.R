@@ -105,9 +105,9 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             }
             .nl_set_text(res$start, prompt)
             .nl_show_guides(res, lang, "context", list(
-                guideSearch = if (length(terms) > 0) c("guide_search_title", "guide_targets", "guide_place", "guide_strength", "guide_near_people", "guide_search_example",
+                guideSearch = if (length(terms) > 0) c("guide_search_title", "guide_targets", "guide_place", "guide_strength", "guide_near_people", "guide_winner", "guide_search_example",
                                 "guide_search_matter", if (isTRUE(o$showPassages)) "guide_passages", "guide_search_report"),
-                guideTogether = c("guide_together_title", if (isTRUE(o$showColloc)) c("guide_colloc", "guide_z"),
+                guideTogether = c("guide_together_title", if (isTRUE(o$showColloc)) c("guide_colloc", "guide_z", "guide_winner"),
                                   "guide_network", "guide_central", "guide_mistake", "guide_together_report")))
         },
 
@@ -169,6 +169,7 @@ wordcontextClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                                    o$neighbourBy)
             if (isTRUE(o$showNeighbours)) {
                 .nl_fill_rows(res$neighbours, near)
+                res$targets$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
                 res$neighbours$setNote("what", if (nrow(near) == 0) sprintf(txt("no_near"), o$window, o$minNear)
                                        else sprintf(txt("near_note"), o$window))
             }

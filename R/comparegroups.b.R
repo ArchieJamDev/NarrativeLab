@@ -338,6 +338,7 @@ comparegroupsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Cla
             if (anyNA(shown$lower))
                 res$words$setNote("zero", txt("no_interval"))
             res$words$setNote("p", txt("note_p"))
+            res$words$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
             if (isTRUE(o$showKeyness))
                 res$words$setNote("keyness", txt("note_keyness"))
             private$.drawWords(lang, words, shown, sides, two)

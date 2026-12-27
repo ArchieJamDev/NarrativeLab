@@ -49,9 +49,18 @@ jobs:
         shell: bash
         run: |
           Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git clone --depth 1 --branch v28.21 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          # The jmvcore of one version of jamovi, and always the same: the commit of its tag.
+          # ES: El jmvcore de una versión de jamovi, siempre el mismo: el commit de su etiqueta.
+          test "$(git -C "$RUNNER_TEMP/jamovi" rev-parse HEAD)" = 5e831207c3a099ecf5642e04ff92f77dee3fd73a
           git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
           R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+
+      # The editors of the panel that can run without jamovi.
+      # ES: Lo de los editores del panel que puede correr sin jamovi.
+      - name: Test the JavaScript of the boxes
+        shell: bash
+        run: node --test tests/js/*.test.js
 
       - name: Install tools and check the jamovi module
         run: |
@@ -160,7 +169,10 @@ jobs:
         shell: bash
         run: |
           Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git clone --depth 1 --branch v28.21 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          # The jmvcore of one version of jamovi, and always the same: the commit of its tag.
+          # ES: El jmvcore de una versión de jamovi, siempre el mismo: el commit de su etiqueta.
+          test "$(git -C "$RUNNER_TEMP/jamovi" rev-parse HEAD)" = 5e831207c3a099ecf5642e04ff92f77dee3fd73a
           git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
           R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
 

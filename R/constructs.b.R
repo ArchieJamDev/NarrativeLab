@@ -111,7 +111,8 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             bars <- private$.fillPeople(lang, corpus, found)
             mine <- seq_len(found$m)
             effects <- .nl_fill_effects(self, lang, corpus, found$scores[, mine, drop = FALSE], private$.variables(),
-                                        .nl_interview_moments(o, private$.readBox(lang), self$data), found$names, found$names[mine], "constructs")
+                                        .nl_interview_moments(o, private$.readBox(lang), self$data), found$names, found$names[mine], "constructs",
+                                        shaky = if (!is.null(found$steady)) found$names[mine][which(found$steady < .nl_firm_r[["half"]])] else character())
             within <- private$.fillWithin(lang, corpus, found)
             if (!is.null(corpus$input$rows))
                 .nl_save_scores(self, lang, corpus, list(sharesOV = list(
@@ -243,6 +244,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             .nl_fill_rows(res$constructTable, values)
             res$constructTable$setNote("seeds", txt("seeds_note"))
+            res$constructTable$setNote("pooled", .nl_text(lang, "corpus", "pooled_note"))
             res$constructTable$setNote("direct", txt("direct_note"))
             if (!is.null(found$steady)) res$constructTable$setNote("steady", sprintf(txt("steady_note"), o$repeats, as.integer(found$used)))
             else {
@@ -352,6 +354,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
               if (any(away)) paste(c(txt("drifted", of(away)), if (isTRUE(self$options$sequential)) txt("drifted_carried")), collapse = " "),
               if (found$m == 1 && found$k == 2) txt("one_rest"),
               if (spoken < 10 * found$k) txt("few_texts", spoken),
+              if (any(t$share >= 50) && length(unique(corpus$people)) > 1) .nl_dominated(lang, found$names[which(t$share >= 50)]),
               if (sum(found$size) < 500 * found$k) txt("few_words", as.integer(sum(found$size)), found$k),
               if (!isTRUE(self$options$cut) && stats::median(corpus$words) > 300) txt("long_texts", stats::median(corpus$words)))
         },

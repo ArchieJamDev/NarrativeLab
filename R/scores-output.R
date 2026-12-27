@@ -44,7 +44,7 @@
 # Output: list(rows, people, dropped, notices, time); rows is NULL when nothing is tested.
 # ES: Qué puntuaciones van con las variables de las personas o con el tiempo, probado por personas. rows es NULL si no se prueba nada.
 # -----------------------------------------------------------------------------
-.nl_fill_effects <- function(self, lang, corpus, scores, names, moments, kinds, labels, section = "topics") {
+.nl_fill_effects <- function(self, lang, corpus, scores, names, moments, kinds, labels, section = "topics", shaky = character()) {
     txt <- function(key) .nl_text(lang, "topics", key)
     o <- self$options
     res <- self$results
@@ -73,7 +73,14 @@
     res$effects$setNote("points", .nl_text(lang, section, "points_note"))
     if (any(!is.na(rows$spread) | !is.na(rows$with_spread)))
         res$effects$setNote("sd", txt("sd_note"))
-    res$effects$setNote("test", sprintf(txt("test_note"), o$shuffles))
+    res$effects$setNote("test", paste(sprintf(txt("test_note"), o$shuffles), .nl_text(lang, "corpus", "family_note")))
+    res$effects$setNote("person", .nl_text(lang, "corpus", "person_mean_note"))
+    # Parts of a whole, and which of them did not hold when the calculation was repeated.
+    # ES: Partes de un todo, y cuáles no se sostuvieron al repetir el cálculo.
+    if (section != "emotions")
+        res$effects$setNote("composition", .nl_text(lang, "corpus", "composition_note"))
+    if (length(shaky) > 0)
+        res$effects$setNote("unsteady", sprintf(.nl_text(lang, "corpus", "unsteady_note"), paste(shaky, collapse = ", ")))
     if (any(rows$kind == "change"))
         res$effects$setNote("change", txt("change_note"))
     if (made$dropped > 0)

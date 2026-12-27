@@ -133,6 +133,7 @@
         guide_passages = .("The passages show what the participants said. Before sharing the report, check that nobody can be recognised."),
         guide_search_report = .("In your report, give the number of words at each side, the times each word appears and how many people say it. Quote passages only with the consent of the participants."),
         guide_together_title = .("How to read the words that go together"),
+        guide_winner = .("These lists show only the strongest of very many pairs of words, so their first values are larger than they would be in new texts. Use them to know where to read, not to prove."),
         guide_colloc = .("Words that go together are said one after the other more often than their separate frequencies explain: names, set phrases, ideas that people express in the same way."),
         guide_z = .("Lambda is the strength of the association, and z divides it by its error: a large z needs both strength and enough uses."),
         guide_network = .("In the network, two words are joined when they are said close to each other. Size: how much the word is used. Width: times that the two are close. Colour: community. The distance on the paper measures nothing."),

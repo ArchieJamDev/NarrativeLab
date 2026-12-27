@@ -38,14 +38,14 @@ data of the study.
 
 ### Decided in phase 0 (2026-12-25)
 
-- **All the libraries go in**, rainette included: the installer weighs 14.6 MB with them
+- **All the libraries go in**, rainette included: the installer weighed 14.6 MB with them (25 December 2026; 25.8 MB and 59.9 MB installed with 35 packages on 26 December, version 0.9.0: rainette
+  brings shiny and httpuv, which it imports)
   (DEVELOPER_GUIDE.md §19).
 - **Licences:** [`LICENSES.md`](LICENSES.md) answers each library and each language resource. The
   lemmas will come from FreeLing (Spanish) and WordNet (English). The NRC lexicon stays out until its author
   gives permission.
-- **Installation Check** (`libcheck`) shows inside jamovi that each library loads and
-  calculates. It is a tool for the development versions and leaves the menu before 1.0.0
-  (`test-audit.R` checks it).
+- **The libraries are checked in the build**, not in the menu: `load-in-jamovi.R` loads them with the R of jamovi and asks each one for a
+  known answer (`R/library-checks.R`). The *Installation Check* analysis of the development versions left the module in 0.9.1.
 - **stm starts with the spectral method.** With 24 short texts on two separate themes it recovered
   them with 40 of 40 seeds; the LDA start missed them with 3 of 4.
 - **Seeded constructs need several seed words.** On the same texts, with two words per construct the

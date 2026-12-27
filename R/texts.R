@@ -39,6 +39,12 @@
 .nl_text_table <- function(.) list(
 
     corpus = list(
+        pooled_note = .("All texts together: whoever says more weighs more."),
+        person_mean_note = .("Means of people: each person counts once, however much they say."),
+        composition_note = .("The parts of each text add up to 100, so what goes up in one goes down in others. Each one is tested on its own, and the uncertainty of estimating the parts is not carried into p or the intervals."),
+        family_note = .("Each question is corrected on its own, not the whole table."),
+        unsteady_note = .("Read these rows with caution: %s did not hold well when the calculation was repeated."),
+        dominated = .("One person says half or more of: %s. Read it as the way that person speaks, and not as that of everyone."),
         no_text = .("The column %s has no text to analyse. Choose a column that holds the answers or the transcripts, one text per cell."),
         wrong_language = .("Check the language in 'Text Preparation': the stop words of the other language are %1$.0f%% of what was said, and the ones of the chosen language %2$.0f%%."),
         no_words = .("No words are left after splitting the texts of the column %s: they hold only numbers, symbols or punctuation. Choose another column, or untick 'Leave out numbers'."),
@@ -77,6 +83,7 @@
     ),
 
     textdesc = list(
+        short_ttr = .("%d document(s) have fewer than 100 words: TTR and entropy depend strongly on the length, so compare them only between texts of similar length."),
         rate_in = .("Per 1000 words in"),
         few_terms = .("Only %1$d are used at least %2$d times."),
         axis_rate = .("Times per 1000 words"),
@@ -205,7 +212,8 @@
     # ES: Mundos léxicos
     # -------------------------------------------------------------------------
     worlds = list(
-        few_segments = .("There are %d segments, fewer than 100. In our simulations the classes were less exact with so few: read them with caution."),
+        difference_note = .("Difference: percentage points of the mean person in %1$s less that in %2$s, with a 95%% t interval. The interval is not corrected for the number of classes."),
+        few_segments = .("There are %d segments, fewer than 100. In our simulations the classes were less exact with so few: read them with caution. If you change it after looking at the results, take the p values as exploratory."),
         none = .("The texts cannot be divided: there are %1$d segments and %2$d words used in enough of them. Reinert's method needs long texts. Paste more interviews or, in 'How the Classes Are Formed', shorten the segments or lower the segments asked for."),
         none_double = .("The two classifications have no classes in common, in %1$d segments with %2$d words used in enough of them. Choose the simple classification, or lower the segments asked for to divide a class."),
         fewer = .("The texts give %1$d classes and not %2$d: no other class has enough segments to be divided."),
@@ -239,11 +247,11 @@
     # se escribe cuando los datos la piden.
     # -------------------------------------------------------------------------
     topics = list(
-        few_words = .("There are %1$d words that count for %2$d topics, under 500 for each one. In our simulations with fewer the model often missed some."),
+        few_words = .("There are %1$d words that count for %2$d topics, under 500 for each one. In our simulations with fewer the model often missed some. If you change it after looking at the results, take the p values as exploratory."),
         topic = .("Topic %d"),
         topic_words = .("%1$d. %2$s"),
         none = .("%1$d topics cannot be formed: there are %2$d texts with words and %3$d words used in enough of them. Ask for fewer topics, add texts or, in 'How the Topics Are Formed', lower the number of texts asked for each word."),
-        few_texts = .("There are %1$d texts for %2$d topics, fewer than 10 for each one. The model calculates all the same, but the topics may be made of a few texts. Ask for fewer topics; for a few long interviews, Lexical Worlds suits them better."),
+        few_texts = .("There are %1$d texts for %2$d topics, fewer than 10 for each one. The model calculates all the same, but the topics may be made of a few texts. Ask for fewer topics; for a few long interviews, Lexical Worlds suits them better. If you change it after looking at the results, take the p values as exploratory."),
         long_texts = .("The texts are long (%.0f words in the middle one). In a long text everything is spoken about, and the topics cannot be told apart: tick 'Cut long texts into segments' in 'How the Topics Are Formed'."),
         not_settled = .("The model did not settle after %d steps: the topics may still change. Ask for another number of topics."),
         why_few = .("The variables are not tested: more people with a value in all of them are needed, at least four more than differences to test."),
@@ -284,7 +292,7 @@
         key_topic = .("Topic %1$d (%2$.0f%%): %3$s.")
     ),
     constructs = list(
-        few_words = .("There are %1$d words that count for %2$d constructs, under 500 for each one. In our simulations with fewer the model often missed some."),
+        few_words = .("There are %1$d words that count for %2$d constructs, under 500 for each one. In our simulations with fewer the model often missed some. If you change it after looking at the results, take the p values as exploratory."),
         rest = .("The rest"),
         rest_many = .("The rest %d"),
         unnamed = .("Construct %d"),
@@ -292,15 +300,15 @@
         to_start_one = .("With one construct, at least one free topic is needed to put the rest of what is said."),
         none = .("The constructs cannot be measured: none of the seed words is in the texts. Check the accents and the endings: with an asterisk, as in 'decid*', a seed word finds any ending."),
         empty = .("These constructs have a name but no words, and are left out: %s."),
-        lost = .("None of the seed words of these constructs is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. Change the words or remove the construct."),
-        one_found = .("Only one construct has seed words in the texts, and there is nothing to share the texts with. Add words to the others, or a free topic."),
+        lost = .("None of the seed words of these constructs is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. Change the words or remove the construct. If you change it after looking at the results, take the p values as exploratory."),
+        one_found = .("Only one construct has seed words in the texts, and there is nothing to share the texts with. Add words to the others, or a free topic. If you change it after looking at the results, take the p values as exploratory."),
         not_calculated_row = .("%s (not calculated)"),
         not_calculated_note = .("Not calculated: none of its seed words is in the texts."),
-        few_seeds = .("Fewer than 4 seed words found in: %s. With so few the model can mistake one construct for another; add more."),
+        few_seeds = .("Fewer than 4 seed words found in: %s. With so few the model can mistake one construct for another; add more. If you change it after looking at the results, take the p values as exploratory."),
         twice = .("These seed words are in two constructs: %s. They do not help to tell them apart; leave each one in a single construct."),
-        drifted = .("The score of these constructs hardly follows their seed words: %s. The model may have taken them for something else; read their words before using them."),
+        drifted = .("The score of these constructs hardly follows their seed words: %s. The model may have taken them for something else; read their words before using them. If you change it after looking at the results, take the p values as exploratory."),
         drifted_carried = .("The option in which each segment takes the previous one into account is on, and it can cause this when the subject changes often: try without it."),
-        few_texts = .("There are %1$d texts or segments with words, fewer than 10 for each construct. The model calculates all the same, but the scores are not very reliable; with long interviews, tick 'Cut long texts into segments'."),
+        few_texts = .("There are %1$d texts or segments with words, fewer than 10 for each construct. The model calculates all the same, but the scores are not very reliable; with long interviews, tick 'Cut long texts into segments'. If you change it after looking at the results, take the p values as exploratory."),
         one_rest = .("With one construct and one free topic, the model divides what is said into two large halves, and the construct takes more than it should. Ask for 3 or more in 'Free topics for the rest'."),
         long_texts = .("The texts are long (%.0f words in the middle one). In a long text everything is spoken about, and the constructs cannot be told apart: tick 'Cut long texts into segments' in 'Texts Cut Into Segments'."),
         no_within = .("The changes inside the texts are not shown: each text needs at least three segments with words. Make the segments shorter."),
@@ -341,7 +349,7 @@
         not_calculated_note = .("Not calculated: none of its words is in the texts."),
         lines_lost = .("%1$d line(s) of the dictionary have no category and were left out, such as: %2$s. Begin each line with the name of its category and a colon."),
         empty = .("These categories have a name but no words, and are left out: %s."),
-        lost = .("No word of these categories is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. It may be that nobody speaks of it, or that the participants say it with other words."),
+        lost = .("No word of these categories is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. It may be that nobody speaks of it, or that the participants say it with other words. If you change it after looking at the results, take the p values as exploratory."),
         accents = .("These words of the dictionary are in the texts only with other accents, and were not counted: %s. Correct them, or tick 'Ignore accents'."),
         repeated = .("These words are in more than one category and count in each one: %s."),
         little = .("The dictionary recognises only %.1f%% of the words. With so little, the differences between texts depend on a few words; complete it with the table of frequent words."),
@@ -359,7 +367,7 @@
         content_words = .("Without stop words"),
         content_note = .("Stop words: articles, prepositions and others that no dictionary of categories is expected to have. The second row is the one to look at. Denied words also count as recognised."),
         content_note_all = .("The stop words are being kept, so both rows are the same. Tick 'Leave out stop words' to see the ones that matter."),
-        missing_note = .("In no category, from the most to the least said; stop words are left out. If one belongs to a category, add it to the dictionary and run it again."),
+        missing_note = .("In no category, from the most to the least said; stop words are left out. If one belongs to a category, add it to the dictionary and run it again. If you change it after looking at the results, take the p values as exploratory."),
         percent_of_category = .("% of the uses of the category"),
         passages_note = .("In square brackets, the word that was found. The denied ones come first, because they are the ones to check. Check that nobody can be recognised before sharing them."),
         yes = .("Yes"),
@@ -481,8 +489,8 @@
         needs_context = .("A word to look for"),
         needs_compare = .("Two groups or two moments, with several people in each"),
         needs_worlds = .("Long interviews: 100 segments or more"),
-        needs_topics = .("Many texts: 4000 words that count, or more"),
-        needs_constructs = .("Seed words, and 1500 words that count"),
+        needs_topics = .("Many texts: about 500 words that count for each topic"),
+        needs_constructs = .("Seed words, and about 500 words that count for each construct and free topic"),
         needs_categories = .("A dictionary of your own"),
         needs_followup = .("Sessions in order, with phases: 5 in each one"),
         fits = .("Enough"),
@@ -492,10 +500,10 @@
         few_people = .("Not yet: fewer than 6 people"),
         small_groups = .("With caution: small groups"),
         few_segments = .("With caution: fewer than 100 segments"),
-        topics_no = .("Not yet: under 2000 words that count"),
-        topics_some = .("With caution: under 4000 words that count"),
-        constructs_no = .("Not yet: under 750 words that count"),
-        constructs_some = .("With caution: under 1500 words that count"),
+        topics_no = .("Not yet: under 1000 words that count"),
+        topics_some = .("With caution: under 2000 words that count"),
+        constructs_no = .("Not yet: under 1000 words that count"),
+        constructs_some = .("With caution: under 2000 words that count"),
         few_sessions = .("With caution: 3 or 4 sessions per phase"),
         no_sessions = .("Not yet: fewer than 6 sessions of a person"),
         mistake_describe = .("A higher variety means a richer person"),
@@ -519,6 +527,7 @@
         key_data = .("Your texts: %1$d, of %2$d people, with %3$d words that count.")
     ),
     read = list(
+        effects_composition = .("The parts add up to 100: what one gains the others lose, and each difference is tested on its own, with the parts taken as if they had no error."),
         lead_question = .("Your question"),
         lead_texts = .("Your texts"),
         guide_none = .("You have not chosen a question. The map below says what each analysis answers and what it needs."),
@@ -862,13 +871,13 @@
         class_people = .("%1$d of the %2$d people speak in it."),
         class_one_person = .("%1$s says %2$.0f%% of it: it may be this person's way of speaking and not a subject they share."),
         class_no_words = .("It holds %.0f%% of the segments and has no words of its own: it gathers what does not resemble the rest, so do not give it a meaning."),
-        last_division = .("Classes %1$d and %2$d come from the last division and still share %3$d of their first 15 words (%4$s). With one class fewer they would be together: try it, and keep the number that you can tell apart by reading."),
+        last_division = .("Classes %1$d and %2$d come from the last division and still share %3$d of their first 15 words (%4$s). With one class fewer they would be together: try it, and keep the number that you can tell apart by reading. If you change it after looking at the results, take the p values as exploratory."),
         few_left = .("%1$d of the %2$d segments (%3$.0f%%) have no class: the two classifications agree on almost everything."),
         some_left = .("%1$d of the %2$d segments (%3$.0f%%) have no class. The classes describe the rest of what was said, not all of it."),
         many_left = .("%1$d of the %2$d segments (%3$.0f%%) have no class, more than half: these classes speak of the smaller part of what was said."),
         steady = .("The classes are steady: joining the segments up to %2$d words instead of %1$d, %3$.0f%% of them stay in the same class."),
         half_steady = .("The classes depend partly on the length of the segments: joining them up to %2$d words instead of %1$d, %3$.0f%% stay in the same class. The double classification keeps only what does not depend on it."),
-        fragile = .("The classes depend a lot on the length of the segments: joining them up to %2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not build on them yet: try fewer classes or the double classification."),
+        fragile = .("The classes depend a lot on the length of the segments: joining them up to %2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not build on them yet: try fewer classes or the double classification. If you change it after looking at the results, take the p values as exploratory."),
         look_class = .("Before naming class %1$d, the largest one, look at '%2$s' in Words in Context. Of its words, it is the one that most people say in it (%3$d)."),
 
         # Who speaks in each class
@@ -914,7 +923,7 @@
         topics_weak = .("The fragile ones, with fewer than 5: %s."),
         topics_firm = .("None goes below 5: the one that holds least is topic %1$d, with %2$.1f."),
         topics_few = .("There are only %.0f texts or segments for each topic, so a few of them decide its words."),
-        fewer_topics = .("Several topics do not hold with %d: ask for fewer, or tick the comparison of several numbers of topics to see which one holds best."),
+        fewer_topics = .("Several topics do not hold with %d: ask for fewer, or tick the comparison of several numbers of topics to see which one holds best. If you change it after looking at the results, take the p values as exploratory."),
         name_topic = .("Begin by naming topic %1$d: read some of the %3$d texts where it is the main one, look at what is said with '%2$s', and only then give it a name."),
         choice_firm = .("The number that holds best is %1$d topics: %2$.1f of the 10 first words return when some people are missing."),
         choice_worst = .("The one that holds least is %1$d, with %2$.1f."),
@@ -924,7 +933,7 @@
         choice_outside = .("The results below use %d topics, which is not among the numbers compared."),
         choice_used_best = .("The results below use %d topics, the number that holds best."),
         choice_used_near = .("The results below use %1$d topics (%2$.1f), about as steady as the best: it is a reasonable choice if you can tell them apart."),
-        choice_used_worse = .("The results below use %1$d topics, which hold worse (%2$.1f): try %3$d before interpreting them."),
+        choice_used_worse = .("The results below use %1$d topics, which hold worse (%2$.1f): try %3$d before interpreting them. If you change it after looking at the results, take the p values as exploratory."),
         bars_longest = .("The longest bar is the one of '%1$s', in %2$s: it takes %3$.1f%% of what is said there."),
         bars_lowest = .("The list that depends least on one word is %1$s: its first word takes %2$.1f%%, and what it says is shared among several words."),
         bars_lead = .("Lists in which one word stands out, at least one and a half times the next one: %s."),
@@ -1029,12 +1038,12 @@
         con_one_person = .("%1$s says %2$.0f%% of it: it may be this person's subject and not a shared one."),
         con_steady = .("It is stable: with other random numbers the scores are almost the same (%.2f)."),
         con_steady_half = .("It is stable in part (%1$.2f; in the worst repetition, %2$.2f): the order of the people can change somewhat from one run to another."),
-        con_steady_not = .("It is not stable (%1$.2f; in the worst repetition, %2$.2f): part of the score is chance. Add seed words before comparing people with it."),
+        con_steady_not = .("It is not stable (%1$.2f; in the worst repetition, %2$.2f): part of the score is chance. Add seed words before comparing people with it. If you change it after looking at the results, take the p values as exploratory."),
         con_trust = .("Can be used with these texts: %s."),
         con_trust_none = .("None of the constructs is at once stable (0.80 or more) and close to its seed words (0.50 or more)."),
         con_doubt = .("With caution, because they are less stable or go away from their seed words: %s."),
         con_no_repeats = .("Without repetitions it is not known how much of these scores is chance: in our tests some runs lost a whole construct."),
-        con_next_seeds = .("Begin with %1$s: look in its list for words that say the same as the construct, add them as seeds and run it again."),
+        con_next_seeds = .("Begin with %1$s: look in its list for words that say the same as the construct, add them as seeds and run it again. If you change it after looking at the results, take the p values as exploratory."),
         con_next_read = .("Read the texts with the highest score in %1$s and check that they speak of it: that is the evidence that the score measures what you say."),
         con_bars_seeds = .("Of the %1$d bars, %2$d are of your seed words."),
         con_bars_added = .("Where the model added most is %1$s: %2$d of its %3$d words are not yours."),
@@ -1274,27 +1283,6 @@
         method_runs = .("The model was fitted %1$d times with different random numbers, and the run most like the others was kept (seed %2$d)."),
         method_run = .("The model was fitted once (seed %d)."),
         method_within = .("Each text was divided into three parts, and the change from the first to the last was tested inside each person, exchanging them at random %d times, with Holm's correction.")
-    ),
-
-    libcheck = list(
-        intro = .("Checks that the libraries of the module work on this computer. Each one makes a small calculation with a known answer, on invented texts; your data are not used."),
-        use_quanteda = .("Splitting texts into words"),
-        use_quanteda_textstats = .("Lexical diversity and words that tell groups apart"),
-        use_rainette = .("Reinert's lexical worlds"),
-        use_stm = .("Topics and variables"),
-        use_seededlda = .("Constructs guided by seed words"),
-        use_SingleCaseES = .("Size of the change between phases"),
-        use_scan = .("Phases of a single case"),
-        use_igraph = .("Networks of words"),
-        use_ggplot2 = .("Plots"),
-        works = .("Works"),
-        fails = .("Does not work"),
-        unexpected = .("The library runs, but its result is not the expected one."),
-        reason = .("The library stopped with this message: %s"),
-        all_work = .("The %d libraries load and give the expected result."),
-        some_fail = .("%1$d of the %2$d libraries do not work on this computer: %3$s."),
-        report_it = .("Send this report, with the notes of the table, to the authors of the module."),
-        versions = .("NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s.")
     )
 )
 

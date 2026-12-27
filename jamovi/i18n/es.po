@@ -315,10 +315,6 @@ msgstr ""
 "si los grupos fueran iguales sería cerca de la mitad."
 
 #: R/texts.R
-msgid "%1$d of the %2$d libraries do not work on this computer: %3$s."
-msgstr "%1$d de las %2$d librerías no funcionan en este equipo: %3$s."
-
-#: R/texts.R
 msgid "%1$d of the %2$d pairs are less alike than chance gives: %3$s."
 msgstr "%1$d de los %2$d pares se parecen menos de lo que da el azar: %3$s."
 
@@ -1050,6 +1046,15 @@ msgstr ""
 "probó en textos más cortos."
 
 #: R/texts.R
+msgid ""
+"%d document(s) have fewer than 100 words: TTR and entropy depend strongly on "
+"the length, so compare them only between texts of similar length."
+msgstr ""
+"%d documento(s) tienen menos de 100 palabras: el TTR y la entropía dependen "
+"mucho de la longitud, así que compárelos solo entre textos de longitud "
+"parecida."
+
+#: R/texts.R
 msgid "%d document(s) have no group: they count in the whole corpus and in no group."
 msgstr ""
 "%d documento(s) no tienen grupo: cuentan en el corpus completo y en ningún "
@@ -1204,6 +1209,10 @@ msgstr "< .001"
 #: R/texts.R
 msgid "1 SD more (%s)"
 msgstr "1 DE más (%s)"
+
+#: lexicalworlds/results/groups.columns.superTitle
+msgid "95% interval"
+msgstr "Intervalo del 95 %"
 
 #: R/texts.R
 msgid "A class is a type of person"
@@ -1390,6 +1399,24 @@ msgstr ""
 "Con scan %s se ajustó una regresión por tramos para cada comparación "
 "(tendencia de la línea base, cambio de nivel y cambio de la tendencia), con "
 "errores autorregresivos de primer orden."
+
+#: package.description
+msgid ""
+"A quantitative view of many interviews and other texts (clinical, marketing, "
+"human resources) that accompanies your judgement and does not replace it. A "
+"text you wrote to measure with belongs to ItemSemanticLab; a text a person "
+"produced is data for NarrativeLab. It describes and compares texts, finds "
+"topics and lexical worlds, measures constructs and emotions, and follows one "
+"person across sessions. No pretrained model or download, and no text leaves "
+"the computer."
+msgstr ""
+"Una mirada cuantitativa a muchas entrevistas y otros textos (clínica, "
+"mercadeo, recursos humanos) que acompaña su juicio y no lo sustituye. Un "
+"texto que usted escribió para medir es de ItemSemanticLab; un texto "
+"producido por una persona es dato para NarrativeLab. Describe y compara "
+"textos, halla temas y mundos léxicos, mide constructos y emociones, y sigue "
+"a una persona en sus sesiones. Sin modelos preentrenados ni descargas, y "
+"ningún texto sale del equipo."
 
 #: singlecase/options/measure/score.title
 msgid "A score of the data set"
@@ -1616,6 +1643,10 @@ msgstr "Todas"
 #: R/texts.R
 msgid "All %1$d people say some, above all '%2$s' (%3$d times)."
 msgstr "Las %1$d personas dicen alguna, sobre todo «%2$s» (%3$d veces)."
+
+#: R/texts.R
+msgid "All texts together: whoever says more weighs more."
+msgstr "Todos los textos juntos: quien dice más pesa más."
 
 #: R/texts.R
 msgid "All the %d documents have a mark."
@@ -1926,10 +1957,12 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "Begin with %1$s: look in its list for words that say the same as the "
-"construct, add them as seeds and run it again."
+"construct, add them as seeds and run it again. If you change it after "
+"looking at the results, take the p values as exploratory."
 msgstr ""
 "Empiece por %1$s: busque en su lista palabras que digan lo mismo que el "
-"constructo, añádalas como semillas y vuelva a ejecutar."
+"constructo, añádalas como semillas y vuelva a ejecutar. Si lo cambia después "
+"de mirar los resultados, tome los valores p como exploratorios."
 
 #: wordcontext/results/central.columns.title
 msgid "Bridge (0 to 1)"
@@ -2071,25 +2104,6 @@ msgstr ""
 "otro idioma son el %1$.0f %% de lo dicho, y las del idioma elegido, el "
 "%2$.0f %%."
 
-#: package/analyses/libcheck.description
-#: libcheck/options.description.main
-msgid ""
-"Checks that every library of the module loads and calculates on this "
-"computer, with invented texts. It does not use the data set."
-msgstr ""
-"Comprueba que cada librería del módulo carga y calcula en este equipo, con "
-"textos inventados. No usa los datos."
-
-#: R/texts.R
-msgid ""
-"Checks that the libraries of the module work on this computer. Each one "
-"makes a small calculation with a known answer, on invented texts; your data "
-"are not used."
-msgstr ""
-"Comprueba que las librerías del módulo funcionan en este equipo. Cada una "
-"hace un cálculo pequeño, con respuesta conocida, sobre textos inventados; no "
-"se usan sus datos."
-
 #: R/texts.R
 msgid "Choose a column with the texts to begin."
 msgstr "Elija una columna con los textos para empezar."
@@ -2184,11 +2198,13 @@ msgstr ""
 msgid ""
 "Classes %1$d and %2$d come from the last division and still share %3$d of "
 "their first 15 words (%4$s). With one class fewer they would be together: "
-"try it, and keep the number that you can tell apart by reading."
+"try it, and keep the number that you can tell apart by reading. If you "
+"change it after looking at the results, take the p values as exploratory."
 msgstr ""
 "Las clases %1$d y %2$d salen de la última división y aún comparten %3$d de "
 "sus 15 primeras palabras (%4$s). Con una clase menos estarían juntas: "
-"pruébelo y quédese con el número que pueda distinguir al leer."
+"pruébelo y quédese con el número que pueda distinguir al leer. Si lo cambia "
+"después de mirar los resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid "classes %1$s (%2$s)"
@@ -2373,10 +2389,6 @@ msgstr "Constructos y variables"
 #: constructs/results/withinPlot.title
 msgid "Constructs from the start to the end"
 msgstr "Constructos del principio al final"
-
-#: R/texts.R
-msgid "Constructs guided by seed words"
-msgstr "Constructos guiados por palabras semilla"
 
 #: constructs/results/people.title
 msgid "Constructs of each text"
@@ -2620,11 +2632,6 @@ msgstr ""
 "Diseño: la línea base vuelve y el cambio se puede ver otra vez. Es de los "
 "que permiten atribuirlo a la fase."
 
-#: package/analyses/libcheck.menuSubgroup
-#: libcheck/options.menuSubgroup
-msgid "Development"
-msgstr "Desarrollo"
-
 #: R/texts.R
 msgid "Diamond: mean of the people. Small points: each text."
 msgstr "Rombo: media de las personas. Puntos pequeños: cada texto."
@@ -2640,6 +2647,10 @@ msgstr "Diccionario"
 #: R/help-texts.R
 msgid "Dictionary: %1$d entries in %2$d categories."
 msgstr "Diccionario: %1$d entradas en %2$d categorías."
+
+#: lexicalworlds/results/groups.columns.title
+msgid "Difference"
+msgstr "Diferencia"
 
 #: R/texts.R
 msgid "Difference (percentage points)"
@@ -2695,6 +2706,16 @@ msgid ""
 msgstr ""
 "Diferencia del cambio: cuánto más sube la categoría del primer tercio al "
 "último en un grupo que en el otro. Por debajo de 0 sube menos o baja más."
+
+#: R/texts.R
+msgid ""
+"Difference: percentage points of the mean person in %1$s less that in %2$s, "
+"with a 95%% t interval. The interval is not corrected for the number of "
+"classes."
+msgstr ""
+"Diferencia: puntos porcentuales de la persona media en %1$s menos los de "
+"%2$s, con un intervalo t del 95 %%. El intervalo no está corregido por el "
+"número de clases."
 
 #: emotions/results/effectsPlot.title
 msgid "Differences in each category"
@@ -2841,10 +2862,6 @@ msgstr ""
 #: R/texts.R
 msgid "Does not"
 msgstr "No difiere"
-
-#: R/texts.R
-msgid "Does not work"
-msgstr "No funciona"
 
 #: R/texts.R
 msgid "Dotted line: its trend."
@@ -3014,6 +3031,10 @@ msgstr "Cada fase se comparó con la línea base anterior, persona por persona."
 msgid "Each phase was compared with the baseline before it."
 msgstr "Cada fase se comparó con la línea base anterior."
 
+#: R/texts.R
+msgid "Each question is corrected on its own, not the whole table."
+msgstr "Cada pregunta se corrige por separado, no la tabla entera."
+
 #: R/help-texts.R
 msgid ""
 "Each row adds up to 100: it is how the segments of that text are shared "
@@ -3104,7 +3125,6 @@ msgstr "Final − principio (puntos)"
 #: constructs/options/language/en.title
 #: emotions/options/language/en.title
 #: lexicalworlds/options/language/en.title
-#: libcheck/options/language/en.title
 #: methodguide/options/language/en.title
 #: singlecase/options/language/en.title
 #: textdesc/options/language/en.title
@@ -3246,10 +3266,12 @@ msgstr "Pocas palabras de alegría indican una persona infeliz"
 #: R/texts.R
 msgid ""
 "Fewer than 4 seed words found in: %s. With so few the model can mistake one "
-"construct for another; add more."
+"construct for another; add more. If you change it after looking at the "
+"results, take the p values as exploratory."
 msgstr ""
 "Menos de 4 palabras semilla halladas en: %s. Con tan pocas el modelo puede "
-"confundir un constructo con otro; añada más."
+"confundir un constructo con otro; añada más. Si lo cambia después de mirar "
+"los resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -4065,11 +4087,13 @@ msgstr "En cada lado"
 #: R/texts.R
 msgid ""
 "In no category, from the most to the least said; stop words are left out. If "
-"one belongs to a category, add it to the dictionary and run it again."
+"one belongs to a category, add it to the dictionary and run it again. If you "
+"change it after looking at the results, take the p values as exploratory."
 msgstr ""
 "No están en ninguna categoría, de la más a la menos dicha; no se incluyen "
 "las palabras vacías. Si alguna es de una categoría, añádala al diccionario y "
-"repita el análisis."
+"repita el análisis. Si lo cambia después de mirar los resultados, tome los "
+"valores p como exploratorios."
 
 #: R/help-texts.R
 msgid ""
@@ -4431,15 +4455,6 @@ msgstr "Dentro de los textos ningún cambio del principio al final es claro."
 msgid "Inside the texts, from the start to the end, there are clear changes in %s."
 msgstr "Dentro de los textos, del principio al final, hay cambios claros en %s."
 
-#: package/analyses/libcheck.title
-#: package/analyses/libcheck.menuTitle
-#: libcheck/options.title
-#: libcheck/options.menuTitle
-#: libcheck/ui.title
-#: libcheck/results.title
-msgid "Installation Check"
-msgstr "Comprobación de la instalación"
-
 #: emotions/results/categoryReading.title
 msgid "Interpretation of the categories"
 msgstr "Interpretación de las categorías"
@@ -4780,11 +4795,13 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "It is not stable (%1$.2f; in the worst repetition, %2$.2f): part of the "
-"score is chance. Add seed words before comparing people with it."
+"score is chance. Add seed words before comparing people with it. If you "
+"change it after looking at the results, take the p values as exploratory."
 msgstr ""
 "No es estable (%1$.2f; en la peor repetición, %2$.2f): parte de la "
 "puntuación es azar. Añada palabras semilla antes de comparar personas con "
-"ella."
+"ella. Si lo cambia después de mirar los resultados, tome los valores p como "
+"exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -4931,8 +4948,6 @@ msgstr "Alegría (+): feliz, alegr*, risa*"
 #: emotions/results/keySummary.title
 #: lexicalworlds/options/showKeySummary.title
 #: lexicalworlds/results/keySummary.title
-#: libcheck/options/showKeySummary.title
-#: libcheck/results/keySummary.title
 #: methodguide/options/showKeySummary.title
 #: methodguide/results/keySummary.title
 #: singlecase/options/showKeySummary.title
@@ -4998,7 +5013,6 @@ msgstr ""
 #: constructs/options/language.title
 #: emotions/options/language.title
 #: lexicalworlds/options/language.title
-#: libcheck/options/language.title
 #: methodguide/options/language.title
 #: singlecase/options/language.title
 #: textdesc/options/language.title
@@ -5080,10 +5094,6 @@ msgid "Left out, because only one person has them: %s."
 msgstr "Quedan fuera, porque solo los tiene una persona: %s."
 
 #: R/texts.R
-msgid "Lexical diversity and words that tell groups apart"
-msgstr "Diversidad léxica y palabras que distinguen grupos"
-
-#: R/texts.R
 msgid ""
 "Lexical diversity was measured with TTR, MATTR (Covington & McFall, 2010; "
 "windows of %d words), MTLD (McCarthy & Jarvis, 2010) and entropy."
@@ -5100,14 +5110,6 @@ msgstr ""
 #: lexicalworlds/results.title
 msgid "Lexical Worlds"
 msgstr "Mundos léxicos"
-
-#: libcheck/results/libraries.title
-msgid "Libraries"
-msgstr "Librerías"
-
-#: libcheck/results/libraries.columns.title
-msgid "Library"
-msgstr "Librería"
 
 #: R/texts.R
 msgid ""
@@ -5195,6 +5197,7 @@ msgstr "Buscada"
 #: emotions/results/effects.columns.title
 #: emotions/results/within.columns.title
 #: emotions/results/withinGroups.columns.title
+#: lexicalworlds/results/groups.columns.title
 #: singlecase/results/changeTable.columns.title
 #: singlecase/results/overlapTable.columns.title
 #: singlecase/results/regression.columns.title
@@ -5219,8 +5222,8 @@ msgid "Main topic"
 msgstr "Tema principal"
 
 #: R/texts.R
-msgid "Many texts: 4000 words that count, or more"
-msgstr "Muchos textos: 4000 palabras que cuentan, o más"
+msgid "Many texts: about 500 words that count for each topic"
+msgstr "Muchos textos: unas 500 palabras con contenido por tema"
 
 #: comparegroups/results/similarityPlot.title
 msgid "Map of similarity"
@@ -5292,6 +5295,10 @@ msgstr "Diferencia de medias, sin mirar su dirección"
 #: R/texts.R
 msgid "Mean of each phase: %s."
 msgstr "Media de cada fase: %s."
+
+#: R/texts.R
+msgid "Means of people: each person counts once, however much they say."
+msgstr "Medias de personas: cada persona cuenta una vez, diga lo que diga."
 
 #: textdesc/results/measures.columns.title
 msgid "Measure"
@@ -5535,7 +5542,6 @@ msgstr ""
 #: package/analyses/textdesc.menuGroup
 #: package/analyses/wordcontext.menuGroup
 #: package/analyses/comparegroups.menuGroup
-#: package/analyses/libcheck.menuGroup
 #: package/analyses/lexicalworlds.menuGroup
 #: package/analyses/topics.menuGroup
 #: package/analyses/constructs.menuGroup
@@ -5545,7 +5551,6 @@ msgstr ""
 #: constructs/options.menuGroup
 #: emotions/options.menuGroup
 #: lexicalworlds/options.menuGroup
-#: libcheck/options.menuGroup
 #: methodguide/options.menuGroup
 #: singlecase/options.menuGroup
 #: textdesc/options.menuGroup
@@ -5555,30 +5560,8 @@ msgid "Narrative Lab"
 msgstr "Narrative Lab"
 
 #: R/texts.R
-msgid "NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s."
-msgstr "NarrativeLab %1$s, jmvcore %2$s, %3$s, %4$s."
-
-#: R/texts.R
 msgid "NarrativeLab %1$s, quanteda %2$s, %3$s; run on %4$s."
 msgstr "NarrativeLab %1$s, quanteda %2$s, %3$s; ejecutado el %4$s."
-
-#: package.description
-msgid ""
-"NarrativeLab turns texts (open answers, interviews, narratives) into "
-"measurable variables and relates them to the rest of the data. In "
-"development: this version describes the texts (frequencies, vocabulary, "
-"readability), shows the use of words in their context, compares groups and "
-"moments, finds lexical worlds (Reinert) and topics (stm), and measures "
-"constructs from seed words. It uses no pretrained model, downloads nothing, "
-"and no text leaves the computer."
-msgstr ""
-"NarrativeLab convierte textos (respuestas abiertas, entrevistas, "
-"narraciones) en variables medibles y las relaciona con el resto de los "
-"datos. En desarrollo: esta versión describe los textos (frecuencias, "
-"vocabulario, legibilidad), muestra el uso de las palabras en su contexto, "
-"compara grupos y momentos, encuentra mundos léxicos (Reinert) y temas (stm), "
-"y mide constructos a partir de palabras semilla. No usa ningún modelo "
-"preentrenado, no descarga nada y ningún texto sale del equipo."
 
 #: wordcontext/options/minLink.title
 msgid "Near each other at least (times)"
@@ -5623,10 +5606,6 @@ msgstr "Red de palabras"
 #: wordcontext/results/networkPlot.title
 msgid "Network of words"
 msgstr "Red de palabras"
-
-#: R/texts.R
-msgid "Networks of words"
-msgstr "Redes de palabras"
 
 #: comparegroups/options/keepWords.title
 #: constructs/options/keepWords.title
@@ -5815,12 +5794,14 @@ msgid ""
 "No word of these categories is in the texts: %s. They are not calculated: "
 "they are left out of the scores, the effects and the saved columns. It may "
 "be that nobody speaks of it, or that the participants say it with other "
-"words."
+"words. If you change it after looking at the results, take the p values as "
+"exploratory."
 msgstr ""
 "Ninguna palabra de estas categorías está en los textos: %s. No se calculan: "
 "quedan fuera de las puntuaciones, los efectos y las columnas guardadas. "
 "Puede que nadie hable de eso, o que los participantes lo digan con otras "
-"palabras."
+"palabras. Si lo cambia después de mirar los resultados, tome los valores p "
+"como exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -5975,11 +5956,13 @@ msgstr ""
 msgid ""
 "None of the seed words of these constructs is in the texts: %s. They are not "
 "calculated: they are left out of the scores, the effects and the saved "
-"columns. Change the words or remove the construct."
+"columns. Change the words or remove the construct. If you change it after "
+"looking at the results, take the p values as exploratory."
 msgstr ""
 "Ninguna palabra semilla de estos constructos está en los textos: %s. No se "
 "calculan: quedan fuera de las puntuaciones, los efectos y las columnas "
-"guardadas. Cambie las palabras o quite el constructo."
+"guardadas. Cambie las palabras o quite el constructo. Si lo cambia después "
+"de mirar los resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid "None of the words compared is clearly said more here."
@@ -6094,12 +6077,8 @@ msgid "Not yet: fewer than 6 sessions of a person"
 msgstr "Todavía no: menos de 6 sesiones de una persona"
 
 #: R/texts.R
-msgid "Not yet: under 2000 words that count"
-msgstr "Todavía no: menos de 2000 palabras que cuentan"
-
-#: R/texts.R
-msgid "Not yet: under 750 words that count"
-msgstr "Todavía no: menos de 750 palabras que cuentan"
+msgid "Not yet: under 1000 words that count"
+msgstr "Todavía no: menos de 1000 palabras con contenido"
 
 #: R/help-texts.R
 msgid "Notes in square brackets: left out."
@@ -6320,6 +6299,14 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
+"One person says half or more of: %s. Read it as the way that person speaks, "
+"and not as that of everyone."
+msgstr ""
+"Una persona dice la mitad o más de: %s. Léalo como la forma de hablar de esa "
+"persona y no como la de todos."
+
+#: R/texts.R
+msgid ""
 "One person was followed for %1$d sessions, in the phases %2$s; the phase of "
 "the first session is the baseline."
 msgstr ""
@@ -6333,10 +6320,13 @@ msgstr "Solo %1$d se usan al menos %2$d veces."
 #: R/texts.R
 msgid ""
 "Only one construct has seed words in the texts, and there is nothing to "
-"share the texts with. Add words to the others, or a free topic."
+"share the texts with. Add words to the others, or a free topic. If you "
+"change it after looking at the results, take the p values as exploratory."
 msgstr ""
 "Solo un constructo tiene palabras semilla en los textos, y no hay con qué "
-"repartir los textos. Añada palabras a los otros, o un tema libre."
+"repartir los textos. Añada palabras a los otros, o un tema libre. Si lo "
+"cambia después de mirar los resultados, tome los valores p como "
+"exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -6765,10 +6755,6 @@ msgid "Phases and Change"
 msgstr "Fases y cambio"
 
 #: R/texts.R
-msgid "Phases of a single case"
-msgstr "Fases de un caso único"
-
-#: R/texts.R
 msgid "Pleasant and unpleasant"
 msgstr "Lo agradable y lo desagradable"
 
@@ -6850,10 +6836,6 @@ msgstr "Gráfico de las palabras de cada tema"
 #: singlecase/options/plotWords.title
 msgid "Plot of the words that change"
 msgstr "Gráfico de las palabras que cambian"
-
-#: R/texts.R
-msgid "Plots"
-msgstr "Gráficos"
 
 #: R/texts.R
 msgid "Position in the document (from its start to its end)"
@@ -6954,6 +6936,12 @@ msgstr ""
 "él: esa es la prueba de que la puntuación mide lo que usted dice."
 
 #: R/texts.R
+msgid ""
+"Read these rows with caution: %s did not hold well when the calculation was "
+"repeated."
+msgstr "Lea estas filas con cautela: %s no se sostuvo bien al repetir el cálculo."
+
+#: R/texts.R
 #: textdesc/options/showReading.title
 #: textdesc/options/measure/readability.title
 #: textdesc/options/readingOV.title
@@ -7037,10 +7025,6 @@ msgstr "Regresión: sesiones que se parecen, AR(1)."
 msgid "Regression: sessions taken as independent."
 msgstr "Regresión: sesiones tomadas como independientes."
 
-#: R/texts.R
-msgid "Reinert's lexical worlds"
-msgstr "Mundos léxicos de Reinert"
-
 #: constructs/options/repeats.title
 msgid "Repetitions with other random numbers"
 msgstr "Repeticiones con otros números al azar"
@@ -7057,7 +7041,6 @@ msgstr "Repeticiones: %d."
 #: constructs/ui[10].label
 #: emotions/ui[9].label
 #: lexicalworlds/ui[9].label
-#: libcheck/ui[1].label
 #: methodguide/ui[7].label
 #: singlecase/ui[9].label
 #: textdesc/ui[8].label
@@ -7074,8 +7057,6 @@ msgstr "Contenido del reporte"
 #: emotions/results/reproducibility.title
 #: lexicalworlds/options/showRepro.title
 #: lexicalworlds/results/reproducibility.title
-#: libcheck/options/showRepro.title
-#: libcheck/results/reproducibility.title
 #: methodguide/options/showRepro.title
 #: methodguide/results/reproducibility.title
 #: singlecase/options/showRepro.title
@@ -7088,10 +7069,6 @@ msgstr "Contenido del reporte"
 #: wordcontext/results/reproducibility.title
 msgid "Reproducibility record"
 msgstr "Registro de reproducibilidad"
-
-#: libcheck/results/libraries.columns.title
-msgid "Result"
-msgstr "Resultado"
 
 #: R/texts.R
 msgid "rises"
@@ -7174,10 +7151,6 @@ msgstr ""
 msgid "SE"
 msgstr "EE"
 
-#: libcheck/results/libraries.columns.title
-msgid "Seconds"
-msgstr "Segundos"
-
 #: R/texts.R
 #: comparegroups/options/seed.title
 #: constructs/options/seed.title
@@ -7203,8 +7176,10 @@ msgid "Seed words"
 msgstr "Palabras semilla"
 
 #: R/texts.R
-msgid "Seed words, and 1500 words that count"
-msgstr "Palabras semilla y 1500 palabras que cuentan"
+msgid "Seed words, and about 500 words that count for each construct and free topic"
+msgstr ""
+"Palabras semilla, y unas 500 palabras con contenido por constructo y tema "
+"libre"
 
 #: R/texts.R
 msgid "Seed words: the ones you wrote, and how many of them are in the texts."
@@ -7232,10 +7207,6 @@ msgstr "Segmentos de unas 40 palabras"
 #: R/help-texts.R
 msgid "Segments: about %1$d words, joined up to %2$s kept words."
 msgstr "Segmentos: unas %1$d palabras, unidos hasta tener %2$s palabras útiles."
-
-#: R/texts.R
-msgid "Send this report, with the notes of the table, to the authors of the module."
-msgstr "Envíe este informe, con las notas de la tabla, a los autores del módulo."
 
 #: textdesc/results/documentsEase.columns.title
 msgid "Sentences"
@@ -7302,10 +7273,12 @@ msgstr "Sesiones sin palabras, fuera del cálculo: %s."
 #: R/texts.R
 msgid ""
 "Several topics do not hold with %d: ask for fewer, or tick the comparison of "
-"several numbers of topics to see which one holds best."
+"several numbers of topics to see which one holds best. If you change it "
+"after looking at the results, take the p values as exploratory."
 msgstr ""
 "Varios temas no se sostienen con %d: pida menos, o marque la comparación de "
-"varios números de temas para ver cuál se sostiene mejor."
+"varios números de temas para ver cuál se sostiene mejor. Si lo cambia "
+"después de mirar los resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid "Share of distinct words (TTR)"
@@ -7373,10 +7346,6 @@ msgstr "Palabras sueltas"
 #: singlecase/results/changeTable.title
 msgid "Size of the change"
 msgstr "Tamaño del cambio"
-
-#: R/texts.R
-msgid "Size of the change between phases"
-msgstr "Tamaño del cambio entre fases"
 
 #: comparegroups/results/ratioPlot.title
 msgid "Size of the differences"
@@ -7460,7 +7429,6 @@ msgstr "algo difícil, en la escala INFLESZ"
 #: constructs/options/language/es.title
 #: emotions/options/language/es.title
 #: lexicalworlds/options/language/es.title
-#: libcheck/options/language/es.title
 #: methodguide/options/language/es.title
 #: singlecase/options/language/es.title
 #: textdesc/options/language/es.title
@@ -7468,10 +7436,6 @@ msgstr "algo difícil, en la escala INFLESZ"
 #: wordcontext/options/language/es.title
 msgid "Spanish"
 msgstr "Español"
-
-#: R/texts.R
-msgid "Splitting texts into words"
-msgstr "División de los textos en palabras"
 
 #: textdesc/results/documents.columns.title
 msgid "Spread (entropy)"
@@ -7770,14 +7734,6 @@ msgstr "Término"
 msgid "Test"
 msgstr "Prueba"
 
-#: libcheck/options/showPlot.title
-msgid "Test plot"
-msgstr "Gráfico de prueba"
-
-#: libcheck/ui[0].label
-msgid "Test Plot"
-msgstr "Gráfico de prueba"
-
 #: R/help-texts.R
 msgid "Test: exact."
 msgstr "Prueba: exacta."
@@ -8048,10 +8004,6 @@ msgstr ""
 "estudio no puso a las personas en sus grupos."
 
 #: R/texts.R
-msgid "The %d libraries load and give the expected result."
-msgstr "Las %d librerías cargan y dan el resultado esperado."
-
-#: R/texts.R
 msgid ""
 "The %d pairs are all less alike than chance gives: each group has its own "
 "way of talking."
@@ -8319,12 +8271,14 @@ msgstr ""
 msgid ""
 "The classes depend a lot on the length of the segments: joining them up to "
 "%2$d words instead of %1$d, only %3$.0f%% stay in the same class. Do not "
-"build on them yet: try fewer classes or the double classification."
+"build on them yet: try fewer classes or the double classification. If you "
+"change it after looking at the results, take the p values as exploratory."
 msgstr ""
 "Las clases dependen mucho de la longitud de los segmentos: al unirlos hasta "
 "%2$d palabras en vez de %1$d, solo el %3$.0f %% sigue en la misma clase. No "
 "construya aún nada sobre ellas: pruebe con menos clases o con la "
-"clasificación doble."
+"clasificación doble. Si lo cambia después de mirar los resultados, tome los "
+"valores p como exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -8789,14 +8743,6 @@ msgstr ""
 "%2$.2f en los %3$d documentos con longitud suficiente."
 
 #: R/texts.R
-msgid "The library runs, but its result is not the expected one."
-msgstr "La librería se ejecuta, pero su resultado no es el esperado."
-
-#: R/texts.R
-msgid "The library stopped with this message: %s"
-msgstr "La librería se detuvo con este mensaje: %s"
-
-#: R/texts.R
 msgid ""
 "The likely cause is one person who speaks in their own way: at least half of "
 "the small classes (%s) is of one person. Look at that text before going on."
@@ -9200,6 +9146,14 @@ msgstr "La parte de las clases no difirió (p corregida más baja: %s)."
 
 #: R/texts.R
 msgid ""
+"The parts add up to 100: what one gains the others lose, and each difference "
+"is tested on its own, with the parts taken as if they had no error."
+msgstr ""
+"Las partes suman 100: lo que gana una lo pierden otras, y cada diferencia se "
+"contrasta por separado, con las partes tomadas como si no tuvieran error."
+
+#: R/texts.R
+msgid ""
 "The parts of a side add up to 100: when one class takes more room, the "
 "others have less. With these differences, do not count each one as a "
 "separate finding."
@@ -9207,6 +9161,16 @@ msgstr ""
 "Las partes de un lado suman 100: cuando una clase ocupa más sitio, a las "
 "otras les queda menos. No cuente cada una de estas diferencias como un "
 "hallazgo aparte."
+
+#: R/texts.R
+msgid ""
+"The parts of each text add up to 100, so what goes up in one goes down in "
+"others. Each one is tested on its own, and the uncertainty of estimating the "
+"parts is not carried into p or the intervals."
+msgstr ""
+"Las partes de cada texto suman 100: lo que sube en una baja en otras. Cada "
+"una se contrasta por separado, y la incertidumbre de estimar las partes no "
+"pasa a p ni a los intervalos."
 
 #: R/help-texts.R
 msgid ""
@@ -9488,10 +9452,12 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "The results below use %1$d topics, which hold worse (%2$.1f): try %3$d "
-"before interpreting them."
+"before interpreting them. If you change it after looking at the results, "
+"take the p values as exploratory."
 msgstr ""
 "Los resultados de abajo usan %1$d temas, que se sostienen peor (%2$.1f): "
-"pruebe con %3$d antes de interpretarlos."
+"pruebe con %3$d antes de interpretarlos. Si lo cambia después de mirar los "
+"resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid "The results below use %d topics, the number that holds best."
@@ -9619,11 +9585,14 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "The score of these constructs hardly follows their seed words: %s. The model "
-"may have taken them for something else; read their words before using them."
+"may have taken them for something else; read their words before using them. "
+"If you change it after looking at the results, take the p values as "
+"exploratory."
 msgstr ""
 "La puntuación de estos constructos apenas sigue a sus palabras semilla: %s. "
 "El modelo puede haberlos tomado por otra cosa; lea sus palabras antes de "
-"usarlos."
+"usarlos. Si lo cambia después de mirar los resultados, tome los valores p "
+"como exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -10322,11 +10291,14 @@ msgstr ""
 msgid ""
 "There are %1$d texts for %2$d topics, fewer than 10 for each one. The model "
 "calculates all the same, but the topics may be made of a few texts. Ask for "
-"fewer topics; for a few long interviews, Lexical Worlds suits them better."
+"fewer topics; for a few long interviews, Lexical Worlds suits them better. "
+"If you change it after looking at the results, take the p values as "
+"exploratory."
 msgstr ""
 "Hay %1$d textos para %2$d temas, menos de 10 por cada uno. El modelo calcula "
 "igual, pero los temas pueden salir de unos pocos textos. Pida menos temas; "
-"para pocas entrevistas largas conviene más Mundos léxicos."
+"para pocas entrevistas largas conviene más Mundos léxicos. Si lo cambia "
+"después de mirar los resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -10338,27 +10310,36 @@ msgstr "Hay %1$d textos de %2$d personas, y el del medio tiene %3$d palabras."
 msgid ""
 "There are %1$d texts or segments with words, fewer than 10 for each "
 "construct. The model calculates all the same, but the scores are not very "
-"reliable; with long interviews, tick 'Cut long texts into segments'."
+"reliable; with long interviews, tick 'Cut long texts into segments'. If you "
+"change it after looking at the results, take the p values as exploratory."
 msgstr ""
 "Hay %1$d textos o segmentos con palabras, menos de 10 por constructo. El "
 "modelo calcula igual, pero las puntuaciones son poco fiables; si las "
-"entrevistas son largas, marque «Cortar los textos largos en segmentos»."
+"entrevistas son largas, marque «Cortar los textos largos en segmentos». Si "
+"lo cambia después de mirar los resultados, tome los valores p como "
+"exploratorios."
 
 #: R/texts.R
 msgid ""
 "There are %1$d words that count for %2$d constructs, under 500 for each one. "
-"In our simulations with fewer the model often missed some."
+"In our simulations with fewer the model often missed some. If you change it "
+"after looking at the results, take the p values as exploratory."
 msgstr ""
 "Hay %1$d palabras que cuentan para %2$d constructos, menos de 500 para cada "
-"uno. En nuestras simulaciones, con menos el modelo a menudo no halló alguno."
+"uno. En nuestras simulaciones, con menos el modelo a menudo no halló alguno. "
+"Si lo cambia después de mirar los resultados, tome los valores p como "
+"exploratorios."
 
 #: R/texts.R
 msgid ""
 "There are %1$d words that count for %2$d topics, under 500 for each one. In "
-"our simulations with fewer the model often missed some."
+"our simulations with fewer the model often missed some. If you change it "
+"after looking at the results, take the p values as exploratory."
 msgstr ""
 "Hay %1$d palabras que cuentan para %2$d temas, menos de 500 para cada uno. "
-"En nuestras simulaciones, con menos el modelo a menudo no halló alguno."
+"En nuestras simulaciones, con menos el modelo a menudo no halló alguno. Si "
+"lo cambia después de mirar los resultados, tome los valores p como "
+"exploratorios."
 
 #: R/texts.R
 msgid "There are %d more in the table."
@@ -10381,10 +10362,12 @@ msgstr ""
 #: R/texts.R
 msgid ""
 "There are %d segments, fewer than 100. In our simulations the classes were "
-"less exact with so few: read them with caution."
+"less exact with so few: read them with caution. If you change it after "
+"looking at the results, take the p values as exploratory."
 msgstr ""
 "Hay %d segmentos, menos de 100. En nuestras simulaciones las clases fueron "
-"menos exactas con tan pocos: léalas con cautela."
+"menos exactas con tan pocos: léalas con cautela. Si lo cambia después de "
+"mirar los resultados, tome los valores p como exploratorios."
 
 #: R/texts.R
 msgid ""
@@ -10585,6 +10568,16 @@ msgstr ""
 "Estas líneas empiezan con lo que parece una etiqueta que no está en ninguna "
 "de las dos listas, así que se leyeron como parte del turno anterior: "
 "línea(s) %s. Añádala en «Quién habla en las entrevistas»."
+
+#: R/help-texts.R
+msgid ""
+"These lists show only the strongest of very many pairs of words, so their "
+"first values are larger than they would be in new texts. Use them to know "
+"where to read, not to prove."
+msgstr ""
+"Estas listas muestran solo las más fuertes de muchísimas parejas de "
+"palabras, así que sus primeros valores son mayores de lo que serían en "
+"textos nuevos. Úselas para saber dónde leer, no para demostrar."
 
 #: R/texts.R
 msgid "These participants of the data have no interview in the box: %s."
@@ -11041,7 +11034,6 @@ msgstr "Tema que ocupa la mayor parte del texto; vacío si dos empatan"
 msgid "Topics"
 msgstr "Temas"
 
-#: R/texts.R
 #: topics/results/effects.title
 msgid "Topics and variables"
 msgstr "Temas y variables"
@@ -11165,6 +11157,7 @@ msgstr ""
 #: emotions/results/effects.columns.title
 #: emotions/results/within.columns.title
 #: emotions/results/withinGroups.columns.title
+#: lexicalworlds/results/groups.columns.title
 #: singlecase/results/changeTable.columns.title
 #: singlecase/results/overlapTable.columns.title
 #: singlecase/results/regression.columns.title
@@ -11425,10 +11418,6 @@ msgstr "Variedad del vocabulario"
 msgid "Variety of the vocabulary (MATTR)"
 msgstr "Variedad del vocabulario (MATTR)"
 
-#: libcheck/results/libraries.columns.title
-msgid "Version"
-msgstr "Versión"
-
 #: R/texts.R
 msgid "very difficult, on Flesch's scale"
 msgstr "muy difícil, en la escala de Flesch"
@@ -11657,10 +11646,6 @@ msgstr "Qué permite concluir el diseño"
 msgid "What the map of similarity shows"
 msgstr "Qué muestra el mapa de similitud"
 
-#: libcheck/results/libraries.columns.title
-msgid "What the module uses it for"
-msgstr "Para qué la usa el módulo"
-
 #: wordcontext/results/networkPlotReading.title
 msgid "What the network shows"
 msgstr "Qué muestra la red"
@@ -11770,7 +11755,6 @@ msgstr "Lo que comparten"
 #: constructs/results/intro.title
 #: emotions/results/intro.title
 #: lexicalworlds/results/intro.title
-#: libcheck/results/intro.title
 #: singlecase/results/intro.title
 #: textdesc/results/intro.title
 #: topics/results/intro.title
@@ -12157,12 +12141,8 @@ msgid "With caution: small groups"
 msgstr "Con cautela: grupos pequeños"
 
 #: R/texts.R
-msgid "With caution: under 1500 words that count"
-msgstr "Con cautela: menos de 1500 palabras que cuentan"
-
-#: R/texts.R
-msgid "With caution: under 4000 words that count"
-msgstr "Con cautela: menos de 4000 palabras que cuentan"
+msgid "With caution: under 2000 words that count"
+msgstr "Con cautela: menos de 2000 palabras con contenido"
 
 #: R/texts.R
 msgid "With caution: very short texts"
@@ -12620,10 +12600,6 @@ msgstr "Palabras dichas"
 msgid "Words that a negation reaches"
 msgstr "Palabras que alcanza una negación"
 
-#: libcheck/results/plot.title
-msgid "Words that appear in the same text"
-msgstr "Palabras que aparecen en el mismo texto"
-
 #: singlecase/ui[6].label
 msgid "Words That Change"
 msgstr "Palabras que cambian"
@@ -12729,10 +12705,6 @@ msgstr "Palabras sin las vacías"
 #: wordcontext/results/targets.title
 msgid "Words you looked for"
 msgstr "Palabras buscadas"
-
-#: R/texts.R
-msgid "Works"
-msgstr "Funciona"
 
 #: R/texts.R
 msgid ""
