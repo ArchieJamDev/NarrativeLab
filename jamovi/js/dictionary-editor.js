@@ -17,28 +17,29 @@
 // -----------------------------------------------------------------------------
 
 const examples = require('./example-dictionaries');
+const room = require('./room');
 
-const LIMIT = 300 * 1024;      // bytes; the interviews need the rest of the message
 const PAUSE = 2000;            // milliseconds without typing before the text is written
 
 const has = (ui) => ui.dictionaryEditor !== undefined;
 const read = (ui) => String(ui.dictionary.value() || '');
 const area = (ui) => ui.dictionaryEditor.el.querySelector('textarea');
 
-let state = { ui: undefined, timer: undefined };
+// `changed` writes the two boxes together, within their room (interviews-editor.js).
+// ES: `changed` escribe las dos cajas juntas, dentro de su sitio (interviews-editor.js).
+let state = { ui: undefined, timer: undefined, changed: undefined };
 
-// A text over the limit is not sent, and the line under the box says so.
-// ES: Un texto que supera el límite no se envía, y la línea bajo la caja lo dice.
+// A text over its limit is not sent, and the line under the box says so.
+// ES: Un texto que supera su límite no se envía, y la línea bajo la caja lo dice.
 const save = function() {
     clearTimeout(state.timer);
     state.timer = undefined;
     let ui = state.ui;
-    let text = area(ui).value;
-    let over = new TextEncoder().encode(text).length > LIMIT;
+    let over = room.bytes(area(ui).value) > room.DICTIONARY;
     let $said = ui.dictionaryEditor.el.querySelector('.nl-size');
     $said.textContent = over ? _('This dictionary is too long for jamovi and has not been read. Leave only the categories that you need.') : '';
-    if (read(ui) !== (over ? '' : text))
-        ui.dictionary.setValue(over ? '' : text);
+    if (state.changed !== undefined)
+        state.changed();
     allowExample(ui);
 };
 
@@ -47,6 +48,8 @@ const allowExample = (ui) => ui.insertDictionary.setPropertyValue('enable', area
 module.exports = {
 
     has: has,
+
+    text: (ui) => area(ui).value,
 
     creating: function(ui) {
         let $contents = ui.dictionaryEditor.el;
@@ -67,8 +70,9 @@ module.exports = {
         $contents.appendChild($said);
     },
 
-    loaded: function(ui) {
+    loaded: function(ui, changed) {
         state.ui = ui;
+        state.changed = changed;
         let $text = area(ui);
         $text.addEventListener('input', () => {
             clearTimeout(state.timer);

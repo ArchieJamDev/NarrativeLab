@@ -115,9 +115,13 @@ msgstr "[%1$.1f, %2$.1f]"
 msgid "[%1$.2f, %2$.2f]"
 msgstr "[%1$.2f, %2$.2f]"
 
-#: jamovi/js/interviews-editor.js:99
+#: jamovi/js/interviews-editor.js:102
 msgid "{size} KB of {limit} KB"
 msgstr "{size} KB de {limit} KB"
+
+#: jamovi/js/interviews-editor.js:100
+msgid "{size} KB of interviews; with the dictionary, {total} KB of {limit} KB"
+msgstr "{size} KB de entrevistas; con el diccionario, {total} KB de {limit} KB"
 
 #: singlecase/results/changeTable.columns.title
 msgid "% of change"
@@ -1172,6 +1176,10 @@ msgstr "Se compararon %d palabras, y la corrección las cuenta todas."
 #: R/texts.R
 msgid "%s"
 msgstr "%s"
+
+#: R/texts.R
+msgid "%s (not calculated)"
+msgstr "%s (no calculado)"
 
 #: R/texts.R
 msgid "%s is what is followed."
@@ -2621,7 +2629,7 @@ msgstr "Desarrollo"
 msgid "Diamond: mean of the people. Small points: each text."
 msgstr "Rombo: media de las personas. Puntos pequeños: cada texto."
 
-#: jamovi/js/dictionary-editor.js:57
+#: jamovi/js/dictionary-editor.js:60
 #: package/analyses/emotions.menuSubgroup
 #: emotions/options.menuSubgroup
 #: emotions/options/dictionary.title
@@ -3217,7 +3225,7 @@ msgstr "bastante fácil, en la escala INFLESZ"
 msgid "falls"
 msgstr "baja"
 
-#: jamovi/js/dictionary-editor.js:58
+#: jamovi/js/dictionary-editor.js:61
 msgid "Fear (-): afraid, fear*"
 msgstr "Miedo (-): miedo*, asust*"
 
@@ -4911,7 +4919,7 @@ msgstr "Sus palabras (llor* encuentra lloraba)"
 msgid "Join segments with fewer kept words than"
 msgstr "Unir segmentos con menos palabras útiles de"
 
-#: jamovi/js/dictionary-editor.js:58
+#: jamovi/js/dictionary-editor.js:61
 msgid "Joy (+): happ*, joy, laugh*"
 msgstr "Alegría (+): feliz, alegr*, risa*"
 
@@ -5804,11 +5812,15 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"No word of these categories is in the texts: %s. It may be that nobody "
-"speaks of it, or that the participants say it with other words."
+"No word of these categories is in the texts: %s. They are not calculated: "
+"they are left out of the scores, the effects and the saved columns. It may "
+"be that nobody speaks of it, or that the participants say it with other "
+"words."
 msgstr ""
-"Ninguna palabra de estas categorías está en los textos: %s. Puede que nadie "
-"hable de eso, o que los participantes lo digan con otras palabras."
+"Ninguna palabra de estas categorías está en los textos: %s. No se calculan: "
+"quedan fuera de las puntuaciones, los efectos y las columnas guardadas. "
+"Puede que nadie hable de eso, o que los participantes lo digan con otras "
+"palabras."
 
 #: R/texts.R
 msgid ""
@@ -5961,11 +5973,13 @@ msgstr ""
 
 #: R/texts.R
 msgid ""
-"None of the seed words of these constructs is in the texts: %s. Their "
-"results mean nothing: change the words or remove the construct."
+"None of the seed words of these constructs is in the texts: %s. They are not "
+"calculated: they are left out of the scores, the effects and the saved "
+"columns. Change the words or remove the construct."
 msgstr ""
-"Ninguna de las palabras semilla de estos constructos está en los textos: %s. "
-"Sus resultados no significan nada: cambie las palabras o quite el constructo."
+"Ninguna palabra semilla de estos constructos está en los textos: %s. No se "
+"calculan: quedan fuera de las puntuaciones, los efectos y las columnas "
+"guardadas. Cambie las palabras o quite el constructo."
 
 #: R/texts.R
 msgid "None of the words compared is clearly said more here."
@@ -6046,6 +6060,14 @@ msgstr ""
 #: R/texts.R
 msgid "normal, on the INFLESZ scale"
 msgstr "normal, en la escala INFLESZ"
+
+#: R/texts.R
+msgid "Not calculated: none of its seed words is in the texts."
+msgstr "No calculado: ninguna de sus palabras semilla está en los textos."
+
+#: R/texts.R
+msgid "Not calculated: none of its words is in the texts."
+msgstr "No calculada: ninguna de sus palabras está en los textos."
 
 #: R/texts.R
 msgid "Not clear"
@@ -6307,6 +6329,14 @@ msgstr ""
 #: R/texts.R
 msgid "Only %1$d are used at least %2$d times."
 msgstr "Solo %1$d se usan al menos %2$d veces."
+
+#: R/texts.R
+msgid ""
+"Only one construct has seed words in the texts, and there is nothing to "
+"share the texts with. Add words to the others, or a free topic."
+msgstr ""
+"Solo un constructo tiene palabras semilla en los textos, y no hay con qué "
+"repartir los textos. Añada palabras a los otros, o un tema libre."
 
 #: R/texts.R
 msgid ""
@@ -8688,7 +8718,17 @@ msgstr ""
 "El entrevistador dice más palabras que el participante en %1$d de las %2$d "
 "entrevistas (%3$s): hay poco texto de esas personas que describir."
 
-#: jamovi/js/interviews-editor.js:235
+#: jamovi/js/interviews-editor.js:96
+msgid ""
+"The interviews and the dictionary take {total} KB, {excess} KB more than "
+"jamovi can read, so the interviews have not been read. Paste fewer "
+"interviews or shorten the dictionary."
+msgstr ""
+"Las entrevistas y el diccionario ocupan {total} KB, {excess} KB más de lo "
+"que jamovi puede leer, así que las entrevistas no se han leído. Pegue menos "
+"entrevistas o acorte el diccionario."
+
+#: jamovi/js/interviews-editor.js:239
 msgid ""
 "The interviews are saved inside the .omv file, and whoever receives it can "
 "read them. Use codes, not names."
@@ -10753,7 +10793,7 @@ msgstr ""
 "Este diseño no puede decir nada con esta prueba: su menor p es %s. Hacen "
 "falta más sesiones o más personas."
 
-#: jamovi/js/dictionary-editor.js:39
+#: jamovi/js/dictionary-editor.js:40
 msgid ""
 "This dictionary is too long for jamovi and has not been read. Leave only the "
 "categories that you need."
@@ -10775,7 +10815,7 @@ msgstr ""
 msgid "This plot could not be drawn."
 msgstr "No se pudo dibujar este gráfico."
 
-#: jamovi/js/interviews-editor.js:97
+#: jamovi/js/interviews-editor.js:98
 msgid ""
 "This text is too long for jamovi and has not been read: {size} KB of {limit} "
 "KB. Paste fewer interviews, or use a column of the data set."

@@ -126,6 +126,9 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # What the user wrote, read in .init: list(seeds, incomplete); and whether there is enough to calculate.
         # ES: Lo que escribió el usuario, leído en .init; y si hay bastante para calcular.
         .written = NULL,
+        # The constructs without any seed word in the texts, set in .form: data.frame(name, wrote).
+        # ES: Los constructos sin ninguna palabra semilla en los textos.
+        .lost = NULL,
         .ready = FALSE,
         # The interviews of the box, read once per run; NULL when the texts are a column.
         # ES: Las entrevistas de la caja, leídas una vez por ejecución; NULL con una columna.
@@ -190,6 +193,12 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             at <- .nl_seed_words(seeds, quanteda::featnames(counts))
             if (length(unlist(at)) == 0)
                 jmvcore::reject(.nl_text(lang, "constructs", "none"))
+            kept <- .nl_found_constructs(seeds, at)
+            private$.lost <- kept$lost
+            seeds <- private$.written$seeds <- kept$seeds
+            at <- kept$at
+            if (length(seeds) + o$residual < 2)
+                jmvcore::reject(.nl_text(lang, "constructs", "one_found"))
             size <- unname(quanteda::rowSums(counts))
             people <- corpus$people[pieces$doc]
             made <- self$results$constructTable$state
@@ -222,6 +231,16 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             values <- found$table
             values$class <- found$names
             values$steady <- if (is.null(found$steady)) NA_real_ else c(found$steady, rep(NA, found$k - found$m))
+            lost <- private$.lost
+            if (nrow(lost) > 0) {
+                gone <- values[rep(NA_integer_, nrow(lost)), ]
+                gone$class <- sprintf(txt("not_calculated_row"), lost$name)
+                gone$wrote <- lost$wrote
+                gone$seeds <- 0L
+                gone$people <- 0L
+                values <- rbind(values, gone)
+                res$constructTable$setNote("lost", txt("not_calculated_note"))
+            }
             .nl_fill_rows(res$constructTable, values)
             res$constructTable$setNote("seeds", txt("seeds_note"))
             res$constructTable$setNote("direct", txt("direct_note"))
@@ -270,6 +289,7 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             n <- length(corpus$words)
             values <- data.frame(person = corpus$names, found$scores, stringsAsFactors = FALSE)
             names(values)[-1] <- paste0("class_", seq_len(found$k))
+            .nl_name_columns(res$people, found$names)
             .nl_fill_rows(res$people, utils::head(values, o$topPeople))
             if (n > o$topPeople)
                 res$people$setNote("some", sprintf(.nl_text(lang, "worlds", "some_people"), o$topPeople, n))
@@ -322,12 +342,11 @@ constructsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             t <- found$table[seq_len(found$m), ]
             spoken <- sum(found$size > 0)
             of <- function(which) paste(found$names[which], collapse = ", ")
-            lost <- t$seeds == 0
-            few <- !lost & t$seeds < 4
-            away <- !lost & !is.na(t$direct) & t$direct < .nl_firm_r[["lost"]]
+            few <- t$seeds < 4
+            away <- !is.na(t$direct) & t$direct < .nl_firm_r[["lost"]]
             two <- unique(found$seeds$seed[found$seeds$two])
             c(if (length(private$.written$incomplete) > 0) txt("empty", paste(private$.written$incomplete, collapse = ", ")),
-              if (any(lost)) txt("lost", of(lost)),
+              if (nrow(private$.lost) > 0) txt("lost", paste(private$.lost$name, collapse = ", ")),
               if (any(few)) txt("few_seeds", of(few)),
               if (length(two) > 0) txt("twice", paste(two, collapse = ", ")),
               if (any(away)) paste(c(txt("drifted", of(away)), if (isTRUE(self$options$sequential)) txt("drifted_carried")), collapse = " "),

@@ -198,3 +198,25 @@ test_that("the change inside the stories is told: unpleasant words first or last
     expect_match(a$results$withinPlotReading$content, "start", fixed = TRUE)
     expect_match(a$results$method$content, "Each text was divided into three parts", fixed = TRUE)
 })
+
+test_that("a construct without any seed word in the texts is left out", {
+    at <- list(a = list(x = 1L, y = integer()), b = list(z = integer()))
+    out <- ns$.nl_found_constructs(list(a = c("x", "y"), b = "z"), at)
+    expect_identical(names(out$seeds), "a")
+    expect_identical(out$lost$name, "b")
+    expect_identical(out$lost$wrote, 1L)
+})
+
+test_that("a lost construct is marked in its table and is not in effects, people or saved columns", {
+    options <- ns$constructsOptions$new(source = "column", text = "relato", docId = "id", language = "es", group = "trayectoria",
+                                        repeats = 0, shuffles = 200,
+                                        constructs = c(written, list(list(name = "Nada", words = "zzzz*, qqqq"))))
+    analysis <- ns$constructsClass$new(options = options, data = data)
+    analysis$run()
+    res <- analysis$results
+    shown <- res$constructTable$asDF
+    expect_identical(as.character(shown$class[nrow(shown) - 0]), "Nada (not calculated)")
+    expect_true(is.na(shown$percent[nrow(shown)]) || identical(shown$percent[nrow(shown)], ""))
+    expect_false(any(grepl("Nada", res$effects$asDF$score)))
+    expect_false(any(grepl("Nada", res$keySummary$content)))
+})

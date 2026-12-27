@@ -231,6 +231,17 @@
     }
 }
 
+# Titles of the columns class_1, class_2... added for each result: the ones left without a result are hidden.
+# ES: Títulos de las columnas class_1, class_2...: las que se quedan sin resultado se ocultan.
+.nl_name_columns <- function(table, titles) {
+    names <- vapply(table$columns, function(column) column$name, "")
+    for (name in grep("^class_[0-9]+$", names, value = TRUE)) {
+        i <- as.integer(sub("class_", "", name, fixed = TRUE))
+        column <- table$getColumn(name)
+        if (i <= length(titles)) column$setTitle(titles[i]) else column$setVisible(FALSE)
+    }
+}
+
 # What has no value is an empty cell: jamovi writes NaN for a missing number.
 # ES: Lo que no tiene valor es una celda vacía: jamovi escribe NaN si falta un número.
 .nl_blank <- function(values) lapply(values, function(x) if (is.na(x)) "" else x)

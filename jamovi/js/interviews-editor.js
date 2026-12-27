@@ -39,6 +39,7 @@ const ace = require('brace');
 require('brace/mode/text');
 const examples = require('./example-interviews');
 const dictionary = require('./dictionary-editor');
+const room = require('./room');
 
 // Seed words for the example interviews: only Guided Constructs has a place for them.
 // ES: Palabras semilla para las entrevistas de ejemplo: solo Constructos guiados tiene dónde ponerlas.
@@ -62,7 +63,6 @@ const exampleCategory = {
     en: { name: 'Distress', words: 'overwhelm*, insomnia, anxi*, anguish, exhaust*, tension, cried, afraid, worry, pressure, irritable' }
 };
 
-const LIMIT = 900 * 1024;      // bytes; the rest of the message needs some room
 const PAUSE = 2000;            // milliseconds without typing before the text is written
 
 const PLACEHOLDER = '### P01\nE: ...\nP: ...\n\n### P02\nE: ...\nP: ...\n';
@@ -85,38 +85,42 @@ const readOption = function(ui) {
     return (value === null || value === undefined) ? '' : String(value);
 };
 
-const bytes = (text) => new TextEncoder().encode(text).length;
+const dictionaryText = (ui) => (dictionary.has(ui) ? dictionary.text(ui) : '');
 
-// The line under the box: how much of the room is used, or that the text does not fit.
-// ES: La línea bajo la caja: cuánto espacio se usa, o que el texto no cabe.
-const showSize = function(state, size) {
+// The line under the box: how much of the room is used, alone or with the dictionary, or why the text does not fit.
+// ES: La línea bajo la caja: cuánto sitio se usa, solo o con el diccionario, o por qué el texto no cabe.
+const showSize = function(state, fits) {
     let kb = (n) => String(Math.ceil(n / 1024));
-    let over = size > LIMIT;
     let text = '';
-    if (over)
+    if (fits.over && fits.words > 0 && !fits.dictionaryOver)
+        text = _('The interviews and the dictionary take {total} KB, {excess} KB more than jamovi can read, so the interviews have not been read. Paste fewer interviews or shorten the dictionary.');
+    else if (fits.over)
         text = _('This text is too long for jamovi and has not been read: {size} KB of {limit} KB. Paste fewer interviews, or use a column of the data set.');
-    else if (size > 0)
+    else if (fits.words > 0 && !fits.dictionaryOver)
+        text = _('{size} KB of interviews; with the dictionary, {total} KB of {limit} KB');
+    else if (fits.size > 0)
         text = _('{size} KB of {limit} KB');
-    state.$size.textContent = text.replace('{size}', kb(size)).replace('{limit}', kb(LIMIT));
-    state.$size.style.color = over ? '#B00020' : '#666666';
+    state.$size.textContent = text.replace('{size}', kb(fits.size)).replace('{total}', kb(fits.total)).replace('{limit}', kb(room.TOTAL))
+        .replace('{excess}', kb(fits.excess));
+    state.$size.style.color = fits.over ? '#B00020' : '#666666';
 };
 
-// Write the text of the box in the option. A text over the limit leaves the option empty,
-// so that no result of an older text stays on screen as if it were of this one.
-// ES: Escribir el texto en la opción. Un texto que supera el límite deja la opción vacía,
-// para que no quede en pantalla un resultado de otro texto como si fuera de este.
+// Write the boxes in their options, never more than jamovi can read (room.js).
+// ES: Escribir las cajas en sus opciones, nunca más de lo que jamovi puede leer (room.js).
 const save = safely('save', function(state) {
     clearTimeout(state.timer);
     state.timer = undefined;
-    let text = state.editor.getValue();
-    let size = bytes(text);
+    let ui = state.ui;
+    let fits = room.fit(state.editor.getValue(), dictionaryText(ui));
     let session = state.editor.getSession();
-    session.nlTooLong = size > LIMIT;
+    session.nlTooLong = fits.over;
     session.nlWhen = Date.now();
-    showSize(state, size);
-    let value = session.nlTooLong ? '' : text;
-    if (readOption(state.ui) !== value)
-        state.ui.transcripts.setValue(value);
+    showSize(state, fits);
+    let changes = [{ option: ui.transcripts, before: readOption(ui), after: fits.interviews }];
+    if (dictionary.has(ui))
+        changes.push({ option: ui.dictionary, before: String(ui.dictionary.value() || ''), after: fits.dictionary });
+    for (let one of room.ordered(changes))
+        one.option.setValue(one.after);
     allowExample(state);
 });
 
@@ -192,7 +196,7 @@ const showSession = function(state, ui, id) {
         state.editor.setSession(session);
     state.editor.resize();
     state.togglePlaceholder();
-    showSize(state, bytes(session.getValue()));
+    showSize(state, room.fit(session.getValue(), dictionaryText(ui)));
     followSource(state);
 };
 
@@ -239,7 +243,7 @@ const events = {
 
     loaded: safely('loaded', function(ui) {
         if (dictionary.has(ui))
-            safely('dictionary', () => dictionary.loaded(ui))();
+            safely('dictionary', () => dictionary.loaded(ui, () => this.state && save(this.state)))();
         let $contents = ui.interviewsEditor.el;
         let state = {
             ui: ui, sessions: {}, timer: undefined,
@@ -282,6 +286,10 @@ const events = {
 
     update: safely('update', function(ui, event) {
         let id = (event !== undefined && event !== null && event.id !== undefined) ? event.id : 'first';
+        // Pending interviews are written before the box of the dictionary changes its text.
+        // ES: Las entrevistas pendientes se escriben antes de que la caja del diccionario cambie su texto.
+        if (this.state !== undefined && this.state.timer !== undefined && this.state.ui !== ui)
+            save(this.state);
         if (dictionary.has(ui) && this.state !== undefined)
             safely('dictionary', () => dictionary.show(ui))();
         if (this.state === undefined)

@@ -298,6 +298,28 @@
 }
 
 # -----------------------------------------------------------------------------
+# .nl_drop_unfound()
+# A category with no word in the texts has no score: 0 for everyone would read as a finding. It is left out of the calculation.
+# Input: dictionary - .nl_read_dictionary(); hits - .nl_find_entries() with its entries.
+# Output: list(dictionary: without those categories; lost: data.frame(name, wrote) of the ones left out).
+# ES: Una categoría sin ninguna palabra en los textos no tiene puntuación: un 0 para todos se leería como un hallazgo. Queda fuera del
+# cálculo.
+# -----------------------------------------------------------------------------
+.nl_drop_unfound <- function(dictionary, hits) {
+    k <- nrow(dictionary$categories)
+    keep <- which(tabulate(hits$class, k) > 0)
+    lost <- data.frame(name = dictionary$categories$name, wrote = tabulate(dictionary$entries$class, k), stringsAsFactors = FALSE)
+    lost <- lost[setdiff(seq_len(k), keep), ]
+    entries <- dictionary$entries[dictionary$entries$class %in% keep, ]
+    entries$class <- match(entries$class, keep)
+    rownames(entries) <- NULL
+    dictionary$categories <- dictionary$categories[keep, , drop = FALSE]
+    rownames(dictionary$categories) <- NULL
+    dictionary$entries <- entries
+    list(dictionary = dictionary, lost = lost)
+}
+
+# -----------------------------------------------------------------------------
 # .nl_dictionary_words()
 # The words behind each category, as they were said. Output: class, term, times, percent (of the uses of the category), people, in that order.
 # ES: Las palabras que hay detrás de cada categoría, tal como se dijeron.

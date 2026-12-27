@@ -188,3 +188,13 @@ test_that("few people and short texts are described without a test", {
     expect_false(short$results$withinPlot$visible)
     expect_match(notices(short), "words", fixed = TRUE)
 })
+
+test_that("a category without a single use is left out of the calculation", {
+    ns <- asNamespace("NarrativeLab")
+    dictionary <- ns$.nl_read_dictionary("Nada (+): zzzz\nAlegria (+): feliz, alegr*\nPena (-): triste*")
+    padded <- ns$.nl_tokens(c("estoy feliz y triste", "alegre"), padding = TRUE)
+    out <- ns$.nl_drop_unfound(dictionary, ns$.nl_find_entries(padded, dictionary$entries))
+    expect_identical(out$dictionary$categories$name, c("Alegria", "Pena"))
+    expect_identical(out$lost$name, "Nada")
+    expect_identical(sort(unique(out$dictionary$entries$class)), 1:2)
+})

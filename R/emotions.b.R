@@ -122,6 +122,9 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # What the user wrote, read in .init (.nl_read_dictionary()); and whether there is enough to calculate.
         # ES: Lo que escribió el usuario, leído en .init; y si hay bastante para calcular.
         .dictionary = NULL,
+        # The categories with no word in the texts, set in .count: data.frame(name, wrote).
+        # ES: Las categorías sin ninguna palabra en los textos.
+        .lost = NULL,
         .ready = FALSE,
         # The interviews of the box, read once per run; NULL when the texts are a column.
         # ES: Las entrevistas de la caja, leídas una vez por ejecución; NULL con una columna.
@@ -183,16 +186,26 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             d <- private$.dictionary
             private$.checkpoint()
             padded <- corpus$padded
-            hits <- .nl_find_entries(padded, d$entries, c(.nl_negators[[o$language]], .nl_entries(o$extraNegators)), .nl_not_negated[[o$language]],
-                                     o$negationWindow, isTRUE(o$ignoreAccents))
+            find <- function(entries) .nl_find_entries(padded, entries, c(.nl_negators[[o$language]], .nl_entries(o$extraNegators)),
+                                                       .nl_not_negated[[o$language]], o$negationWindow, isTRUE(o$ignoreAccents))
+            hits <- find(d$entries)
             if (nrow(hits) == 0) {
                 other <- !isTRUE(o$ignoreAccents) && nrow(.nl_find_entries(padded, d$entries, no_accents = TRUE)) > 0
                 jmvcore::reject(.nl_text(lang, "emotions", if (other) "none_accents" else "none"))
             }
+            written <- d
+            # Categories without a single use are not calculated (.nl_drop_unfound).
+            # ES: Las categorías sin ningún uso no se calculan.
+            made <- .nl_drop_unfound(d, hits)
+            private$.lost <- made$lost
+            if (nrow(made$lost) > 0) {
+                d <- private$.dictionary <- made$dictionary
+                hits <- find(d$entries)
+            }
             scored <- .nl_dictionary_scores(hits, corpus$words, d$categories$sign, o$negation)
             k <- nrow(d$categories)
             made <- .nl_dictionary_table(hits, scored$used, d$entries, k, corpus$words, corpus$people)
-            list(k = k, names = d$categories$name, sign = d$categories$sign, titles = private$.titles(lang), entries = d$entries, padded = padded,
+            list(written = written$entries, k = k, names = d$categories$name, sign = d$categories$sign, titles = private$.titles(lang), entries = d$entries, padded = padded,
                  hits = hits, used = scored$used, scores = unname(cbind(scored$percent, scored$balance)), balance = scored$balance,
                  table = made$rows, times = made$times,
                  coverage = .nl_dictionary_coverage(padded, hits, corpus$people, corpus$stop_words),
@@ -205,6 +218,15 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res <- self$results
             values <- found$table
             values$class <- found$names
+            lost <- private$.lost
+            if (nrow(lost) > 0) {
+                gone <- values[rep(NA_integer_, nrow(lost)), ]
+                gone$class <- txt("not_calculated_row", lost$name)
+                gone$wrote <- lost$wrote
+                gone$found <- 0L
+                values <- rbind(values, gone)
+                res$categoryTable$setNote("lost", txt("not_calculated_note"))
+            }
             .nl_fill_rows(res$categoryTable, values)
             res$categoryTable$setNote("percent", txt("percent_note"))
             res$categoryTable$setNote("denied", if (o$negation == "count") txt("denied_note_count") else txt(paste0("denied_note_", o$negation), as.integer(o$negationWindow)))
@@ -239,6 +261,7 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             n <- length(corpus$words)
             values <- data.frame(person = corpus$names, found$scores, coverage = found$coverage$each, stringsAsFactors = FALSE)
             names(values)[1 + seq_along(found$titles)] <- paste0("class_", seq_along(found$titles))
+            .nl_name_columns(res$people, found$titles)
             .nl_fill_rows(res$people, utils::head(values, o$topPeople))
             if (n > o$topPeople)
                 res$people$setNote("some", sprintf(.nl_text(lang, "worlds", "some_people"), o$topPeople, n))
@@ -312,17 +335,18 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .warnings = function(lang, corpus, found) {
             txt <- function(key, ...) .nl_filled(.nl_text(lang, "emotions", key), ...)
             d <- private$.dictionary
+            all <- found$written
             some <- function(x, most = 8L) .nl_enumerate(x, lang, most)
-            lost <- found$table$found == 0
-            without <- found$times == 0
+            said <- .nl_find_entries(found$padded, all)
+            without <- !seq_len(nrow(all)) %in% said$entry
             hidden <- if (any(without) && !isTRUE(self$options$ignoreAccents)) {
-                loose <- .nl_find_entries(found$padded, d$entries[without, ], no_accents = TRUE, window = 0)
-                d$entries$entry[without][sort(unique(loose$entry))]
+                loose <- .nl_find_entries(found$padded, all[without, ], no_accents = TRUE, window = 0)
+                all$entry[without][sort(unique(loose$entry))]
             }
             middle <- stats::median(corpus$words)
             c(if (length(d$lost) > 0) txt("lines_lost", length(d$lost), some(.nl_short(d$lost, 40), 3L)),
               if (length(d$empty) > 0) txt("empty", some(d$empty)),
-              if (any(lost)) txt("lost", some(found$names[lost])),
+              if (nrow(private$.lost) > 0) txt("lost", some(private$.lost$name)),
               if (length(hidden) > 0) txt("accents", some(hidden)),
               if (length(d$repeated) > 0) txt("repeated", some(d$repeated)),
               if (found$coverage$rows$percent[1] < 1) txt("little", found$coverage$rows$percent[1]),
@@ -393,6 +417,10 @@ emotionsClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 sprintf("deny <- c(NarrativeLab:::.nl_negators$%s, NarrativeLab:::.nl_entries(%s))", o$language, .nl_code_text(o$extraNegators)),
                 sprintf("hits <- NarrativeLab:::.nl_find_entries(\n  padded, dictionary$entries, deny,\n  NarrativeLab:::.nl_not_negated$%s, window = %d, no_accents = %s)",
                         o$language, o$negationWindow, isTRUE(o$ignoreAccents)),
+                if (nrow(private$.lost) > 0) c("# categories without a single use are not calculated",
+                    "dictionary <- NarrativeLab:::.nl_drop_unfound(dictionary, hits)$dictionary",
+                    sprintf("hits <- NarrativeLab:::.nl_find_entries(\n  padded, dictionary$entries, deny,\n  NarrativeLab:::.nl_not_negated$%s, window = %d, no_accents = %s)",
+                        o$language, o$negationWindow, isTRUE(o$ignoreAccents))),
                 sprintf("made <- NarrativeLab:::.nl_dictionary_scores(\n  hits, n_words, dictionary$categories$sign, negation = %s)", .nl_quote(o$negation)),
                 "scores <- cbind(made$percent, made$balance)",
                 "NarrativeLab:::.nl_dictionary_coverage(padded, hits, people, stop_words)$rows",

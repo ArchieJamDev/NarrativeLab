@@ -68,6 +68,9 @@
             "{size} KB of {limit} KB": [
                 "{size} KB de {limit} KB"
             ],
+            "{size} KB of interviews; with the dictionary, {total} KB of {limit} KB": [
+                "{size} KB de entrevistas; con el diccionario, {total} KB de {limit} KB"
+            ],
             "% of change": [
                 "% de cambio"
             ],
@@ -649,6 +652,9 @@
             ],
             "%s": [
                 "%s"
+            ],
+            "%s (not calculated)": [
+                "%s (no calculado)"
             ],
             "%s is what is followed.": [
                 "Lo que se sigue es %s."
@@ -2777,8 +2783,8 @@
             "No word of the table is said by half of them: each one tells something different, and there is no common vocabulary to describe.": [
                 "Ninguna palabra de la tabla la dice la mitad: cada persona cuenta algo distinto, y no hay un vocabulario común que describir."
             ],
-            "No word of these categories is in the texts: %s. It may be that nobody speaks of it, or that the participants say it with other words.": [
-                "Ninguna palabra de estas categorías está en los textos: %s. Puede que nadie hable de eso, o que los participantes lo digan con otras palabras."
+            "No word of these categories is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. It may be that nobody speaks of it, or that the participants say it with other words.": [
+                "Ninguna palabra de estas categorías está en los textos: %s. No se calculan: quedan fuera de las puntuaciones, los efectos y las columnas guardadas. Puede que nadie hable de eso, o que los participantes lo digan con otras palabras."
             ],
             "No word stands out much from the next one (%.1f times at most): read each list as a whole and not by its first word.": [
                 "Ninguna palabra sobresale mucho de la siguiente (%.1f veces como máximo): lea cada lista entera y no por su primera palabra."
@@ -2843,8 +2849,8 @@
             "None of the first %1$d of the table is used by half of the people: the list gathers what each one tells, and is not a common vocabulary.": [
                 "Ninguna de las primeras %1$d de la tabla la usa la mitad de las personas: la lista reúne lo que cuenta cada una, y no es un vocabulario común."
             ],
-            "None of the seed words of these constructs is in the texts: %s. Their results mean nothing: change the words or remove the construct.": [
-                "Ninguna de las palabras semilla de estos constructos está en los textos: %s. Sus resultados no significan nada: cambie las palabras o quite el constructo."
+            "None of the seed words of these constructs is in the texts: %s. They are not calculated: they are left out of the scores, the effects and the saved columns. Change the words or remove the construct.": [
+                "Ninguna palabra semilla de estos constructos está en los textos: %s. No se calculan: quedan fuera de las puntuaciones, los efectos y las columnas guardadas. Cambie las palabras o quite el constructo."
             ],
             "None of the words compared is clearly said more here.": [
                 "Ninguna de las palabras comparadas se dice claramente más aquí."
@@ -2875,6 +2881,12 @@
             ],
             "normal, on the INFLESZ scale": [
                 "normal, en la escala INFLESZ"
+            ],
+            "Not calculated: none of its seed words is in the texts.": [
+                "No calculado: ninguna de sus palabras semilla está en los textos."
+            ],
+            "Not calculated: none of its words is in the texts.": [
+                "No calculada: ninguna de sus palabras está en los textos."
             ],
             "Not clear": [
                 "No es claro"
@@ -3013,6 +3025,9 @@
             ],
             "Only %1$d are used at least %2$d times.": [
                 "Solo %1$d se usan al menos %2$d veces."
+            ],
+            "Only one construct has seed words in the texts, and there is nothing to share the texts with. Add words to the others, or a free topic.": [
+                "Solo un constructo tiene palabras semilla en los textos, y no hay con qué repartir los textos. Añada palabras a los otros, o un tema libre."
             ],
             "Only one of the %1$d documents of %2$s is above the median of %3$s; if the groups were alike it would be about half.": [
                 "Solo uno de los %1$d documentos de %2$s está por encima de la mediana de %3$s; si los grupos fueran iguales sería cerca de la mitad."
@@ -4129,6 +4144,9 @@
             ],
             "The interviewer says more words than the participant in %1$d of the %2$d interviews (%3$s): there is little text of these people to describe.": [
                 "El entrevistador dice más palabras que el participante en %1$d de las %2$d entrevistas (%3$s): hay poco texto de esas personas que describir."
+            ],
+            "The interviews and the dictionary take {total} KB, {excess} KB more than jamovi can read, so the interviews have not been read. Paste fewer interviews or shorten the dictionary.": [
+                "Las entrevistas y el diccionario ocupan {total} KB, {excess} KB más de lo que jamovi puede leer, así que las entrevistas no se han leído. Pegue menos entrevistas o acorte el diccionario."
             ],
             "The interviews are saved inside the .omv file, and whoever receives it can read them. Use codes, not names.": [
                 "Las entrevistas se guardan dentro del archivo .omv y quien lo reciba puede leerlas. Use códigos, no nombres."

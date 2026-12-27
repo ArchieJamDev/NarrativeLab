@@ -41,6 +41,18 @@
 }
 
 # -----------------------------------------------------------------------------
+# .nl_found_constructs()
+# A construct with no seed word in the texts has no score that means anything: it is left out of the model.
+# Input: seeds - named list of the words of each construct; at - .nl_seed_words(seeds, words of the texts).
+# Output: list(seeds, at: the constructs with some seed found; lost: data.frame(name, wrote) of the others).
+# ES: Un constructo sin ninguna palabra semilla en los textos no tiene una puntuación que signifique algo: queda fuera del modelo.
+# -----------------------------------------------------------------------------
+.nl_found_constructs <- function(seeds, at) {
+    found <- vapply(at, function(one) sum(lengths(one)) > 0, TRUE)
+    list(seeds = seeds[found], at = at[found], lost = data.frame(name = names(seeds)[!found], wrote = unname(lengths(seeds)[!found]), stringsAsFactors = FALSE))
+}
+
+# -----------------------------------------------------------------------------
 # .nl_construct_counts()
 # Pieces by words, as .nl_segment_counts(), but a word that the user wrote is always kept, also when few pieces have it. The rows say
 #   which text each one is of (quanteda::docid()): seededlda's sequential version needs it to know which sentence goes before.
