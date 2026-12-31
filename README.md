@@ -203,8 +203,14 @@ result: false positives of the tests, stability of the guided constructs and how
   library and language resource).
 - [Help in Spanish](docs/ayuda/ayuda-es.md). The workflows in `.github/workflows/` run the checks.
 
-Reinert's method was first brought to jamovi by
-[jmvrainette](https://github.com/hgisaac/jmvrainette), by Hugo Isaac Alves Romero.
+Other modules brought the analysis of texts to jamovi before this one:
+
+- [wowordcount](https://github.com/gdc0000/wowordcount), by Gabriele Di Cicco, counts the words of a dictionary
+  of the user in each text. *Emotions and Categories* also tells denied words apart and says how much of the
+  text the dictionary recognises.
+- [MEDA](https://sebastien-le.github.io/medasite/index.html), by Sébastien Lê and others, describes the
+  categories of a variable by their words. *Compare Groups* tests the differences by shuffling whole people.
+- [jmvrainette](https://github.com/hgisaac/jmvrainette), by Hugo Isaac Alves Romero, brought Reinert's method.
 
 ## How to cite
 

@@ -169,10 +169,13 @@ data of the study.
 | Module | What it offers | Consequence |
 | --- | --- | --- |
 | [jmvrainette](https://github.com/hgisaac/jmvrainette) | Reinert's method with rainette; on GitHub, not in the jamovi library | NarrativeLab offers Reinert too and cites it. It cannot be called the first in jamovi |
-| [wowordcount](https://github.com/gdc0000/wowordcount) | Counts the words of a dictionary of the user | A simple dictionary count alone would repeat it |
+| [wowordcount](https://github.com/gdc0000/wowordcount) | Counts the words of a dictionary of the user | A simple dictionary count alone would repeat it. It is in the jamovi library: *Emotions and Categories* cites it |
+| [MEDA](https://sebastien-le.github.io/medasite/index.html) | Describes the categories of a variable by their words (FactoMineR); in the jamovi library | *Compare Groups* cites it and tests by people |
+| snowLatent | Word cloud, among analyses of latent classes; in the jamovi library | A word cloud alone would repeat it |
 | [Jamovi-TM](https://github.com/ps0101/Jamovi-TM) | Text mining with tm, word cloud | A word cloud alone would repeat it |
 
-Search of 2026-12-25; repeat it before each new method.
+Search of 2026-12-25, repeated on 2026-12-31 before 1.0.0 (88 modules in the library, by their descriptions). NarrativeLab is not
+the first module for texts in jamovi and must not be presented so. Repeat the search before each new method.
 
 ## Decisions
 

@@ -50,4 +50,6 @@ Libraries of the analyses:
 
 ## Earlier work in jamovi
 
+- wowordcount, words of a dictionary of the user: https://github.com/gdc0000/wowordcount
+- MEDA, groups described by their words (FactoMineR): https://sebastien-le.github.io/medasite/index.html
 - jmvrainette, Reinert's method in jamovi: https://github.com/hgisaac/jmvrainette
