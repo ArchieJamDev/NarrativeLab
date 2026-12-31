@@ -1,14 +1,14 @@
 """
 NarrativeLab demo: builds docs/narrativelab-demo.gif, the animation of the
-README, from the numbered screenshots of this folder, in the order of their
-names. To update it, replace a screenshot under the same name (or add another
-number) and run this script again. All screenshots must have the same shape.
+README, from one screenshot of each analysis (DEMO, below), in that order. To
+update it, replace a screenshot under the same name, or change DEMO, and run
+this script again. All of them must have the same shape.
 
 ES: Demostración de NarrativeLab: genera docs/narrativelab-demo.gif, la
-animación del README, con las capturas numeradas de esta carpeta, en el orden
-de sus nombres. Para actualizarla, sustituya una captura con el mismo nombre (o
-añada otro número) y ejecute de nuevo este script. Todas las capturas deben
-tener la misma proporción.
+animación del README, con una captura de cada análisis (DEMO, más abajo), en
+ese orden. Para actualizarla, sustituya una captura con el mismo nombre, o
+cambie DEMO, y ejecute de nuevo este script. Todas deben tener la misma
+proporción.
 
 Run: python3 docs/screenshots/build_demo.py   (needs Pillow / necesita Pillow)
 """
@@ -20,6 +20,11 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "narrativelab-demo.gif"
 WIDTH = 1000      # pixels, as in the other modules / como en los demás módulos
 SECONDS = 3       # time of each screenshot / tiempo de cada captura
+# One screenshot of each analysis / una captura de cada análisis
+DEMO = ["01-method-guide", "02-frequent-words", "04-word-network",
+        "05-group-differences", "08-class-tree", "10-topic-words",
+        "12-construct-words", "15-emotions-within-texts",
+        "16-evolution-by-phases"]
 
 
 def frame(path, size):
@@ -61,9 +66,7 @@ def palette(shot):
 
 
 def main():
-    paths = sorted(HERE.glob("[0-9]*.png"))
-    if not paths:
-        raise SystemExit("No screenshots / No hay capturas")
+    paths = [HERE / f"{name}.png" for name in DEMO]
     with Image.open(paths[0]) as first:
         size = (WIDTH, round(WIDTH * first.height / first.width))
     frames = [frame(path, size) for path in paths]
