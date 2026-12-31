@@ -71,6 +71,9 @@ A dictionary counts words. It does not understand irony, and it does not say wha
 
 ## References
 
+[wowordcount](https://github.com/gdc0000/wowordcount), by Gabriele Di Cicco, counted the words of a dictionary of the user in
+jamovi before this analysis. For the counts and percentages alone, it is enough.
+
 Benoit, K., Watanabe, K., Wang, H., Nulty, P., Obeng, A., Müller, S., & Matsuo, A. (2018). quanteda: An R package for the quantitative
 analysis of textual data. *Journal of Open Source Software, 3*(30), 774. https://doi.org/10.21105/joss.00774
 

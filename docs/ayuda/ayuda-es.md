@@ -269,6 +269,9 @@ indica que los grupos hablan de otra manera.
 - **Ayudas:** para qué sirve el análisis, cómo leer cada tabla, qué indicar en su informe y sus elecciones.
   Estos textos nunca cambian con los datos; desmarque la opción para un informe breve.
 
+El módulo [MEDA](https://sebastien-le.github.io/medasite/index.html), de Sébastien Lê y otros, ya describía en jamovi los
+grupos por sus palabras. Este análisis añade la prueba que baraja personas completas.
+
 ## Mundos léxicos
 
 Encuentra las maneras de hablar de unos pocos textos largos, con el método de Reinert: corta los textos en segmentos y
@@ -489,6 +492,9 @@ sí solo este cambio. Un texto necesita 30 palabras.
 - **Guardar:** la puntuación de cada categoría, el balance y el porcentaje reconocido, como columnas de los datos.
 
 Un diccionario cuenta palabras. No entiende la ironía, y no dice lo que siente una persona ni si tiene un trastorno.
+
+El módulo [wowordcount](https://github.com/gdc0000/wowordcount), de Gabriele Di Cicco, ya contaba en jamovi las palabras de
+un diccionario propio. Si solo hacen falta los recuentos y porcentajes, basta con él.
 
 ## Caso único
 

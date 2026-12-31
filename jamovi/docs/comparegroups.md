@@ -70,6 +70,9 @@ groups talk in another way.
 
 ## References
 
+[MEDA](https://sebastien-le.github.io/medasite/index.html), by Sébastien Lê and others, described groups by their words in
+jamovi before this analysis. This one adds the test that shuffles whole people.
+
 Chung, E., & Romano, J. P. (2013). Exact and asymptotically robust permutation tests. *The Annals of Statistics,
 41*(2), 484-507. https://arxiv.org/abs/1304.5939
 
