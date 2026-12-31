@@ -1,6 +1,6 @@
 Package: NarrativeLab
 Title: Quantitative Analysis of Texts as a Research Strategy
-Version: 0.9.1
+Version: 1.0.0
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
 Description: A quantitative view of many interviews and other texts, in
     clinical practice, marketing and human resources, that accompanies the

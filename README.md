@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-0.9.1%20in%20development-E6AC40" alt="Version 0.9.1, in development">
+  <img src="https://img.shields.io/badge/version-1.0.0-E6AC40" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/jamovi-28.14%2B-6B8E23" alt="jamovi 28.14 or later">
   <a href="https://github.com/ArchieJamDev/NarrativeLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/NarrativeLab/actions/workflows/jamovi-check.yml/badge.svg" alt="Validate jamovi module"></a>
   <img src="https://img.shields.io/badge/no%20pretrained%20models-offline-555555" alt="No pretrained models, offline">
@@ -21,8 +21,9 @@ If the text is the **instrument** (the researcher wrote it to measure: an item, 
 option, a definition), use [ItemSemanticLab](https://github.com/ArchieJamDev/ItemSemanticLab). If the
 text is the **data** (a person produced it: an answer, an interview, a diary), use NarrativeLab.
 
-> **Status:** version 0.9.1, in development. It is being tested: there is no release yet and it is not
-> in the jamovi Library. Every change is in [`NEWS.md`](NEWS.md); the design is in
+> **Status:** version 1.0.0, the first published one
+> ([download](https://github.com/ArchieJamDev/NarrativeLab/releases/latest)). It is not in the jamovi
+> Library yet. Every change is in [`NEWS.md`](NEWS.md); the design is in
 > [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Contents
@@ -74,7 +75,7 @@ computer**. Solved cases: [manual](docs/manual/manual-en.md).
   <img src="docs/narrativelab-demo.gif" width="90%" alt="NarrativeLab in jamovi: one screenshot of each of its nine analyses">
 </p>
 
-The nine analyses of version 0.9.1 in jamovi 28.21, in Spanish, with the synthetic example data.
+The nine analyses of the module in jamovi 28.21, in Spanish, with the synthetic example data.
 
 <details>
 <summary><strong>Screenshots / Capturas</strong></summary>
@@ -174,10 +175,8 @@ The nine analyses of version 0.9.1 in jamovi 28.21, in Spanish, with the synthet
 
 **Requirements:** jamovi **28.14 or later**. Nothing else is needed.
 
-There is no release yet. While the module is in development:
-
-- **Windows:** each run of [Build .jmo](https://github.com/ArchieJamDev/NarrativeLab/actions/workflows/build-jmo.yml)
-  leaves a `.jmo` as an artifact (a GitHub account is needed). Open it with **Modules (+) > Sideload**.
+- **Windows:** download the `.jmo` of the [latest release](https://github.com/ArchieJamDev/NarrativeLab/releases/latest)
+  and open it in jamovi with **Modules (+) > Sideload**.
 - **From source:** with R and [jmvtools](https://github.com/jamovi/jmvtools),
   `jmvtools::install(home = "<jamovi folder>")`.
 - On macOS and Linux the package passes its tests; the `.jmo` for those systems is the one the jamovi
@@ -215,7 +214,7 @@ Other modules brought the analysis of texts to jamovi before this one:
 ## How to cite
 
 Chacón Chacón, A. (2026). *NarrativeLab: A jamovi Module for the Quantitative Analysis of Texts*
-(Version 0.9.1) [Computer software]. https://github.com/ArchieJamDev/NarrativeLab
+(Version 1.0.0) [Computer software]. https://github.com/ArchieJamDev/NarrativeLab
 
 There is no DOI yet. Cite also the methods and libraries that you use, as listed in
 [`docs/Bibliography.md`](docs/Bibliography.md). `CITATION.cff` and `citation("NarrativeLab")` give the
@@ -241,8 +240,9 @@ Comparar grupos, Mundos léxicos, Temas y variables, Constructos guiados, Emocio
 único. Las pruebas toman a la persona como unidad, cada informe trae interpretación, conclusión y
 párrafo de método, y ningún texto sale del equipo: no usa modelos preentrenados ni descarga nada.
 
-**Estado:** versión 0.9.1, en desarrollo. Todavía no hay una versión publicada ni está en la biblioteca
-de jamovi. Para probarlo en Windows, abra el `.jmo` de la compilación con **Módulos (+) > Sideload**.
+**Estado:** versión 1.0.0, la primera publicada. Todavía no está en la biblioteca de jamovi. En Windows,
+descargue el `.jmo` de la [última versión](https://github.com/ArchieJamDev/NarrativeLab/releases/latest)
+y ábralo con **Módulos (+) > Sideload**.
 Hay un [manual con un caso resuelto por análisis](docs/manual/manual-es.md), una
 [ayuda](docs/ayuda/ayuda-es.md) y [datos de ejemplo](docs/ayuda/datos-de-ejemplo.md) sintéticos en la
 biblioteca de datos de jamovi.
