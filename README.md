@@ -71,8 +71,10 @@ computer**. Solved cases: [manual](docs/manual/manual-en.md).
 ## Screenshots
 
 <p align="center">
-  <img src="docs/narrativelab-demo.gif" width="90%" alt="NarrativeLab in jamovi: Text Description, Words in Context, Compare Groups and Lexical Worlds">
+  <img src="docs/narrativelab-demo.gif" width="90%" alt="NarrativeLab in jamovi: one screenshot of each of its nine analyses">
 </p>
+
+The nine analyses of version 0.9.1 in jamovi 28.21, in Spanish, with the synthetic example data.
 
 <details>
 <summary><strong>Screenshots / Capturas</strong></summary>
@@ -80,42 +82,88 @@ computer**. Solved cases: [manual](docs/manual/manual-en.md).
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/01-frequent-words.png"><img src="docs/screenshots/01-frequent-words.png" loading="lazy" alt="Text Description: the most frequent words of each group"></a>
+      <a href="docs/screenshots/01-method-guide.png"><img src="docs/screenshots/01-method-guide.png" loading="lazy" alt="Method Guide: which analysis answers the question, and whether the texts are enough"></a>
+      <p>Method Guide: which analysis answers the question, and whether the texts are enough<br><em>Guía de métodos: qué análisis responde a la pregunta y si los textos alcanzan</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/02-frequent-words.png"><img src="docs/screenshots/02-frequent-words.png" loading="lazy" alt="Text Description: the most frequent words of each group"></a>
       <p>Text Description: the most frequent words of each group<br><em>Descripción de los textos: las palabras más frecuentes de cada grupo</em></p>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/02-vocabulary.png"><img src="docs/screenshots/02-vocabulary.png" loading="lazy" alt="Text Description: how varied the vocabulary is"></a>
+      <a href="docs/screenshots/03-vocabulary.png"><img src="docs/screenshots/03-vocabulary.png" loading="lazy" alt="Text Description: how varied the vocabulary is"></a>
       <p>Text Description: how varied the vocabulary is<br><em>Descripción de los textos: la variedad del vocabulario</em></p>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/03-word-network.png"><img src="docs/screenshots/03-word-network.png" loading="lazy" alt="Words in Context: network of words that go together"></a>
+      <a href="docs/screenshots/04-word-network.png"><img src="docs/screenshots/04-word-network.png" loading="lazy" alt="Words in Context: network of words that go together"></a>
       <p>Words in Context: network of words that go together<br><em>Palabras en contexto: red de palabras que van juntas</em></p>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/04-group-differences.png"><img src="docs/screenshots/04-group-differences.png" loading="lazy" alt="Compare Groups: size of the differences"></a>
+      <a href="docs/screenshots/05-group-differences.png"><img src="docs/screenshots/05-group-differences.png" loading="lazy" alt="Compare Groups: size of the differences"></a>
       <p>Compare Groups: size of the differences<br><em>Comparar grupos: tamaño de las diferencias</em></p>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/05-difference-and-frequency.png"><img src="docs/screenshots/05-difference-and-frequency.png" loading="lazy" alt="Compare Groups: difference and frequency"></a>
+      <a href="docs/screenshots/06-difference-and-frequency.png"><img src="docs/screenshots/06-difference-and-frequency.png" loading="lazy" alt="Compare Groups: difference and frequency"></a>
       <p>Compare Groups: difference and frequency<br><em>Comparar grupos: diferencia y frecuencia</em></p>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/06-similarity-map.png"><img src="docs/screenshots/06-similarity-map.png" loading="lazy" alt="Compare Groups: similarity map"></a>
+      <a href="docs/screenshots/07-similarity-map.png"><img src="docs/screenshots/07-similarity-map.png" loading="lazy" alt="Compare Groups: similarity map"></a>
       <p>Compare Groups: similarity map<br><em>Comparar grupos: mapa de similitud</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/08-class-tree.png"><img src="docs/screenshots/08-class-tree.png" loading="lazy" alt="Lexical Worlds: tree of the classes"></a>
+      <p>Lexical Worlds: tree of the classes<br><em>Mundos léxicos: árbol de las clases</em></p>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <a href="docs/screenshots/07-class-tree.png"><img src="docs/screenshots/07-class-tree.png" loading="lazy" alt="Lexical Worlds: tree of the classes"></a>
-      <p>Lexical Worlds: tree of the classes<br><em>Mundos léxicos: árbol de las clases</em></p>
+      <a href="docs/screenshots/09-classes-by-person.png"><img src="docs/screenshots/09-classes-by-person.png" loading="lazy" alt="Lexical Worlds: how much each person speaks in each class"></a>
+      <p>Lexical Worlds: how much each person speaks in each class<br><em>Mundos léxicos: cuánto habla cada persona en cada clase</em></p>
     </td>
     <td align="center" width="50%">
-      <a href="docs/screenshots/08-classes-by-person.png"><img src="docs/screenshots/08-classes-by-person.png" loading="lazy" alt="Lexical Worlds: how much each person speaks in each class"></a>
-      <p>Lexical Worlds: how much each person speaks in each class<br><em>Mundos léxicos: cuánto habla cada persona en cada clase</em></p>
+      <a href="docs/screenshots/10-topic-words.png"><img src="docs/screenshots/10-topic-words.png" loading="lazy" alt="Topics and Variables: words of each topic"></a>
+      <p>Topics and Variables: words of each topic<br><em>Temas y variables: palabras de cada tema</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/11-topic-differences.png"><img src="docs/screenshots/11-topic-differences.png" loading="lazy" alt="Topics and Variables: which topics go with a variable"></a>
+      <p>Topics and Variables: which topics go with a variable<br><em>Temas y variables: qué temas van con una variable</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/12-construct-words.png"><img src="docs/screenshots/12-construct-words.png" loading="lazy" alt="Guided Constructs: seed words and the words that the model adds"></a>
+      <p>Guided Constructs: seed words and the words that the model adds<br><em>Constructos guiados: palabras semilla y las que añade el modelo</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/13-constructs-by-group.png"><img src="docs/screenshots/13-constructs-by-group.png" loading="lazy" alt="Guided Constructs: how much each group speaks of each construct"></a>
+      <p>Guided Constructs: how much each group speaks of each construct<br><em>Constructos guiados: cuánto habla cada grupo de cada constructo</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/14-category-words.png"><img src="docs/screenshots/14-category-words.png" loading="lazy" alt="Emotions and Categories: words of each category of the dictionary"></a>
+      <p>Emotions and Categories: words of each category of the dictionary<br><em>Emociones y categorías: palabras de cada categoría del diccionario</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/15-emotions-within-texts.png"><img src="docs/screenshots/15-emotions-within-texts.png" loading="lazy" alt="Emotions and Categories: from the start to the end of the texts"></a>
+      <p>Emotions and Categories: from the start to the end of the texts<br><em>Emociones y categorías: del principio al final de los textos</em></p>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/16-evolution-by-phases.png"><img src="docs/screenshots/16-evolution-by-phases.png" loading="lazy" alt="Single Case: evolution of three people by phases"></a>
+      <p>Single Case: evolution of three people by phases<br><em>Caso único: evolución de tres personas por fases</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screenshots/17-words-that-change.png"><img src="docs/screenshots/17-words-that-change.png" loading="lazy" alt="Single Case: words that change most"></a>
+      <p>Single Case: words that change most<br><em>Caso único: palabras que más cambian</em></p>
     </td>
   </tr>
 </table>
