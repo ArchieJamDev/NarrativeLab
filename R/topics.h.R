@@ -1149,7 +1149,7 @@ topicsBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "NarrativeLab",
                 name = "topics",
-                version = c(0,9,1),
+                version = c(1,0,0),
                 options = options,
                 results = topicsResults$new(options=options),
                 data = data,
