@@ -181,6 +181,6 @@ jobs:
           $rest = $news[$start..($news.Length - 1)]
           $next = ($rest | Select-String -Pattern '^# NarrativeLab ' | Select-Object -First 1).LineNumber
           $body = if ($next) { $rest[0..($next - 2)] } else { $rest }
-          $intro = "Install: download NarrativeLab_$version.jmo below (Windows), then in jamovi open ⋮ › Modules › Install from file.", ""
+          $intro = "Install: download NarrativeLab_$version.jmo below (Windows), then in jamovi open Modules (+) > Sideload and choose the file.", ""
           ($intro + $body) | Out-File notes.md -Encoding utf8
           gh release create "v$version" "NarrativeLab_$version.jmo" --target main --title "NarrativeLab $version" --notes-file notes.md

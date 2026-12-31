@@ -1,3 +1,13 @@
+# NarrativeLab 1.0.0
+
+First published version.
+
+* Nine analyses in English and Spanish: *Method Guide*, *Text Description*, *Words in Context*, *Compare Groups*, *Lexical Worlds*,
+  *Topics and Variables*, *Guided Constructs*, *Emotions and Categories* and *Single Case*.
+* A manual with one solved case for each analysis (`docs/manual/`, also inside the module) and eight synthetic example data sets.
+* The documentation cites the earlier jamovi modules for texts (wowordcount, MEDA, jmvrainette).
+* No pretrained model and no download; no text leaves the computer.
+
 # NarrativeLab 0.9.1 (development)
 
 * The interviews and the dictionary are limited together: when both do not fit in what jamovi can send, the panel says by how much.

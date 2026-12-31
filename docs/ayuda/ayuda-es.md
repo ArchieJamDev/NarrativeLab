@@ -535,18 +535,3 @@ Con menos de tres sesiones en una fase solo se dan las medias; se recomiendan ci
 Con un solo cambio en una persona se puede decir que cambió, y no qué lo causó. Para atribuirlo a la fase hay que verlo tres veces: volviendo a
 la línea base o con tres personas que empiezan en momentos distintos. El informe describe cómo habla cada persona: no es un diagnóstico ni una
 mejoría clínica.
-
-## Comprobación de la instalación
-
-Comprueba que las librerías del módulo funcionan en este equipo. Cada una hace un cálculo
-pequeño, con respuesta conocida, sobre textos inventados en español y en inglés. No usa sus datos.
-Pertenece a las versiones de desarrollo y no estará en la versión 1.0.0.
-
-- **Librerías:** una fila por librería, con su versión y su resultado. **Funciona** significa que
-  la librería cargó y dio la respuesta esperada. Si no, la fila se conserva y una nota dice qué
-  ocurrió. **Segundos** es el tiempo del primer cálculo, que incluye cargar la librería.
-- **Palabras que aparecen en el mismo texto:** un gráfico de prueba. Debe mostrar las tildes y los
-  colores de la paleta elegida en jamovi, también al exportarlo.
-- **Registro de reproducibilidad:** versiones del módulo y de R.
-
-Si una librería no funciona, envíe ese informe a los autores del módulo.
